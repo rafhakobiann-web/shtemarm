@@ -26,6 +26,7 @@ import editorialFormsCss from "../editorial-forms-2026.css?url";
 import editorialLearningCss from "../editorial-learning-2026.css?url";
 import solutionsLibraryCss from "../solutions-library.css?url";
 import quietLearningCss from "../quiet-learning-2026.css?url";
+import siteExperienceCss from "../site-experience-2026.css?url";
 import atlasSelectableCss from "../styles/atlas-selectable.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "@/components/AppHeader";
@@ -157,6 +158,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: solutionsLibraryCss },
       { rel: "stylesheet", href: atlasSelectableCss },
       { rel: "stylesheet", href: quietLearningCss },
+      { rel: "stylesheet", href: siteExperienceCss },
       { rel: "icon", href: "/shtemarm-logo.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
@@ -175,8 +177,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useLang();
   return (
-    <html lang="hy">
+    <html lang={lang}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
@@ -201,6 +204,7 @@ const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/do
 // answer trial (see src/lib/guest-trial.ts). Every other page still needs sign-in.
 const GUEST_TRIAL_PATH = /^\/(dashboard|book\/\d+|study\/\d+\/\d+)$/;
 function AuthBoundary({children}:{children:ReactNode}) {
+  const lang = useLang();
   const location=useLocation();
   const navigate=useNavigate();
   const [status,setStatus]=useState<"loading"|"signed-in"|"signed-out"|"unavailable">("loading");
@@ -250,16 +254,22 @@ function AuthBoundary({children}:{children:ReactNode}) {
   // The landing page and auth are public. All study pages fail closed while
   // the auth service is loading or unavailable. Never render protected content first.
   if(isPublic||(isGuestTrial&&(status==="signed-out"||status==="unavailable")))return <>{children}</>;
-  if(status==="loading"||status==="unavailable")return <div role="status" className="mx-auto max-w-lg rounded-2xl border bg-card p-6 text-sm text-muted-foreground">
-    {status==="loading"?"Ստուգվում է մուտքը…":"Մուտքի ծառայությունը ժամանակավորապես անհասանելի է։ Փորձիր կրկին ավելի ուշ։"}
+  const statusCopy = lang === "en"
+    ? { loading: "Checking your sign-in…", unavailable: "Sign-in is temporarily unavailable. Please try again later.", auth: "Opening sign-in…", onboarding: "Opening setup…", dashboard: "Opening your dashboard…" }
+    : lang === "ru"
+      ? { loading: "Проверяем вход…", unavailable: "Сервис входа временно недоступен. Попробуй позже.", auth: "Переход ко входу…", onboarding: "Открываем настройку профиля…", dashboard: "Открываем панель обучения…" }
+      : { loading: "Ստուգվում է մուտքը…", unavailable: "Մուտքի ծառայությունը ժամանակավորապես անհասանելի է։ Փորձիր կրկին ավելի ուշ։", auth: "Անցում մուտքի էջ…", onboarding: "Անցում ծանոթացման էջ…", dashboard: "Բացվում է Dashboard-ը…" };
+  if(status==="loading"||status==="unavailable")return <div role="status" aria-live="polite" className="mx-auto max-w-lg rounded-2xl border bg-card p-6 text-sm text-muted-foreground">
+    {status==="loading" ? statusCopy.loading : statusCopy.unavailable}
   </div>;
-  if(status!=="signed-in"||!userId)return <div role="status" className="p-6 text-sm text-muted-foreground">Անցում մուտքի էջ…</div>;
-  if(!readOnboarding(userId)&&pathname!=="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">Անցում ծանոթացման էջ…</div>;
-  if(readOnboarding(userId)&&pathname==="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">Բացվում է Dashboard-ը…</div>;
+  if(status!=="signed-in"||!userId)return <div role="status" aria-live="polite" className="p-6 text-sm text-muted-foreground">{statusCopy.auth}</div>;
+  if(!readOnboarding(userId)&&pathname!=="/onboarding")return <div role="status" aria-live="polite" className="p-6 text-sm text-muted-foreground">{statusCopy.onboarding}</div>;
+  if(readOnboarding(userId)&&pathname==="/onboarding")return <div role="status" aria-live="polite" className="p-6 text-sm text-muted-foreground">{statusCopy.dashboard}</div>;
   return <>{children}</>;
 }
 function ActiveApp() {
   const { queryClient } = Route.useRouteContext();
+  const lang = useLang();
   const location=useLocation();
   const publicView=location.pathname==="/";
   const practiceView=/^\/(?:study|test|exam|level-test|history|biology|physics)(?:[/.]|$)/.test(location.pathname) || location.pathname==="/math/play";
@@ -285,7 +295,9 @@ function ActiveApp() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        {lang === "en" ? "Skip to content" : lang === "ru" ? "Перейти к содержимому" : "Անցնել հիմնական բովանդակությանը"}
+      </a>
       {!publicView && <AppHeader />}
       {!publicView && <PersonalizationControls inline />}
       <main id="main-content" data-study-focus={practiceView ? "true" : undefined} tabIndex={-1} className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10">

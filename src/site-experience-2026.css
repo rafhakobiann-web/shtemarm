@@ -1,0 +1,148 @@
+/* Shtemarm · whole-site experience baseline
+   Calm, readable, keyboard-first defaults shared by every route.
+   Keep visual effects restrained; all colors inherit semantic theme tokens. */
+
+:root {
+  color-scheme: light;
+  scroll-padding-top: 5rem;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.dark { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#main-content {
+  min-height: calc(100vh - 5rem);
+  overflow-wrap: anywhere;
+}
+
+#main-content:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  inset-block-start: .75rem;
+  inset-inline-start: .75rem;
+  transform: translateY(-180%);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: .7rem 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: .875rem;
+  font-weight: 800;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 12%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+:where(a, button, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+:where(button, input, textarea, select) {
+  font: inherit;
+}
+
+:where(input, textarea, select) {
+  max-width: 100%;
+  color: var(--foreground);
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  accent-color: var(--primary);
+}
+
+:where(img, video, canvas, svg) { max-width: 100%; }
+
+:where(table) {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+:where(pre, code) {
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+:where(p, li, dd) {
+  text-wrap: pretty;
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+  scroll-margin-top: 6rem;
+}
+
+:where(button, [role="button"]) {
+  touch-action: manipulation;
+}
+
+:where(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+:where(a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  color: var(--foreground);
+}
+
+/* Prevent iOS Safari from zooming focused form controls on phones. */
+@media (max-width: 767px) {
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+    font-size: max(16px, 1em);
+  }
+
+  #main-content {
+    scroll-margin-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Respect the OS preference and the in-app reduced-motion setting. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+html[data-study-motion="reduced"] *,
+html[data-study-motion="reduced"] *::before,
+html[data-study-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
+
+@media print {
+  .site-header, .site-mobile-nav, .skip-link, [data-no-print] {
+    display: none !important;
+  }
+  body, #main-content {
+    min-height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+  }
+}

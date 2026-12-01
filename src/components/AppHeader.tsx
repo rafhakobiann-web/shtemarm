@@ -85,11 +85,11 @@ export function AppHeader() {
         </Link>
 
         <nav aria-label={t.nav} className="hidden items-center gap-1 lg:flex">
-          <Link to="/dashboard" className={navClass+" "+current(route==="/dashboard")}><House className="size-4"/>{t.home}</Link>
-          <Link to="/explore" className={navClass+" "+current(exploreActive)}><Compass className="size-4"/>{t.explore}</Link>
-          <Link to="/explore" hash="exams" className={navClass+" "+current(examActive)}><GraduationCap className="size-4"/>{t.exams}</Link>
-          <Link to="/study-tools" className={navClass+" "+current(route==="/study-tools")}><Wrench className="size-4"/>{t.tools}</Link>
-          <Link to="/profile" className={navClass+" "+current(profileActive)}><UserRound className="size-4"/>{t.profile}</Link>
+          <Link to="/dashboard" aria-current={route==="/dashboard" ? "page" : undefined} className={navClass+" "+current(route==="/dashboard")}><House className="size-4"/>{t.home}</Link>
+          <Link to="/explore" aria-current={exploreActive ? "page" : undefined} className={navClass+" "+current(exploreActive)}><Compass className="size-4"/>{t.explore}</Link>
+          <Link to="/explore" hash="exams" aria-current={examActive ? "page" : undefined} className={navClass+" "+current(examActive)}><GraduationCap className="size-4"/>{t.exams}</Link>
+          <Link to="/study-tools" aria-current={route==="/study-tools" ? "page" : undefined} className={navClass+" "+current(route==="/study-tools")}><Wrench className="size-4"/>{t.tools}</Link>
+          <Link to="/profile" aria-current={profileActive ? "page" : undefined} className={navClass+" "+current(profileActive)}><UserRound className="size-4"/>{t.profile}</Link>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -108,11 +108,11 @@ export function AppHeader() {
               </SheetHeader>
 
               <nav aria-label={t.nav} className="grid gap-1">
-                <Link to="/dashboard" onClick={close} className={menuClass}><House className="size-5 text-primary"/>{t.home}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
-                <Link to="/explore" onClick={close} className={menuClass}><Compass className="size-5 text-primary"/>{t.explore}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
-                <Link to="/explore" hash="exams" onClick={close} className={menuClass}><GraduationCap className="size-5 text-primary"/>{t.exams}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
-                <Link to="/study-tools" onClick={close} className={menuClass}><Wrench className="size-5 text-primary"/>{t.tools}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
-                {email && <Link to="/profile" onClick={close} className={menuClass}><UserRound className="size-5 text-primary"/>{t.profile}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>}
+                <Link to="/dashboard" aria-current={route==="/dashboard" ? "page" : undefined} onClick={close} className={menuClass+" "+current(route==="/dashboard")}><House className="size-5 text-primary"/>{t.home}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
+                <Link to="/explore" aria-current={exploreActive ? "page" : undefined} onClick={close} className={menuClass+" "+current(exploreActive)}><Compass className="size-5 text-primary"/>{t.explore}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
+                <Link to="/explore" hash="exams" aria-current={examActive ? "page" : undefined} onClick={close} className={menuClass+" "+current(examActive)}><GraduationCap className="size-5 text-primary"/>{t.exams}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
+                <Link to="/study-tools" aria-current={route==="/study-tools" ? "page" : undefined} onClick={close} className={menuClass+" "+current(route==="/study-tools")}><Wrench className="size-5 text-primary"/>{t.tools}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
+                {email && <Link to="/profile" aria-current={profileActive ? "page" : undefined} onClick={close} className={menuClass+" "+current(profileActive)}><UserRound className="size-5 text-primary"/>{t.profile}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>}
               </nav>
 
               <div className="space-y-1 border-t pt-4">

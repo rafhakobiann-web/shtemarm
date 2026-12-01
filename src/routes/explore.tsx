@@ -249,10 +249,10 @@ export function ExplorePage() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {matchesTool(0) && <Link to="/study-plan" className="explore-quick-link"><GraduationCap className="size-5 text-primary"/>{studyTools[0].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
           {matchesTool(1) && <Link to="/mistakes" className="explore-quick-link"><RotateCcw className="size-5 text-primary"/>{studyTools[1].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(2) && <Link to="/math-handbook" search={{book:"matem-1",chapter:1,section:1,topic:undefined}} className="explore-quick-link"><Calculator className="size-5 text-primary"/>{studyTools[2].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(3) && <Link to="/english-grammar" search={{book:1,section:2,topic:undefined}} className="explore-quick-link"><Languages className="size-5 text-primary"/>{studyTools[3].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(4) && <Link to="/chat" className="explore-quick-link"><Brain className="size-5 text-primary"/>{studyTools[4].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(5) && <Link to="/flashcards" className="explore-quick-link"><BookText className="size-5 text-primary"/>{studyTools[5].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
+          {matchesTool(2) && <Link to="/solutions" className="explore-quick-link"><BookOpen className="size-5 text-primary"/>{studyTools[2].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
+          {matchesTool(3) && <Link to="/chat" className="explore-quick-link"><Brain className="size-5 text-primary"/>{studyTools[3].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
+          {matchesTool(4) && <Link to="/flashcards" className="explore-quick-link"><BookText className="size-5 text-primary"/>{studyTools[4].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
+          {matchesTool(5) && <Link to="/mini-games" className="explore-quick-link"><Sparkles className="size-5 text-primary"/>{studyTools[5].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
         </div>
       </section>}
 
