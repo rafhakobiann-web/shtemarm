@@ -187,4 +187,21 @@ describe("Learning-first AI in Shtemarm",()=>{
     expect(chat).not.toContain("getSavedExplanation(");
     expect(cache).not.toContain("chatReply");
   });
+  it("requires independent verification instead of forcing the supplied answer key", () => {
+    const tutor = tutorModeInstructions("explain", "hy");
+    const math = read("src/lib/math-explain.functions.ts");
+    const subject = read("src/lib/explain.functions.ts");
+    const bank = read("src/lib/question-explanations.functions.ts");
+
+    expect(tutor).toContain("Independently solve or verify each task");
+    expect(tutor).toContain("Never fabricate a justification");
+    expect(tutor).toContain("Do not infer an exact textbook");
+    expect(math).not.toContain("ՃԻՇՏ Է․ մի վիճարկիր այն");
+    expect(math).toContain("հակասում են, հստակ նշիր անհամապատասխանությունը");
+    expect(math).toContain("math-shared-v6");
+    expect(subject).toContain("shared-teaching-v3");
+    expect(subject).toContain("մի հորինիր փաստեր՝ բանալին արդարացնելու համար");
+    expect(bank).toContain("տարանջատիր այն քո ստուգված եզրակացությունից");
+  });
+
 });
