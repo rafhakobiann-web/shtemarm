@@ -269,6 +269,7 @@ function AuthBoundary({children}:{children:ReactNode}) {
 }
 function ActiveApp() {
   const { queryClient } = Route.useRouteContext();
+  const lang = useLang();
   const location=useLocation();
   const publicView=location.pathname==="/";
   const practiceView=/^\/(?:study|test|exam|level-test|history|biology|physics)(?:[/.]|$)/.test(location.pathname) || location.pathname==="/math/play";
@@ -294,7 +295,9 @@ function ActiveApp() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        {lang === "en" ? "Skip to content" : lang === "ru" ? "Перейти к содержимому" : "Անցնել հիմնական բովանդակությանը"}
+      </a>
       {!publicView && <AppHeader />}
       {!publicView && <PersonalizationControls inline />}
       <main id="main-content" data-study-focus={practiceView ? "true" : undefined} tabIndex={-1} className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10">
