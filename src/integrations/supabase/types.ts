@@ -20,6 +20,7 @@ export type Database = {
           period_start: string
           used: number
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           period_start: string
@@ -38,6 +39,7 @@ export type Database = {
           created_at: string
           explanation: string
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
           created_at?: string
@@ -61,6 +63,7 @@ export type Database = {
           reply: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           contact?: string | null
@@ -89,6 +92,7 @@ export type Database = {
           period_start: string
           used: number
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           period_start: string
@@ -111,6 +115,7 @@ export type Database = {
           question_id: string
           reviewed: boolean
         }
+        ComputedFields: never
         Insert: {
           bank: string
           correct: string
@@ -133,17 +138,18 @@ export type Database = {
       }
       user_progress: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
