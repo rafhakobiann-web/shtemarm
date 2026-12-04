@@ -39,12 +39,12 @@ import { Route as PracticeHistoryRouteImport } from './routes/practice-history'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as StudyLibraryRouteImport } from './routes/study-library'
 import { Route as StudyPlanRouteImport } from './routes/study-plan'
 import { Route as StudyPreferencesRouteImport } from './routes/study-preferences'
 import { Route as StudyToolsRouteImport } from './routes/study-tools'
 import { Route as SupportRouteImport } from './routes/support'
-import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as VocabularyRouteImport } from './routes/vocabulary'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AdminExplanationsRouteImport } from './routes/admin.explanations'
@@ -215,6 +215,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolutionsRoute = SolutionsRouteImport.update({
+  id: '/solutions',
+  path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudyLibraryRoute = StudyLibraryRouteImport.update({
   id: '/study-library',
   path: '/study-library',
@@ -238,11 +243,6 @@ const StudyToolsRoute = StudyToolsRouteImport.update({
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SolutionsRoute = SolutionsRouteImport.update({
-  id: '/solutions',
-  path: '/solutions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VocabularyRoute = VocabularyRouteImport.update({
@@ -373,12 +373,12 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/solutions': typeof SolutionsRoute
   '/study-library': typeof StudyLibraryRoute
   '/study-plan': typeof StudyPlanRoute
   '/study-preferences': typeof StudyPreferencesRoute
   '/study-tools': typeof StudyToolsRoute
   '/support': typeof SupportRoute
-  '/solutions': typeof SolutionsRoute
   '/vocabulary': typeof VocabularyRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/explanations': typeof AdminExplanationsRoute
@@ -430,12 +430,12 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/solutions': typeof SolutionsRoute
   '/study-library': typeof StudyLibraryRoute
   '/study-plan': typeof StudyPlanRoute
   '/study-preferences': typeof StudyPreferencesRoute
   '/study-tools': typeof StudyToolsRoute
   '/support': typeof SupportRoute
-  '/solutions': typeof SolutionsRoute
   '/vocabulary': typeof VocabularyRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/explanations': typeof AdminExplanationsRoute
@@ -488,12 +488,12 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/solutions': typeof SolutionsRoute
   '/study-library': typeof StudyLibraryRoute
   '/study-plan': typeof StudyPlanRoute
   '/study-preferences': typeof StudyPreferencesRoute
   '/study-tools': typeof StudyToolsRoute
   '/support': typeof SupportRoute
-  '/solutions': typeof SolutionsRoute
   '/vocabulary': typeof VocabularyRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/explanations': typeof AdminExplanationsRoute
@@ -547,12 +547,12 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/sitemap.xml'
+    | '/solutions'
     | '/study-library'
     | '/study-plan'
     | '/study-preferences'
     | '/study-tools'
     | '/support'
-    | '/solutions'
     | '/vocabulary'
     | '/.well-known/oauth-protected-resource'
     | '/admin/explanations'
@@ -604,12 +604,12 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/sitemap.xml'
+    | '/solutions'
     | '/study-library'
     | '/study-plan'
     | '/study-preferences'
     | '/study-tools'
     | '/support'
-    | '/solutions'
     | '/vocabulary'
     | '/.well-known/oauth-protected-resource'
     | '/admin/explanations'
@@ -661,12 +661,12 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/sitemap.xml'
+    | '/solutions'
     | '/study-library'
     | '/study-plan'
     | '/study-preferences'
     | '/study-tools'
     | '/support'
-    | '/solutions'
     | '/vocabulary'
     | '/.well-known/oauth-protected-resource'
     | '/admin/explanations'
@@ -719,12 +719,12 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SolutionsRoute: typeof SolutionsRoute
   StudyLibraryRoute: typeof StudyLibraryRoute
   StudyPlanRoute: typeof StudyPlanRoute
   StudyPreferencesRoute: typeof StudyPreferencesRoute
   StudyToolsRoute: typeof StudyToolsRoute
   SupportRoute: typeof SupportRoute
-  SolutionsRoute: typeof SolutionsRoute
   VocabularyRoute: typeof VocabularyRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AdminExplanationsRoute: typeof AdminExplanationsRoute
@@ -958,6 +958,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solutions': {
+      id: '/solutions'
+      path: '/solutions'
+      fullPath: '/solutions'
+      preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study-library': {
       id: '/study-library'
       path: '/study-library'
@@ -991,13 +998,6 @@ declare module '@tanstack/react-router' {
       path: '/support'
       fullPath: '/support'
       preLoaderRoute: typeof SupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/solutions': {
-      id: '/solutions'
-      path: '/solutions'
-      fullPath: '/solutions'
-      preLoaderRoute: typeof SolutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vocabulary': {
@@ -1167,12 +1167,12 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SolutionsRoute: SolutionsRoute,
   StudyLibraryRoute: StudyLibraryRoute,
   StudyPlanRoute: StudyPlanRoute,
   StudyPreferencesRoute: StudyPreferencesRoute,
   StudyToolsRoute: StudyToolsRoute,
   SupportRoute: SupportRoute,
-  SolutionsRoute: SolutionsRoute,
   VocabularyRoute: VocabularyRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
