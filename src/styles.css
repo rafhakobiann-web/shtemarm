@@ -1378,11 +1378,28 @@ html[data-study-density="compact"] .academy-bento { padding: 0.75rem; }
 html[data-study-motion="reduced"] *,html[data-study-motion="reduced"] *::before,html[data-study-motion="reduced"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Winter season: maintenance marquee + snowfall */
-.winter-banner { background-image: linear-gradient(90deg, #0f2a4a, #1d4e7e 50%, #0f2a4a); border-bottom: 2px dashed rgb(255 255 255 / 0.35); }
-.winter-marquee { animation: winter-scroll 35s linear infinite; }
-.winter-marquee.is-paused { animation-play-state: paused; }
-@keyframes winter-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.winter-snow span { position: absolute; top: -2rem; color: #cfe6ff; opacity: 0.75; text-shadow: 0 0 4px rgb(80 140 220 / 0.5); animation-name: winter-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
-@keyframes winter-fall { to { transform: translateY(105vh) rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .winter-marquee, .winter-snow span { animation: none; } }
+/* Winter season: restrained motion, confined to the notice strip. */
+.winter-banner {
+  background: linear-gradient(100deg, #102b49, #173b5d 52%, #102b49);
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+}
+.winter-snow span {
+  position: absolute;
+  top: -0.35rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(230 244 255 / 0.42);
+  animation: winter-fall 9s linear infinite;
+}
+@keyframes winter-fall {
+  0% { opacity: 0; transform: translate3d(0, -3px, 0); }
+  15%, 75% { opacity: 0.45; }
+  100% { opacity: 0; transform: translate3d(8px, 3rem, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow span { animation: none !important; }
+  .winter-banner *, .winter-banner *::before, .winter-banner *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
