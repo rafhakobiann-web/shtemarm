@@ -11,6 +11,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { WinterBanner } from "@/components/WinterBanner";
 
 import appCss from "../styles.css?url";
 import adaptiveDesignCss from "../adaptive-design-2026.css?url";
@@ -286,6 +287,7 @@ function ActiveApp() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <WinterBanner />
       {!publicView && <AppHeader />}
       {!publicView && <PersonalizationControls inline />}
       <main id="main-content" data-study-focus={practiceView ? "true" : undefined} tabIndex={-1} className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10">
