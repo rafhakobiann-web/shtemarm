@@ -271,13 +271,13 @@ export function UnitCard(props: {
   const [passageOpen, setPassageOpen] = useState(true);
   const words = language === "en" ? {
     passage: "Reading text", hide: "Collapse text", expand: "Expand text", questions: "Go to questions", back: "Back to text",
-    answered: "answered", checked: "checked", group: "Questions", wrong: "Review the correct answer:", correct: "Well done! Correct answer.", yourAnswer: "Your answer", correctAnswer: "Correct answer",
+    answered: "answered", checked: "checked", group: "Questions", wrong: "Not quite — compare the answers.", correct: "Well done! Correct answer.", yourAnswer: "Your answer", correctAnswer: "Correct answer",
   } : language === "ru" ? {
     passage: "Текст задания", hide: "Свернуть текст", expand: "Развернуть текст", questions: "К вопросам", back: "К тексту",
-    answered: "отвечено", checked: "проверено", group: "Вопросы", wrong: "Правильный ответ:", correct: "Отлично! Правильный ответ.", yourAnswer: "Твой ответ", correctAnswer: "Правильный ответ",
+    answered: "отвечено", checked: "проверено", group: "Вопросы", wrong: "Неверно. Сравни ответы.", correct: "Отлично! Правильный ответ.", yourAnswer: "Твой ответ", correctAnswer: "Правильный ответ",
   } : {
     passage: "Առաջադրանքի տեքստը", hide: "Ծալել տեքստը", expand: "Բացել տեքստը", questions: "Անցնել հարցերին", back: "Վերադառնալ տեքստին",
-    answered: "պատասխանված", checked: "ստուգված", group: "Հարցեր", wrong: "Ճիշտ պատասխանը՝", correct: "Կեցցե՜ս։ Ճիշտ պատասխան է։", yourAnswer: "Քո պատասխանը", correctAnswer: "Ճիշտ պատասխանը",
+    answered: "պատասխանված", checked: "ստուգված", group: "Հարցեր", wrong: "Սխալ է․ համեմատի՛ր պատասխանները։", correct: "Կեցցե՜ս։ Ճիշտ պատասխան է։", yourAnswer: "Քո պատասխանը", correctAnswer: "Ճիշտ պատասխանը",
   };
   const keys = u.kind === "mc" || u.kind === "num" ? u.questions.map((_, i) => questionAnswerKey(u, i)) : ["unit"];
   const answeredCount = keys.filter(key => isAnswered(u, a, key === "unit" ? undefined : key)).length;
