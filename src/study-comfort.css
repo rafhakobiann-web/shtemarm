@@ -451,3 +451,20 @@ html.user-high-contrast .sht-book-workspace :is(.sht-book-hero,.sht-book-section
 @media (prefers-reduced-motion: reduce) {
   .sht-tools-workspace * { transition: none !important; }
 }
+
+
+/* Answer feedback: make the student's choice and the verified key equally explicit. */
+.sht-answer-feedback {
+  display: grid;
+  gap: .15rem;
+  background: var(--card);
+}
+.sht-answer-feedback.is-correct {
+  border-color: color-mix(in srgb, var(--success) 42%, var(--border));
+  background: color-mix(in srgb, var(--success) 7%, var(--card));
+}
+.sht-answer-feedback.is-incorrect {
+  border-color: color-mix(in srgb, var(--destructive) 38%, var(--border));
+  background: color-mix(in srgb, var(--destructive) 5%, var(--card));
+}
+.sht-answer-feedback dl > div { min-width: 0; }
