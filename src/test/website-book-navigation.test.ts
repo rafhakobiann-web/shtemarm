@@ -29,11 +29,11 @@ describe("website textbook navigation regressions", () => {
   });
 
   it("shows a real updates route and gives book readers an explicit refresh", () => {
-    const home = read("src/routes/dashboard.tsx");
+    const header = read("src/components/AppHeader.tsx");
     const changelog = read("src/routes/changelog.tsx");
     const bookPage = read("src/routes/book.$bookId.tsx");
-    expect(home).toContain('to="/changelog"');
-    expect(changelog).toContain("November 1, 2026");
+    expect(header).toContain('to="/changelog"');
+    expect(changelog).toContain("November 6, 2026");
     expect(bookPage).toContain("invalidateBookCache(id)");
     expect(bookPage).toContain("book.sections.length === 0");
     expect(bookPage).toContain("useMemo");
