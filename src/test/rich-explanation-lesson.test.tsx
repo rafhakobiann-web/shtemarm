@@ -54,7 +54,7 @@ describe("near-full-screen step-by-step lesson",()=>{
   });
 
   it("jumps directly between explanation steps while keeping keyboard-friendly controls",()=>{
-    render(<RichExplanation text={"1. Identify the rule\\n2. Substitute values\\n3. Explain the choice\\n4. Verify the answer"}/>);
+    render(<RichExplanation text={"1. Identify the rule\n2. Substitute values\n3. Explain the choice\n4. Verify the answer"}/>);
     const dialog=screen.getByRole("dialog");
     const jump=within(dialog).getByRole("button",{name:"Go to step 3"});
     fireEvent.click(jump);

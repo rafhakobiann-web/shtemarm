@@ -18,14 +18,14 @@ export const explainAnswer = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { getSavedExplanation, saveExplanation } = await import("./explanation-cache.server");
     const { generateExplanation } = await import("./explanation-providers.server");
-    const cacheKey = await explanationKey({ ...data, chosen: null, instruction: `shared-teaching-v2|${data.locale??"hy"}|${data.teachingStyle}|${data.instruction}` });
+    const cacheKey = await explanationKey({ ...data, chosen: null, instruction: `shared-teaching-v3|${data.locale??"hy"}|${data.teachingStyle}|${data.instruction}` });
     const cached = await getSavedExplanation(cacheKey);
     if (cached) return { text: cached, cached: true, error: false, offline: false };
 
     const styleGuide = data.teachingStyle === "hint" ? "Տուր հստակ առաջին հուշումը և մեկ ուղղորդող հարց, ապա անհրաժեշտության դեպքում բացատրիր քայլը։" : data.teachingStyle === "practice" ? "Բացատրիր հիմնական կանոնը և տուր մեկ նոր, ոչ պաշտոնական, համանման փոքր վարժություն՝ ինքնաստուգման համար։ Նշիր, որ այն ստեղծված է AI-ի կողմից։" : "Բացատրիր լուծումը քայլ առ քայլ՝ առանց բաց թողնելու հիմնավորումները։";
     const languageGuide = data.locale === "en" ? "Respond in English." : data.locale === "ru" ? "Отвечай на русском языке." : "Պատասխանիր գրական արևելահայերենով։";
     const prompt = `Դու փորձառու ուսուցիչ ես, որը հայ աշակերտներին օգնում է անգլերենից, կենսաբանությունից, հայոց պատմությունից, հայոց լեզվից և այլ առարկաներից։ Որոշիր հարցի առարկան և բացատրիր հենց այդ առարկայի կանոններով։
-Տրված ճիշտ պատասխանը վերցված է հարցաշարի բանալուց։ Հիմնավորիր այն՝ ոչ թե պարզապես կրկնիր բանալին։ Եթե պայմանը հակասական է, նշիր դա։
+Տրված պատասխանը հարցաշարի բանալու գրառումն է, ոչ թե ինքնին ապացույց։ Անկախ վերլուծիր հարցը, տեքստը և տարբերակները։ Եթե հիմնավորված եզրակացությունը հակասում է բանալուն կամ պայմանը երկիմաստ է, հստակ նշիր անհամապատասխանությունը․ մի հորինիր փաստեր՝ բանալին արդարացնելու համար։
 ${languageGuide} ${styleGuide} Գրի՛ր հակիրճ և հասկանալի։ Օգտագործիր չորս կարճ համարակալված քայլ․ 1. Հարցի իմաստը, 2. Կանոնը կամ փաստը, 3. Լուծման հիմնավորումը, 4. Ստուգում և տարածված սխալ։ Յուրաքանչյուր քայլը սկսիր նոր տողից և իրար մի միավորիր քայլերը։ Տուր միայն այն փաստերը, որոնք բխում են տրված պայմանից։
 Եթե հարցը անգլերենի քերականության մասին է, բեր կանոն և օրինակ։ Եթե բնագիտական կամ պատմական է, բացատրիր ստուգելի փաստերով՝ առանց երևակայական մանրամասների։ Մաթեմատիկական բանաձևերը գրիր LaTeX-ով՝ $...$ կամ $$...$$։ 
 Եթե ֆունկցիայի կամ երկրաչափական պատկերի տվյալները բավարար են, կարող ես ավելացնել մեկ diagram JSON code block՝ {"type":"function","shape":"linear","a":2,"b":1,"c":0} կամ {"type":"triangle","labels":["A","B","C"]}։ Անհիմն գծագրեր մի հորինիր։
