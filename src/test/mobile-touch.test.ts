@@ -56,19 +56,22 @@ describe("Mobile flashcards: deliberate, safe touch gestures", () => {
   });
 });
 
-describe("Mobile dock: precise drag target and automatic recovery", () => {
-  it("uses inner track geometry instead of padded outer dock geometry", () => {
+describe("Mobile navigation: stable destinations and touch-safe behavior", () => {
+  it("keeps four clear destinations with the exam shortcut", () => {
     const dock = code("src/components/MobileNav.tsx");
-    expect(dock).toContain('querySelector(".mobile-liquid-track")?.getBoundingClientRect()');
+    expect(dock).toContain("MOBILE_TAB_TARGETS");
+    expect(dock).toContain('to: "/dashboard"');
+    expect(dock).toContain('to: "/explore"');
+    expect(dock).toContain('hash: "exams"');
+    expect(dock).toContain('to: "/study-tools"');
+    expect(dock).toContain("grid-cols-4");
   });
 
-  it("clears temporary drag selection when route does not change", () => {
+  it("does not use obsolete drag-dock or Liquid Glass interactions", () => {
     const dock = code("src/components/MobileNav.tsx");
-    expect(dock).toContain("settleTimer.current = setTimeout");
-    expect(dock).toContain("setHoverTab(null)");
-    expect(dock).toContain("clearTimeout(settleTimer.current)");
-    expect(dock).toContain("setPointerCapture?.(e.pointerId)");
-    expect(dock).toContain("dy > 9 && dy > dx");
-    expect(dock).toContain('data-dragging={dragging ? "true" : "false"}');
+    expect(dock).not.toContain("mobile-liquid-track");
+    expect(dock).not.toContain("settleTimer");
+    expect(dock).not.toContain("setPointerCapture");
+    expect(dock).toContain("sht-quiet-mobile-nav");
   });
 });
