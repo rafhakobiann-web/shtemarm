@@ -28,9 +28,9 @@ describe("unified exam builder: content and answer integrity", () => {
     }
   });
 
-  it("correctly splits all 96 Armenian source questions into independent selectable tasks", () => {
+  it("retains all 102 currently indexed Armenian tasks as independent selectable items", () => {
     const entries = workbookEntries(armenian);
-    expect(entries).toHaveLength(96);
+    expect(entries).toHaveLength(102);
     expect(entries.every((entry) => entry.unit.kind === "mc" && entry.unit.questions.length === 1)).toBe(true);
     expect(makeWorkbookExam(armenian, "armenian", "all", "custom", entries, 20, false).units).toHaveLength(20);
     const full = makeWorkbookExam(armenian, "armenian", "all", "full", entries, 0, true);

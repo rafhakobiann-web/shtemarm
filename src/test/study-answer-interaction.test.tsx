@@ -35,7 +35,7 @@ afterEach(() => { cleanup(); state.answers = {}; vi.restoreAllMocks(); });
 describe("study answer interaction through the real parent state", () => {
   it("never gives the tutor and the current practice view the same React key", () => {
     const source = readFileSync("src/routes/study.$bookId.$sectionId.tsx", "utf8");
-    const match = [...source.matchAll(/<(Game|Classic|StudyTutorDrawer) key=\{`([^`]+)`\}/g)];
+    const match = [...source.matchAll(/<(Game|Classic|StudyTutorDrawer)\s+key=\{`([^`]+)`\}/g)];
     expect(match.map(m => m[1])).toEqual(["Game", "Classic", "StudyTutorDrawer"]);
     expect(new Set(match.map(m => m[2])).size).toBe(3);
     expect(match.every(m => m[2]?.includes("${bookId}") && m[2]?.includes("${sectionId}"))).toBe(true);

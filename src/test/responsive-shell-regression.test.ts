@@ -31,7 +31,7 @@ describe("Responsive Shtemarm layout and navigation regressions", () => {
     const quiet = source("src/quiet-learning-2026.css");
     expect(settings).toContain('["classic", "soft", "atlas"]');
     expect(settings).not.toContain('["adaptive", "subtle", "balanced", "vivid"]');
-    expect(settings).toContain("Larger text");
+    expect(settings).toContain("Text size");
     expect(settings).toContain("High contrast");
     expect(quiet).toContain("backdrop-filter: none");
   });
@@ -42,7 +42,7 @@ describe("Responsive Shtemarm layout and navigation regressions", () => {
     expect(css).toContain("@media (min-width: 768px) and (max-width: 1180px)");
     expect(css).toContain("@media (min-width: 1024px)");
     expect(css).toContain("safe-area-inset-bottom");
-    expect(landing).toContain('aria-label={ui.signIn} className="sht-nav-login"');
+    expect(landing).toContain('aria-label={sessionStatus === "signed-in" ? entryLabel : ui.signIn} className="sht-nav-login"');
     expect(dashboard).toContain("sht-quiet-shortcuts");
     expect(css).toContain(".sht-dashboard-bento > :first-child");
   });
