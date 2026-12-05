@@ -38,7 +38,7 @@ describe("Shtemarm Academy final design tokens",()=>{
     }
     const explore = readFileSync("src/routes/explore.tsx","utf8");
     for (const value of ['id="subjects"', 'id="exams"', 'id="tools"',
-      'to="/mini-games"', 'to="/math"', 'to="/history"', 'to="/biology"'])
+      'to:"/mini-games"', 'to="/math"', 'to="/history"', 'to="/biology"'])
       expect(explore).toContain(value);
     expect(header).toContain('to="/explore"');
     expect(header).toContain('to="/study-tools"');
