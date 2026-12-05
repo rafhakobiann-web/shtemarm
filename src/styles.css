@@ -1378,7 +1378,7 @@ html[data-study-density="compact"] .academy-bento { padding: 0.75rem; }
 html[data-study-motion="reduced"] *,html[data-study-motion="reduced"] *::before,html[data-study-motion="reduced"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Winter season: restrained motion, confined to the notice strip. */
+/* Winter season: quiet motion, strictly confined to the introduction strip. */
 .winter-banner {
   background: linear-gradient(100deg, #102b49, #173b5d 52%, #102b49);
   border-bottom: 1px solid rgb(255 255 255 / 0.18);
@@ -1390,7 +1390,7 @@ html[data-study-motion="reduced"] *,html[data-study-motion="reduced"] *::before,
   height: 4px;
   border-radius: 50%;
   background: rgb(230 244 255 / 0.42);
-  animation: winter-fall 9s linear infinite;
+  animation: winter-fall 11s linear infinite;
 }
 @keyframes winter-fall {
   0% { opacity: 0; transform: translate3d(0, -3px, 0); }
