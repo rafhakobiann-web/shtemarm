@@ -1,32 +1,59 @@
 import { useEffect, useState } from "react";
+import { useLang } from "@/lib/lang";
 
-const MESSAGE = "❄️ Ուշադրություն․ կայքում շուտով տեխնիկական աշխատանքներ են իրականացվելու, որոշ ժամանակ հնարավոր են ընդհատումներ։ Շնորհակալություն համբերության համար 🎄 Շնորհավոր Նոր տարի և Սուրբ Ծնունդ ✨";
+const COPY = {
+  hy: {
+    label: "Shtemarm-ի մասին",
+    message: "Shtemarm՝ քո ուսումնական տարածքը։ Սովորիր, փորձիր, առաջադիմիր։",
+  },
+  en: {
+    label: "About Shtemarm",
+    message: "Shtemarm — your study space. Learn, practise and make progress.",
+  },
+  ru: {
+    label: "О Shtemarm",
+    message: "Shtemarm — твоё учебное пространство. Учись, практикуйся и развивайся.",
+  },
+} as const;
 
 export function WinterBanner() {
-  const [playing, setPlaying] = useState(false);
+  const lang = useLang();
+  const copy = COPY[lang];
+  const [motionAllowed, setMotionAllowed] = useState(false);
+
   useEffect(() => {
-    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setMotionAllowed(!media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
   }, []);
+
   return (
-    <>
-      <div role="region" aria-label="Տեխնիկական աշխատանքների մասին" className="winter-banner relative z-40 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 bg-[#0f2a4a] px-3 py-2 text-sm font-medium text-white">
-        <div className="min-w-0 overflow-hidden">
-          <div className={`winter-marquee flex w-max gap-16 whitespace-nowrap ${playing ? "" : "is-paused"}`}>
-            <span>{MESSAGE}</span>
-            <span aria-hidden="true">{MESSAGE}</span>
-          </div>
-        </div>
-        <button type="button" onClick={() => setPlaying((p) => !p)} className="shrink-0 rounded-full border border-white/40 px-3 py-0.5 text-xs hover:bg-white/10">
-          {playing ? "Կանգնեցնել" : "Շարժել"}
-        </button>
-      </div>
-      {playing && (
-        <div aria-hidden="true" className="winter-snow pointer-events-none fixed inset-0 z-30 overflow-hidden">
-          {Array.from({ length: 24 }, (_, i) => (
-            <span key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.7) % 9}s`, animationDuration: `${8 + (i % 5) * 2}s`, fontSize: `${10 + (i % 4) * 4}px` }}>❄</span>
+    <div
+      role="region"
+      aria-label={copy.label}
+      className="winter-banner relative isolate grid min-h-10 place-items-center overflow-hidden px-4 py-2 text-center text-xs font-medium leading-relaxed text-white sm:min-h-11 sm:text-sm"
+    >
+      {motionAllowed && (
+        <div aria-hidden="true" className="winter-snow pointer-events-none absolute inset-0">
+          {[16, 37, 63, 84].map((left, index) => (
+            <span
+              key={left}
+              style={{
+                left: `${left}%`,
+                animationDelay: `${index * 2.1}s`,
+                animationDuration: `${11 + (index % 2) * 2}s`,
+              }}
+            />
           ))}
         </div>
       )}
-    </>
+      <p className="relative z-10 max-w-3xl">
+        <span aria-hidden="true" className="mr-2 opacity-75">❄</span>
+        {copy.message}
+        <span aria-hidden="true" className="ml-2 opacity-75">❄</span>
+      </p>
+    </div>
   );
 }
