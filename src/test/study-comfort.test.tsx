@@ -26,6 +26,7 @@ vi.mock("@/lib/explain.functions", () => ({explainAnswer:vi.fn()}));
 vi.mock("@/components/EnglishText", () => ({EnglishText: ({text}: {text:string}) => <span>{text}</span>, PassageTranslation: () => null}));
 vi.mock("@/lib/lang", () => ({useLang: () => "en", useTx: () => (s:string, vars?:Record<string,string|number>) => s.replace(/\{(\w+)\}/g, (m,k) => String(vars?.[k] ?? m))}));
 vi.mock("@/lib/useBook", () => ({useBook: () => ({data:state.book,refetch:vi.fn()})}));
+vi.mock("@/lib/guest-trial", () => ({ useSignedIn: () => true }));
 vi.mock("@/lib/progress", () => ({recordAnswer: (...args:unknown[]) => state.recordAnswer(...args), update:vi.fn(),useProgress: () => ({answers:{}})}));
 vi.mock("@/lib/unitMistakes", () => ({recordUnitMistakes:vi.fn(),subjectForBookId: () => "english"}));
 afterEach(() => {cleanup();state.mode="classic";state.recordAnswer.mockReset();});
