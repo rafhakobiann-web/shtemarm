@@ -41,7 +41,7 @@ describe("Shtemarm Google sign-in and session recovery", () => {
   it("does not navigate to home after an empty password or brokered session", () => {
     const page = read("src/routes/auth.tsx");
     expect(page).toContain('googleOAuthMethod(window.location.hostname)');
-    expect(page).toContain('googleOAuthRedirect(window.location.origin)');
+    expect(page).toContain('googleOAuthRedirect(window.location.origin, returnPath)');
     expect(page).toContain('provider: "google"');
     expect(page).toContain('skipBrowserRedirect: true');
     expect(page).toContain('window.location.assign(data.url)');
