@@ -271,13 +271,13 @@ export function UnitCard(props: {
   const [passageOpen, setPassageOpen] = useState(true);
   const words = language === "en" ? {
     passage: "Reading text", hide: "Collapse text", expand: "Expand text", questions: "Go to questions", back: "Back to text",
-    answered: "answered", checked: "checked", group: "Questions", wrong: "Review the correct answer:", correct: "Well done! Correct answer.",
+    answered: "answered", checked: "checked", group: "Questions", wrong: "Review the correct answer:", correct: "Well done! Correct answer.", yourAnswer: "Your answer", correctAnswer: "Correct answer",
   } : language === "ru" ? {
     passage: "Текст задания", hide: "Свернуть текст", expand: "Развернуть текст", questions: "К вопросам", back: "К тексту",
-    answered: "отвечено", checked: "проверено", group: "Вопросы", wrong: "Правильный ответ:", correct: "Отлично! Правильный ответ.",
+    answered: "отвечено", checked: "проверено", group: "Вопросы", wrong: "Правильный ответ:", correct: "Отлично! Правильный ответ.", yourAnswer: "Твой ответ", correctAnswer: "Правильный ответ",
   } : {
     passage: "Առաջադրանքի տեքստը", hide: "Ծալել տեքստը", expand: "Բացել տեքստը", questions: "Անցնել հարցերին", back: "Վերադառնալ տեքստին",
-    answered: "պատասխանված", checked: "ստուգված", group: "Հարցեր", wrong: "Ճիշտ պատասխանը՝", correct: "Կեցցե՜ս։ Ճիշտ պատասխան է։",
+    answered: "պատասխանված", checked: "ստուգված", group: "Հարցեր", wrong: "Ճիշտ պատասխանը՝", correct: "Կեցցե՜ս։ Ճիշտ պատասխան է։", yourAnswer: "Քո պատասխանը", correctAnswer: "Ճիշտ պատասխանը",
   };
   const keys = u.kind === "mc" || u.kind === "num" ? u.questions.map((_, i) => questionAnswerKey(u, i)) : ["unit"];
   const answeredCount = keys.filter(key => isAnswered(u, a, key === "unit" ? undefined : key)).length;
@@ -390,18 +390,24 @@ export function UnitCard(props: {
           </button>
         )}
         <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("shtemarm:tutor-question", { detail: { question: String(q.stem).slice(0, 1200), chosen: chosen ? String(chosen).slice(0, 100) : "", number: String(q.n), unitLabel: String(u.label), unitId: String(u.id) } }))} className="mt-3 inline-flex min-h-10 items-center rounded-xl border border-primary/25 bg-primary/5 px-3 text-xs font-semibold text-primary hover:bg-primary/10">{language==="hy"?"Հարցնել AI-ին այս առաջադրանքի մասին":language==="ru"?"Спросить ИИ об этом задании":"Ask AI about this question"}</button>
-        {show && chosen !== q.answer && <p role="status" className="mt-3 rounded-xl bg-muted px-3 py-3 text-sm font-semibold">
-          {words.wrong} {q.answer}) {q.options[q.answer]}
-        </p>}
+        {show && (
+          <section role="status" aria-live="polite" className={cn("sht-answer-feedback mt-3 rounded-xl border px-3 py-3", chosen === q.answer ? "is-correct" : "is-incorrect")}>
+            <p className="text-sm font-bold">{chosen === q.answer ? words.correct : words.wrong}</p>
+            <dl className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+              <div className="min-w-0">
+                <dt className="text-xs font-medium text-muted-foreground">{words.yourAnswer}</dt>
+                <dd className="break-words font-semibold">{chosen ? `${chosen}) ${q.options[chosen] ?? ""}` : "—"}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="text-xs font-medium text-muted-foreground">{words.correctAnswer}</dt>
+                <dd className="break-words font-semibold">{q.answer}) {q.options[q.answer]}</dd>
+              </div>
+            </dl>
+          </section>
+        )}
         {show && (q.explanation || getOfflineEnglishExplanation(u.id, q.n, language)) && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
           <span className="font-black">{tx("Բացատրություն")}․ </span>{q.explanation || getOfflineEnglishExplanation(u.id, q.n, language)}
         </div>}
-
-        {show && chosen === q.answer && (
-          <div role="status" className="animate-pop mt-3 flex items-center gap-2 rounded-xl border border-success/30 bg-success/10 px-3 py-2 text-sm font-black text-success">
-            <Sparkles className="size-4" /> {words.correct}
-          </div>
-        )}
         {show && !getOfflineEnglishExplanation(u.id, q.n, language) && (
           <Explain
             instruction={props.instructionEn ?? props.instruction}
@@ -443,7 +449,21 @@ export function UnitCard(props: {
               show && !ok && "border-destructive bg-destructive/10",
             )}
           />
-          {show && <span role="status" className="text-sm font-semibold">{tx("Ճիշտ պատասխանը՝ {answer}", { answer: q.answer })}</span>}
+          {show && (
+            <section role="status" aria-live="polite" className={cn("sht-answer-feedback w-full rounded-xl border px-3 py-3", ok ? "is-correct" : "is-incorrect")}>
+              <p className="text-sm font-bold">{ok ? words.correct : words.wrong}</p>
+              <dl className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+                <div className="min-w-0">
+                  <dt className="text-xs font-medium text-muted-foreground">{words.yourAnswer}</dt>
+                  <dd className="break-words font-semibold">{val.trim() || "—"}</dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-xs font-medium text-muted-foreground">{words.correctAnswer}</dt>
+                  <dd className="break-words font-semibold">{q.answer}</dd>
+                </div>
+              </dl>
+            </section>
+          )}
         </div>
         {props.onCheck && !show && (
           <button type="button" disabled={!val.trim()} onClick={() => props.onCheck?.(answerKey)} className="study-check mt-3 inline-flex min-h-11 items-center rounded-xl border border-primary/25 bg-primary/5 px-4 text-sm font-bold text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50">
