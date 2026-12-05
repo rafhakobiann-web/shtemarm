@@ -34,15 +34,13 @@ describe("Shtemarm intuitive interactive motion", () => {
     expect(landing).toContain("previewSwipeDirection(dx, dy)");
   });
 
-  it("gives the mobile indicator immediate drag feedback and spring release", () => {
+  it("keeps mobile navigation as four stable, non-drag destinations", () => {
     const dock = source("src/components/MobileNav.tsx");
-    const motion = source("src/interaction-motion-2026.css");
-    expect(dock).toContain('data-dragging={dragging ? "true" : "false"}');
-    expect(dock).toContain("setDragging(true)");
-    expect(dock).toContain("setDragging(false)");
-    expect(motion).toContain('data-dragging="true"');
-    expect(motion).toContain("transition: none !important");
-    expect(motion).toContain('data-dragging="false"');
+    expect(dock).toContain("MOBILE_TAB_TARGETS");
+    expect(dock).toContain("grid-cols-4");
+    expect(dock).toContain("sht-quiet-mobile-nav");
+    expect(dock).not.toContain("data-dragging");
+    expect(dock).not.toContain("mobile-liquid-track");
   });
 
   it("prioritizes scrolling, accessibility and one-off feedback over visual effects", () => {
