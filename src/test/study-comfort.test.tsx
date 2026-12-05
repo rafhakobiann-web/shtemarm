@@ -81,7 +81,7 @@ describe("comfortable question practice", () => {
     expect(choices[1]).toBeChecked();
     expect(choices[1]).toHaveAccessibleDescription("Second choice");
     fireEvent.click(within(first).getByRole("button", {name:"Ստուգել →"}));
-    expect(within(first).getByRole("status")).toHaveTextContent("Review the correct answer: A) First choice");
+    expect(within(first).getByRole("status")).toHaveTextContent("Not quite — compare the answers. Your answer B) Second choice Correct answer A) First choice");
     expect(within(first).getByRole("status")).toHaveTextContent("Your answer B) Second choice");
     expect(within(first).getByRole("status")).toHaveTextContent("Correct answer A) First choice");
     expect(choices[0]).toBeDisabled();
