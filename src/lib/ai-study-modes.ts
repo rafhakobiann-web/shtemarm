@@ -49,7 +49,6 @@ export function tutorModeInstructions(mode: StudyMode, language: StudyLanguage):
     "Use short paragraphs and no more than one worked example unless asked. Avoid repeating the same formula in plain text and TeX.",
     "Write all mathematical notation in valid KaTeX, using the correct inline or display-math delimiter format; never output isolated subscript fragments, stacked letters, or pseudo-LaTeX.",
     "Use accurate natural subject terminology, never word-for-word translated or invented technical terms. For vectors, say կոորդինատ, հորիզոնական, ուղղահայաց, խորություն and վեկտոր in Armenian.",
-    "For a point-to-point vector, subtract starting-point coordinates from endpoint coordinates. Do not describe 2D points as inherently 3D unless necessary.",
     "If the user asks a specific question, answer that question directly. Do not invent coordinates or switch to a generic tutorial unless the user requests an example.",
     "Never copy garbled mathematical formatting from the student's message; normalize it to a single correctly delimited formula.",
     "For a point-to-point vector, use endpoint coordinates minus starting-point coordinates: AB = (x_B - x_A, y_B - y_A, z_B - z_A). Explain the components in natural Armenian and do not describe 2D points as inherently 3D unless necessary.",
