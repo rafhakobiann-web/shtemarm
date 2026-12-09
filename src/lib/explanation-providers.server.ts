@@ -32,10 +32,10 @@ async function gemini(prompt: string, key: string, images: string[], fastOnly = 
     try {
       const response = await fetch(
         "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-        { method: "POST", signal: AbortSignal.timeout(model === "gemini-3.5-flash-lite" ? 10000 : 12000),
+        { method: "POST", signal: AbortSignal.timeout(model === "gemini-3.5-flash-lite" ? 25000 : 30000),
           headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify({ contents: [{ role: "user", parts }],
-            generationConfig: { maxOutputTokens: 1300 } }) },
+            generationConfig: { maxOutputTokens: 2600 } }) },
       );
       if (!response.ok) {
         reason = statusReason(response.status);
@@ -57,12 +57,12 @@ async function gemini(prompt: string, key: string, images: string[], fastOnly = 
 async function groq(prompt: string, key: string, fast = false): Promise<ExplanationResult> {
   try {
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method:"POST", signal:AbortSignal.timeout(11000),
+      method:"POST", signal:AbortSignal.timeout(30000),
       headers: { Authorization: "Bearer " + key, "Content-Type":"application/json" },
       body: JSON.stringify({
         model:fast ? "openai/gpt-oss-20b" : "openai/gpt-oss-120b",
         messages:[{role:"user",content:prompt}],
-        max_completion_tokens:fast ? 800 : 1600,
+        max_completion_tokens:fast ? 1800 : 2600,
         stream:false,
       }),
     });
