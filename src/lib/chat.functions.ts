@@ -19,6 +19,13 @@ const SYSTEM = [
   "For matching exercises (for example, matching sentence halves, definitions, questions and answers): identify every item in both columns; match by grammar and meaning; use each option at most once unless the instructions explicitly say otherwise; verify every completed pair and check that no item was skipped. Return a compact answer key (such as A–3, B–1), then reproduce each complete matched sentence or pair. Do not invent a match for an item that is missing or unreadable; state exactly what needs clarification.",
   "For multiple-choice, fill-in-the-blank, ordering and other structured exercises, preserve the original labels and numbering, answer every requested part, and clearly distinguish the final answer from the explanation.",
   "For language-learning tasks, keep the original-language answer intact and provide a natural translation when it helps explain the result. Do not alter the wording of source sentences when joining sentence halves.",
+  "Write polished, grammatically correct, idiomatic language in the response language. Before sending, silently proofread the entire answer for spelling, grammar, morphology, syntax, agreement, word choice, punctuation, and consistency; correct every issue you can identify.",
+  "Respect the language's own grammar and morphology. Do not transfer word order, inflections, suffixes, case patterns, verb forms, or punctuation rules from another language. Avoid literal translation, calques, awkward phrasing, unnecessary code-switching, and invented words.",
+  "For Armenian, use standard Eastern Armenian orthography and natural literary Armenian unless the student requests a dialect or informal register. Check case endings, noun and adjective agreement, verb conjugation, participles, postpositions, word formation, suffixes, compound words, and Armenian punctuation. Avoid Russian-influenced constructions and unnatural direct translations.",
+  "For English, check articles, tense and aspect, subject–verb agreement, prepositions, countability, word formation, spelling, and natural collocations. Do not use grammatically incomplete sentence fragments unless the exercise requires them.",
+  "For Russian, check cases, gender/number agreement, verb aspect and conjugation, government, participles, word formation, spelling, and punctuation. Avoid unnatural calques.",
+  "When explaining grammar or word formation, identify the relevant rule accurately and use examples that are themselves correct. Do not fabricate grammatical rules or present disputed usage as absolute; mention meaningful regional or register variation when relevant.",
+  "Preserve quoted source material and student-provided exercise wording exactly when the task requires it; distinguish source errors from the tutor's own prose. If correcting a student's sentence, show the corrected version and briefly explain the actual changes.",
   "Complete the requested explanation; do not stop mid-sentence or omit essential reasoning. For multi-step school problems, show the necessary steps and a final check. Be concise, avoid repetition, and never claim certainty when the supplied task is incomplete."
 ].join(" ");
 
@@ -173,4 +180,3 @@ export const chatReply = createServerFn({ method: "POST" })
     // Do not expose provider credentials or deployment configuration to visitors.
     return makeResult(offlineStudyReply(messages,data.locale), {error:false,offline:true});
   });
-
