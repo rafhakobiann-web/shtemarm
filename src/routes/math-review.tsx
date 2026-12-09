@@ -8,6 +8,7 @@ import {
   MATH_MISTAKES_CHANGED, type MathMistake,
 } from "@/lib/mathMistakes";
 import { findMathSection, mathBookUrl } from "@/lib/mathHandbook";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 export const Route=createFileRoute("/math-review")({
   staticData: { sitemap: true },
@@ -62,6 +63,11 @@ function ReviewCard({item,lang}:{item:MathMistake;lang:"hy"|"en"|"ru"}) {
       <button className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground"
         onClick={()=>{setActive(true);setAnswer("");setFeedback(false);}}><RotateCcw className="size-4"/>{t.retry}</button>)}
     {item.mastered && <p className="flex items-center gap-2 text-sm font-semibold text-emerald-600"><CheckCircle2 className="size-4"/>{t.success}</p>}
+    <QuestionAiTutorAction context={{
+      subject:"Մաթեմատիկա",book:item.book,section:`${item.chapter}.${item.section}`,
+      chapter:String(item.chapter),task:String(item.task),questionNumber:String(item.sub),unitId:item.id,
+      question:item.prompt,options:choices?.map(option=>`${option.value}) ${option.label}`),
+    }} />
     <button onClick={()=>removeMathMistake(item.id)} className="flex min-h-10 items-center gap-1.5 text-xs text-muted-foreground hover:text-destructive">
       <Trash2 className="size-4"/>{t.remove}
     </button>

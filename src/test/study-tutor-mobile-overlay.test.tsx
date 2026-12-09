@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import { chatReply } from "@/lib/chat.functions";
 import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
+import { QUESTION_TUTOR_STARTER } from "@/lib/question-ai-tutor";
 
 vi.mock("@/lib/lang", () => ({useLang:()=>"en"}));
 vi.mock("@/lib/chat.functions", () => ({chatReply:vi.fn()}));
@@ -13,6 +14,7 @@ vi.mock("@/components/MathText",()=>({
 
 afterEach(()=>{
   cleanup();
+  vi.clearAllMocks();
   document.body.style.overflow="";
   delete document.body.dataset.studyTutorOpen;
 });
@@ -34,38 +36,29 @@ describe("mobile AI assistant layer recovery",()=>{
     expect(document.body.style.overflow).toBe("");
   });
 
-  it("opens via a question event but never grants AI context consent automatically",()=>{
-    render(<StudyTutorDrawer/>);
+  it("opens from a question action and automatically sends bounded context without an answer key",async()=>{
+    vi.mocked(chatReply).mockResolvedValue({text:"Let's solve it step by step."} as Awaited<ReturnType<typeof chatReply>>);
+    render(<StudyTutorDrawer showLauncher={false}/>);
+    const secret="SECRET-CORRECT-ANSWER";
     fireEvent(window,new CustomEvent("shtemarm:tutor-question",{
-      detail:{question:"Which topic describes the passage?",chosen:"B"},
+      detail:{
+        question:"Which topic describes the passage?",options:["A) Grammar","B) Vocabulary"],passage:"Passage context",
+        subject:"English",book:"Part III",section:"Section 8",questionNumber:"1",unitId:"book-3:8:1",answer:secret,correct:secret,
+      },
     }));
     const dialog=screen.getByRole("dialog");
     expect(within(dialog).getByText("Which topic describes the passage?")).toBeInTheDocument();
-    const consent=within(dialog).getByRole("checkbox",{name:"I agree to share this context with AI"});
-    expect(consent).not.toBeChecked();
-    fireEvent.click(consent);
-    expect(consent).toBeChecked();
-    fireEvent.click(within(dialog).getByRole("button",{name:"Close AI assistant"}));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-  it("passes verified source identity but keeps question text private without consent",async()=>{
-    vi.mocked(chatReply).mockResolvedValue({text:"Please share the question."} as Awaited<ReturnType<typeof chatReply>>);
-    render(<StudyTutorDrawer studyContext={{subject:"English",bookPart:"Part III",sectionNumber:8,chapter:"Grammar"}}/>);
-    fireEvent(window,new CustomEvent("shtemarm:tutor-question",{
-      detail:{question:"Private question content",number:"1",unitLabel:"Exercise group A"},
-    }));
-    const dialog=screen.getByRole("dialog");
-    expect(within(dialog).getByText(/English · Part III/)).toBeInTheDocument();
-    fireEvent.change(within(dialog).getByRole("textbox"),{target:{value:"Explain exercise 1"}});
-    fireEvent.click(within(dialog).getByRole("button",{name:"Send"}));
-    await waitFor(()=>expect(chatReply).toHaveBeenCalled());
-    const sentCall = vi.mocked(chatReply).mock.calls.at(-1)?.[0] as { data?: { question?: string } } | undefined;
+    expect(within(dialog).queryByRole("checkbox")).not.toBeInTheDocument();
+    await waitFor(()=>expect(chatReply).toHaveBeenCalledTimes(1));
+    const sentCall = vi.mocked(chatReply).mock.calls[0]?.[0] as { data?: { question?: string;mode?:string } } | undefined;
     const sent = sentCall?.data?.question ?? "";
-    expect(sent).toContain("Subject: English");
-    expect(sent).toContain("Book/part: Part III");
-    expect(sent).toContain("Section number: 8");
-    expect(sent).toContain("Printed exercise number: 1");
-    expect(sent).not.toContain("Private question content");
+    expect(sent.startsWith(QUESTION_TUTOR_STARTER)).toBe(true);
+    expect(sentCall?.data?.mode).toBe("hint");
+    expect(sent).toContain("Which topic describes the passage?");
+    expect(sent).toContain("A) Grammar");
+    expect(sent).toContain("Passage context");
+    expect(sent).toContain("Part III");
+    expect(sent).toContain("book-3:8:1");
+    expect(sent).not.toContain(secret);
   });
-
 });

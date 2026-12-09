@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { makeRound, shuffle, type GameSubjectId } from "@/lib/mini-game-data";
 import { TRUE_FALSE_ITEMS, MATCH_PAIRS } from "@/lib/mini-game-activities";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 export { TRUE_FALSE_ITEMS, MATCH_PAIRS };
 type ResultFn = (correct:number,total:number)=>void;
@@ -69,6 +70,7 @@ export function TrueFalseGame({subject,onComplete}:Props){
             {tx(value?"Ճիշտ է":"Սխալ է")}
           </Button>)}
         </div>
+        <QuestionAiTutorAction context={{subject:current.subject,book:"Ճիշտ թե սխալ",questionNumber:String(index+1),unitId:current.id,question:current.statement,options:["Ճիշտ է","Սխալ է"]}} />
         {choice!==null && <div role="status" aria-live="polite"
           className={"space-y-3 rounded-2xl border p-4 "+(choice===current.truth?
             "border-emerald-500/30 bg-emerald-500/10":"border-amber-500/30 bg-amber-500/10")}>
@@ -134,6 +136,7 @@ export function MatchingGame({subject,onComplete}:Props){
             </button>)}
           </div>
         </div>
+        <QuestionAiTutorAction context={{subject,book:"Համապատասխանեցման խաղ",question:"Գտիր համապատասխան զույգերը",options:[...pairs.map(pair=>pair.left),...right.map(pair=>pair.right)],unitId:pairs.map(pair=>pair.id).join(",")}} />
         <p role="status" aria-live="polite" className="min-h-6 text-sm font-semibold text-primary">{feedback}</p>
         <p className="text-xs text-muted-foreground">{tx("Սխալ փորձեր")}՝ {mistakes}</p>
       </>}
@@ -176,6 +179,7 @@ export function FlashcardsGame({subject,onComplete}:Props){
             <BookOpenCheck className="size-4"/>{tx("Հպիր քարտին՝ շրջելու համար")}
           </span>
         </button>
+        <QuestionAiTutorAction context={{subject:current.subject,book:"Հիշողության քարտեր",questionNumber:String(index+1),unitId:current.id,question:current.left}} />
         {!revealed?<Button type="button" className="min-h-12 w-full" onClick={()=>setRevealed(true)}>
           <Sparkles className="mr-2 size-4"/>{tx("Տեսնել պատասխանը")}
         </Button>:<div className="grid grid-cols-2 gap-3">

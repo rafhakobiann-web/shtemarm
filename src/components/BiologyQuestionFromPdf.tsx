@@ -4,6 +4,7 @@ import {
   type PdfQuestionExtract,
 } from "@/lib/biology-pdf-text";
 import type { BiologyOriginalChapter } from "@/lib/biology-source";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 type Props = {
   file: Blob | null;
@@ -111,6 +112,15 @@ export function BiologyQuestionFromPdf({
         </div>
       )}
 
+      {file && questionData?.text && !loading && <QuestionAiTutorAction context={{
+        subject: "Կենսաբանություն",
+        book: `Մաս ${volume}`,
+        section: `${chapter.id} · ${chapter.title}`,
+        questionNumber: String(question),
+        source: `Բնօրինակ PDF, տպագիր էջ ${questionData.page}`,
+        question: questionData.hasFourChoices ? questionData.stem : questionData.text,
+        options: questionData.hasFourChoices ? questionData.options.map((option, index) => `${index + 1}) ${option}`) : [],
+      }} />}
       {file && !loading && questionData && !questionData.text && !error && (
         <p role="status" className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
           Այս հարցի բնօրինակ տեքստը դեռ հնարավոր չէ վստահելիորեն արտածել։ Այն չի ցուցադրվի որպես կռահված հարց և չի գնահատվի։

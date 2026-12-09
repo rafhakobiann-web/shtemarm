@@ -14,6 +14,7 @@ import { MathExplain, taskPages } from "@/components/MathExplain";
 import { MathTools } from "@/components/MathTools";
 import { cn } from "@/lib/utils";
 import { useTx } from "@/lib/lang";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 export const Route = createFileRoute("/math/")({
   staticData: { sitemap: true },
@@ -399,6 +400,19 @@ function AnswerRow({
           {ok ? tx("Ճիշտ է ✓") : tx("Ճիշտ պատասխանը՝ {answer}", { answer: answerLabel(item, tx) })}
         </p>
       )}
+      <QuestionAiTutorAction context={{
+        subject: "Մաթեմատիկա",
+        book: BOOK_NAMES[item.book] ?? item.book,
+        section: sectionTitle(item.book, item.chapter, item.section),
+        chapter: String(item.chapter),
+        task: String(item.task),
+        questionNumber: String(item.sub),
+        unitId: item.id,
+        question: item.prompt,
+        options: item.options?.map((option, index) => `${index + 1}) ${option}`),
+        imageUrls: item.segments.map(segment => `/math/books/${item.book}/p-${String(segment.page).padStart(3, "0")}.jpg`),
+        imageDescriptions: item.segments.map(segment => `Մաթեմատիկայի բնօրինակ գրքի էջ ${segment.page}`),
+      }} />
       {submitted && (
         <MathExplain
           item={item.id}

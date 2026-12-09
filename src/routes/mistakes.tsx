@@ -11,6 +11,7 @@ import { LEGACY_MISTAKES_CHANGED, legacyMistakeStatus, markRecoveredMastered, re
 import { getMistakes, markMistakeMastered, removeMistake, type Mistake } from "@/lib/mistakeNotebook";
 import { getMathMistakes, markMathMistakeMastered, removeMathMistake, MATH_MISTAKES_CHANGED, type MathMistake } from "@/lib/mathMistakes";
 import { getUnitMistakes, isUnitRetryCorrect, markUnitMistakeMastered, removeUnitMistake, UNIT_MISTAKES_CHANGED, type UnitMistake } from "@/lib/unitMistakes";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 export const Route = createFileRoute("/mistakes")({
   staticData: { sitemap: false },
@@ -181,6 +182,7 @@ function ReviewQuestion({ entry, onSolved }: { entry: Entry; onSolved: () => voi
     </div>
     {entry.kind === "unit" || entry.kind === "historical"
       ? <UnitCard key={entry.key} unit={entry.item.unit} instruction={labelSubject(entry.subject,lang)}
+          tutorContext={{subject:labelSubject(entry.subject,lang),book:entry.section,section:entry.section}}
           value={unitAnswer} onChange={value => { setUnitAnswer(value); setIncorrect(false); }}
           revealed={() => false}/>
       : <>
@@ -209,6 +211,11 @@ function ReviewQuestion({ entry, onSolved }: { entry: Entry; onSolved: () => voi
               onChange={e => { setAnswer(e.target.value); setIncorrect(false); }}
               className="min-h-11 w-full rounded-xl border bg-background px-3" />)}
       </>}
+    {(entry.kind === "level" || entry.kind === "math") && <QuestionAiTutorAction context={{
+      subject:labelSubject(entry.subject,lang),book:entry.section,section:entry.section,unitId:entry.item.id,
+      question:preview(entry),
+      options:entry.kind === "level" ? entry.item.options.map((option,index)=>`${String.fromCharCode(65+index)}) ${option}`) : mathChoices?.map(option=>`${option.value}) ${option.label}`),
+    }} />}
     {topic && <Link to="/english-grammar" search={{book:1,section:topic.sections.includes(2)?2:3,topic:topic.id}}
       className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/20 px-3 text-sm text-primary">
       <BookOpenText className="size-4"/>{t.grammar}: {topic.title}

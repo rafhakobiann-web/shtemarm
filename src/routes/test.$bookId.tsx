@@ -298,6 +298,7 @@ function Runner({ book, items, kind, bookId, style, onExit }: { book: { id: numb
             unit={unit}
             instruction={sec.instr_hy}
             instructionEn={sec.instr_en}
+            tutorContext={{ subject: bookLabel(tx, bookId), book: bookLabel(tx, bookId), section: sectionName(tx, sec) }}
             value={answers[unit.id]}
             onChange={(v) => setAnswers((s) => ({ ...s, [unit.id]: v }))}
             revealed={() => finished || isChecked}

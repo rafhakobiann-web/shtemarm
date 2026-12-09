@@ -33,11 +33,11 @@ vi.mock("@/lib/useBook", () => ({ useBook: () => ({ data: book, refetch: vi.fn()
 afterEach(() => { cleanup(); state.answers = {}; vi.restoreAllMocks(); });
 
 describe("study answer interaction through the real parent state", () => {
-  it("never gives the tutor and the current practice view the same React key", () => {
+  it("keeps distinct keys for game and classic practice views", () => {
     const source = readFileSync("src/routes/study.$bookId.$sectionId.tsx", "utf8");
-    const match = [...source.matchAll(/<(Game|Classic|StudyTutorDrawer)\s+key=\{`([^`]+)`\}/g)];
-    expect(match.map(m => m[1])).toEqual(["Game", "Classic", "StudyTutorDrawer"]);
-    expect(new Set(match.map(m => m[2])).size).toBe(3);
+    const match = [...source.matchAll(/<(Game|Classic)\s+key=\{`([^`]+)`\}/g)];
+    expect(match.map(m => m[1])).toEqual(["Game", "Classic"]);
+    expect(new Set(match.map(m => m[2])).size).toBe(2);
     expect(match.every(m => m[2]?.includes("${bookId}") && m[2]?.includes("${sectionId}"))).toBe(true);
   });
 
@@ -58,6 +58,15 @@ describe("study answer interaction through the real parent state", () => {
       expect(screen.queryByRole("region", { name: "First question" })).not.toBeInTheDocument();
     }
     const question = screen.getByRole("region", { name: mountain });
+    const tutorAction = within(question).getByRole("button", { name: "Can you help me with this question?" });
+    let tutorDetail: { question?: string; options?: string[]; answer?: string } | undefined;
+    const captureTutor = (event: Event) => { tutorDetail = (event as CustomEvent<typeof tutorDetail>).detail; };
+    window.addEventListener("shtemarm:tutor-question", captureTutor);
+    fireEvent.click(tutorAction);
+    window.removeEventListener("shtemarm:tutor-question", captureTutor);
+    expect(tutorDetail?.question).toBe(mountain);
+    expect(tutorDetail?.options).toContain("d) where");
+    expect(tutorDetail?.answer).toBeUndefined();
     const where = within(question).getByRole("radio", { name: /d տարբերակը/ });
     fireEvent.click(within(question).getByText("where", { exact: true }));
     expect(where).toBeChecked();

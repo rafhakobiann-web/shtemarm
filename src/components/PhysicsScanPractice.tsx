@@ -10,6 +10,7 @@ import { useTx } from "@/lib/lang";
 import { getLocalPhysicsPdf, putLocalPhysicsPdf, validatePhysicsSourceFile,
   confirmPhysicsSourcePdf, PHYSICS_SOURCES, type PhysicsVolume } from "@/lib/physics-source";
 import { physicsScanRound, scorePhysicsScan, type PhysicsIndexedQuestion } from "@/lib/physics-scan-index";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 type Session = { items: PhysicsIndexedQuestion[]; exam: boolean };
 type VerifyStatus = "loading" | "checking" | "verified" | "different" | "unavailable";
@@ -275,6 +276,14 @@ export function PhysicsScanPractice() {
                 {tx("Պատասխանը ստուգված է գրքի {n}-րդ էջի աղյուսակից։",{n:active.keyPage})}
               </p>
             </div>}
+            <QuestionAiTutorAction context={{
+              subject: "Ֆիզիկա",
+              book: volume===61?"Մաս I":"Մաս II",
+              questionNumber: String(active.number),
+              unitId: active.id,
+              source: `Սարքի տեղային PDF, էջ ${active.page}`,
+              imageDescriptions: ["Հարցը ցուցադրվում է աշակերտի տեղային PDF-ից։ Տեքստը հասանելի չէ ուսուցչին․ անհրաժեշտության դեպքում խնդրիր նկարագրել առաջադրանքը։"],
+            }} />
             <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
               <Button variant="outline" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>
                 <ArrowLeft className="mr-1 size-4"/>{tx("Նախորդը")}

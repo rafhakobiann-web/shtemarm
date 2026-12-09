@@ -8,6 +8,7 @@ import { EnglishText, PassageTranslation } from "@/components/EnglishText";
 import { useLang, useTx } from "@/lib/lang";
 import { recordMistake } from "@/lib/mistakeNotebook";
 import { matchGrammarTopic } from "@/lib/grammarHandbook";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 export const Route = createFileRoute("/level-test/$level")({
   staticData: { sitemap: true },
@@ -184,6 +185,16 @@ function LevelTestPage() {
                 </Link>
               </aside>}
               {submitted && <p className="rounded-xl bg-muted/60 p-3 text-sm leading-relaxed"><strong>{selected === question.answerIndex ? <>{tx("Ճիշտ է։")} </> : <>{tx("Ճիշտ պատասխանը՝ {letter}.", { letter: String.fromCharCode(65 + question.answerIndex) })} <EnglishText text={question.options[question.answerIndex]} />. </>}</strong><EnglishText text={question.explanation} /></p>}
+              <QuestionAiTutorAction context={{
+                subject: "Անգլերեն",
+                book: placement ? "A1–C1 մակարդակի ընդհանուր թեստ" : `${level.title} մակարդակի թեստ`,
+                section: skillLabel(question.skill),
+                questionNumber: String(index + 1),
+                unitId: question.id,
+                question: question.prompt,
+                options: question.options.map((option, optionIndex) => `${String.fromCharCode(65 + optionIndex)}) ${option}`),
+                passage: question.passage,
+              }} />
             </section>
           );
         })}

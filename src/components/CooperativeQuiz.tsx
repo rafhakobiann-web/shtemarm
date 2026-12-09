@@ -3,6 +3,7 @@ import { Users, RotateCcw, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { makeRound, type GameSubjectId, type QuizItem } from "@/lib/mini-game-data";
 import { useTx } from "@/lib/lang";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 type Team = 0 | 1;
 export function CooperativeQuiz({subject,bank}:{subject:GameSubjectId;bank:QuizItem[]}) {
@@ -37,6 +38,7 @@ export function CooperativeQuiz({subject,bank}:{subject:GameSubjectId;bank:QuizI
       <div role="progressbar" aria-label={tx("Խաղի առաջընթաց")} aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index+1} className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{width:(index/questions.length*100)+"%"}}/></div>
       <p className="text-lg font-black">{item.prompt}</p>
       <div className="grid gap-2 sm:grid-cols-2">{item.choices.map((answer,i)=><button key={i} type="button" disabled={picked!==null} onClick={()=>choose(answer)} className={"min-h-14 rounded-xl border-2 p-3 text-left font-semibold "+(picked!==null&&answer===item.answer?"border-emerald-500 bg-emerald-500/10":picked===answer?"border-destructive bg-destructive/10":"bg-background hover:border-primary")}>{answer}</button>)}</div>
+      <QuestionAiTutorAction context={{subject:item.subject,book:"Թիմային վիկտորինա",questionNumber:String(index+1),unitId:item.id,question:item.prompt,options:item.choices.map((choice,index)=>`${String.fromCharCode(65+index)}) ${choice}`)}} />
       {picked!==null&&<div className="space-y-3 rounded-xl bg-muted/50 p-4"><p className="font-bold">{tx(picked===item.answer?"Ճիշտ պատասխան":"Սխալ պատասխան")}</p><p className="text-sm">{item.explanation || tx("Բացատրությունն այս հարցի համար դեռ հասանելի չէ։")}</p><Button onClick={()=>{setIndex(i=>i+1);setPicked(null);}} className="w-full">{tx("Հաջորդ հարցը")}</Button></div>}
     </div>:<p>{tx("Այս առարկայի համար առայժմ համապատասխան հարցեր չկան։")}</p>}
     <p className="text-xs text-muted-foreground">{tx("Այս ռեժիմը տեղային է. առցանց սենյակներ կամ խաղացողների հաշիվներ դեռ չկան։")}</p>

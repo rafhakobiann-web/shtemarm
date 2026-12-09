@@ -9,6 +9,7 @@ import { TrueFalseGame, MatchingGame, FlashcardsGame } from "@/components/Additi
 import { CooperativeQuiz } from "@/components/CooperativeQuiz";
 import { useMiniGameQuestionBank } from "@/lib/mini-game-book-bank";
 import { bestResult, recordResult, type MiniGameMode, type MiniGameResult } from "@/lib/mini-game-progress";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 export const Route = createFileRoute("/mini-games")({
   staticData: { sitemap: true },
@@ -147,6 +148,7 @@ function MiniGamesPage(){
                 <p className="text-xs text-destructive">{tx("Քո պատասխանը")}՝ {chosen}</p>
                 <p className="text-xs font-semibold">{tx("Ճիշտ պատասխան")}՝ {item.answer}</p>
                 <p className="text-xs leading-relaxed text-muted-foreground">{item.explanation || tx("Բացատրությունն այս հարցի համար դեռ հասանելի չէ։")}</p>
+                <QuestionAiTutorAction context={{subject:item.subject,book:"Արագ վիկտորինա · սխալների վերանայում",unitId:item.id,question:item.prompt,options:item.choices.map((choice,index)=>`${String.fromCharCode(65+index)}) ${choice}`)}} />
               </article>)}
             </div>
           </div>}
@@ -181,6 +183,7 @@ function MiniGamesPage(){
               </button>;
             })}
           </div>
+          <QuestionAiTutorAction context={{subject:current.subject,book:"Արագ վիկտորինա",questionNumber:String(index+1),unitId:current.id,question:current.prompt,options:current.choices.map((choice,index)=>`${String.fromCharCode(65+index)}) ${choice}`)}} />
           {picked!==null && <div role="status" aria-live="polite"
             className={"space-y-3 rounded-2xl border p-4 "+
               (picked===current.answer?"border-emerald-500/30 bg-emerald-500/10":

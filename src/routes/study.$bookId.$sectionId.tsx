@@ -6,7 +6,6 @@ import { useBook } from "@/lib/useBook";
 import { ALL_BOOKS, questionAnswerKey, questionForAnswerKey, secTitle, type Unit } from "@/lib/books";
 import { recordAnswer, useProgress, update } from "@/lib/progress";
 import { UnitCard, scoreUnit, normNum, isAnswered, type UnitAnswer } from "@/components/UnitCard";
-import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
 import { StudyScratchpad } from "@/components/StudyScratchpad";
 import { saveRecentStudy } from "@/lib/recent-study";
 import { Button } from "@/components/ui/button";
@@ -131,20 +130,16 @@ function StudyPage() {
         <Classic key={`study-classic:${bookId}:${sectionId}`} units={previewUnits} instr={section.instr_hy} instrEn={section.instr_en} bookId={bookId} />
       )}
       {showGuestSignup && <GuestSignupPrompt bookId={bookId} sectionId={sectionId} />}
-      {signedIn === true && section && section.units.length > 0 && <StudyTutorDrawer
-        key={`study-tutor:${bookId}:${sectionId}`}
-        studyContext={{
-          subject: ({ english: "Անգլերեն", math: "Մաթեմատիկա", history: "Հայոց պատմություն", biology: "Կենսաբանություն", armenian: "Հայոց լեզու", physics: "Ֆիզիկա", chemistry: "Քիմիա", geography: "Աշխարհագրություն", russian: "Ռուսերեն" } as Record<string, string>)[subjectForBookId(bookId)] ?? bookTitle,
-          bookPart: ALL_BOOKS.find(item => String(item.id) === bookId)?.sub ?? bookTitle,
-          sectionNumber: section.n,
-          ...(section.title ? { chapter: section.title } : {}),
-        }}
-      />}
     </div>
   );
 }
 
 const perQuestion = (u: Unit) => u.kind === "mc" || u.kind === "num";
+const tutorSubjects: Record<string, string> = { english: "Անգլերեն", math: "Մաթեմատիկա", history: "Հայոց պատմություն", biology: "Կենսաբանություն", armenian: "Հայոց լեզու", physics: "Ֆիզիկա", chemistry: "Քիմիա", geography: "Աշխարհագրություն", russian: "Ռուսերեն" };
+function tutorSource(bookId: string, section: string) {
+  const book = ALL_BOOKS.find(item => String(item.id) === bookId);
+  return { subject: tutorSubjects[subjectForBookId(bookId)] ?? book?.title ?? "Շտեմարան", book: book?.title ?? `Շտեմարան ${bookId}`, section };
+}
 const qKey = (u: Unit, k: string) => (perQuestion(u) ? `${u.id}:${k}` : u.id);
 
 function useRevealer(subject: string, onResult?: (correct: boolean) => void) {
@@ -266,6 +261,7 @@ function Classic({ units, instr, instrEn, bookId }: { units: Unit[]; instr: stri
         <div key={u.id} className="space-y-2">
           <PhysicsSourceJump unit={u}/>
           <UnitCard unit={u} instruction={instr} instructionEn={instrEn}
+            tutorContext={tutorSource(bookId, instr)}
             value={answers[u.id]} onChange={(v) => setAnswers((s) => ({ ...s, [u.id]: v }))}
             revealed={(k) => !!revealed[qKey(u, k)]} onCheck={(k) => check(u, k)}
             header={<h2 className="font-display text-xs font-bold uppercase tracking-wide text-muted-foreground">{/^\d+$/.test(u.label) ? tx("Առաջադրանք {n}", { n: u.label }) : u.label}</h2>}
@@ -376,6 +372,7 @@ function Game({ units, instr, instrEn, bookId }: { units: Unit[]; instr: string;
         unit={u}
         instruction={instr}
         instructionEn={instrEn}
+        tutorContext={tutorSource(bookId, instr)}
         value={answers[u.id]}
         onChange={(v) => setAnswers((s) => ({ ...s, [u.id]: v }))}
         revealed={(k) => !!revealed[qKey(u, k)]}

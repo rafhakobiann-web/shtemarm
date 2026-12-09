@@ -173,6 +173,7 @@ export function PhysicsOriginalWorkspace(){
         </div>
         <UnitCard key={unit.id} unit={unit}
           instruction={tx("Ընտրիր մեկ ճիշտ տարբերակ։")}
+          tutorContext={{subject:"Ֆիզիկա",book:volume===61?"Մաս I":"Մաս II",section:`Էջ ${current.page}`}}
           value={answers[unit.id]} onChange={value=>{
             if(!complete&&!revealed[unit.id])setAnswers(all=>({...all,[unit.id]:value}));
           }}

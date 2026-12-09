@@ -12,6 +12,7 @@ import { useMathProgress, isRight, isShortAnswer, isOpenTask } from "@/lib/math-
 import { useLang, useTx } from "@/lib/lang";
 import { recordMathMistake } from "@/lib/mathMistakes";
 import { canChangeMathAnswer, isMathAnswerRevealed } from "@/lib/math-answer-ui";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
 
 export const Route = createFileRoute("/math/play")({
   staticData: { sitemap: false },
@@ -293,6 +294,13 @@ function PlayPage() {
             <MathDemandReference bookId={it.bookId} segments={it.segments} compact />
         {it.prompt ? <MathQuestionText question={{ prompt: it.prompt, transcription: it.transcription }} /> : <p className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">{tx("Չհաջողվեց բեռնել հարցը։ Վերաբեռնել էջը։")}</p>}
             <AnswerBlock item={it} value={testAnswers[it.id]} locked={submitted} editableUntilLocked onAnswer={(v) => setTestAnswers((a) => ({ ...a, [it.id]: v }))} />
+            <QuestionAiTutorAction context={{
+              subject: "Մաթեմատիկա", book: bookTitle, section: section.title,
+              chapter: String(params.chapter), task: String(it.task), questionNumber: String(it.sub), unitId: it.id,
+              question: it.prompt, options: it.options?.map((option, index) => `${index + 1}) ${option}`),
+              imageUrls: it.segments.map(segment => `/math/books/${it.bookId}/p-${String(segment.page).padStart(3, "0")}.jpg`),
+              imageDescriptions: it.segments.map(segment => `Մաթեմատիկայի բնօրինակ գրքի էջ ${segment.page}`),
+            }} />
           </section>
         ))}
         {!submitted ? (
@@ -387,6 +395,13 @@ function PlayPage() {
               <p className="font-bold">{tx("Առաջադրանք {t} · Հարց {n} / {k}", { t: it.task, n: it.sub, k: it.subs })}</p>
             </div>
             <AnswerBlock key={it.id} item={it} value={current} locked={false} onAnswer={onAnswer} />
+            <QuestionAiTutorAction context={{
+              subject: "Մաթեմատիկա", book: bookTitle, section: section.title,
+              chapter: String(params.chapter), task: String(it.task), questionNumber: String(it.sub), unitId: it.id,
+              question: it.prompt, options: it.options?.map((option, index) => `${index + 1}) ${option}`),
+              imageUrls: it.segments.map(segment => `/math/books/${it.bookId}/p-${String(segment.page).padStart(3, "0")}.jpg`),
+              imageDescriptions: it.segments.map(segment => `Մաթեմատիկայի բնօրինակ գրքի էջ ${segment.page}`),
+            }} />
             {it.answer !== undefined && (
               <MathExplain
                 item={it.id}

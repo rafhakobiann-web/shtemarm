@@ -11,6 +11,8 @@ import { EnglishText, PassageTranslation } from "@/components/EnglishText";
 import { useLang, useTx } from "@/lib/lang";
 import { RichExplanation } from "@/components/RichExplanation";
 import { getOfflineEnglishExplanation } from "@/lib/englishSectionOneMultilingual";
+import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
+import type { QuestionTutorContext } from "@/lib/question-ai-tutor";
 
 export type UnitAnswer = {
   mc?: Record<string, string>;
@@ -263,6 +265,7 @@ export function UnitCard(props: {
   revealed: (key: string) => boolean;
   onCheck?: (key: string) => void;
   header?: React.ReactNode;
+  tutorContext?: QuestionTutorContext;
 }) {
   const { unit: u, value: a, onChange, revealed } = props;
   const tx = useTx();
@@ -389,7 +392,18 @@ export function UnitCard(props: {
             {tx("Ստուգել →")}
           </button>
         )}
-        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("shtemarm:tutor-question", { detail: { question: String(q.stem).slice(0, 1200), chosen: chosen ? String(chosen).slice(0, 100) : "", number: String(q.n), unitLabel: String(u.label), unitId: String(u.id) } }))} className="mt-3 inline-flex min-h-10 items-center rounded-xl border border-primary/25 bg-primary/5 px-3 text-xs font-semibold text-primary hover:bg-primary/10">{language==="hy"?"Հարցնել AI-ին այս առաջադրանքի մասին":language==="ru"?"Спросить ИИ об этом задании":"Ask AI about this question"}</button>
+        <QuestionAiTutorAction context={{
+          ...props.tutorContext,
+          question: q.stem,
+          options: optionEntries.map(([key, value]) => `${key}) ${value}`),
+          passage: u.passage,
+          instruction: props.instruction,
+          imageUrls: q.diagram ? [q.diagram.src] : [],
+          imageDescriptions: q.diagram ? [q.diagram.alt] : [],
+          questionNumber: q.n,
+          task: u.label,
+          unitId: u.id,
+        }} />
         {show && chosen !== q.answer && <p role="status" className="mt-3 rounded-xl bg-muted px-3 py-3 text-sm font-semibold">
           {words.wrong} {q.answer}) {q.options[q.answer]}
         </p>}
@@ -450,6 +464,15 @@ export function UnitCard(props: {
             {tx("Ստուգել →")}
           </button>
         )}
+        <QuestionAiTutorAction context={{
+          ...props.tutorContext,
+          question: q.stem,
+          passage: u.passage,
+          instruction: props.instruction,
+          questionNumber: q.n,
+          task: u.label,
+          unitId: u.id,
+        }} />
         {show && q.explanation && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
           <span className="font-black">{tx("Բացատրություն")}․ </span>{q.explanation}
         </div>}
@@ -626,6 +649,14 @@ export function UnitCard(props: {
           {tx("Ստուգել →")}
         </button>
       )}
+      {u.kind !== "mc" && u.kind !== "num" && <QuestionAiTutorAction context={{
+        ...props.tutorContext,
+        question: props.instruction,
+        passage: u.passage,
+        instruction: props.instruction,
+        task: u.label,
+        unitId: u.id,
+      }} />}
       {u.kind !== "mc" && u.kind !== "num" && show && (
         <div role="status" className={cn("rounded-xl p-4", res.got ? "bg-success/10" : "bg-destructive/10")}>
           <p className="font-bold">{res.got ? tx("Ճիշտ է 🎉") : tx("Սխալ է")}</p>

@@ -54,18 +54,17 @@ describe("Learning-first AI in Shtemarm",()=>{
     expect(server).toContain("Do not infer subject-level weaknesses");
   });
 
-  it("keeps the practice AI drawer dismissible and does not auto-share exercise text", () => {
+  it("keeps the practice AI drawer dismissible and shares question context only after its help action", () => {
     const drawer = read("src/components/StudyTutorDrawer.tsx");
-    const study = read("src/routes/study.$bookId.$sectionId.tsx");
+    const root = read("src/routes/__root.tsx");
     expect(drawer).toContain('role="dialog"');
     expect(drawer).toContain('aria-modal="true"');
     expect(drawer).toContain('event.key === "Escape"');
-    expect(drawer).toContain('mode: "adaptive"');
-    expect(drawer).toContain('question: submittedQuestion, contextToken: contextToken.current');
-    expect(drawer).toContain('checked={includeQuestion}');
-    expect(drawer).toContain('includeQuestion && selectedQuestion');
-    expect(drawer).not.toContain('unit.passage');
-    expect(study).toContain('<StudyTutorDrawer');
+    expect(drawer).toContain('mode: questionContext ? "hint" : "adaptive"');
+    expect(drawer).toContain('buildQuestionTutorPrompt(questionContext)');
+    expect(drawer).toContain('void send(QUESTION_TUTOR_STARTER, context)');
+    expect(drawer).not.toContain('checked={includeQuestion}');
+    expect(root).toContain('<StudyTutorDrawer showLauncher={false} />');
   });
 
   it("offers contextual teaching styles under checked questions without mixing cached answers", () => {

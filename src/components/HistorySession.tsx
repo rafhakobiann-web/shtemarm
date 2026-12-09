@@ -143,6 +143,7 @@ export function HistorySession({
             key={unit.id}
             unit={unit}
             instruction={tx(KIND_HY[unit.kind])}
+            tutorContext={{ subject: title, book: title, section: unit.label }}
             value={answers[unit.id]}
             onChange={(v) => {
               if (!finished && !checked[unit.id]) setAnswers((a) => ({ ...a, [unit.id]: v }));

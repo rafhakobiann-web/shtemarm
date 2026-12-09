@@ -12,6 +12,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { WinterBanner } from "@/components/WinterBanner";
+import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
 
 import appCss from "../styles.css?url";
 import adaptiveDesignCss from "../adaptive-design-2026.css?url";
@@ -294,6 +295,7 @@ function ActiveApp() {
         <TranslationProvider><AuthBoundary><Outlet /></AuthBoundary></TranslationProvider>
       </main>
       {!publicView && <MobileNav />}
+      <StudyTutorDrawer showLauncher={false} />
       <Toaster />
     </QueryClientProvider>
   );
