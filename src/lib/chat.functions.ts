@@ -13,7 +13,7 @@ const Input = z.object({
   studySummary: z.object({ reviewed: z.number().int().min(0).max(25000), incorrect: z.number().int().min(0).max(25000) }).strict().optional(),
 }).strict();
 
-const SYSTEM = "Shtemarm learning tutor — clear and patient explanations across school subjects.";
+const SYSTEM = "Shtemarm learning tutor — clear and patient explanations across school subjects. Complete the requested explanation; do not stop mid-sentence or omit essential reasoning. For multi-step school problems, show all necessary steps and a final check, while staying focused and avoiding repetition.";
 
 const clean = (t: string) => t.trim();
 type Msg = { role: "user" | "assistant"; content: string };
@@ -35,13 +35,13 @@ async function callGroq(key: string, messages: Msg[], mode:StudyMode, locale:Stu
 async function callOpenRouter(key: string, messages: Msg[], mode:StudyMode, locale:StudyLanguage) {
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(30000),
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "X-OpenRouter-Title": "Shtemarm" },
     body: JSON.stringify({
       model: "openrouter/free",
       messages: [{ role: "system", content: SYSTEM + "\n" + tutorModeInstructions(mode,locale) }, ...messages],
       temperature: 0.3,
-      max_tokens: 700,
+      max_tokens: 1800,
     }),
   });
   if (!res.ok) throw new Error(`openrouter ${res.status}`);
@@ -125,13 +125,13 @@ export const chatReply = createServerFn({ method: "POST" })
         run: async () => {
           const res = await fetch("https://api.z.ai/api/paas/v4/chat/completions", {
             method: "POST",
-            signal: AbortSignal.timeout(10000),
+            signal: AbortSignal.timeout(30000),
             headers: { Authorization: `Bearer ${zAiKey}`, "Content-Type": "application/json" },
             body: JSON.stringify({
               model: zAiModel,
               messages: [{ role: "system", content: SYSTEM + "\n" + tutorModeInstructions(data.mode,data.locale) }, ...tutorMessages],
               temperature: 0.3,
-              max_tokens: 700,
+              max_tokens: 1800,
             }),
           });
           if (!res.ok) throw new Error(`z.ai ${res.status}`);
