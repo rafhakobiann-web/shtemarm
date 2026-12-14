@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const timeline = readFileSync("src/routes/changelog.tsx", "utf8");
 const notes = readFileSync("CHANGELOG.md", "utf8");
-const dates = ["December 9, 2026", "December 5, 2026", "November 22, 2026", "November 17, 2026", "November 16, 2026", "November 15, 2026", "November 10, 2026", "November 6, 2026", "November 5, 2026", "November 4, 2026", "November 3, 2026", "November 2, 2026"];
+const dates = ["December 14, 2026", "December 9, 2026", "December 5, 2026", "November 22, 2026", "November 17, 2026", "November 16, 2026", "November 15, 2026", "November 10, 2026", "November 6, 2026", "November 5, 2026", "November 4, 2026", "November 3, 2026", "November 2, 2026"];
 
 describe("November 2–6, 2026 changelogs", () => {
   it("shows the latest updates and November 2–6 entries newest first", () => {
