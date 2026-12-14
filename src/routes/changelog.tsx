@@ -17,6 +17,89 @@ export const Route = createFileRoute("/changelog")({
 
 const updates = [
   {
+    date: "December 14, 2026",
+    label: "Easier reading while practising",
+    title: "Keep the reading passage close to its questions",
+    titleHy: "Ընթերցանության տեքստը՝ հարցերի կողքին",
+    titleRu: "Текст для чтения рядом с заданиями",
+    icon: BookOpen,
+    tone: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    items: [
+      { emoji: "📖", en: "Reading passages are easier to keep in view while you work through the questions that belong to them.", hy: "Ընթերցանության տեքստերն ավելի հարմար է պահել տեսադաշտում՝ դրանց համապատասխան հարցերը լուծելիս։", ru: "Текст для чтения удобнее держать перед глазами, пока вы выполняете связанные с ним задания." },
+      { emoji: "⌨️", en: "The passage area can be focused and navigated with a keyboard, making it easier to use without a mouse.", hy: "Տեքստի հատվածը հնարավոր է ընտրել և կառավարել ստեղնաշարով՝ առանց մկնիկի օգտագործման։", ru: "Область с текстом можно выделить и прокручивать с клавиатуры, не используя мышь." },
+    ],
+  },
+
+  {
+    date: "December 9, 2026", label: "A clearer, more reliable AI tutor",
+    title: "Better answers in three languages", titleHy: "Ավելի լավ պատասխաններ՝ երեք լեզվով", titleRu: "Более понятные ответы на трёх языках",
+    icon: Sparkles, tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    items: [
+      { emoji: "🧩", en: "The tutor handles matching exercises more carefully and checks both sides before answering.", hy: "Ուսուցիչն ավելի ուշադիր է լուծում համապատասխանեցման առաջադրանքները և պատասխանից առաջ ստուգում է երկու կողմերն էլ։", ru: "Репетитор внимательнее решает задания на соответствие и проверяет обе части перед ответом." },
+      { emoji: "📝", en: "Long explanations are less likely to stop before the solution is complete.", hy: "Երկար բացատրություններն ավելի հազվադեպ են ընդհատվում մինչև լուծման ավարտը։", ru: "Длинные объяснения реже обрываются до завершения решения." },
+      { emoji: "🌍", en: "Improved spelling, grammar and natural wording in Armenian, English and Russian.", hy: "Բարելավվել են հայերենի, անգլերենի և ռուսերենի ուղղագրությունը, քերականությունն ու բնական ձևակերպումները։", ru: "Улучшены орфография, грамматика и естественность формулировок на армянском, английском и русском." },
+      { emoji: "➗", en: "Math explanations now have clearer formula formatting and step-by-step guidance.", hy: "Մաթեմատիկայի բացատրություններում բարելավվել են բանաձևերի ձևավորումն ու քայլ առ քայլ լուծումները։", ru: "В объяснениях математики улучшено оформление формул и пошаговое решение." },
+    ],
+  },
+  {
+    date: "December 5, 2026", label: "A calmer website and behind-the-scenes fixes",
+    title: "A simpler welcome to Shtemarm", titleHy: "Ավելի հանգիստ և պարզ Shtemarm", titleRu: "Более спокойная и понятная главная страница",
+    icon: Wrench, tone: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    items: [
+      { emoji: "🏠", en: "Replaced the moving maintenance notice with a short introduction to Shtemarm.", hy: "Շարժվող տեխնիկական ծանուցումը փոխարինվել է Shtemarm-ի մասին կարճ ներկայացմամբ։", ru: "Движущееся уведомление о технических работах заменено коротким знакомством с Shtemarm." },
+      { emoji: "🛡️", en: "Improved internal security and reliability checks and updated some website components.", hy: "Բարելավվել են անվտանգության և հուսալիության ներքին ստուգումները, թարմացվել են կայքի որոշ բաղադրիչներ։", ru: "Улучшены внутренние проверки безопасности и надёжности, обновлены некоторые компоненты сайта." },
+    ],
+  },
+  {
+    date: "November 22, 2026", label: "Website and Android improvements",
+    title: "A more comfortable way to study", titleHy: "Սովորելու ավելի հարմար միջավայր", titleRu: "Более удобная среда для учёбы",
+    icon: BookOpen, tone: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    items: [
+      { emoji: "📱", en: "Simplified the study experience on phones and made navigation more predictable.", hy: "Պարզեցվել է հեռախոսով սովորելու միջավայրը, իսկ նավարկությունը դարձել է ավելի կանխատեսելի։", ru: "Упрощён учебный интерфейс на телефонах, навигация стала понятнее." },
+      { emoji: "🧭", en: "Fixed website issues affecting subject pages, progress cards and moving between lessons.", hy: "Շտկվել են առարկաների էջերի, առաջընթացի քարտերի և դասերի միջև անցման մի շարք խնդիրներ։", ru: "Исправлены проблемы со страницами предметов, карточками прогресса и переходами между уроками." },
+      { emoji: "📚", en: "Prepared Android 0.4.0 with offline reading for the study materials currently included in the app. Text size can be changed, and text can be searched and selected.", hy: "Պատրաստվել է Android 0.4.0-ը՝ հավելվածում առկա ուսումնական նյութերի անցանց ընթերցմամբ։ Հնարավոր է փոխել տեքստի չափը, որոնել և ընտրել տեքստը։", ru: "Подготовлена Android 0.4.0 с офлайн-чтением учебных материалов, уже включённых в приложение. Можно менять размер текста, искать и выделять текст." },
+      { emoji: "⏳", en: "This records a code update; it does not confirm that a new APK has been published.", hy: "Այստեղ նշված է կոդի թարմացումը․ սա չի հաստատում, որ նոր APK-ն արդեն հրապարակվել է։", ru: "Здесь указано обновление кода; это не подтверждает публикацию нового APK." },
+    ],
+  },
+  {
+    date: "November 17, 2026", label: "Android update preparation",
+    title: "Safer app updates", titleHy: "Հավելվածի ավելի անվտանգ թարմացումներ", titleRu: "Более безопасные обновления приложения",
+    icon: CheckCircle2, tone: "bg-teal-500/10 text-teal-700 dark:text-teal-300",
+    items: [
+      { emoji: "🔐", en: "Added checks for the app's identity, version and digital signature during release preparation.", hy: "Թողարկման նախապատրաստման ընթացքում ավելացվել են հավելվածի նույնականացման, տարբերակի և թվային ստորագրության ստուգումներ։", ru: "При подготовке выпуска добавлены проверки идентификатора приложения, версии и цифровой подписи." },
+      { emoji: "🧭", en: "Prepared a review plan that uses existing study results to suggest what to practise next.", hy: "Պատրաստվել է կրկնության պլան, որն օգտագործում է առկա ուսումնական արդյունքները՝ առաջարկելու հաջորդ թեմաները։", ru: "Подготовлен план повторения, который использует результаты занятий, чтобы предложить следующие темы." },
+      { emoji: "⏳", en: "This was a release candidate in the code; a published, installable update is not confirmed here.", hy: "Սա կոդում պատրաստված թողարկման թեկնածու էր․ հրապարակված և տեղադրվող թարմացումը հաստատված չէ։", ru: "Это кандидат обновления в коде; публикация готовой к установке версии здесь не подтверждена." },
+    ],
+  },
+  {
+    date: "November 16, 2026", label: "More helpful AI tutor",
+    title: "The tutor understands your study topic better", titleHy: "Ուսուցիչն ավելի լավ է հասկանում քո թեման", titleRu: "Репетитор лучше понимает тему занятия",
+    icon: Sparkles, tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    items: [
+      { emoji: "📘", en: "The tutor can use the subject, book and section you are studying to make its help more relevant.", hy: "Ուսուցիչը կարող է հաշվի առնել առարկան, գիրքն ու բաժինը, որով սովորում ես, որպեսզի ավելի համապատասխան օգնի։", ru: "Репетитор может учитывать предмет, сборник и раздел, который ты изучаешь, чтобы давать более подходящие объяснения." },
+      { emoji: "🔒", en: "The full exercise text and your selected answer are shared only when you choose to include them.", hy: "Առաջադրանքի ամբողջ տեքստը և քո ընտրած պատասխանը փոխանցվում են միայն այն դեպքում, երբ ինքդ ընտրում ես դրանք ներառել։", ru: "Полный текст задания и выбранный ответ отправляются только тогда, когда ты сам разрешаешь их добавить." },
+    ],
+  },
+  {
+    date: "November 15, 2026", label: "Navigation fixes",
+    title: "Fewer problems opening subjects and tests", titleHy: "Առարկաների և թեստերի բացման խնդիրների շտկում", titleRu: "Исправления при открытии предметов и тестов",
+    icon: Wrench, tone: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    items: [
+      { emoji: "🧭", en: "Fixed navigation problems that could interrupt opening subject and test pages.", hy: "Շտկվել են նավարկության խնդիրները, որոնք կարող էին խանգարել առարկաների և թեստերի էջերը բացելուն։", ru: "Исправлены ошибки навигации, которые могли мешать открытию страниц предметов и тестов." },
+      { emoji: "🛠️", en: "Added a clearer error screen with options to try again or return to the dashboard.", hy: "Ավելացվել է ավելի հասկանալի սխալի էջ՝ կրկին փորձելու կամ վահանակ վերադառնալու հնարավորությամբ։", ru: "Добавлен понятный экран ошибки с возможностью повторить попытку или вернуться на панель." },
+    ],
+  },
+  {
+    date: "November 10, 2026", label: "Website design and account protection",
+    title: "A more distinctive look and stronger protections", titleHy: "Տարբերվող դիզայն և ավելի ուժեղ պաշտպանություն", titleRu: "Более выразительный дизайн и усиленная защита",
+    icon: Wrench, tone: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    items: [
+      { emoji: "🎨", en: "Refined the website's visual style to make it clearer and more distinctive.", hy: "Թարմացվել է կայքի տեսքը՝ այն ավելի հստակ և անհատական դարձնելու համար։", ru: "Обновлён внешний вид сайта, чтобы он стал понятнее и приобрёл собственный стиль." },
+      { emoji: "🛡️", en: "Strengthened checks that protect accounts and administrator-only areas.", hy: "Ուժեղացվել են հաշիվներն ու միայն ադմինիստրատորին հասանելի բաժինները պաշտպանող ստուգումները։", ru: "Усилены проверки, защищающие аккаунты и разделы, доступные только администратору." },
+    ],
+  },
+
+  {
     date: "November 6, 2026",
     label: "Navigation, explanations and fixes",
     title: "Easier discovery and step-by-step learning",
@@ -193,7 +276,7 @@ function ChangelogPage() {
           </span>
           <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{en ? "What's new" : ru ? "Что нового" : "Ի՞նչն է նոր"}</h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {en ? "See what has improved in Shtemarm, in simple words." : ru ? "Узнайте об изменениях в Shtemarm простыми словами." : "Իմացիր՝ ինչն է փոխվել Shtemarm-ում՝ պարզ ու հասկանալի ձևով։"}
+            {en ? "A simple record of new features, fixes and work still underway. Each update explains what changed and how it helps students." : ru ? "Простая история новых возможностей, исправлений и незавершённой работы. В каждом обновлении объясняется, что изменилось и чем это полезно ученикам." : "Նոր հնարավորությունների, շտկումների և դեռ շարունակվող աշխատանքների պարզ պատմություն։ Յուրաքանչյուր թարմացում բացատրում է՝ ինչ է փոխվել և ինչ օգուտ ունի սովորողի համար։"}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="rounded-xl border bg-background/75 px-3 py-2 text-sm font-bold">✨ {en ? "Feature updates" : ru ? "Новые возможности" : "Նոր հնարավորություններ"}</span>
@@ -201,6 +284,13 @@ function ChangelogPage() {
             <span className="rounded-xl border bg-background/75 px-3 py-2 text-sm font-bold">📈 {en ? "Progress tracking" : ru ? "Отслеживание прогресса" : "Առաջընթացի հետևում"}</span>
           </div>
         </div>
+      </section>
+
+      <section className="rounded-2xl border bg-card p-4 sm:p-5">
+        <h2 className="text-sm font-black">{en ? "How to read this page" : ru ? "Как читать эту страницу" : "Ինչպես կարդալ այս էջը"}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {en ? "“Added” means a change is in the project. It does not always mean it is already available on the live website or in a downloadable Android app. Work that is still being checked or prepared is labelled clearly." : ru ? "«Добавлено» означает, что изменение внесено в проект. Это не всегда означает, что оно уже доступно на сайте или в Android-приложении. Работа, которая ещё проверяется или готовится, отмечена отдельно." : "«Ավելացվել է» նշանակում է, որ փոփոխությունը ներառվել է նախագծում։ Դա միշտ չէ, որ նշանակում է՝ այն արդեն հասանելի է գործող կայքում կամ ներբեռնվող Android հավելվածում։ Դեռ ստուգվող կամ պատրաստվող աշխատանքները նշված են առանձին."}
+        </p>
       </section>
 
       <section className="grid gap-3 sm:grid-cols-3">
