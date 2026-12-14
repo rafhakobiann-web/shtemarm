@@ -1,5 +1,10 @@
 # 🗞️ Shtemarm — Changelog
 
+## 🟣 December 14, 2026 — Easier reading while practising
+- 📖 Improved access to reading passages while working through the questions connected to them.
+- ⌨️ Made the passage area keyboard-accessible, so it can be focused and navigated without a mouse.
+
+
 ## 🟣 December 9, 2026 — A clearer, more reliable AI tutor
 - 🧩 Improved how the tutor solves matching exercises: it checks both sides before answering and avoids guessing when information is missing.
 - 📝 Improved response limits so longer explanations are less likely to stop before the solution is complete.
