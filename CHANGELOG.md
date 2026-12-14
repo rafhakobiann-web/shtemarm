@@ -1,8 +1,45 @@
 # 🗞️ Shtemarm — Changelog
 
-> 📅 A dated, emoji-led record of product improvements. Incomplete work is explicitly marked as in progress.
+## 🟣 December 9, 2026 — A clearer, more reliable AI tutor
+- 🧩 Improved how the tutor solves matching exercises: it checks both sides before answering and avoids guessing when information is missing.
+- 📝 Improved response limits so longer explanations are less likely to stop before the solution is complete.
+- 🌍 Improved spelling, grammar and natural wording in Armenian, English and Russian.
+- ➗ Improved the way math formulas and step-by-step solutions are presented.
+- These are code changes; availability can still depend on the website or app release.
 
-> **Release status:** Items below describe code merged into GitHub unless marked **Draft**. A merged PR does not prove a successful CI run, signed APK, or deployment to Lovable Production. Check the linked PR and deployment before announcing a live release.
+## 🟣 December 5, 2026 — A calmer website and reliability work
+- 🏠 Replaced the moving maintenance notice with a short introduction to Shtemarm.
+- 🛡️ Improved internal security and reliability checks and updated some website components.
+- A completed code change does not by itself confirm a live deployment.
+
+## 🟣 November 22, 2026 — Website and Android improvements
+- 📱 Simplified the study experience on phones and made navigation more predictable.
+- 🧭 Fixed website issues affecting subject pages, progress cards and movement between lessons.
+- 📚 Prepared Android 0.4.0 with offline reading for study materials currently included in the app. Readers can adjust text size, search and select text.
+- ⏳ This records a code update; it does not confirm that a new APK has been published.
+
+## 🟣 November 17, 2026 — Android update preparation
+- 🔐 Added release checks for the app's identity, version and digital signature.
+- 🧭 Prepared a review plan that uses existing study results to suggest what to practise next.
+- ⏳ This was a release candidate in the code; a published, installable update is not confirmed here.
+
+## 🟣 November 16, 2026 — More helpful AI tutor
+- 📘 The tutor can use the subject, book and section being studied to make its help more relevant.
+- 🔒 The full exercise text and selected answer are shared only when the student chooses to include them.
+
+## 🟣 November 15, 2026 — Navigation fixes
+- 🧭 Fixed navigation problems that could interrupt opening subject and test pages.
+- 🛠️ Added a clearer error screen with options to try again or return to the dashboard.
+
+## 🟣 November 10, 2026 — Website design and account protection
+- 🎨 Refined the website's visual style to make it clearer and more distinctive.
+- 🛡️ Strengthened checks that protect accounts and administrator-only areas.
+
+
+
+> 📅 A simple history of what has changed in Shtemarm and what is still being prepared.
+
+> **Please note:** “Added” means a change is in the project; it does not always mean it is already available on the live website or in a downloadable Android app. A merged PR does not prove a successful CI run, signed APK, or deployment to Lovable Production. Work still being checked is marked clearly.
 
 ## 🟣 November 6, 2026 — Explore-first experience, lessons, math and mobile fixes
 - 🧭 Introduced a simpler discovery-first Home, Explore hub, navigation and focused dashboard (PRs [#238](https://github.com/rafhakobiann-web/shtemarm/pull/238), [#239](https://github.com/rafhakobiann-web/shtemarm/pull/239), [#240](https://github.com/rafhakobiann-web/shtemarm/pull/240), [#241](https://github.com/rafhakobiann-web/shtemarm/pull/241)).
