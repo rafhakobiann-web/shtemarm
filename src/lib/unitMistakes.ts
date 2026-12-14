@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { recordQuestActivity } from "@/lib/gamification";
 import { questionAnswerKey, type Unit } from "@/lib/books";
 import type { UnitAnswer } from "@/components/UnitCard";
@@ -20,7 +21,7 @@ export type UnitMistake = {
 export function getUnitMistakes(): UnitMistake[] {
   if (typeof window === "undefined") return [];
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    const parsed: unknown = JSON.parse(learningStorage.getItem(STORAGE_KEY) ?? "[]");
     if (!Array.isArray(parsed)) return [];
     return parsed.filter((entry): entry is UnitMistake =>
       !!entry && typeof entry === "object" && typeof entry.id === "string" &&
@@ -37,7 +38,7 @@ function save(entries: UnitMistake[]) {
   if (typeof window === "undefined") return;
   try {
     // Bound device storage. Most-recent mistakes are kept first.
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 300)));
+    learningStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 300)));
     window.dispatchEvent(new Event(UNIT_MISTAKES_CHANGED));
   } catch {
     // Storage can be full or disabled. Never interrupt an exam.

@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -43,13 +44,13 @@ async function loadCards(subject:AssessmentSubject):Promise<Card[]>{
 function readKnown(subject:AssessmentSubject):Record<string,boolean>{
   if(typeof window==="undefined")return {};
   try{
-    const v=JSON.parse(window.localStorage.getItem("shtemarm-flashcards-"+subject)||"{}");
+    const v=JSON.parse(learningStorage.getItem("shtemarm-flashcards-"+subject)||"{}");
     if(!v || typeof v!=="object" || Array.isArray(v))return {};
     return Object.fromEntries(Object.entries(v).filter(([k,value])=>k.length<200 && typeof value==="boolean")) as Record<string,boolean>;
   }catch{return {};}
 }
 function saveKnown(subject:AssessmentSubject,known:Record<string,boolean>){
-  try{window.localStorage.setItem("shtemarm-flashcards-"+subject,JSON.stringify(known));}catch{/* The current practice session still works. */}
+  try{learningStorage.setItem("shtemarm-flashcards-"+subject,JSON.stringify(known));}catch{/* The current practice session still works. */}
 }
 function FlashcardsPage(){
   const tx=useTx();

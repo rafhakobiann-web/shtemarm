@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 /** Mini-games use only local device storage; no sign-in or network required. */
 export type MiniGameMode = "quiz" | "truefalse" | "matching" | "flashcards";
 export type MiniGameResult = { correct:number; total:number; at:string };
@@ -7,12 +8,12 @@ const id=(mode:MiniGameMode,subject:string)=>mode+":"+subject;
 function read():Store {
   if(typeof window==="undefined")return {};
   try {
-    const json=JSON.parse(window.localStorage.getItem(KEY)??"{}");
+    const json=JSON.parse(learningStorage.getItem(KEY)??"{}");
     return json && typeof json==="object"&&!Array.isArray(json)?json:{};
   }catch {return {};}
 }
 function save(data:Store){
-  try {window.localStorage.setItem(KEY,JSON.stringify(data));}catch{/* device storage blocked */}
+  try {learningStorage.setItem(KEY,JSON.stringify(data));}catch{/* device storage blocked */}
 }
 export function bestResult(mode:MiniGameMode,subject:string):MiniGameResult|null{
   const result=read()[id(mode,subject)];

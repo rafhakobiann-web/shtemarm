@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { recordQuestActivity } from "@/lib/gamification";
 export type Mistake = {
   id: string; subject: string; section: string; prompt: string;
@@ -8,14 +9,14 @@ const KEY = "shtemarm:mistakes:v1";
 export function getMistakes(): Mistake[] {
   if (typeof window === "undefined") return [];
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const parsed: unknown = JSON.parse(learningStorage.getItem(KEY) || "[]");
     return Array.isArray(parsed) ? parsed.filter((item): item is Mistake =>
       !!item && typeof item.id === "string" && Array.isArray(item.options) &&
       typeof item.correct === "number" && typeof item.prompt === "string") : [];
   } catch { return []; }
 }
 function save(items: Mistake[]) {
-  try { localStorage.setItem(KEY, JSON.stringify(items.slice(0, 1000))); window.dispatchEvent(new Event("shtemarm:mistakes-changed")); } catch { /* storage unavailable */ }
+  try { learningStorage.setItem(KEY, JSON.stringify(items.slice(0, 1000))); window.dispatchEvent(new Event("shtemarm:mistakes-changed")); } catch { /* storage unavailable */ }
 }
 export function recordMistake(item: Omit<Mistake, "attempts" | "updatedAt" | "mastered">) {
   const items = getMistakes();

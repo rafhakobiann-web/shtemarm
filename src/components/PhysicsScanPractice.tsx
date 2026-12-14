@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -108,9 +109,9 @@ export function PhysicsScanPractice() {
     setFinished(true);setReview(false);
     try{
       const key="shtemarm-physics-source-rounds-v1";
-      const saved=JSON.parse(localStorage.getItem(key)??"[]") as unknown;
+      const saved=JSON.parse(learningStorage.getItem(key)??"[]") as unknown;
       const list=Array.isArray(saved)?saved.slice(-39):[];
-      localStorage.setItem(key,JSON.stringify([...list,{
+      learningStorage.setItem(key,JSON.stringify([...list,{
         volume,correct:stats.correct,total:stats.total,answered:stats.answered,
         startedAt:session.items[0]?.number,at:new Date().toISOString(),
       }]));

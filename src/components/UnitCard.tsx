@@ -593,7 +593,7 @@ export function UnitCard(props: {
                 </button>
                 <a href={`#${cardId}-answers`} className="study-context-link">{words.questions} ↓</a>
               </div>
-              <div id={`${cardId}-text`} hidden={!passageOpen} className="study-passage-body">
+              <div id={`${cardId}-text`} hidden={!passageOpen} role="region" aria-label={`${words.passage} · ${u.label}`} tabIndex={0} className="study-passage-body">
                 <Passage text={u.passage} kind={u.kind} />
               </div>
             </section>

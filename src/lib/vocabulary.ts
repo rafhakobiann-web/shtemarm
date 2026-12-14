@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 export type VocabularyEntry = {
   id: string;
   word: string;
@@ -12,7 +13,7 @@ const CHANGE_EVENT = "shtemarm-vocabulary-change";
 export function readVocabulary(): VocabularyEntry[] {
   if (typeof window === "undefined") return [];
   try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]");
+    const value: unknown = JSON.parse(learningStorage.getItem(STORAGE_KEY) ?? "[]");
     if (!Array.isArray(value)) return [];
     return value.filter((item): item is VocabularyEntry =>
       !!item && typeof item.id === "string" && typeof item.word === "string" &&
@@ -37,7 +38,7 @@ export function addVocabularyEntry(entry: Omit<VocabularyEntry, "id" | "createdA
       createdAt: existing?.createdAt ?? Date.now(),
     };
     const next = [nextEntry, ...current.filter(item => item.id !== nextEntry.id)];
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    learningStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     window.dispatchEvent(new Event(CHANGE_EVENT));
     return true;
   } catch {
@@ -48,7 +49,7 @@ export function addVocabularyEntry(entry: Omit<VocabularyEntry, "id" | "createdA
 export function removeVocabularyEntry(id: string): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(readVocabulary().filter(item => item.id !== id)));
+    learningStorage.setItem(STORAGE_KEY, JSON.stringify(readVocabulary().filter(item => item.id !== id)));
     window.dispatchEvent(new Event(CHANGE_EVENT));
   } catch {
     // Storage can be disabled; the UI remains usable without persistence.

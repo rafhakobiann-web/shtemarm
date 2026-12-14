@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { useCallback, useEffect, useState } from "react";
 
 const KEY = "math-progress-v1";
@@ -13,7 +14,7 @@ const EMPTY: MathProgress = { answers: {}, exams: [] };
 
 function read(): MathProgress {
   try {
-    const raw = typeof window !== "undefined" ? window.localStorage.getItem(KEY) : null;
+    const raw = typeof window !== "undefined" ? learningStorage.getItem(KEY) : null;
     if (!raw) return EMPTY;
     const parsed = JSON.parse(raw);
     return { answers: parsed.answers ?? {}, exams: Array.isArray(parsed.exams) ? parsed.exams : [] };
@@ -24,7 +25,7 @@ function read(): MathProgress {
 
 function write(p: MathProgress) {
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(p));
+    learningStorage.setItem(KEY, JSON.stringify(p));
   } catch {
     /* storage unavailable (private mode / quota): progress stays for this visit only */
   }

@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 export type StudyItem = {
   id:string; title:string; subject:string; bookId?:number; section?:number;
   collection:string; note:string; reviewAt:string|null; createdAt:number;
@@ -25,12 +26,12 @@ export function normalizeStudyLibrary(value:unknown):StudyItem[]{
 }
 export function readStudyLibrary():StudyItem[]{
   if(typeof window==="undefined")return [];
-  try{return normalizeStudyLibrary(JSON.parse(localStorage.getItem(KEY)??"[]"));}catch{return [];}
+  try{return normalizeStudyLibrary(JSON.parse(learningStorage.getItem(KEY)??"[]"));}catch{return [];}
 }
 export function saveStudyLibrary(items:readonly StudyItem[]):boolean{
   if(typeof window==="undefined")return false;
   try{
-    localStorage.setItem(KEY,JSON.stringify(normalizeStudyLibrary(items)));
+    learningStorage.setItem(KEY,JSON.stringify(normalizeStudyLibrary(items)));
     window.dispatchEvent(new Event(STUDY_LIBRARY_CHANGED));
     return true;
   }catch{return false;}

@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { useEffect, useState } from "react";
 import { hasSupabaseConfig, supabase } from "@/integrations/supabase/client";
 import { recordGuestAnswer, sanitizeGuestTrial } from "@/lib/guest-trial-core";
@@ -16,7 +17,7 @@ export const GUEST_TRIAL_CHANGED = "shtemarm:guest-trial-changed";
 
 export function readGuestTrial() {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = learningStorage.getItem(STORAGE_KEY);
     return sanitizeGuestTrial(raw ? JSON.parse(raw) : {});
   } catch {
     // Storage blocked or corrupt: the trial cannot persist, so treat it as unused.
@@ -26,7 +27,7 @@ export function readGuestTrial() {
 
 export function bumpGuestTrial(key: string) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(recordGuestAnswer(readGuestTrial(), key)));
+    learningStorage.setItem(STORAGE_KEY, JSON.stringify(recordGuestAnswer(readGuestTrial(), key)));
     window.dispatchEvent(new Event(GUEST_TRIAL_CHANGED));
   } catch {
     // Blocked storage: the answer still counts on screen for this visit only.

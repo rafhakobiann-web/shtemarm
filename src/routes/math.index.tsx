@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMathBookIndex, type MathBookTask, type MathTranscriptionRef } from "@/lib/math-bank";
@@ -266,14 +267,14 @@ function byChapter(sections: IndexSection[]) {
 
 function readLast(): Set<string> {
   try {
-    return new Set(JSON.parse(localStorage.getItem(LAST_KEY) ?? "[]"));
+    return new Set(JSON.parse(learningStorage.getItem(LAST_KEY) ?? "[]"));
   } catch {
     return new Set();
   }
 }
 function writeLast(ids: string[]) {
   try {
-    localStorage.setItem(LAST_KEY, JSON.stringify(ids));
+    learningStorage.setItem(LAST_KEY, JSON.stringify(ids));
   } catch {
     /* storage unavailable: the exam still works, just not deduplicated across reloads */
   }

@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import type { StudyMode } from "./ai-study-modes";
 
 /** Optional browser-only preferences. Never store conversations or answer text. */
@@ -22,7 +23,7 @@ export function normalizeTutorMemory(value: unknown): TutorMemory {
 export function readTutorMemory(): TutorMemory {
   if (typeof window === "undefined") return { ...EMPTY_TUTOR_MEMORY };
   try {
-    const raw = window.localStorage.getItem(TUTOR_MEMORY_KEY);
+    const raw = learningStorage.getItem(TUTOR_MEMORY_KEY);
     return raw ? normalizeTutorMemory(JSON.parse(raw)) : { ...EMPTY_TUTOR_MEMORY };
   } catch { return { ...EMPTY_TUTOR_MEMORY }; }
 }
@@ -31,14 +32,14 @@ export function writeTutorMemory(memory: TutorMemory): void {
   if (typeof window === "undefined") return;
   try {
     if (!memory.enabled) {
-      window.localStorage.removeItem(TUTOR_MEMORY_KEY);
+      learningStorage.removeItem(TUTOR_MEMORY_KEY);
     } else {
-      window.localStorage.setItem(TUTOR_MEMORY_KEY, JSON.stringify(normalizeTutorMemory(memory)));
+      learningStorage.setItem(TUTOR_MEMORY_KEY, JSON.stringify(normalizeTutorMemory(memory)));
     }
   } catch { /* Browser storage is optional. */ }
 }
 
 export function clearTutorMemory(): void {
   if (typeof window === "undefined") return;
-  try { window.localStorage.removeItem(TUTOR_MEMORY_KEY); } catch { /* Storage blocked. */ }
+  try { learningStorage.removeItem(TUTOR_MEMORY_KEY); } catch { /* Storage blocked. */ }
 }

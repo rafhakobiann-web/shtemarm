@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { useCallback, useEffect, useState } from "react";
 
 const KEY = "history-progress-v1";
@@ -15,7 +16,7 @@ const UPDATED = "history-progress-updated";
 
 function read(): HistoryProgress {
   try {
-    const raw = typeof window !== "undefined" ? window.localStorage.getItem(KEY) : null;
+    const raw = typeof window !== "undefined" ? learningStorage.getItem(KEY) : null;
     if (!raw) return memory;
     const parsed = JSON.parse(raw);
     return {
@@ -30,7 +31,7 @@ function read(): HistoryProgress {
 function write(p: HistoryProgress) {
   memory = p;
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(p));
+    learningStorage.setItem(KEY, JSON.stringify(p));
   } catch {
     /* storage unavailable (private mode / quota): progress stays for this visit only */
   }

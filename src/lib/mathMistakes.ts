@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { isRight } from "./math-progress";
 import { recordQuestActivity } from "@/lib/gamification";
 const KEY = "shtemarm:math-mistakes:v1";
@@ -14,7 +15,7 @@ export const MATH_MISTAKES_CHANGED = "shtemarm:math-mistakes-changed";
 export function getMathMistakes():MathMistake[]{
   if (typeof window==="undefined") return [];
   try {
-    const parsed:unknown=JSON.parse(localStorage.getItem(KEY)??"[]");
+    const parsed:unknown=JSON.parse(learningStorage.getItem(KEY)??"[]");
     if(!Array.isArray(parsed))return [];
     return parsed.filter((x):x is MathMistake=>
       !!x&&typeof x==="object"&&typeof x.id==="string" &&
@@ -27,7 +28,7 @@ export function getMathMistakes():MathMistake[]{
 }
 function save(items:MathMistake[]){
   try {
-    localStorage.setItem(KEY,JSON.stringify(items.slice(0,1200)));
+    learningStorage.setItem(KEY,JSON.stringify(items.slice(0,1200)));
     window.dispatchEvent(new Event(MATH_MISTAKES_CHANGED));
   } catch { /* blocked storage: do not interrupt studying */ }
 }

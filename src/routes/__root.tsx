@@ -12,6 +12,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { WinterBanner } from "@/components/WinterBanner";
+import { GuestModeNotice } from "@/components/GuestAccess";
+import { isGuestLearningPath, useGuestMode } from "@/lib/guest-mode";
 import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
 
 import appCss from "../styles.css?url";
@@ -203,6 +205,7 @@ const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/do
 // answer trial (see src/lib/guest-trial.ts). Every other page still needs sign-in.
 const GUEST_TRIAL_PATH = /^\/(dashboard|book\/\d+|study\/\d+\/\d+)$/;
 function AuthBoundary({children}:{children:ReactNode}) {
+  const guest = useGuestMode();
   const location=useLocation();
   const navigate=useNavigate();
   const [status,setStatus]=useState<"loading"|"signed-in"|"signed-out"|"unavailable">("loading");
@@ -211,6 +214,7 @@ function AuthBoundary({children}:{children:ReactNode}) {
   const pathname=location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
   const isPublic=PUBLIC_PATHS.has(pathname);
   const isGuestTrial=GUEST_TRIAL_PATH.test(pathname);
+  const isGuestLearning=guest && isGuestLearningPath(pathname);
   useEffect(()=>{
     let active=true;
     let subscription: {unsubscribe:()=>void}|undefined;
@@ -242,16 +246,17 @@ function AuthBoundary({children}:{children:ReactNode}) {
   },[]);
   useEffect(()=>{
     if(status==="loading"||status==="unavailable")return;
+    if(isGuestLearning)return;
     if(status==="signed-out"&&!isPublic&&!isGuestTrial){void navigate({to:"/auth",replace:true});return;}
     if(status==="signed-in"&&userId){
       const onboarded=!!readOnboarding(userId);
       if(!onboarded&&!isPublic&&pathname!=="/onboarding"){void navigate({to:"/onboarding",replace:true});return;}
       if(onboarded&&pathname==="/onboarding"){void navigate({to:"/dashboard",replace:true});return;}
     }
-  },[status,userId,isPublic,pathname,navigate,onboardingVersion]);
+  },[status,userId,isPublic,isGuestLearning,isGuestTrial,pathname,navigate,onboardingVersion]);
   // The landing page and auth are public. All study pages fail closed while
   // the auth service is loading or unavailable. Never render protected content first.
-  if(isPublic||(isGuestTrial&&(status==="signed-out"||status==="unavailable")))return <>{children}</>;
+  if(isPublic||isGuestLearning||(isGuestTrial&&(status==="signed-out"||status==="unavailable")))return <>{children}</>;
   if(status==="loading"||status==="unavailable")return <div role="status" className="mx-auto max-w-lg rounded-2xl border bg-card p-6 text-sm text-muted-foreground">
     {status==="loading"?"Ստուգվում է մուտքը…":"Մուտքի ծառայությունը ժամանակավորապես անհասանելի է։ Փորձիր կրկին ավելի ուշ։"}
   </div>;
@@ -292,6 +297,7 @@ function ActiveApp() {
       {!publicView && <AppHeader />}
       {!publicView && <PersonalizationControls inline />}
       <main id="main-content" data-study-focus={practiceView ? "true" : undefined} tabIndex={-1} className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10">
+        <GuestModeNotice />
         <TranslationProvider><AuthBoundary><Outlet /></AuthBoundary></TranslationProvider>
       </main>
       {!publicView && <MobileNav />}

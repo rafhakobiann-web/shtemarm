@@ -16,6 +16,7 @@ import { biologyBookTitle, biologySectionPageTitle } from "@/lib/biology-heading
 import { recordUnitMistakes, subjectForBookId } from "@/lib/unitMistakes";
 import { useSignedIn } from "@/lib/guest-trial";
 import { guestPreviewUnits } from "@/lib/guest-preview";
+import { useGuestMode } from "@/lib/guest-mode";
 
 export const Route = createFileRoute("/study/$bookId/$sectionId")({
   staticData: { sitemap: false },
@@ -54,8 +55,9 @@ function StudyPage() {
   // Show only two complete source tasks to guests, including whole English texts.
   // Signed-in students retain the original units and all progress identities.
   const signedIn = useSignedIn();
-  const previewUnits = section ? guestPreviewUnits(section.units, signedIn === true) : [];
-  const showGuestSignup = signedIn !== true && !!section && section.units.length > previewUnits.length;
+  const guest = useGuestMode();
+  const previewUnits = section ? guestPreviewUnits(section.units, signedIn === true || guest) : [];
+  const showGuestSignup = !guest && signedIn !== true && !!section && section.units.length > previewUnits.length;
 
   // A navigation hint only: no answer payloads, progress values or account details.
   // Save after a real section has loaded, never for broken or empty book links.

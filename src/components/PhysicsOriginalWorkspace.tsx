@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import {useMemo,useState} from "react";
 import {Link} from "@tanstack/react-router";
 import {useQuery} from "@tanstack/react-query";
@@ -43,9 +44,9 @@ export function PhysicsOriginalWorkspace(){
     recordUnitMistakes("physics",units,answers);
     setComplete(true);
     try{
-      const history=JSON.parse(window.localStorage.getItem(RESULTS)??"[]") as unknown;
+      const history=JSON.parse(learningStorage.getItem(RESULTS)??"[]") as unknown;
       const next=Array.isArray(history)?history.filter(x=>x!==null).slice(-29):[];
-      window.localStorage.setItem(RESULTS,JSON.stringify([...next,{
+      learningStorage.setItem(RESULTS,JSON.stringify([...next,{
         volume,answered,correct,total,at:new Date().toISOString(),
       }]));
     }catch{/* local storage is optional */}

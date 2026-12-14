@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import { localDay, weekStart, type QuestHistory } from "@/lib/gamification";
 
 const KEY = "shtemarm:daily-study-goal:v1";
@@ -16,13 +17,13 @@ export function normalizeDailyGoal(value: unknown): DailyGoalSettings {
 
 export function getDailyGoal(): DailyGoalSettings {
   if (typeof window === "undefined") return { ...DEFAULT_DAILY_GOAL };
-  try { return normalizeDailyGoal(JSON.parse(localStorage.getItem(KEY) ?? "null")); }
+  try { return normalizeDailyGoal(JSON.parse(learningStorage.getItem(KEY) ?? "null")); }
   catch { return { ...DEFAULT_DAILY_GOAL }; }
 }
 export function setDailyGoal(settings: DailyGoalSettings): DailyGoalSettings {
   const normalized = normalizeDailyGoal(settings);
   if (typeof window !== "undefined") {
-    try { localStorage.setItem(KEY, JSON.stringify(normalized)); } catch { /* local storage may be blocked */ }
+    try { learningStorage.setItem(KEY, JSON.stringify(normalized)); } catch { /* local storage may be blocked */ }
     window.dispatchEvent(new Event(DAILY_GOAL_CHANGED));
   }
   return normalized;

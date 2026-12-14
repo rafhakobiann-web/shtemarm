@@ -1,3 +1,4 @@
+import { learningStorage } from "@/lib/guest-mode";
 import type { Progress } from "@/lib/progress";
 import { getMistakes } from "@/lib/mistakeNotebook";
 import { getMathMistakes } from "@/lib/mathMistakes";
@@ -35,7 +36,7 @@ export function parseQuestHistory(raw: string | null): QuestHistory {
 }
 export function getQuestHistory(): QuestHistory {
   if (typeof window === "undefined") return {};
-  try { return parseQuestHistory(localStorage.getItem(KEY)); } catch { return {}; }
+  try { return parseQuestHistory(learningStorage.getItem(KEY)); } catch { return {}; }
 }
 export function recordQuestActivity(id: string, kind: "answered" | "reviewed", day = localDay()) {
   if (typeof window === "undefined" || !id || id.length > 256) return;
@@ -46,7 +47,7 @@ export function recordQuestActivity(id: string, kind: "answered" | "reviewed", d
     entry[kind] = [...entry[kind], id].slice(-500);
     history[day] = entry;
     const dates = Object.keys(history).sort().slice(-31);
-    localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(dates.map(date => [date,history[date]]))));
+    learningStorage.setItem(KEY, JSON.stringify(Object.fromEntries(dates.map(date => [date,history[date]]))));
     window.dispatchEvent(new Event(QUESTS_CHANGED));
   } catch { /* private browsing or storage limits must not interrupt studying */ }
 }
@@ -68,14 +69,14 @@ export function weekStart(day = new Date()): string {
 export function getWeeklySelections(): string[] {
   if (typeof window === "undefined") return [];
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(WEEKLY_KEY) ?? "[]");
+    const value: unknown = JSON.parse(learningStorage.getItem(WEEKLY_KEY) ?? "[]");
     return Array.isArray(value) ? value.filter((v): v is string => ["answer-20","answer-50","review-10"].includes(v)).slice(0, 3) : [];
   } catch { return []; }
 }
 export function setWeeklySelections(ids: string[]) {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(WEEKLY_KEY, JSON.stringify([...new Set(ids.filter(id => ["answer-20","answer-50","review-10"].includes(id)))].slice(0, 3)));
+    learningStorage.setItem(WEEKLY_KEY, JSON.stringify([...new Set(ids.filter(id => ["answer-20","answer-50","review-10"].includes(id)))].slice(0, 3)));
     window.dispatchEvent(new Event(QUESTS_CHANGED));
   } catch { /* storage may be disabled */ }
 }

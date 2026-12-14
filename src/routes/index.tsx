@@ -8,6 +8,7 @@ import { previewIndex, previewSwipeDirection, type PreviewDirection } from "@/li
 import { ACCENT_SWATCHES, DEFAULT_ACCENT, applyAccent, chooseAccent, readSavedAccent, type Accent } from "@/lib/accent";
 import { supabase, ensureBrowserSupabaseConfig } from "@/integrations/supabase/client";
 import { landingDestination, landingActionLabel, type LandingSession } from "@/lib/landing-session";
+import { GuestAccess } from "@/components/GuestAccess";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -322,6 +323,7 @@ function LandingPage() {
             <a href="#try-it" className="sht-button-secondary">{lang === "hy" ? "Փորձել հիմա" : lang === "ru" ? "Попробовать" : "Try it now"}<ArrowDown className="size-4" aria-hidden="true" /></a>
           </div>
           <div className="sht-hero-caption"><CheckCircle2 className="size-5" aria-hidden="true" /><span>{ui.explore}</span></div>
+          <GuestAccess />
         </div>
 
         <div id="try-it" className="sht-hero-visual" role="region" aria-label={ui.sample}>

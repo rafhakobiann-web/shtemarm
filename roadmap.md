@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Add opt-in guest practice without signup or saved progress; preserve existing saved data and protected account pages
+- [x] Keep reading passages visible while scrolling questions on phones and desktops; verify both study modes
 - [ ] Universal AI tutor action beneath every question, using the existing tutor with bounded answer-key-free context (draft verification in progress)
 - [x] Repair current preview typing errors and verify affected tests and pages
 - [ ] Enable Paddle payments after workspace upgrade to Pro or higher (blocked by current plan)

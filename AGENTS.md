@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Keep shared UnitCard reading passages sticky within their question group on all screen sizes, with a bounded, keyboard-scrollable text region and collapse control. Why: readers need context without losing access to answers.
 - Question data lives in public/data/book{1,2,3}.json, generated from the uploaded PDFs by a one-off Python parser (sections, units, official answer keys); edit data there, not in components. Why: ~4,400 questions are too large to inline in code.
 - Section ids 71 (section 7 dialogues) and 72 (section 7 part Բ) are synthetic; display via secTitle/secNum. Why: the books print them inside section 7.
 - Progress is stored in localStorage and mirrored to the user_progress table (one jsonb row per user) when signed in. Why: works offline and online.
