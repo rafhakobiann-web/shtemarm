@@ -17,6 +17,20 @@ export const Route = createFileRoute("/changelog")({
 
 const updates = [
   {
+    date: "December 14, 2026",
+    label: "Easier reading while practising",
+    title: "Keep the reading passage close to its questions",
+    titleHy: "Ընթերցանության տեքստը՝ հարցերի կողքին",
+    titleRu: "Текст для чтения рядом с заданиями",
+    icon: BookOpen,
+    tone: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    items: [
+      { emoji: "📖", en: "Reading passages are easier to keep in view while you work through the questions that belong to them.", hy: "Ընթերցանության տեքստերն ավելի հարմար է պահել տեսադաշտում՝ դրանց համապատասխան հարցերը լուծելիս։", ru: "Текст для чтения удобнее держать перед глазами, пока вы выполняете связанные с ним задания." },
+      { emoji: "⌨️", en: "The passage area can be focused and navigated with a keyboard, making it easier to use without a mouse.", hy: "Տեքստի հատվածը հնարավոր է ընտրել և կառավարել ստեղնաշարով՝ առանց մկնիկի օգտագործման։", ru: "Область с текстом можно выделить и прокручивать с клавиатуры, не используя мышь." },
+    ],
+  },
+
+  {
     date: "December 9, 2026", label: "A clearer, more reliable AI tutor",
     title: "Better answers in three languages", titleHy: "Ավելի լավ պատասխաններ՝ երեք լեզվով", titleRu: "Более понятные ответы на трёх языках",
     icon: Sparkles, tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
