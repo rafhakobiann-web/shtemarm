@@ -10,7 +10,7 @@ function LearningInsightsPage(){
  const progress=useProgress(),[history,setHistory]=useState<QuestHistory>({});
  useEffect(()=>{const refresh=()=>setHistory(getQuestHistory());refresh();window.addEventListener(QUESTS_CHANGED,refresh);window.addEventListener("storage",refresh);return()=>{window.removeEventListener(QUESTS_CHANGED,refresh);window.removeEventListener("storage",refresh);};},[]);
  const data=learningInsights(progress,history);
- return <main className="mx-auto max-w-4xl space-y-5 px-4 py-8 sm:px-6">
+ return <main className="sht-reference-progress mx-auto max-w-4xl space-y-5 px-4 py-8 sm:px-6">
   <h1 className="text-3xl font-black">{tr("Ուսման վերլուծություն","Learning insights","Аналитика обучения")}</h1>
   <p className="text-sm text-muted-foreground">{tr("Միայն պահպանված վերջին պատասխանները և այս սարքի ակտիվությունը։ Չկան հորինված արդյունքներ կամ քննության կանխատեսումներ։","Only saved latest answers and this device's activity. No invented results or exam predictions.","Только последние сохранённые ответы и активность устройства. Без вымышленных результатов и прогнозов.")}</p>
   <div className="grid grid-cols-3 gap-2">{[[tr("Պատասխաններ","Answers","Ответы"),data.answered],[tr("Ճշտություն","Accuracy","Точность"),data.accuracy===null?"—":data.accuracy+"%"],[tr("Ակտիվ օրեր","Active days","Активные дни"),data.activeDays]].map(([label,value])=><div key={label} className="rounded-xl border bg-card p-3 text-center"><strong className="block text-xl">{value}</strong><span className="text-xs text-muted-foreground">{label}</span></div>)}</div>

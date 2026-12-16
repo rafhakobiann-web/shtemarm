@@ -550,7 +550,7 @@ function MathPage() {
   const displaySeconds = minutes ? Math.max(0, minutes * 60 - seconds) : seconds;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 px-3 pb-24 pt-4 lg:max-w-3xl">
+    <div className="sht-reference-tests mx-auto max-w-2xl space-y-4 px-3 pb-24 pt-4 lg:max-w-3xl">
       {exam && <h1 className="sr-only">{tx("Մաթեմատիկա · Քննություն")}</h1>}
       <div className="flex flex-wrap items-center gap-3">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
