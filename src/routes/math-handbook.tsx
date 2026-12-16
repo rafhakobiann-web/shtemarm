@@ -139,7 +139,7 @@ function MathHandbookPage() {
       [x.id,x.title[lang],x.title.en,x.title.hy,x.formula,x.summary[lang],x.mistake[lang]]
         .some(v=>v.toLocaleLowerCase().includes(q)));
   },[showAll,query,current,selected,lang]);
-  return <main className="mx-auto max-w-6xl space-y-6 pb-28">
+  return <main className="sht-reference-topics mx-auto max-w-6xl space-y-6 pb-28">
     <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
       <ArrowLeft className="size-4"/>{t.home}
     </Link>
