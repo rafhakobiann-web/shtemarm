@@ -1,0 +1,119 @@
+/* Reference-inspired study pages: clear hierarchy, compact chips and calm editorial cards. */
+.sht-reference-topics > header,
+.sht-reference-tests .sht-exam-hero {
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, .24);
+  background:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(135deg, #101b31 0%, #172b49 58%, #1b3658 100%);
+  background-size: 28px 28px, 28px 28px, auto;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .14);
+}
+.sht-reference-topics > header p,
+.sht-reference-tests .sht-exam-hero p,
+.sht-reference-tests .sht-exam-hero .text-muted-foreground {
+  color: rgba(226, 232, 240, .82);
+}
+.sht-reference-topics > header a {
+  border-color: rgba(226, 232, 240, .24);
+  background: rgba(255,255,255,.07);
+  color: #f8fafc;
+}
+.sht-reference-topics > header a:hover { background: rgba(255,255,255,.13); }
+.sht-reference-topics aside,
+.sht-reference-topics .min-w-0 > section,
+.sht-reference-progress .rounded-xl.border,
+.sht-reference-tests .rounded-3xl.border {
+  border-color: hsl(var(--border) / .82);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .045);
+}
+.sht-reference-topics aside {
+  border-radius: 1.35rem;
+}
+.sht-reference-topics .min-w-0 > section {
+  border-radius: 1.35rem;
+}
+.sht-reference-topics input[type="search"] {
+  border-radius: .9rem;
+  min-height: 3rem;
+}
+.sht-reference-topics [aria-current="page"] {
+  box-shadow: inset 3px 0 0 hsl(var(--primary));
+}
+.sht-reference-progress > h1 {
+  border-radius: 1.4rem;
+  padding: 1.25rem 1.4rem;
+  color: #f8fafc;
+  background: linear-gradient(120deg, #101b31, #1c3556);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, .12);
+}
+.sht-reference-progress > p:first-of-type {
+  margin-top: -.5rem;
+  border-radius: 0 0 1rem 1rem;
+  padding: .25rem 1.25rem .75rem;
+}
+.sht-reference-progress > .grid.grid-cols-3 {
+  gap: .65rem;
+}
+.sht-reference-progress > .grid.grid-cols-3 > div {
+  min-height: 6.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 1.1rem;
+  text-align: left;
+  padding: 1rem;
+}
+.sht-reference-progress > .grid.grid-cols-3 strong {
+  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  letter-spacing: -.04em;
+}
+.sht-reference-progress > h2 {
+  padding-top: .5rem;
+  font-size: 1.05rem;
+}
+.sht-reference-progress .space-y-3 > div {
+  border-radius: 1.1rem;
+}
+.sht-reference-tests .sht-exam-hero {
+  border-radius: 1.55rem;
+}
+.sht-reference-tests .sht-exam-metric {
+  border-color: rgba(226,232,240,.18);
+  background: rgba(255,255,255,.075);
+}
+.sht-reference-tests .sht-exam-metric,
+.sht-reference-tests .sht-exam-metric * {
+  color: #f8fafc;
+}
+.sht-reference-tests .sht-exam-hero .text-primary {
+  color: #f0b64b;
+}
+.sht-reference-tests .sht-exam-hero + section {
+  border-radius: 1.2rem;
+}
+.sht-reference-tests button,
+.sht-reference-tests select,
+.sht-reference-tests input {
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.sht-reference-tests button:focus-visible,
+.sht-reference-tests select:focus-visible,
+.sht-reference-tests input:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .sht-reference-topics > header { border-radius: 0 0 1.6rem 1.6rem; padding: 1.15rem; }
+  .sht-reference-topics .grid.gap-4 { grid-template-columns: minmax(0, 1fr); }
+  .sht-reference-topics aside { position: static; }
+  .sht-reference-progress > .grid.grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sht-reference-progress > .grid.grid-cols-3 > div:first-child { grid-column: 1 / -1; }
+  .sht-reference-tests .sht-exam-hero { border-radius: 1.25rem; padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sht-reference-tests button,
+  .sht-reference-tests select,
+  .sht-reference-tests input { transition: none; }
+}
