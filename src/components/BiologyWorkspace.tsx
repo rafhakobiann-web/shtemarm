@@ -165,10 +165,23 @@ export function BiologyWorkspace({ initialBook, initialSection }: { initialBook?
             </>
           )}
           <div className="flex flex-wrap gap-2">
-            {[20, 40, 70].map((n) => (
+            {[10, 20, 30, 40, 50, 70, 100].map((n) => (
               <Button key={n} size="sm" variant={count === n ? "default" : "outline"} disabled={n > possible}
                 onClick={() => setCount(n)}>{tx("{n} հարց", { n })}</Button>
             ))}
+          </div>
+          <div className="space-y-3 rounded-2xl border bg-muted/20 p-4">
+            <span className="text-sm font-bold">{tx("Արագ ժամանակային կարգավորումներ")}</span>
+            <div className="flex flex-wrap gap-2">
+              {[20, 30, 45, 60, 90, 120, 180, 240].map((value) => (
+                <Button key={value} type="button" size="sm" variant={minutes === value ? "default" : "outline"}
+                  aria-pressed={minutes === value} onClick={() => setMinutes(value)}>
+                  {value} {tx("րոպե")}
+                </Button>
+              ))}
+              <Button type="button" size="sm" variant={minutes === 0 ? "default" : "outline"}
+                aria-pressed={minutes === 0} onClick={() => setMinutes(0)}>{tx("Առանց սահմանափակման")}</Button>
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="space-y-2">
