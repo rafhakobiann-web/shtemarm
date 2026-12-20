@@ -33,7 +33,7 @@ const SYSTEM = [
 const clean = (t: string) => t.trim();
 
 /** Reject empty or obviously looped model output before it reaches the student. */
-function validateTutorResponse(value: string): { ok: true } | { ok: false; reason: string } {
+export function validateTutorResponse(value: string): { ok: true } | { ok: false; reason: string } {
   const normalized = value.trim();
   if (!normalized) return { ok: false, reason: "empty" };
   if (normalized.length < 3) return { ok: false, reason: "too-short" };
