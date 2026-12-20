@@ -189,8 +189,7 @@ export const chatReply = createServerFn({ method: "POST" })
         console.warn("[Shtemarm AI tutor] rejected response", { provider: provider.name, reason: firstCheck.reason });
         const retryMessages: Msg[] = [
           ...tutorMessages,
-          { role: "assistant", content: firstAttempt.slice(0, 1200) || "[Rejected empty response]" },
-          { role: "user", content: "Your previous answer was rejected because it was empty or repetitive. Answer the original question directly in a fresh, concise response. Do not repeat phrases or sentences. If the task is unclear, ask one specific clarifying question." },
+          { role: "user", content: "The previous generation was rejected by an automatic quality check. Answer the original question directly in a fresh, concise response. Do not repeat words, phrases, or sentences. If the task is unclear, ask one specific clarifying question." },
         ];
         try {
           const retry = await provider.run(retryMessages);
