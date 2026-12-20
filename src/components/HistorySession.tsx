@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { UnitCard, scoreUnit, isAnswered, type UnitAnswer } from "@/components/UnitCard";
 import { KIND_HY, type Unit } from "@/lib/books";
@@ -67,6 +67,17 @@ export function HistorySession({
   }, [finished]);
   const answered = units.filter((u) => isAnswered(u, answers[u.id])).length;
   const unit = units[index];
+  const unitId = unit?.id ?? "";
+  const changeAnswer = useCallback((value: UnitAnswer) => {
+    if (!finished && !checked[unitId]) setAnswers((current) => ({ ...current, [unitId]: value }));
+  }, [checked, finished, unitId]);
+  const revealAnswer = useCallback(() => finished || !!checked[unitId], [checked, finished, unitId]);
+  const tutorContext = useMemo(() => ({ subject: title, book: title, section: unit?.label ?? "" }), [title, unit?.label]);
+  const header = useMemo(() => (
+    <p className="text-sm font-bold text-muted-foreground">
+      {index + 1} / {units.length} · {unit?.label}
+    </p>
+  ), [index, units.length, unit?.label]);
   if (!unit) return null;
   return (
     <div className="mx-auto max-w-4xl space-y-5 pb-12">
@@ -143,17 +154,11 @@ export function HistorySession({
             key={unit.id}
             unit={unit}
             instruction={tx(KIND_HY[unit.kind])}
-            tutorContext={{ subject: title, book: title, section: unit.label }}
+            tutorContext={tutorContext}
             value={answers[unit.id]}
-            onChange={(v) => {
-              if (!finished && !checked[unit.id]) setAnswers((a) => ({ ...a, [unit.id]: v }));
-            }}
-            revealed={() => finished || !!checked[unit.id]}
-            header={
-              <p className="text-sm font-bold text-muted-foreground">
-                {index + 1} / {units.length} · {unit.label}
-              </p>
-            }
+            onChange={changeAnswer}
+            revealed={revealAnswer}
+            header={header}
           />
           <div className="flex flex-wrap justify-between gap-3">
             <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>

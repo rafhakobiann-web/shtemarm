@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { createContext, memo, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Languages, Loader2, X, BookmarkPlus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -38,26 +38,35 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState<{ word: string; text: string; loading: boolean; error: boolean; context: string } | null>(null);
   const [saved, setSaved] = useState(false);
   const request = useRef(0);
-  const open = async (word: string, context: string) => {
+  const languageRef = useRef(language);
+  const translateRef = useRef(translate);
+  useEffect(() => {
+    languageRef.current = language;
+    translateRef.current = translate;
+  }, [language, translate]);
+  // Keep the lookup callback stable so opening the popup does not reconcile
+  // hundreds of memoized words in the current reading passage.
+  const open = useCallback(async (word: string, context: string) => {
     const id = ++request.current;
+    const selectedLanguage = languageRef.current;
     setSaved(false);
-    const cached = readCached(word, language);
-    const dictionaryMeaning = getDictionaryTranslation(word, language);
+    const cached = readCached(word, selectedLanguage);
+    const dictionaryMeaning = getDictionaryTranslation(word, selectedLanguage);
     const savedMeaning = dictionaryMeaning ?? cached;
     setResult({ word, context, text: savedMeaning ?? "", loading: !savedMeaning, error: false });
     if (savedMeaning) {
-      if (!cached && dictionaryMeaning) saveCached(word, language, dictionaryMeaning);
+      if (!cached && dictionaryMeaning) saveCached(word, selectedLanguage, dictionaryMeaning);
       return;
     }
-    const data: TranslationInput = { text: word, kind: "word", context: context.slice(0, 2000), language };
+    const data: TranslationInput = { text: word, kind: "word", context: context.slice(0, 2000), language: selectedLanguage };
     try {
-      const response = await translate({ data });
-      if (!response.error) saveCached(word, language, response.text);
+      const response = await translateRef.current({ data });
+      if (!response.error) saveCached(word, selectedLanguage, response.text);
       if (id === request.current) setResult({ word, context, ...response, loading: false });
     } catch {
       if (id === request.current) setResult({ word, context, text: "Չհաջողվեց թարգմանել։", loading: false, error: true });
     }
-  };
+  }, []);
   const changeLanguage = async (next: TranslationLanguage) => {
     setLanguage(next);
     if (!result) return;
@@ -101,12 +110,47 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
   </TranslationContext.Provider>;
 }
 
-export function EnglishText({ text, context = text }: { text: string; context?: string }) {
+function escapeHtml(value: string) {
+  const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return value.replace(/[&<>"']/g, (character) => entities[character] ?? character);
+}
+
+export const EnglishText = memo(function EnglishText({ text, context = text }: { text: string; context?: string }) {
   const tx = useTx();
   const open = useContext(TranslationContext);
-  return <span>{englishTokens(text).map((token, index) => /^[A-Za-z]/.test(token) && open ?
-    <Button key={index} variant="ghost" type="button" title={`${token} · ${tx("Թարգմանել")}`} aria-label={tx("Թարգմանել {token}", { token })} onClick={(event) => { event.stopPropagation(); open(token, context); }} className="inline h-auto rounded-sm p-0 [font-family:inherit] [font-weight:inherit] text-[length:inherit] leading-[inherit] whitespace-normal hover:bg-secondary hover:text-primary">{token}</Button> : token)}</span>;
-}
+  if (!open) return <span>{text}</span>;
+  // One delegated handler replaces hundreds of React button components in long
+  // passages. Words remain keyboard-accessible buttons and every value is escaped.
+  const html = englishTokens(text).map((token) => {
+    if (!/^[A-Za-z]/.test(token)) return escapeHtml(token);
+    const label = tx("Թարգմանել {token}", { token });
+    return `<span role="button" tabindex="0" data-english-word="${escapeHtml(token)}" title="${escapeHtml(`${token} · ${tx("Թարգմանել")}`)}" aria-label="${escapeHtml(label)}" class="inline cursor-pointer rounded-sm hover:bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">${escapeHtml(token)}</span>`;
+  }).join("");
+  const activate = (element: HTMLElement, currentTarget: HTMLElement) => {
+    const wordElement = element.closest("[data-english-word]");
+    if (!(wordElement instanceof HTMLElement) || !currentTarget.contains(wordElement)) return null;
+    return wordElement.dataset["englishWord"] ?? null;
+  };
+  return <span
+    onClick={(event) => {
+      if (!(event.target instanceof HTMLElement)) return;
+      const word = activate(event.target, event.currentTarget);
+      if (!word) return;
+      event.stopPropagation();
+      open(word, context);
+    }}
+    onKeyDown={(event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      if (!(event.target instanceof HTMLElement)) return;
+      const word = activate(event.target, event.currentTarget);
+      if (!word) return;
+      event.preventDefault();
+      event.stopPropagation();
+      open(word, context);
+    }}
+    dangerouslySetInnerHTML={{ __html: html }}
+  />;
+});
 
 export function PassageTranslation({ text }: { text: string }) {
   const tx = useTx();

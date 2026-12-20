@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { memo, useId, useState } from "react";
 import { ArmenianSentenceDiagram } from "@/components/ArmenianSentenceDiagram";
 import { Link } from "@tanstack/react-router";
 import { Check, X, Sparkles, Loader2 } from "lucide-react";
@@ -123,9 +123,9 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
   );
 }
 
-function Passage({ text, kind }: { text: string; kind: Unit["kind"] }) {
+const Passage = memo(function Passage({ text, kind }: { text: string; kind: Unit["kind"] }) {
   return <div><PassageContent text={text} kind={kind} /><PassageTranslation key={text} text={text} /></div>;
-}
+});
 
 /* ---------- explanation ---------- */
 function Explain(props: { instruction: string; passage: string; question: string; correct: string; chosen: string | null }) {
@@ -255,7 +255,7 @@ export function isAnswered(u: Unit, a: UnitAnswer | undefined, qn?: string) {
 }
 
 /* ---------- card ---------- */
-export function UnitCard(props: {
+export const UnitCard = memo(function UnitCard(props: {
   unit: Unit;
   instruction: string;
   instructionEn?: string;
@@ -675,7 +675,7 @@ export function UnitCard(props: {
       )}
     </article>
   );
-}
+});
 
 function numCls(sel: boolean, show: boolean, correct: boolean) {
   return cn(

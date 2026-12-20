@@ -47,18 +47,21 @@ export function WorkbookExamWorkspace({
     () => allEntries.filter((entry) => source === "all" || entry.source === "book-" + source),
     [allEntries, source],
   );
-  const names = [...new Set(scoped.map((e) => e.section))];
-  const initialSections = initialSection
+  const names = useMemo(() => [...new Set(scoped.map((e) => e.section))], [scoped]);
+  const initialSections = useMemo(() => initialSection
     ? [...new Set(scoped
       .filter((entry) => entry.unit.id.startsWith("book-" + (english ? (initialBook ?? 1) : 41) + ":" + initialSection + ":"))
       .map((entry) => entry.section))]
-    : [];
+    : [], [scoped, initialSection, english, initialBook]);
   const selectedSections = sections ?? initialSections;
-  const availableKinds = kindOrder.filter((kind) => scoped.some((e) => e.unit.kind === kind));
-  const pool = scoped.filter(
-    (entry) => (!selectedSections.length || selectedSections.includes(entry.section)) && kinds.includes(entry.unit.kind),
+  const availableKinds = useMemo(
+    () => kindOrder.filter((kind) => scoped.some((e) => e.unit.kind === kind)),
+    [scoped],
   );
-  const available = new Set(pool.map((entry) => entry.unit.id)).size;
+  const pool = useMemo(() => scoped.filter(
+    (entry) => (!selectedSections.length || selectedSections.includes(entry.section)) && kinds.includes(entry.unit.kind),
+  ), [scoped, selectedSections, kinds]);
+  const available = useMemo(() => new Set(pool.map((entry) => entry.unit.id)).size, [pool]);
   const validCustom = Number.isInteger(count) && count > 0 && count <= available;
   const validMinutes = Number.isInteger(minutes) && minutes >= 0 && minutes <= 300;
   const canStart = !books.isPending && !books.isError &&
