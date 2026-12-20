@@ -11,7 +11,7 @@ describe("AI tutor response quality guard", () => {
   });
 
   it("rejects repeated short phrases", () => {
-    expect(validateTutorResponse("սովորիր այս կանոնը ".repeat(8))).toEqual({ ok: false, reason: "repeated-word" });
+    expect(validateTutorResponse("կարմիր գիրք կանաչ ծառ ".repeat(8))).toEqual({ ok: false, reason: "repeated-phrase" });
   });
 
   it("rejects duplicated full sentences", () => {
