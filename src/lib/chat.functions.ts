@@ -26,10 +26,56 @@ const SYSTEM = [
   "For Russian, check cases, gender/number agreement, verb aspect and conjugation, government, participles, word formation, spelling, and punctuation. Avoid unnatural calques.",
   "When explaining grammar or word formation, identify the relevant rule accurately and use examples that are themselves correct. Do not fabricate grammatical rules or present disputed usage as absolute; mention meaningful regional or register variation when relevant.",
   "Preserve quoted source material and student-provided exercise wording exactly when the task requires it; distinguish source errors from the tutor's own prose. If correcting a student's sentence, show the corrected version and briefly explain the actual changes.",
-  "Complete the requested explanation; do not stop mid-sentence or omit essential reasoning. For multi-step school problems, show the necessary steps and a final check. Be concise, avoid repetition, and never claim certainty when the supplied task is incomplete."
+  "Complete the requested explanation; do not stop mid-sentence or omit essential reasoning. For multi-step school problems, show the necessary steps and a final check. Be concise, avoid repetition, and never claim certainty when the supplied task is incomplete.",
+  "Never repeat a word, phrase, sentence, or token sequence to fill space. If you cannot answer reliably, state what information is missing in one concise sentence. Before returning, check that the answer is relevant to the latest student question and contains no accidental loops or duplicated passages."
 ].join(" ");
 
 const clean = (t: string) => t.trim();
+
+/** Reject empty or obviously looped model output before it reaches the student. */
+function validateTutorResponse(value: string): { ok: true } | { ok: false; reason: string } {
+  const normalized = value.trim();
+  if (!normalized) return { ok: false, reason: "empty" };
+  if (normalized.length < 3) return { ok: false, reason: "too-short" };
+
+  const words = normalized.toLocaleLowerCase().match(/[\\p{L}\\p{N}]+/gu) ?? [];
+  if (words.length >= 8) {
+    const counts = new Map<string, number>();
+    for (const word of words) counts.set(word, (counts.get(word) ?? 0) + 1);
+    const maxWordCount = Math.max(...counts.values());
+    if (maxWordCount >= 6 && maxWordCount / words.length >= 0.35) {
+      return { ok: false, reason: "repeated-word" };
+    }
+
+    for (let size = 2; size <= 5; size += 1) {
+      const counts = new Map<string, number>();
+      for (let index = 0; index <= words.length - size; index += 1) {
+        const phrase = words.slice(index, index + size).join(" ");
+        counts.set(phrase, (counts.get(phrase) ?? 0) + 1);
+      }
+      const repeated = [...counts.values()].some(count => count >= 4 && count * size / words.length >= 0.35);
+      if (repeated) return { ok: false, reason: "repeated-phrase" };
+    }
+  }
+
+  const sentences = normalized
+    .split(/[.!?։]+/u)
+    .map(sentence => sentence.toLocaleLowerCase().replace(/\\s+/g, " ").trim())
+    .filter(sentence => sentence.length >= 12);
+  const sentenceCounts = new Map<string, number>();
+  for (const sentence of sentences) sentenceCounts.set(sentence, (sentenceCounts.get(sentence) ?? 0) + 1);
+  if ([...sentenceCounts.values()].some(count => count >= 3)) {
+    return { ok: false, reason: "repeated-sentence" };
+  }
+
+  // Detect short character/token loops such as "մուլտիմուլտիմուլտի".
+  if (/(.{2,18}?)(?:\\1){4,}/iu.test(normalized.replace(/\\s+/g, ""))) {
+    return { ok: false, reason: "character-loop" };
+  }
+  return { ok: true };
+}
+
+
 type Msg = { role: "user" | "assistant"; content: string };
 
 function promptForConversation(messages: Msg[], mode: StudyMode, locale: StudyLanguage) {
@@ -125,10 +171,10 @@ export const chatReply = createServerFn({ method: "POST" })
 
     // Try configured providers in order. OpenRouter is explicitly pinned to its
     // free-model router so this fallback does not intentionally select paid models.
-    const providers: { name: string; run: () => Promise<string> }[] = [];
-    if (groqKey) providers.push({ name: "Groq", run: () => callGroq(groqKey, tutorMessages, data.mode, data.locale) });
-    if (geminiKey) providers.push({ name: "Gemini", run: () => callGemini(geminiKey, tutorMessages, data.mode, data.locale) });
-    if (openRouterKey) providers.push({ name: "OpenRouter free", run: () => callOpenRouter(openRouterKey, tutorMessages, data.mode, data.locale) });
+    const providers: { name: string; run: (input: Msg[]) => Promise<string> }[] = [];
+    if (groqKey) providers.push({ name: "Groq", run: (input) => callGroq(groqKey, input, data.mode, data.locale) });
+    if (geminiKey) providers.push({ name: "Gemini", run: (input) => callGemini(geminiKey, input, data.mode, data.locale) });
+    if (openRouterKey) providers.push({ name: "OpenRouter free", run: (input) => callOpenRouter(openRouterKey, input, data.mode, data.locale) });
 
     // Z.ai pricing and model access depend on the user's account. Only enable it
     // when an explicit model is configured, avoiding accidental paid model usage.
@@ -136,14 +182,14 @@ export const chatReply = createServerFn({ method: "POST" })
     if (zAiKey && zAiModel) {
       providers.push({
         name: "Z.ai",
-        run: async () => {
+        run: async (input) => {
           const res = await fetch("https://api.z.ai/api/paas/v4/chat/completions", {
             method: "POST",
             signal: AbortSignal.timeout(30000),
             headers: { Authorization: `Bearer ${zAiKey}`, "Content-Type": "application/json" },
             body: JSON.stringify({
               model: zAiModel,
-              messages: [{ role: "system", content: SYSTEM + "\n" + tutorModeInstructions(data.mode,data.locale) }, ...tutorMessages],
+              messages: [{ role: "system", content: SYSTEM + "\n" + tutorModeInstructions(data.mode,data.locale) }, ...input],
               temperature: 0.3,
               max_tokens: 1800,
             }),
@@ -169,8 +215,23 @@ export const chatReply = createServerFn({ method: "POST" })
 
     for (const provider of providers) {
       try {
-        const text = await provider.run();
-        if (text) return makeResult(text,{error:false,provider:provider.name});
+        const firstAttempt = await provider.run(tutorMessages);
+        const firstCheck = validateTutorResponse(firstAttempt);
+        if (firstCheck.ok) return makeResult(firstAttempt,{error:false,provider:provider.name});
+
+        // Exactly one bounded retry for malformed model output. Do not expose the
+        // rejected text to the student or keep retrying if the second answer fails.
+        console.warn("[Shtemarm AI tutor] rejected response", { provider: provider.name, reason: firstCheck.reason });
+        const retryMessages: Msg[] = [
+          ...tutorMessages,
+          { role: "assistant", content: firstAttempt.slice(0, 1200) || "[Rejected empty response]" },
+          { role: "user", content: "Your previous answer was rejected because it was empty or repetitive. Answer the original question directly in a fresh, concise response. Do not repeat phrases or sentences. If the task is unclear, ask one specific clarifying question." },
+        ];
+        const retry = await provider.run(retryMessages);
+        const retryCheck = validateTutorResponse(retry);
+        if (retryCheck.ok) return makeResult(retry,{error:false,provider:provider.name});
+        console.warn("[Shtemarm AI tutor] retry rejected", { provider: provider.name, reason: retryCheck.reason });
+        return makeResult(offlineStudyReply(messages,data.locale), {error:false,offline:true});
       } catch {
         // Try the next configured provider without leaking server details.
       }
