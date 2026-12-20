@@ -168,7 +168,7 @@ export function WorkbookExamWorkspace({
                   ))}
                 </div>
                 {selectedSections.length > 0 && (
-                  <Button size="sm" variant="ghost" onClick={() => setSections([])}>{tx("Ընտրել բոլոր բաժինները")}</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setSections([])}>{tx("Մաքրել ընտրությունը · բոլոր բաժինները")}</Button>
                 )}
               </fieldset>
               <fieldset className="space-y-3">
@@ -185,7 +185,7 @@ export function WorkbookExamWorkspace({
                 </div>
               </fieldset>
               <div className="flex flex-wrap gap-2">
-                {[10, 20, 40, 80].map((n) => (
+                {[5, 10, 15, 20, 30, 40, 60, 80, 100].map((n) => (
                   <Button key={n} size="sm" variant={count === n ? "default" : "outline"}
                     disabled={n > available} onClick={() => setCount(n)}>
                     {tx("{n} հարց", { n })}
@@ -206,6 +206,22 @@ export function WorkbookExamWorkspace({
                 : "Ուսումնական տարբերակը բաղկացած է 70 առկա ընտրովի հարցից։ ԳԹԿ-ի 2027 թ. պաշտոնական թեստը նույնպես ունի 70 առաջադրանք, սակայն 80 միավոր՝ ներառյալ կարճ պատասխաններով առաջադրանքներն ու պնդումների փնջերը, որոնք այստեղ դեռ բացակայում են։")}
             </p>
           )}
+          <div className="space-y-3 rounded-2xl border bg-muted/20 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm font-bold">{tx("Արագ ժամանակային կարգավորումներ")}</span>
+              <span className="text-xs text-muted-foreground">{tx("Ընտրիր պատրաստի տևողություն կամ մուտքագրիր քո տարբերակը։")}</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[20, 30, 45, 60, 90, 120, 180, 240].map((value) => (
+                <Button key={value} type="button" size="sm" variant={minutes === value ? "default" : "outline"}
+                  aria-pressed={minutes === value} onClick={() => setMinutes(value)}>
+                  {value} {tx("րոպե")}
+                </Button>
+              ))}
+              <Button type="button" size="sm" variant={minutes === 0 ? "default" : "outline"}
+                aria-pressed={minutes === 0} onClick={() => setMinutes(0)}>{tx("Առանց սահմանափակման")}</Button>
+            </div>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="space-y-2">
               <span className="text-sm font-bold">{tx("Ժամանակ · րոպե")}</span>
