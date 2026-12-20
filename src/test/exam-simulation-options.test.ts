@@ -8,7 +8,7 @@ describe("exam simulation setup", () => {
     const design = source("src/components/ExamDesign.tsx");
     expect(design).toContain("sht-exam-metrics");
     expect(design).toContain("border-b pb-4");
-    expect(design).toContain("Ժամանակը և քննության ռեժիմը");
+    expect(design).toContain("քանակը, ժամանակը և քննության ռեժիմը");
     expect(design).not.toContain("rounded-bl-full");
   });
 
