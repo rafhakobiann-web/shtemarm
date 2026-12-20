@@ -73,6 +73,14 @@ async function callGemini(key: string, messages: Msg[], mode:StudyMode, locale:S
   return clean(result.text);
 }
 
+function invalidResponseFallback(locale: StudyLanguage) {
+  return locale === "en"
+    ? "I couldn't produce a reliable answer this time. Please rephrase your question or try again."
+    : locale === "ru"
+      ? "Не удалось подготовить надёжный ответ. Переформулируй вопрос или попробуй ещё раз."
+      : "Այս անգամ չհաջողվեց ստանալ վստահելի պատասխան։ Խնդրում եմ՝ վերաձևակերպիր հարցը կամ փորձիր կրկին։";
+}
+
 /** Bounded offline helper: useful for common study intents, honest about its limits. */
 function offlineStudyReply(messages: Msg[], locale:StudyLanguage="hy") {
   const question = messages[messages.length - 1]?.content.trim() ?? "";
@@ -184,11 +192,15 @@ export const chatReply = createServerFn({ method: "POST" })
           { role: "assistant", content: firstAttempt.slice(0, 1200) || "[Rejected empty response]" },
           { role: "user", content: "Your previous answer was rejected because it was empty or repetitive. Answer the original question directly in a fresh, concise response. Do not repeat phrases or sentences. If the task is unclear, ask one specific clarifying question." },
         ];
-        const retry = await provider.run(retryMessages);
-        const retryCheck = validateTutorResponse(retry);
-        if (retryCheck.ok) return makeResult(retry,{error:false,provider:provider.name});
-        console.warn("[Shtemarm AI tutor] retry rejected", { provider: provider.name, reason: retryCheck.reason });
-        return makeResult(offlineStudyReply(messages,data.locale), {error:false,offline:true});
+        try {
+          const retry = await provider.run(retryMessages);
+          const retryCheck = validateTutorResponse(retry);
+          if (retryCheck.ok) return makeResult(retry,{error:false,provider:provider.name});
+          console.warn("[Shtemarm AI tutor] retry rejected", { provider: provider.name, reason: retryCheck.reason });
+        } catch {
+          console.warn("[Shtemarm AI tutor] retry failed", { provider: provider.name });
+        }
+        return makeResult(invalidResponseFallback(data.locale), {error:false,offline:true});
       } catch {
         // Try the next configured provider without leaking server details.
       }
