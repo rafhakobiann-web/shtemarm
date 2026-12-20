@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { validateTutorResponse } from "./ai-response-quality";
 import { STUDY_MODE_DEFAULT, tutorModeInstructions, type StudyMode, type StudyLanguage } from "./ai-study-modes";
 
 // The visitor can submit only a question; they never choose prior assistant
@@ -26,10 +27,12 @@ const SYSTEM = [
   "For Russian, check cases, gender/number agreement, verb aspect and conjugation, government, participles, word formation, spelling, and punctuation. Avoid unnatural calques.",
   "When explaining grammar or word formation, identify the relevant rule accurately and use examples that are themselves correct. Do not fabricate grammatical rules or present disputed usage as absolute; mention meaningful regional or register variation when relevant.",
   "Preserve quoted source material and student-provided exercise wording exactly when the task requires it; distinguish source errors from the tutor's own prose. If correcting a student's sentence, show the corrected version and briefly explain the actual changes.",
-  "Complete the requested explanation; do not stop mid-sentence or omit essential reasoning. For multi-step school problems, show the necessary steps and a final check. Be concise, avoid repetition, and never claim certainty when the supplied task is incomplete."
+  "Complete the requested explanation; do not stop mid-sentence or omit essential reasoning. For multi-step school problems, show the necessary steps and a final check. Be concise, avoid repetition, and never claim certainty when the supplied task is incomplete.",
+  "Never repeat a word, phrase, sentence, or token sequence to fill space. If you cannot answer reliably, state what information is missing in one concise sentence. Before returning, check that the answer is relevant to the latest student question and contains no accidental loops or duplicated passages."
 ].join(" ");
 
 const clean = (t: string) => t.trim();
+
 type Msg = { role: "user" | "assistant"; content: string };
 
 function promptForConversation(messages: Msg[], mode: StudyMode, locale: StudyLanguage) {
@@ -68,6 +71,14 @@ async function callGemini(key: string, messages: Msg[], mode:StudyMode, locale:S
   const result = await generateExplanation(promptForConversation(messages,mode,locale), {gemini:key}, [], {fast:true});
   if (!result.ok) throw new Error(errorToUser(result.reason));
   return clean(result.text);
+}
+
+function invalidResponseFallback(locale: StudyLanguage) {
+  return locale === "en"
+    ? "I couldn't produce a reliable answer this time. Please rephrase your question or try again."
+    : locale === "ru"
+      ? "Не удалось подготовить надёжный ответ. Переформулируй вопрос или попробуй ещё раз."
+      : "Այս անգամ չհաջողվեց ստանալ վստահելի պատասխան։ Խնդրում եմ՝ վերաձևակերպիր հարցը կամ փորձիր կրկին։";
 }
 
 /** Bounded offline helper: useful for common study intents, honest about its limits. */
@@ -125,10 +136,10 @@ export const chatReply = createServerFn({ method: "POST" })
 
     // Try configured providers in order. OpenRouter is explicitly pinned to its
     // free-model router so this fallback does not intentionally select paid models.
-    const providers: { name: string; run: () => Promise<string> }[] = [];
-    if (groqKey) providers.push({ name: "Groq", run: () => callGroq(groqKey, tutorMessages, data.mode, data.locale) });
-    if (geminiKey) providers.push({ name: "Gemini", run: () => callGemini(geminiKey, tutorMessages, data.mode, data.locale) });
-    if (openRouterKey) providers.push({ name: "OpenRouter free", run: () => callOpenRouter(openRouterKey, tutorMessages, data.mode, data.locale) });
+    const providers: { name: string; run: (input: Msg[]) => Promise<string> }[] = [];
+    if (groqKey) providers.push({ name: "Groq", run: (input) => callGroq(groqKey, input, data.mode, data.locale) });
+    if (geminiKey) providers.push({ name: "Gemini", run: (input) => callGemini(geminiKey, input, data.mode, data.locale) });
+    if (openRouterKey) providers.push({ name: "OpenRouter free", run: (input) => callOpenRouter(openRouterKey, input, data.mode, data.locale) });
 
     // Z.ai pricing and model access depend on the user's account. Only enable it
     // when an explicit model is configured, avoiding accidental paid model usage.
@@ -136,14 +147,14 @@ export const chatReply = createServerFn({ method: "POST" })
     if (zAiKey && zAiModel) {
       providers.push({
         name: "Z.ai",
-        run: async () => {
+        run: async (input) => {
           const res = await fetch("https://api.z.ai/api/paas/v4/chat/completions", {
             method: "POST",
             signal: AbortSignal.timeout(30000),
             headers: { Authorization: `Bearer ${zAiKey}`, "Content-Type": "application/json" },
             body: JSON.stringify({
               model: zAiModel,
-              messages: [{ role: "system", content: SYSTEM + "\n" + tutorModeInstructions(data.mode,data.locale) }, ...tutorMessages],
+              messages: [{ role: "system", content: SYSTEM + "\n" + tutorModeInstructions(data.mode,data.locale) }, ...input],
               temperature: 0.3,
               max_tokens: 1800,
             }),
@@ -169,8 +180,26 @@ export const chatReply = createServerFn({ method: "POST" })
 
     for (const provider of providers) {
       try {
-        const text = await provider.run();
-        if (text) return makeResult(text,{error:false,provider:provider.name});
+        const firstAttempt = await provider.run(tutorMessages);
+        const firstCheck = validateTutorResponse(firstAttempt);
+        if (firstCheck.ok) return makeResult(firstAttempt,{error:false,provider:provider.name});
+
+        // Exactly one bounded retry for malformed model output. Do not expose the
+        // rejected text to the student or keep retrying if the second answer fails.
+        console.warn("[Shtemarm AI tutor] rejected response", { provider: provider.name, reason: firstCheck.reason });
+        const retryMessages: Msg[] = [
+          ...tutorMessages,
+          { role: "user", content: "The previous generation was rejected by an automatic quality check. Answer the original question directly in a fresh, concise response. Do not repeat words, phrases, or sentences. If the task is unclear, ask one specific clarifying question." },
+        ];
+        try {
+          const retry = await provider.run(retryMessages);
+          const retryCheck = validateTutorResponse(retry);
+          if (retryCheck.ok) return makeResult(retry,{error:false,provider:provider.name});
+          console.warn("[Shtemarm AI tutor] retry rejected", { provider: provider.name, reason: retryCheck.reason });
+        } catch {
+          console.warn("[Shtemarm AI tutor] retry failed", { provider: provider.name });
+        }
+        return makeResult(invalidResponseFallback(data.locale), {error:false,offline:true});
       } catch {
         // Try the next configured provider without leaking server details.
       }
