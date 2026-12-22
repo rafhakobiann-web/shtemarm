@@ -16,7 +16,6 @@ type RawUnit = {
   kind: "mc" | "set" | "seq" | "match" | "num";
   passage?: string;
   questions?: { n: string; stem: string; options?: Record<string, string>; answer?: string }[];
-  answer?: string | number | number[] | Record<string, number> | null;
 };
 
 type RawBook = { sections: { n: number; title?: string; label?: string; units: RawUnit[] }[] };
@@ -42,7 +41,7 @@ export default defineTool({
   name: "get_questions",
   title: "Get section questions",
   description:
-    "Get the questions of one section of a question book, including passages, options and official answer keys. Use list_books and list_sections to find valid IDs. Large sections are truncated to the first 100 questions.",
+    "Get the questions of one section of a question book, including passages and options. Correct answer keys are intentionally withheld. Use list_books and list_sections to find valid IDs. Large sections are truncated to the first 100 questions.",
   inputSchema: {
     book_id: z.number().int().describe("Book ID from list_books."),
     section: z.number().int().describe("Section number from list_sections."),
@@ -65,8 +64,7 @@ export default defineTool({
       id: string;
       kind: RawUnit["kind"];
       passage: string;
-      questions: Array<{ n: string; stem: string; options: Record<string, string> | null; answer: string | null }>;
-      answer: RawUnit["answer"];
+      questions: Array<{ n: string; stem: string; options: Record<string, string> | null }>;
     }> = [];
     for (const unit of found.units) {
       if (remaining <= 0) {
@@ -77,7 +75,6 @@ export default defineTool({
         n: question.n,
         stem: question.stem,
         options: question.options ?? null,
-        answer: question.answer ?? null,
       }));
       if ((unit.questions ?? []).length > questions.length) truncated = true;
       remaining -= questions.length;
@@ -86,7 +83,6 @@ export default defineTool({
         kind: unit.kind,
         passage: unit.passage ?? "",
         questions,
-        answer: unit.questions ? null : (unit.answer ?? null),
       });
     }
 
