@@ -335,6 +335,9 @@ function AuthPage() {
       back: "Դեպի գլխավոր էջ",
       minimum: "Առնվազն 6 նիշ",
       privacy: "Քո արդեն լուծած հարցերի պատմությունը չի ջնջվում։",
+      benefitsTitle: "Հաշիվը բացում է ուսման ավելի շատ հնարավորություններ",
+      benefitsNote: "Կարող ես շարունակել նաև առանց գրանցվելու․ հյուրի հասանելիությունը սահմանափակ է։",
+      benefits: ["AI ուսուցիչ՝ ավելի մեծ հասանելիությամբ և բացատրություններով", "Առարկաների ամբողջական շտեմարաններ", "Առաջընթացի պահպանում և համաժամացում սարքերի միջև", "Սխալների պատմություն և թույլ թեմաների վերլուծություն", "Հարցերի ու քննությունների պահպանում", "Անհատական ուսումնական պլան"],
     },
     en: {
       eyebrow: "Your learning workspace",
@@ -357,6 +360,9 @@ function AuthPage() {
       back: "Back to home",
       minimum: "At least 6 characters",
       privacy: "Your previous answers are not deleted.",
+      benefitsTitle: "An account unlocks more ways to learn",
+      benefitsNote: "You can still continue without signing up; guest access is limited.",
+      benefits: ["More AI Teacher access and explanations", "Full subject question banks", "Saved progress synced across devices", "Mistake history and weak-topic insights", "Save questions and exams for later", "A personalized study plan"],
     },
     ru: {
       eyebrow: "Твоё пространство для учёбы",
@@ -379,6 +385,9 @@ function AuthPage() {
       back: "На главную",
       minimum: "Не менее 6 символов",
       privacy: "История твоих ответов не удаляется.",
+      benefitsTitle: "Аккаунт открывает больше возможностей для учёбы",
+      benefitsNote: "Можно продолжить и без регистрации; гостевой доступ ограничен.",
+      benefits: ["Больше возможностей AI Teacher и объяснений", "Полные сборники заданий по предметам", "Сохранение прогресса и синхронизация между устройствами", "История ошибок и анализ сложных тем", "Сохранение вопросов и экзаменов", "Персональный учебный план"],
     },
   }[lang];
   const heading = mode === "up" ? ui.signup : isForgot ? tx("Վերականգնել գաղտնաբառը") :
@@ -422,6 +431,21 @@ function AuthPage() {
             <p>{mode === "up" ? ui.signupIntro : isRecovery ? ui.recoveryIntro :
               isForgot ? ui.forgotIntro : ui.formIntro}</p>
           </div>
+
+          {mode === "up" && (
+            <section className="mb-5 rounded-xl border bg-muted/30 p-4" aria-labelledby="sht-auth-benefits-title">
+              <h2 id="sht-auth-benefits-title" className="text-sm font-bold">{ui.benefitsTitle}</h2>
+              <ul className="mt-3 grid gap-2 text-sm">
+                {ui.benefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2">
+                    <Check size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-muted-foreground">{ui.benefitsNote}</p>
+            </section>
+          )}
 
           {!isRecovery && !isForgot && (
             <div role="group" aria-label={lang === "en" ? "Account mode" : lang === "ru" ? "Режим аккаунта" : "Հաշվի տեսակ"} className="sht-auth-mode-tabs">
