@@ -109,7 +109,7 @@ export function WorkbookExamWorkspace({
     );
   }
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12">
+    <div className="sht-academy-exam mx-auto max-w-6xl space-y-6 pb-12">
       <ExamHero
         subject={name}
         title={tx("{name} · Քննությունների կազմիչ", { name })}

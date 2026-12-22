@@ -1,0 +1,287 @@
+/* Academy refinement. Last in the cascade; existing opt-in Atlas stays untouched.
+   Only presentation: no changes to question state, progress, or theme selection. */
+@scope (html:not([data-surface="atlas"])) {
+  body { background-image: none; }
+
+  :is(h1, h2, h3) { color: var(--foreground); }
+  :is(a, button, input, select, textarea, summary, [role="switch"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  :is(button, a, summary) { touch-action: manipulation; }
+
+  /* Solid, aligned navigation rather than a floating collection of pills. */
+  .site-header.sht-explore-header,
+  .sht-v3 .sht-landing-nav {
+    background: var(--card) !important;
+    background-image: none !important;
+    border-color: var(--border);
+    border-radius: 0;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .site-header > div { padding-inline: var(--academy-space-6); }
+  .sht-explore-header nav a {
+    border-radius: .5rem;
+    font-weight: 600;
+    font-size: .8125rem;
+  }
+  .sht-explore-header nav a.bg-primary\/10 {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+  .site-inline-controls { padding-block: .5rem; }
+  .site-inline-controls > button { box-shadow: none; border-radius: .5rem; }
+  .winter-banner { background: var(--academy-navy); }
+
+  /* Editorial dashboard: one useful action, with progress on a quiet baseline. */
+  .sht-home-2026 { padding-top: .5rem !important; }
+  .sht-quiet-overview.sht-student-home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--academy-space-12);
+    padding-block: var(--academy-space-8) !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .sht-student-home-eyebrow {
+    color: var(--primary);
+    font-size: .75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .035em;
+  }
+  .sht-student-home-title {
+    max-width: 25ch;
+    font-family: "Noto Serif Armenian", "Literata", Georgia, serif;
+    font-size: clamp(1.875rem, 3.2vw, 2.75rem) !important;
+    line-height: 1.28 !important;
+    letter-spacing: -.02em !important;
+  }
+  .sht-academy-intro > p:last-child { max-width: 52ch; line-height: 1.8; }
+  .sht-academy-next { margin-top: 0; }
+  .sht-academy-next > a:first-child {
+    min-width: 13rem;
+    border-radius: .5rem;
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .sht-academy-next > a:first-child:hover { background: var(--primary); color: var(--primary-foreground); }
+  .sht-academy-summary {
+    grid-column: 1 / -1;
+    border-top: 0;
+    padding-top: var(--academy-space-4);
+    margin-top: var(--academy-space-4);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .sht-home-2026 h2 { font-size: 1.375rem; font-weight: 700; }
+  .sht-home-subject-grid { gap: 0 1.5rem; }
+  .sht-home-2026 .sht-home-subject-card {
+    --subject-accent: var(--primary);
+    min-height: 6rem !important;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 !important;
+    padding: 1.125rem .5rem !important;
+    align-items: center;
+  }
+  .sht-home-subject-card::before { display: none; }
+  .sht-home-subject-card .sht-home-subject-mark {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--muted) !important;
+    color: var(--muted-foreground) !important;
+    border-radius: .5rem !important;
+  }
+  .sht-home-subject-card strong { font-weight: 600; }
+  .sht-home-subject-card > svg { margin-top: 0; color: var(--muted-foreground); }
+  .sht-home-2026 .sht-home-subject-card:hover { background: var(--muted) !important; }
+
+  /* Subject / book selection: consistent page heads and quieter catalogue rows. */
+  :is(.sht-subject-header, .sht-book-hero, .sht-study-heading, .explore-page .explore-hero) {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    padding: 1rem 0 1.5rem !important;
+  }
+  :is(.sht-subject-header, .sht-book-hero, .sht-study-heading, .explore-hero) h1 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.35;
+    max-width: 30ch;
+  }
+  .sht-study-subtitle { max-width: 60ch; }
+  .academy-bento {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    box-shadow: none;
+  }
+  .academy-bento:hover { background: var(--muted); border-color: var(--input); transform: none; box-shadow: none; }
+  .academy-bento :is(h3, h4) { font-weight: 600; }
+  .sht-book-workspace .sht-book-section-card { border-radius: .75rem; box-shadow: none !important; }
+  .sht-book-workspace .sht-book-section-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sht-book-workspace .sht-book-section-actions > :first-child { grid-column: 1 / -1; }
+  .sht-book-workspace .sht-book-section-actions > a {
+    white-space: nowrap;
+    font-size: .8125rem;
+    gap: .375rem;
+    padding-inline: .5rem;
+    border-radius: .5rem;
+  }
+  .sht-book-workspace .sht-book-section-actions > a.bg-accent {
+    background: var(--muted);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+  .sht-book-workspace .sht-book-section-card > a { border-radius: .5rem; font-size: .8125rem; }
+  .explore-page .explore-subject-card {
+    border-radius: .75rem;
+    background: var(--card);
+    box-shadow: none;
+    transform: none;
+  }
+  .explore-page .explore-subject-mark { background: var(--muted); color: var(--muted-foreground); border-radius: .5rem; }
+  :is(.explore-page, .sht-book-workspace) input[type="search"] { border-radius: .5rem; min-height: 3rem; }
+  :is(.sht-book-primary-actions, .sht-study-mode-switch) :is(a, button) { border-radius: .5rem; }
+
+  /* Nested questions no longer compete with the passage as standalone cards. */
+  .study-unit.question-card {
+    background: var(--card);
+    border-radius: .75rem;
+    box-shadow: none !important;
+    padding: clamp(1rem, 2vw, 1.5rem);
+  }
+  .sht-study-workspace .study-question-list section.question-card,
+  .study-question-list section.question-card {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1rem 0 1.5rem;
+  }
+  .sht-study-workspace .study-question-list section.question-card:last-child,
+  .study-question-list section.question-card:last-child { border-bottom: 0; }
+  .study-passage {
+    background: var(--muted);
+    border-radius: .625rem;
+    box-shadow: none;
+  }
+  .study-passage-toolbar { border-bottom: 1px solid var(--border); }
+  .study-passage-body { line-height: 1.85; }
+  .study-answer-grid .answer-option {
+    min-height: 3rem;
+    border-radius: .5rem;
+    border-width: 1px;
+    box-shadow: none;
+    padding: .75rem;
+  }
+  .study-answer-grid .answer-option:has(input:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .sht-study-workspace .study-answer-grid .answer-option {
+    min-height: 3rem;
+    border-radius: .5rem;
+    border-width: 1px;
+    padding: .75rem;
+  }
+  .study-answer-grid .answer-option:hover,
+  .study-answer-grid .answer-option:active { transform: none; box-shadow: none; }
+  .study-check, .study-action-bar { border-radius: .5rem; }
+  .study-check:enabled { background: var(--primary); color: var(--primary-foreground); }
+  .study-check:enabled:hover { background: color-mix(in oklab, var(--primary) 90%, var(--foreground)); }
+  .sht-study-progress-panel { border-radius: .625rem; box-shadow: none; }
+  .sht-study-progress-panel progress { height: .375rem; }
+  .test-toolbar {
+    background: var(--card);
+    border-radius: .625rem;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: none;
+  }
+
+  /* Exam setup: one coherent form, not a card inside a card at every step. */
+  .sht-academy-exam .sht-exam-hero {
+    background: var(--academy-navy) !important;
+    background-image: none !important;
+    border-color: var(--academy-navy);
+    border-radius: .875rem;
+    box-shadow: none;
+    color: var(--academy-on-navy);
+  }
+  .sht-academy-exam .sht-exam-hero :is(h1, p, .text-muted-foreground) { color: var(--academy-on-navy); }
+  .sht-academy-exam .sht-exam-hero .text-primary { color: var(--academy-mint); }
+  .sht-academy-exam .sht-exam-metric {
+    background: transparent;
+    border: 0;
+    border-left: 1px solid color-mix(in oklab, var(--academy-on-navy) 25%, transparent);
+    border-radius: 0;
+  }
+  .sht-academy-exam .sht-exam-metric * { color: var(--academy-on-navy); }
+  .sht-academy-exam .sht-exam-metric svg { color: var(--academy-mint); }
+  .sht-academy-exam > .grid > section { border-radius: .75rem; box-shadow: none; }
+  .sht-academy-exam aside section { background: transparent !important; border: 0; border-radius: 0; padding-inline: 0; box-shadow: none !important; }
+  .sht-academy-exam aside section a { border-radius: .5rem; }
+  .sht-academy-exam aside section + section { border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .sht-academy-exam :is(button, input, select, label.border, fieldset > .border) { border-radius: .5rem; }
+  .sht-academy-exam button[aria-pressed] { border-width: 1px; }
+  .sht-academy-exam button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--primary); }
+  .sht-academy-exam input[type="number"], .sht-academy-exam select { min-height: 2.75rem; background: var(--card); }
+  .sht-academy-exam fieldset label { min-height: 2.75rem; }
+
+  /* Retain the current landing composition, remove its ornamental surface effects. */
+  .sht-v3 .sht-hero {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+  .sht-v3 .sht-hero h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.25; max-width: 24ch; }
+  .sht-v3 :is(.sht-hero-visual, .sl-tile, .sl-lab, .sl-journey, .sl-app-panel) {
+    background-image: none;
+    box-shadow: none;
+    border-radius: .75rem;
+    transform: none;
+  }
+  .sht-v3 :is(.sht-button-primary, .sht-button-secondary, .sht-nav-login) { border-radius: .5rem; box-shadow: none; }
+
+  @media (max-width: 767px) {
+    #main-content { padding-top: .75rem; padding-inline: 1rem; }
+    .site-header > div { padding-inline: 1rem; }
+    .sht-quiet-overview.sht-student-home-hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 1rem 1.5rem !important;
+      gap: 1rem;
+    }
+    .sht-academy-next { margin-top: 0; }
+    .sht-academy-next > a:first-child { min-width: 0; width: 100%; min-height: 3rem; }
+    .sht-academy-summary { margin-top: 0; padding-top: 0; }
+    .sht-student-home-title { font-size: 1.875rem !important; max-width: 24ch; }
+    .sht-home-subject-grid { column-gap: 1rem; }
+    .sht-home-2026 .sht-home-subject-card { min-height: 5rem !important; }
+    .sht-academy-exam > .grid { gap: 1.5rem; }
+    .sht-academy-exam .sht-exam-hero { padding: 1.25rem; }
+    .sht-academy-exam > .grid > section { padding: 1rem; }
+    .sht-academy-exam button { white-space: normal; }
+    .study-unit.question-card { padding: 1rem; }
+    .study-passage-toolbar { padding: .5rem; gap: .25rem; }
+    .study-passage-toolbar :is(a, button) { font-size: .75rem; }
+    .site-mobile-nav.sht-quiet-mobile-nav { background: var(--card) !important; box-shadow: none !important; }
+    .site-mobile-nav a { min-height: 3.75rem; }
+    .sht-v3 .sht-hero { padding: 1rem 0; }
+    .sht-v3 .sht-mobile-links[open] > nav { background: var(--popover); border-color: var(--border); border-radius: .75rem; backdrop-filter: none; }
+    .sht-v3 .sht-mobile-links[open] > nav > a { color: var(--popover-foreground); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.academy-bento, .answer-option, .sht-home-subject-card) { transition: background-color 140ms ease, border-color 140ms ease; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.academy-bento, .answer-option, .sht-home-subject-card, .sht-v3 *) { transition: none !important; animation: none !important; }
+  }
+}

@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Premium Academy draft polish: shared system, dashboard/catalogue, study/exam screens; verify mobile/desktop and both themes
 - [ ] Add opt-in guest practice without signup or saved progress; preserve existing saved data and protected account pages
 - [x] Keep reading passages visible while scrolling questions on phones and desktops; verify both study modes
 - [ ] Universal AI tutor action beneath every question, using the existing tutor with bounded answer-key-free context (draft verification in progress)

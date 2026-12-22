@@ -58,13 +58,13 @@ export function DashboardOverview({ name, progress }: Props) {
   return (
     <section className="sht-quiet-overview sht-student-home-hero min-w-0 rounded-3xl border bg-card p-5 sm:p-7"
       aria-label={t.heading}>
-      <div className="max-w-2xl space-y-2">
+      <div className="sht-academy-intro max-w-2xl space-y-2">
         <p className="sht-student-home-eyebrow text-sm font-semibold text-primary">{t.greeting}{name ? `, ${name}` : ""}</p>
         <h1 className="sht-student-home-title text-balance text-2xl font-black leading-tight tracking-tight text-foreground sm:text-4xl">{t.heading}</h1>
         <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{t.subtitle}</p>
       </div>
 
-      <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div className="sht-academy-next mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
         {destination ? (
           <Link to={destination.to} params={destination.params} search={destination.search}
             className="inline-flex min-h-12 items-center justify-between gap-4 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-w-64">
@@ -90,10 +90,10 @@ export function DashboardOverview({ name, progress }: Props) {
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4 text-xs font-medium text-muted-foreground">
-        <span>{summary.answered} {t.answered}</span>
+      <div className="sht-academy-summary mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4 text-xs font-medium text-muted-foreground">
+        <span><strong className="text-foreground">{summary.answered}</strong> {t.answered}</span>
         <Link to="/mistakes" className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
-          <RotateCcw className="size-3.5" aria-hidden="true" />{summary.review} {t.pending}
+          <RotateCcw className="size-3.5" aria-hidden="true" /><strong className="text-foreground">{summary.review}</strong> {t.pending}
         </Link>
       </div>
     </section>

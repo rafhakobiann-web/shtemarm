@@ -32,6 +32,7 @@ import solutionsLibraryCss from "../solutions-library.css?url";
 import quietLearningCss from "../quiet-learning-2026.css?url";
 import referenceStudyCss from "../reference-study-2026.css?url";
 import atlasSelectableCss from "../styles/atlas-selectable.css?url";
+import academyPolishCss from "../academy-polish.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "@/components/AppHeader";
 import { RelaunchScreen } from "@/components/RelaunchScreen";
@@ -163,6 +164,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: atlasSelectableCss },
       { rel: "stylesheet", href: quietLearningCss },
       { rel: "stylesheet", href: referenceStudyCss },
+      { rel: "stylesheet", href: academyPolishCss },
       { rel: "icon", href: "/shtemarm-logo.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
