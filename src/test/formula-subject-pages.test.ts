@@ -28,6 +28,7 @@ describe("subject-separated formula library",()=>{
     expect(science).toContain("scienceFormulasFor(subject,query)");
     expect(math).not.toContain("SCIENCE_FORMULAS");
     expect(math).not.toContain('id="science-formulas"');
+    expect(math).toContain("useState(true)");
   });
 
   it("makes the subject formula library discoverable from Explore",()=>{
