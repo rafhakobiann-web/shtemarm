@@ -1,8 +1,8 @@
 # 🗞️ Shtemarm — Changelog
 
-## 🟣 December 25, 2026 — Premium dark look and Android 0.5.0
+## 🟣 December 25, 2026 — Premium dark look and Android 0.4.0
 - 🎨 Refined the dark theme with a deeper background, warmer text and gold accents.
-- 📱 Android app updated to version 0.5.0 (build 14).
+- 📱 Android app official release 0.4.0 (build 14).
 - These are code changes; availability can still depend on the website or app release.
 
 
