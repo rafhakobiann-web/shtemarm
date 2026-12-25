@@ -82,17 +82,17 @@ describe("exploration-first information architecture",()=>{
     expect(screen.queryByRole("heading",{name:"Practice exams"})).not.toBeInTheDocument();
   });
 
-  it("has a consistent five-tab navigation and protected personal route",()=>{
-    expect(MOBILE_TAB_TARGETS.map(tab=>tab.id)).toEqual(["home","explore","exams","tools","profile"]);
+  it("has a consistent four-tab navigation and keeps personal routes off the main tabs",()=>{
+    expect(MOBILE_TAB_TARGETS.map(tab=>tab.id)).toEqual(["home","explore","exams","tools"]);
     expect(MOBILE_TAB_TARGETS[1].to).toBe("/explore");
     expect(MOBILE_TAB_TARGETS[2].hash).toBe("exams");
     expect(getMobileNavIndex("/explore")).toBe(1);
     expect(getMobileNavIndex("/explore","#exams")).toBe(2);
-    expect(getMobileNavIndex("/profile")).toBe(4);
+    expect(getMobileNavIndex("/profile")).toBe(-1);
     const root=readFileSync("src/routes/__root.tsx","utf8");
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/explore"/);
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/profile"/);
-    expect(root).toContain('if(status==="signed-out"&&!isPublic)');
+    expect(root).toMatch(/status\s*===\s*"signed-out"\s*&&\s*!isPublic\s*&&\s*!isGuestTrial/);
     const dashboard=readFileSync("src/routes/dashboard.tsx","utf8");
     expect(dashboard).toContain("sht-home-subject-grid");
     expect(dashboard).not.toContain("LIBRARY_FILTERS");

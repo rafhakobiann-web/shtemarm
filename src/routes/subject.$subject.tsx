@@ -31,7 +31,15 @@ export const Route = createFileRoute("/subject/$subject")({
 });
 function SubjectPage() {
   const { subject } = Route.useParams();
-  return subject === "physics" ? <PhysicsWorkspace/> : <StarterSubjectPage/>;
+  const tx = useTx();
+  const formulasLabel = tx("Բացել բանաձևերի ձեռնարկը");
+  return <div className="mx-auto max-w-6xl space-y-4 px-4 pt-4">
+    {(subject === "physics" || subject === "chemistry") && <a href="/math-handbook#science-formulas"
+      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/25 bg-card px-4 py-2 text-sm font-bold text-primary hover:bg-muted">
+      <Atom className="size-4"/>{formulasLabel}
+    </a>}
+    {subject === "physics" ? <PhysicsWorkspace/> : <StarterSubjectPage/>}
+  </div>;
 }
 function StarterSubjectPage() {
   const tx = useTx();

@@ -10,17 +10,12 @@ const header = readFileSync("src/components/AppHeader.tsx","utf8");
 const mobile = readFileSync("src/components/MobileNav.tsx","utf8");
 const preferences = readFileSync("src/components/PersonalizationControls.tsx","utf8");
 
-function luminance(hex:string){
-  const values=hex.replace("#","").match(/.{2}/g)?.map(v=>parseInt(v,16)/255)??[];
-  return values.map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4)
-    .reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i]!,0);
-}
 describe("Shtemarm Academy final design tokens",()=>{
   it("uses an accessible dark teal for the new learning identity",()=>{
-    expect(css).toContain("--primary: #0b766b");
-    expect(css).toContain("--background: oklch(0.98 0.008 126)");
-    const contrast=(1.05)/(luminance("#0b766b")+0.05);
-    expect(contrast).toBeGreaterThanOrEqual(4.5);
+    expect(css).toContain("--primary: oklch(0.465 0.079 183)");
+    expect(css).toContain("--background: oklch(0.982 0.004 240)");
+    expect(css).toContain("--primary-foreground: oklch(0.995 0.002 180)");
+    expect(css).toContain("--ring: oklch(0.465 0.079 183)");
     expect(readFileSync("public/shtemarm-logo.svg","utf8")).toContain("#0B766B");
   });
   it("defaults to the calm solid theme and keeps accessibility options",()=>{

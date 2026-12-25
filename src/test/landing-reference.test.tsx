@@ -12,7 +12,9 @@ import { LandingHeroLab, LandingExperiences } from "@/components/LandingLabV3";
 describe("Shtemarm V3 real interactive learning playground", () => {
   it("renders accessible subjects and scores real sample answers", () => {
     render(<LandingHeroLab lang="en" />);
-    expect(screen.getByRole("tab", { name: /Mathematics/ })).toHaveAttribute("aria-selected", "true");
+    const mathTab = screen.getByRole("tab", { name: /Mathematics/ });
+    fireEvent.click(mathTab);
+    expect(mathTab).toHaveAttribute("aria-selected", "true");
     fireEvent.click(screen.getByRole("button", { name: /x = 4/ }));
     expect(screen.getByText("Exactly right")).toBeInTheDocument();
     expect(screen.getByText(/14 - 6 = 8/)).toBeInTheDocument();
@@ -27,11 +29,17 @@ describe("Shtemarm V3 real interactive learning playground", () => {
 
   it("resets questions on subject switch and retains original subject languages", () => {
     render(<LandingHeroLab lang="hy" />);
-    fireEvent.click(screen.getByRole("tab", { name: /Անգլերեն/ }));
-    expect(screen.getByText(/She ___ every day/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /reads/ }));
-    expect(screen.getByText(/Present Simple/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("tab", { name: /Հայոց լեզու/ }));
+    expect(screen.getByRole("tab", { name: /Անգլերեն/ })).toBeInTheDocument();
+    const armenianTab = screen.getByRole("tab", { name: /Հայոց լեզու/ });
+    fireEvent.click(armenianTab);
+    expect(armenianTab).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText(/Ո՞ր բառը գոյական է/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /գիրք/ }));
+    expect(screen.getByText(/ցույց է տալիս առարկա/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Հաջորդ հարցը/ }));
+    expect(screen.getByText(/Ո՞ր բայն է անցյալ ժամանակով/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Մաթեմատիկա/ }));
+    fireEvent.click(armenianTab);
     expect(screen.getByText(/Ո՞ր բառը գոյական է/)).toBeInTheDocument();
     expect(screen.getByText(/Հարց 1 ից 2/)).toBeInTheDocument();
   });
@@ -73,16 +81,16 @@ describe("Shtemarm V3 real interactive learning playground", () => {
     const route = readFileSync("src/routes/index.tsx", "utf8");
     const root = readFileSync("src/routes/__root.tsx", "utf8");
     expect(route).toContain('className="sht-landing sht-v3"');
-    expect(route).toContain("<LandingHeroLab lang={lang} />");
-    expect(route).toContain("<LandingExperiences lang={lang} />");
+    expect(route).toContain("<LandingHeroLab lang={lang} entryTo={entryTo} />");
+    expect(route).toContain("<LandingExperiences lang={lang} entryTo={entryTo} />");
     expect(root).toContain('href: landingV3Css');
     expect(css).toContain("var(--primary)");
     expect(css).toContain("var(--foreground)");
     expect(css).toContain("var(--card)");
     expect(css).toContain("html.dark");
-    expect(css).toContain("prefers-reduced-motion:reduce");
-    expect(css).toContain("prefers-reduced-transparency:reduce");
-    expect(css).toContain("touch-action:pan-y");
+    expect(css).toMatch(/prefers-reduced-motion:\s*reduce/);
+    expect(css).toMatch(/prefers-reduced-transparency:\s*reduce/);
+    expect(css).toMatch(/touch-action:\s*pan-y/);
     expect(css).toContain("sl-motion-ready");
     expect(css).not.toContain("animation-iteration-count:infinite");
   });

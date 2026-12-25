@@ -39,7 +39,7 @@ describe("Learning-first AI in Shtemarm",()=>{
     expect(page).toContain('<div className={cn("whitespace-pre-line rounded-2xl');
     expect(page).toContain('<RichText text={m.content} katex={katex} />');
     expect(instructions).toContain("$...$");
-    expect(instructions).toContain("Never repeat it as broken plain text");
+    expect(instructions).toContain("Avoid repeating the same formula in plain text and TeX");
   });
 
   it("only shares aggregate study progress with the tutor after explicit opt-in", () => {
@@ -112,7 +112,7 @@ describe("Learning-first AI in Shtemarm",()=>{
     const chat = read("src/routes/chat.tsx");
     const server = read("src/lib/chat.functions.ts");
     expect(memory).toContain("enabled: false");
-    expect(memory).toContain("localStorage.removeItem(TUTOR_MEMORY_KEY)");
+    expect(memory).toContain("learningStorage.removeItem(TUTOR_MEMORY_KEY)");
     expect(memory).toContain("focusTopics");
     expect(chat).toContain("checked={remember}");
     expect(chat).toContain("clearTutorMemory()");
