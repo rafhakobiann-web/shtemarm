@@ -113,7 +113,7 @@ describe("Math handbook source alignment",()=>{
       "cylinder-surface", "permutations",
     ];
     const byId = (id: string) => MATH_HANDBOOK_TOPICS.find(topic => topic.id === id);
-    expect(MATH_HANDBOOK_TOPICS.length).toBeGreaterThanOrEqual(71);
+    expect(MATH_HANDBOOK_TOPICS).toHaveLength(71);
     for (const id of required) {
       const topic = byId(id);
       expect(topic, id).toBeDefined();
@@ -152,6 +152,35 @@ describe("Math handbook source alignment",()=>{
     expect(planeSections.some(s => mathTopicsForSection(s).some(t => t.id === "trapezoid-area"))).toBe(true);
     expect(solidSections.some(s => mathTopicsForSection(s).some(t => t.id === "cylinder-surface"))).toBe(true);
     expect(combinatoricsSections.some(s => mathTopicsForSection(s).some(t => t.id === "permutations"))).toBe(true);
+  });
+  it("checks displayed formula conditions, special cases and variants",()=>{
+    const get=(id:string)=>MATH_HANDBOOK_TOPICS.find(topic=>topic.id===id)!;
+    expect(get("fractions").formula).toContain("\\div");
+    expect(get("fractions").formula).toContain("c\\ne0");
+    expect(get("percent").formula).toContain("A_{new}");
+    expect(get("ratio").formula).toContain("b,d\\ne0");
+    expect(get("logarithms").formula).toContain("a>0");
+    expect(get("logarithms").formula).toContain("b>0");
+    expect(get("quadratic-inequality").formula).toContain("2\\le x\\le3");
+    expect(get("absolute-inequality").formula).toContain("|x|>a");
+    expect(get("arithmetic-progression").formula).toContain("2a_1");
+    expect(get("geometric-progression").formula).toContain("q=1");
+    expect(get("geometric-progression-worked").formula).toContain("q=1");
+    expect(get("linear-function").formula).toContain("x_2\\ne x_1");
+    expect(get("quadratic-function").formula).toContain("a\\ne0");
+    expect(get("geometry-area").formula).toContain("pr=");
+    expect(get("geometry-circles").formula).toContain("S_{sector}");
+    expect(get("dot-product").formula).toContain("\\cos\\theta");
+    expect(get("dot-product").formula).toContain("\\vec a,\\vec b\\ne\\vec0");
+    expect(get("combinations").formula).toContain("n,k\\in\\mathbb Z");
+    expect(get("arrangements").formula).toContain("n,k\\in\\mathbb Z");
+    expect(get("logarithm-properties").formula).toContain("x,y>0");
+    expect(get("trig-tan-cot").formula).toContain("cos\\alpha\\ne0");
+    expect(get("trig-periodic-equations").formula).toContain("angles in radians");
+    expect(get("trig-reduction").formula).toContain("angles in radians");
+    expect(get("permutations").formula).toContain("n\\in\\mathbb Z");
+    expect(get("geometry-similarity").formula).toContain("k>0");
+    expect(get("geometry-polygons").formula).toContain("n\\ge3");
   });
   it("has complete multilingual manually worked lessons and no topic ID collisions",()=>{
     expect(MATH_HANDBOOK_TOPICS.length).toBeGreaterThanOrEqual(36);
