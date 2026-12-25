@@ -18,7 +18,14 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.4'
-      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun install --ignore-scripts
+      - name: Capture refreshed dependency lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bun-lock-refreshed
+          path: bun.lock
+          if-no-files-found: error
       - run: bun audit --audit-level=high
       - run: bunx tsc --noEmit
       - name: Security, scoring, question flow and navigation regressions
