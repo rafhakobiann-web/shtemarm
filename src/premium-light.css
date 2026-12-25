@@ -161,3 +161,8 @@ html:not(.user-high-contrast) .sht-skeleton .animate-pulse {
   }
 }
 @keyframes sht-shimmer { to { translate: 100% 0; } }
+
+/* Signup intro: each step eases in. Motion is removed for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  .sht-intro-step { animation: premium-rise 360ms var(--premium-ease) backwards; }
+}
