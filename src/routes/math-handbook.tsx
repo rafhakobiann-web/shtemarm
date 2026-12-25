@@ -131,7 +131,7 @@ function MathHandbookPage() {
   const t=LABELS[lang];
   const {book,chapter,section,topic:topicId}=Route.useSearch();
   const [query,setQuery]=useState("");
-  const [showAll,setShowAll]=useState(false);
+  const [showAll,setShowAll]=useState(true);
   const [pendingCount,setPendingCount]=useState(0);
   useEffect(()=>{
     const refresh=()=>setPendingCount(getMathMistakes().filter(m=>!m.mastered).length);
