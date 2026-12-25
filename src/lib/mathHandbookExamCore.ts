@@ -94,7 +94,7 @@ export const MATH_HANDBOOK_EXAM_CORE: MathTopic[] = [
     mistake:{hy:"Տանգենսը սահմանված չէ, երբ $\\cos\\alpha=0$, իսկ կոտանգենսը՝ երբ $\\sin\\alpha=0$։",en:"Tangent is undefined when cosine is zero; cotangent is undefined when sine is zero.",ru:"Тангенс не определён при нулевом косинусе, а котангенс — при нулевом синусе."}
   },
   {
-    id:"trig-periodic-equations", category:"functions",
+    id:"trig-periodic-equations", category:"equations",
     title:{hy:"Եռանկյունաչափական հավասարումների ընդհանուր լուծումներ",en:"General solutions of trigonometric equations",ru:"Общие решения тригонометрических уравнений"},
     summary:{hy:"Սինուսի, կոսինուսի և տանգենսի հավասարումների լուծումները պարբերաբար կրկնվում են։ Ստորև բերված են ռադիաններով ընդհանուր լուծումները։",en:"Solutions of sine, cosine and tangent equations repeat periodically. These general-solution formulas use radians.",ru:"Решения уравнений с синусом, косинусом и тангенсом периодически повторяются. Формулы записаны в радианах."},
     formula:"$\\sin x=\\sin\\alpha\\Rightarrow x=(-1)^k\\alpha+\\pi k$; $\\cos x=\\cos\\alpha\\Rightarrow x=2\\pi k\\pm\\alpha$; $\\operatorname{tg}x=\\operatorname{tg}\\alpha\\Rightarrow x=\\alpha+\\pi k,\\quad k\\in\\mathbb Z$",
