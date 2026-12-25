@@ -112,7 +112,7 @@ describe("Learning-first AI in Shtemarm",()=>{
     const chat = read("src/routes/chat.tsx");
     const server = read("src/lib/chat.functions.ts");
     expect(memory).toContain("enabled: false");
-    expect(memory).toContain("localStorage.removeItem(TUTOR_MEMORY_KEY)");
+    expect(memory).toContain("learningStorage.removeItem(TUTOR_MEMORY_KEY)");
     expect(memory).toContain("focusTopics");
     expect(chat).toContain("checked={remember}");
     expect(chat).toContain("clearTutorMemory()");
