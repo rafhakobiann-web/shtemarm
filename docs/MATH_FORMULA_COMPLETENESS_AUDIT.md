@@ -1,7 +1,7 @@
 # Mathematics formula completeness audit
 
 ## Current verified inventory
-- 71 handbook lessons after twelve new exam-focused additions.
+- 73 handbook lessons after fourteen new exam-focused additions.
 - Two original-format math books and 46/46 indexed sections aligned by book, chapter, section, title, page range and task count.
 - 5,676 question records in the question bank.
 - Lessons include Armenian, English and Russian explanations, worked examples and common mistakes.
@@ -19,6 +19,8 @@
 10. General trigonometric-equation solutions.
 11. Trigonometric reduction formulas.
 12. Product-to-sum identities.
+13. Coordinate line equation through two points.
+14. Lateral and total surface areas of prisms, regular pyramids and cones.
 
 These lessons map to existing workbook topic categories. A category link is a study aid, not proof that every exercise in a section uses that formula.
 
@@ -27,7 +29,9 @@ These lessons map to existing workbook topic categories. A category link is a st
 - A page-aware extraction pass processed both source PDFs: Math I has 288/288 pages with extractable text and 316 formula-like candidate lines; Math II has 320/320 pages with extractable text and 355 candidate lines. Candidate lines include exercise statements, not only standalone identities.
 - The text layer contains legacy-font Armenian encoding errors on some pages; mathematical symbols and much of the formula text remain available. This pass is evidence for topic selection, not a fully human-verified formula census.
 - Repeated trigonometric expressions and equation exercises appear in Math I around PDF pages 14–34, 39–54 and 237–240; Math II around pages 18–35, 41–54, 161–172 and 257–259.
-- The earlier 67-topic handbook already covered sine/cosine definitions, the Pythagorean identity, angle addition/subtraction and double-angle identities. It did not have standalone lessons for tangent/cotangent ratios, general trigonometric-equation solutions, reduction formulas, or product-to-sum transformations. Four multilingual lessons for these source-relevant families have now been added.
+- Coordinate/vector exercises include line equations and vector-angle questions in Math I around pages 134–146 and Math II around pages 144–158.
+- Solid-geometry exercises include cylinder, cone, prism and pyramid questions in Math I around pages 211–220 and 275–285, and Math II around pages 219–227 and 308–318. New surface-area coverage supplements the existing volume lessons.
+- The earlier 67-topic handbook already covered sine/cosine definitions, the Pythagorean identity, angle addition/subtraction and double-angle identities. It did not have standalone lessons for tangent/cotangent ratios, general trigonometric-equation solutions, reduction formulas, or product-to-sum transformations. Four multilingual lessons for these source-relevant families were added, followed by coordinate-line and solid-surface-area coverage.
 
 ## High-priority source-audit queue
 A previous heuristic scan flagged 626 possible flattened mathematical-expression prompts in SVG-linked explanation text: 354 in Math I and 272 in Math II. These are candidates only, not confirmed errors or missing formulas.
@@ -64,4 +68,4 @@ Do not call the catalogue complete until the audit is finished. Keep Draft PR #3
 
 
 ## Automated source PDF extraction
-- Page-indexed text extraction completed for both original PDFs: 288/288 Math I pages and 320/320 Math II pages have extractable text. A supplementary pass is checking formula candidates on PDF pages 101 onward. Legacy-font Armenian encoding is garbled in portions of the extracted text; candidate lines must still be reviewed against rendered pages before confirming every individual formula.
+- Page-indexed text extraction completed for both original PDFs: 288/288 Math I pages and 320/320 Math II pages have extractable text. A supplementary pass also inspected candidate lines on PDF pages 101 onward. Legacy-font Armenian encoding is garbled in portions of the extracted text; candidate lines must still be reviewed against rendered pages before confirming every individual formula.
