@@ -6,6 +6,18 @@
 - 5,676 question records in the question bank.
 - Lessons include Armenian, English and Russian explanations, worked examples and common mistakes.
 
+## Subject-separated formula pages
+
+The formula library is now organized by subject rather than combining unrelated sciences on the mathematics page:
+- `/formulas` is the subject-selection page.
+- Mathematics opens the dedicated `/math-handbook` topic catalogue.
+- Physics, Chemistry and Biology open `/science-formulas?subject=...`, each filtered to one subject.
+- The former combined science-formula block has been removed from the mathematics handbook.
+- Armenian section headings are displayed in normal sentence-style casing instead of all capitals.
+- Explore links to the subject-selection page.
+
+Current science catalogue counts are 15 Physics, 7 Chemistry and 3 Biology entries. These are current catalogue counts, not a complete claim about every source-book formula.
+
 ## Handbook formula review — all 73 lessons
 
 A content-level review was performed across every formula field in the seven handbook modules (73 unique topic IDs across 11 categories). The pass checked formula notation, common domain restrictions, exceptional cases, and consistency with the worked-example descriptions. It resulted in these clarifications:
