@@ -131,7 +131,7 @@ describe("Math handbook source alignment",()=>{
     expect(byId("parallelogram-area")?.answer).toBe("$20$");
     expect(byId("cylinder-surface")?.answer).toBe("$S_{lat}=20\\pi$, $S_{tot}=28\\pi$");
     expect(byId("permutations")?.answer).toBe("$24$");
-    expect(0.5 * 6 * 8 * Math.sin(Math.PI / 6)).toBe(12);
+    expect(0.5 * 6 * 8 * Math.sin(Math.PI / 6)).toBeCloseTo(12, 10);
     expect(4 * 3 * 2 * 1).toBe(24);
     const expressionSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ԱՐՏԱՀԱՅՏՈՒԹՅՈՒՆՆԵՐԻ"));
     const functionSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՖՈՒՆԿՑԻԱՆԵՐ"));
