@@ -14,7 +14,8 @@ describe("focused student dashboard and protected profile", () => {
     expect(dashboard).toContain("<DashboardOverview name={name} progress={progress} />");
     expect(dashboard).not.toContain("<DashboardFocus");
     expect(profile).toContain("<DashboardFocus name={name} progress={progress} subjects={subjects} showGreeting={false} />");
-    expect(source("src/components/DashboardOverview.tsx")).toContain('to="/profile"');
+    expect(source("src/components/DashboardOverview.tsx")).not.toContain('to="/profile"');
+    expect(header).toContain('email && <Link to="/profile"');
   });
 
   it("makes all seven detailed report sections optional in profile", () => {
@@ -34,7 +35,8 @@ describe("focused student dashboard and protected profile", () => {
     expect(dashboard).not.toContain('LIBRARY_FILTERS.map');
     expect(dashboard).toContain('to="/explore"');
     expect(dashboard).toContain('to="/study-tools"');
-    expect(dashboard).toContain('to="/profile"');
+    expect(dashboard).not.toContain('to="/profile"');
+    expect(header).toContain('email && <Link to="/profile"');
     expect(dashboard).toContain('ARMENIAN_BOOKS.map');
   });
 
@@ -55,7 +57,7 @@ describe("focused student dashboard and protected profile", () => {
     expect(profile).toContain('noindex, nofollow');
     expect(root).not.toContain('PUBLIC_PATHS.add("/profile")');
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/profile"/);
-    expect(root).toContain('if(status==="signed-out"&&!isPublic)');
+    expect(root).toMatch(/status\s*===\s*"signed-out"\s*&&\s*!isPublic\s*&&\s*!isGuestTrial/);
     expect(header).toContain('email && <Link to="/profile"');
     expect(source("src/routeTree.gen.ts")).toContain("ProfileRoute: ProfileRoute");
   });
