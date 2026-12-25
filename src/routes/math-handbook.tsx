@@ -12,6 +12,7 @@ import { MathContent } from "@/components/MathText";
 import { MathDiagram } from "@/components/MathDiagram";
 import { diagramForWorkedExample } from "@/lib/math-worked-diagrams";
 import { useLang } from "@/lib/lang";
+import { formulaLines } from "@/lib/formulaDisplay";
 import { getMathMistakes, MATH_MISTAKES_CHANGED } from "@/lib/mathMistakes";
 
 const schema = z.object({
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/math-handbook")({
 
 const LABELS = {
   hy: {
-    home:"Գլխավոր էջ", title:"Մաթեմատիկայի ուսումնական ձեռնարկ", subtitle:"2 շտեմարան · բանաձևեր և քայլ առ քայլ լուծումներ",
+    subjects:"Բոլոր առարկաները", title:"Մաթեմատիկայի ուսումնական ձեռնարկ", subtitle:"2 շտեմարան · բանաձևեր և քայլ առ քայլ լուծումներ",
     chooseBook:"Շտեմարան", part:"Մաս", chapter:"Գլուխ", section:"Բաժին", pages:"Էջեր", tasks:"Առաջադրանք", search:"Փնտրել թեմա կամ բանաձև…",
     all:"Բոլոր թեմաները", formula:"Բանաձև", applications:"Կիրառվում է հետևյալ թեմաներում", problem:"Լուծված օրինակ", steps:"Լուծման քայլերը", result:"Պատասխան", mistake:"Տարածված սխալ",
     goBook:"Բացել բաժնի բոլոր առաջադրանքները", practice:"Լուծել խաղային ռեժիմով", test:"Անցնել բաժնի թեստը",
@@ -42,7 +43,7 @@ const LABELS = {
     notFound:"Համապատասխան թեմա չգտնվեց։ Փորձիր այլ որոնում։", topics:"Կանոններ և մեթոդներ", review:"Սխալների տետր",
   },
   en: {
-    home:"Home", title:"Mathematics learning handbook", subtitle:"2 question books · formulas and worked examples",
+    subjects:"All subjects", title:"Mathematics learning handbook", subtitle:"2 question books · formulas and worked examples",
     chooseBook:"Question book", part:"Part", chapter:"Chapter", section:"Section", pages:"Pages", tasks:"Tasks", search:"Search topic or formula…",
     all:"All topics", formula:"Formula", applications:"Used in these topics", problem:"Worked example", steps:"Solution steps", result:"Answer", mistake:"Common mistake",
     goBook:"Open this section's exercises", practice:"Practise in game mode", test:"Take a section test",
@@ -50,7 +51,7 @@ const LABELS = {
     notFound:"No matching lesson. Try another search.", topics:"Rules and methods", review:"Mistake notebook",
   },
   ru: {
-    home:"Главная", title:"Справочник по математике", subtitle:"2 сборника · формулы и решения по шагам",
+    subjects:"Все предметы", title:"Справочник по математике", subtitle:"2 сборника · формулы и решения по шагам",
     chooseBook:"Сборник", part:"Часть", chapter:"Глава", section:"Раздел", pages:"Страницы", tasks:"Задания", search:"Поиск темы или формулы…",
     all:"Все темы", formula:"Формула", applications:"Применяется в следующих темах", problem:"Разобранный пример", steps:"Шаги решения", result:"Ответ", mistake:"Типичная ошибка",
     goBook:"Открыть задания раздела", practice:"Практика в игровом режиме", test:"Пройти тест раздела",
@@ -97,7 +98,7 @@ function MathTopicCard({topic,lang,selected}:{topic:MathTopic;lang:MathLocale;se
       <p className="leading-relaxed"><MathContent text={topic.summary[lang]}/></p>
       <section className="space-y-2 rounded-xl bg-muted/60 p-3">
         <h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.formula}</h4>
-        <div className="overflow-x-auto text-base font-semibold"><MathContent text={topic.formula}/></div>
+        <div className="space-y-2 overflow-x-auto text-base font-semibold">{formulaLines(topic.formula,lang).map((line,i)=><div key={i}><MathContent text={line}/></div>)}</div>
       </section>
       <section className="space-y-2 rounded-xl border p-3">
         <h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.applications}</h4>
@@ -105,7 +106,7 @@ function MathTopicCard({topic,lang,selected}:{topic:MathTopic;lang:MathLocale;se
           {applicationSections(topic.category).map(item=><Link key={item.book+"-"+item.chapter+"-"+item.section}
             to="/math-handbook" search={{book:item.book,chapter:item.chapter,section:item.section,topic:topic.id}}
             className="inline-flex min-h-9 items-center rounded-lg border bg-card px-3 py-1.5 text-xs font-semibold hover:border-primary/50 hover:bg-muted">
-            {item.book==="matem-1"?"Շտեմարան 1":"Շտեմարան 2"} · {item.chapter}.{item.section} · {sectionTitle(item,lang)}
+            {t.chooseBook} {item.book==="matem-1"?1:2} · {item.chapter}.{item.section} · {sectionTitle(item,lang)}
           </Link>)}
         </div>
       </section>
@@ -157,7 +158,7 @@ function MathHandbookPage() {
   },[showAll,query,current,selected,lang]);
   return <main className="sht-reference-topics mx-auto max-w-6xl space-y-6 pb-28">
     <Link to="/formulas" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
-      <ArrowLeft className="size-4"/>{t.home}
+      <ArrowLeft className="size-4"/>{t.subjects}
     </Link>
     <header className="space-y-3 rounded-3xl border border-primary/20 bg-card p-5 shadow-card sm:p-7">
       <div className="flex items-center gap-3">
