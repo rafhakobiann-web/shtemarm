@@ -98,7 +98,7 @@ export const MATH_HANDBOOK_ADVANCED: MathTopic[] = [
       en:"When order matters, count ordered selections. Without replacement, successive choices form a descending product.",
       ru:"Если порядок важен, считают упорядоченные выборы. Без повторений число размещений задаётся убывающим произведением."
     },
-    formula:"$A_n^k=\\frac{n!}{(n-k)!},\\quad 0\\le k\\le n$",
+    formula:"$A_n^k=\\frac{n!}{(n-k)!},\\quad n,k\\in\\mathbb Z,\\ 0\\le k\\le n$",
     problem:{hy:"5 աշակերտից ընտրել նախագահ, քարտուղար և համակարգող։ Քանի՞ ձև կա։",en:"Assign president, secretary and coordinator from five students. How many ways?",ru:"Назначьте председателя, секретаря и координатора из пяти учеников. Сколько способов?"},
     steps:{
       hy:["Պաշտոնները տարբեր են, հետևաբար հերթականությունը կարևոր է։","Առաջին դերի համար կա $5$, երկրորդի՝ $4$, երրորդի՝ $3$ տարբերակ։","$A_5^3=5\\cdot4\\cdot3=60$ եղանակ։"],
