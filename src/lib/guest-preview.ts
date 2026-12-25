@@ -1,10 +1,9 @@
 import type { Unit } from "./books";
 
-/** Guests can preview two complete source tasks per section.
- * English reading texts and multipart Biology tasks stay intact.
- * Never mutate the source tasks or their progress identities.
+/** Workbook tasks and their printed answer keys are public learning material.
+ * Accounts protect student progress and account-only services, not these books.
+ * Keep every source task intact, including reading passages and progress IDs.
  */
-export const GUEST_PREVIEW_LIMIT = 2;
-export function guestPreviewUnits(units: Unit[], signedIn: boolean): Unit[] {
-  return signedIn ? units : units.slice(0, GUEST_PREVIEW_LIMIT);
+export function publicLearningUnits(units: Unit[]): Unit[] {
+  return units;
 }

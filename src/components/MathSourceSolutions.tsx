@@ -5,10 +5,8 @@ import { useLang } from "@/lib/lang";
 import { MathQuestionText } from "@/components/MathQuestionText";
 import { MathDemandReference } from "@/components/MathDemandReference";
 import { MathExplain, taskPages } from "@/components/MathExplain";
-import { Link } from "@tanstack/react-router";
-import { useSignedIn } from "@/lib/guest-trial";
 import { ArrowRight, Loader2 } from "lucide-react";
-import { SOURCE_TASK_PAGE_SIZE as PAGE_SIZE, findSourceTaskIndex, guestSubQuestionLimit, sourceTaskPage } from "@/lib/source-solutions-navigation";
+import { SOURCE_TASK_PAGE_SIZE as PAGE_SIZE, findSourceTaskIndex, sourceTaskPage } from "@/lib/source-solutions-navigation";
 const COPY={
   hy:{title:"Շտեմարանային առաջադրանքների լուծումներ",book:"Գիրք",chapter:"Գլուխ",section:"Բաժին",
     tasks:"Առաջադրանքներ",question:"Ենթահարց",show:"Բացել պատասխանը և բացատրությունը",
@@ -16,28 +14,22 @@ const COPY={
     noText:"Առաջադրանքի ամբողջական տեքստը դեռ թվայնացված չէ։ Ստուգիր բնօրինակի հատվածը։",
     next:"Հաջորդ էջը",prev:"Նախորդ էջը",loading:"Շտեմարանները բեռնվում են…",error:"Չհաջողվեց բեռնել գրքերը։",
     note:"Ընտրիր գիրքը, գլուխը և բաժինը։ Ստորև կարող ես բացել պատասխանը՝ առանց փորձնական պատասխան գրելու։ Մանրամասն լուծումը ստեղծվում է ըստ հասանելի նյութերի և կարող է պահանջել լրացուցիչ ստուգում։",
-    practice:"Անցնել ինքնուրույն լուծմանը",signIn:"Մուտք գործել՝ բոլոր լուծումները տեսնելու համար",
-    guest:"Հյուրերին հասանելի են այս բաժնի առաջին երկու ենթահարցերը։",
-    jump:"Գտնել առաջադրանքը",taskNumber:"Առաջադրանքի համարը",notFound:"Այս համարով առաջադրանք չկա ընտրված բաժնում։",
-    guestLimit:"Մնացած առաջադրանքները տեսնելու համար անհրաժեշտ է մուտք գործել։",count:"Այս բաժնում"},
+    practice:"Անցնել ինքնուրույն լուծմանը",
+    jump:"Գտնել առաջադրանքը",taskNumber:"Առաջադրանքի համարը",notFound:"Այս համարով առաջադրանք չկա ընտրված բաժնում։",count:"Այս բաժնում"},
   en:{title:"Solutions by workbook question",book:"Book",chapter:"Chapter",section:"Section",
     tasks:"Tasks",question:"Sub-question",show:"View answer and explanation",answer:"Printed answer key",
     noKey:"A verified answer is not available for this sub-question.",noText:"This question has not been fully transcribed yet. Compare the source excerpt.",
     next:"Next page",prev:"Previous page",loading:"Loading workbooks…",error:"Could not load workbooks.",
     note:"Select a book, chapter and section. View the answer without submitting a guess. Detailed explanations depend on available source material and may require verification.",
-    practice:"Try independently",signIn:"Sign in to view the full question library",
-    guest:"Guests can preview only the first two sub-questions in a section.",
-    jump:"Find task",taskNumber:"Task number",notFound:"No task with this number in the selected section.",
-    guestLimit:"Sign in to browse the remaining tasks.",count:"In this section"},
+    practice:"Try independently",
+    jump:"Find task",taskNumber:"Task number",notFound:"No task with this number in the selected section.",count:"In this section"},
   ru:{title:"Решения заданий из сборников",book:"Сборник",chapter:"Глава",section:"Раздел",
     tasks:"Задания",question:"Подвопрос",show:"Показать ответ и объяснение",answer:"Ключ из сборника",
     noKey:"Проверенного ответа пока нет.",noText:"Текст задания ещё не полностью оцифрован. Сверьтесь с оригиналом.",
     next:"Следующая страница",prev:"Предыдущая страница",loading:"Загрузка сборников…",error:"Не удалось загрузить сборники.",
     note:"Выбери сборник, главу и раздел. Ответ можно посмотреть без случайной попытки. Подробные объяснения могут требовать дополнительной проверки.",
-    practice:"Решать самостоятельно",signIn:"Войти для доступа ко всем решениям",
-    guest:"Гостям доступны первые два подвопроса раздела.",
-    jump:"Найти задание",taskNumber:"Номер задания",notFound:"Задания с таким номером нет в выбранном разделе.",
-    guestLimit:"Войдите, чтобы просмотреть остальные задания.",count:"В этом разделе"},
+    practice:"Решать самостоятельно",
+    jump:"Найти задание",taskNumber:"Номер задания",notFound:"Задания с таким номером нет в выбранном разделе.",count:"В этом разделе"},
 } as const;
 
 type SourceEntry = {
@@ -50,15 +42,13 @@ export function MathSourceSolutions({
   initialBookId="matem-1", initialChapter=1, initialSection=1,
 }: SourceEntry) {
   const lang=useLang(),t=COPY[lang];
-  const signedIn=useSignedIn();
-  const isGuest=signedIn!==true;
   const data=useMathBookIndex();
   const [bookId,setBookId]=useState<"matem-1"|"matem-2">(initialBookId);
   const [chapter,setChapter]=useState(initialChapter);
   const [section,setSection]=useState(initialSection);
   const [page,setPage]=useState(0);
   const [taskNumber,setTaskNumber]=useState("");
-  const [findStatus,setFindStatus]=useState<"missing"|"guest"|null>(null);
+  const [findStatus,setFindStatus]=useState<"missing"|null>(null);
   useEffect(()=>{
     setBookId(initialBookId);
     setChapter(initialChapter);
@@ -74,12 +64,11 @@ export function MathSourceSolutions({
   const activeSection=sectionOptions.some(s=>s.section===section)?section:sectionOptions[0]?.section;
   const target=sections.find(s=>s.chapter===activeChapter&&s.section===activeSection);
   const lastPage=target?Math.max(0,Math.ceil(target.tasks.length/PAGE_SIZE)-1):0;
-  const visiblePage=isGuest?0:Math.min(page,lastPage);
-  const visibleTasks=isGuest ? (target?.tasks.slice(0,2) ?? []) : (target?.tasks.slice(visiblePage*PAGE_SIZE,(visiblePage+1)*PAGE_SIZE) ?? []);
+  const visiblePage=Math.min(page,lastPage);
+  const visibleTasks=target?.tasks.slice(visiblePage*PAGE_SIZE,(visiblePage+1)*PAGE_SIZE) ?? [];
   const jumpToTask = () => {
     const index=findSourceTaskIndex(target?.tasks ?? [],taskNumber);
     if(index<0){setFindStatus("missing");return;}
-    if(isGuest && guestSubQuestionLimit(target!.tasks,index)===0){setFindStatus("guest");return;}
     setFindStatus(null);
     setPage(sourceTaskPage(index));
     document.getElementById("math-source-task-results")?.scrollIntoView({block:"start",behavior:"smooth"});
@@ -129,20 +118,19 @@ export function MathSourceSolutions({
             {t.jump}
           </button>
         </div>
-        {findStatus&&<p role="status" className="text-sm text-muted-foreground">{findStatus==="guest"?t.guestLimit:t.notFound}</p>}
+        {findStatus&&<p role="status" className="text-sm text-muted-foreground">{t.notFound}</p>}
         <a href={`/math/books?book=${bookId}&sec=${activeChapter}-${activeSection}`}
           className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary">{t.practice}<ArrowRight className="size-4"/></a>
       </div>}
     </div>
     <div id="math-source-task-results" className="scroll-mt-24" />
-    {visibleTasks.map((task,taskIndex)=>{
+    {visibleTasks.map((task)=>{
       const subs=task.answers?.length ?? task.sub_count;
-      const shownSubs=isGuest?guestSubQuestionLimit(visibleTasks,taskIndex):subs;
-      if(!shownSubs)return null;
+      if(!subs)return null;
       return <article key={`${bookId}:${activeChapter}:${activeSection}:${task.task}`} className="space-y-3 rounded-xl border bg-card p-4 sm:p-6">
         <h3 className="font-bold">{t.tasks} {task.task}</h3>
         <MathDemandReference bookId={bookId} segments={task.segments}/>
-        {Array.from({length:shownSubs},(_,i)=>{
+        {Array.from({length:subs},(_,i)=>{
           const q=task.questions?.[i];
           const answer=task.answers?.[i];
           const segments=task.sub_segments?.[i]??task.segments;
@@ -167,11 +155,7 @@ export function MathSourceSolutions({
         })}
       </article>;
     })}
-    {isGuest&&target&&<div className="space-y-2 rounded-xl border bg-card p-4 text-sm" role="note">
-      <p className="text-muted-foreground">{t.guest}</p>
-      <Link to="/auth" className="inline-flex min-h-11 items-center gap-2 font-bold text-primary">{t.signIn}<ArrowRight className="size-4"/></Link>
-    </div>}
-    {!isGuest&&target&&lastPage>0&&<nav aria-label={t.tasks} className="flex items-center justify-between gap-3">
+    {target&&lastPage>0&&<nav aria-label={t.tasks} className="flex items-center justify-between gap-3">
       <button type="button" disabled={visiblePage===0} onClick={()=>setPage(n=>Math.max(0,n-1))}
         className="min-h-11 rounded-lg border px-4 text-sm font-bold disabled:opacity-45">{t.prev}</button>
       <span className="text-sm tabular-nums">{visiblePage+1} / {lastPage+1}</span>
