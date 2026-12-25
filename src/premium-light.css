@@ -38,6 +38,29 @@
     box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--primary) 75%, transparent);
   }
 
+  /* The native bar renders as a flat grey block on Android, so draw it ourselves. */
+  html:not(.user-high-contrast) .sht-study-progress-panel progress {
+    appearance: none;
+    -webkit-appearance: none;
+    height: .5rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: var(--muted);
+  }
+  html:not(.user-high-contrast) .sht-study-progress-panel progress::-webkit-progress-bar {
+    background: var(--muted);
+  }
+  html:not(.user-high-contrast) .sht-study-progress-panel progress::-webkit-progress-value {
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 320ms var(--premium-ease);
+  }
+  html:not(.user-high-contrast) .sht-study-progress-panel progress::-moz-progress-bar {
+    border-radius: 999px;
+    background: var(--primary);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     html:not(.user-high-contrast) main a.bg-card:hover {
       translate: 0 -3px;

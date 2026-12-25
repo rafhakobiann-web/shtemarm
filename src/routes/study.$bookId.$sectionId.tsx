@@ -198,9 +198,9 @@ function Classic({ units, instr, instrEn, bookId }: { units: Unit[]; instr: stri
   const heading = useRef<HTMLHeadingElement>(null);
   const pageCount = Math.ceil(units.length / PAGE_SIZE);
   const visibleUnits = units.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-  const words = lang === "en" ? { previous: "Previous", next: "Next", page: "Page", checked: "Checked", help: "Your answers stay here when you change pages." }
-    : lang === "ru" ? { previous: "Назад", next: "Далее", page: "Страница", checked: "Проверено", help: "При переходе между страницами ответы сохраняются в этом занятии." }
-    : { previous: "Նախորդը", next: "Հաջորդը", page: "Էջ", checked: "Ստուգված", help: "Էջերը փոխելիս պատասխաններդ պահպանվում են այս պարապմունքում։" };
+  const words = lang === "en" ? { previous: "Previous", next: "Next", page: "Page", checked: "Questions checked", help: "Your answers stay here when you change pages." }
+    : lang === "ru" ? { previous: "Назад", next: "Далее", page: "Страница", checked: "Проверено вопросов", help: "При переходе между страницами ответы сохраняются в этом занятии." }
+    : { previous: "Նախորդը", next: "Հաջորդը", page: "Էջ", checked: "Ստուգված հարցեր", help: "Էջերը փոխելիս պատասխաններդ պահպանվում են այս պարապմունքում։" };
   const total = units.reduce((count, u) => count + (perQuestion(u) ? (u as Extract<Unit, {kind: "mc" | "num"}>).questions.length : 1), 0);
   const checked = Object.values(revealed).filter(Boolean).length;
   const go = (next: number) => {
