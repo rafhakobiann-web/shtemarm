@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { ArrowLeft, Search } from "lucide-react";
 import { useLang } from "@/lib/lang";
+import { formulaLines } from "@/lib/formulaDisplay";
 import { MathContent } from "@/components/MathText";
 import { SCIENCE_FORMULAS, SCIENCE_SUBJECT_LABELS, scienceFormulasFor } from "@/lib/scienceFormulaHandbook";
 
@@ -45,7 +46,7 @@ function ScienceFormulaPage(){
     <section className="space-y-3" aria-label={SCIENCE_SUBJECT_LABELS[subject][lang]}>
       {items.map(item=><article key={item.id} className="space-y-3 rounded-2xl border bg-card p-4 sm:p-5">
         <h2 className="text-lg font-bold leading-snug">{item.topic[lang]}</h2>
-        <div className="overflow-x-auto rounded-xl bg-muted/50 p-3 text-lg font-semibold"><MathContent text={item.formula}/></div>
+        <div className="space-y-2 overflow-x-auto rounded-xl bg-muted/50 p-3 text-lg font-semibold">{formulaLines(item.formula,lang).map((line,i)=><div key={i}><MathContent text={line}/></div>)}</div>
         <div className="space-y-1"><h3 className="text-sm font-semibold text-muted-foreground">{t.meaning}</h3><p className="text-sm leading-relaxed"><MathContent text={item.meaning[lang]}/></p></div>
         <div className="space-y-1 rounded-xl border p-3"><h3 className="text-sm font-semibold text-muted-foreground">{t.variables}</h3><p className="text-sm leading-relaxed"><MathContent text={item.variables[lang]}/></p></div>
         <div className="space-y-1"><h3 className="text-sm font-semibold text-muted-foreground">{t.example}</h3><p className="text-sm leading-relaxed"><MathContent text={item.example[lang]}/></p></div>
