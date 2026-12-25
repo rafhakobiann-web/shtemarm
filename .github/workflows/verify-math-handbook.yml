@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'src/lib/mathHandbook*'
+      - 'src/lib/scienceFormulaHandbook.ts'
+      - 'src/test/science-formula-handbook.test.ts'
       - 'src/lib/mathMistakes.ts'
       - 'src/routes/math-handbook.tsx'
       - 'src/routes/math-review.tsx'
@@ -32,5 +34,5 @@ jobs:
         with:
           bun-version: '1.3.14'
       - run: bun install --frozen-lockfile
-      - run: bunx vitest run src/test/math-handbook.test.ts
+      - run: bunx vitest run src/test/math-handbook.test.ts src/test/science-formula-handbook.test.ts
       - run: bun run build
