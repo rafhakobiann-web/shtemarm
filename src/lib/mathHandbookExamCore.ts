@@ -73,6 +73,16 @@ export const MATH_HANDBOOK_EXAM_CORE: MathTopic[] = [
     mistake:{hy:"Մի՛ շփոթիր կողմնային մակերեսը լրիվ մակերեսի հետ․ վերջինս ներառում է երկու հիմքերը։",en:"Total area includes both circular bases; lateral area does not.",ru:"Полная площадь включает оба основания, боковая — нет."}
   },
   {
+    id:"solid-surface-areas", category:"solid-geometry",
+    title:{hy:"Պրիզմայի, բուրգի և կոնի մակերեսներ",en:"Surface areas of prisms, pyramids and cones",ru:"Площади поверхностей призм, пирамид и конусов"},
+    summary:{hy:"Ուղիղ պրիզմայի կողմնային մակերեսը հիմքի պարագծի և բարձրության արտադրյալն է։ Կանոնավոր բուրգի համար կիրառվում է ապոֆեմը, իսկ կոնի համար՝ ծնորդը։",en:"A right prism uses base perimeter times height. A regular pyramid uses its apothem; a cone uses its slant height.",ru:"Для прямой призмы боковая площадь равна периметру основания на высоту. Для правильной пирамиды используют апофему, для конуса — образующую."},
+    formula:"Prism: $S_{lat}=P_bh$, $S_{tot}=S_{lat}+2S_b$; regular pyramid: $S_{lat}=\\frac12P_bl$, $S_{tot}=S_{lat}+S_b$; cone: $l=\\sqrt{r^2+h^2}$, $S_{lat}=\\pi rl$, $S_{tot}=\\pi r(l+r)$",
+    problem:{hy:"Կոնի շառավիղը 3 է, բարձրությունը՝ 4։ Գտնել ծնորդը, կողմնային և լրիվ մակերեսները։",en:"A cone has radius 3 and height 4. Find its slant height and lateral and total surface areas.",ru:"Радиус конуса равен 3, высота — 4. Найдите образующую, боковую и полную площади."},
+    steps:{hy:["Ծնորդը՝ $l=\\sqrt{3^2+4^2}=5$։","Կողմնային մակերեսը՝ $S_{lat}=\\pi\\cdot3\\cdot5=15\\pi$։","Լրիվ մակերեսը՝ $S_{tot}=15\\pi+9\\pi=24\\pi$։"],en:["Slant height: $l=\\sqrt{3^2+4^2}=5$.","Lateral area: $S_{lat}=\\pi(3)(5)=15\\pi$.","Total area: $S_{tot}=15\\pi+9\\pi=24\\pi$."],ru:["Образующая: $l=\\sqrt{3^2+4^2}=5$.","Боковая площадь: $S_{lat}=\\pi(3)(5)=15\\pi$.","Полная площадь: $S_{tot}=15\\pi+9\\pi=24\\pi$." ]},
+    answer:"$l=5$, $S_{lat}=15\\pi$, $S_{tot}=24\\pi$",
+    mistake:{hy:"Բուրգի $\\frac12P_bl$ բանաձևը կիրառիր միայն կանոնավոր բուրգի համար։ Պրիզմայի և կոնի բարձրությունն ու ծնորդը մի՛ շփոթիր։",en:"The pyramid formula $\\frac12P_bl$ applies to a regular pyramid. Do not confuse a cone's height with its slant height.",ru:"Формула пирамиды $\\frac12P_bl$ применима к правильной пирамиде. Не путайте высоту конуса с образующей."}
+  },
+  {
     id:"permutations", category:"combinatorics",
     title:{hy:"Տեղափոխություններ",en:"Permutations",ru:"Перестановки"},
     summary:{hy:"n տարբեր տարրերի բոլոր հնարավոր դասավորությունների թիվը n! է, երբ օգտագործվում են բոլոր տարրերը և հերթականությունը կարևոր է։",en:"The number of orderings of all n distinct objects is n!.",ru:"Число упорядочений всех n различных элементов равно n!."},
