@@ -81,8 +81,7 @@ export const MATH_HANDBOOK_EXAM_CORE: MathTopic[] = [
     steps:{hy:["Առաջին տեղում՝ 4 ընտրություն։","Հաջորդ տեղերում՝ 3, 2 և 1 ընտրություն։","$P_4=4\\cdot3\\cdot2\\cdot1=24$։"],en:["There are 4 choices for the first position.","Then 3, 2 and 1 choices remain.","$P_4=4!=24$."],ru:["Для первого места есть 4 варианта.","Затем остаётся 3, 2 и 1 вариант.","$P_4=4!=24$." ]},
     answer:"$24$",
     mistake:{hy:"Տեղափոխության դեպքում օգտագործվում են բոլոր n տարրերը․ եթե ընտրվում է միայն k տարր, կիրառվում է կարգավորության բանաձևը։",en:"A permutation orders all n objects; choosing only k uses arrangements instead.",ru:"Перестановка упорядочивает все n элементов; для выбора k элементов используют размещения."}
-  }
-
+  },
   {
     id:"trig-tan-cot", category:"functions",
     title:{hy:"Տանգենսի և կոտանգենսի բանաձևեր",en:"Tangent and cotangent identities",ru:"Формулы тангенса и котангенса"},
