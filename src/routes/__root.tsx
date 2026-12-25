@@ -11,30 +11,12 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import "../site-styles.css";
 import { WinterBanner } from "@/components/WinterBanner";
 import { GuestModeNotice } from "@/components/GuestAccess";
 import { isGuestLearningPath, useGuestMode } from "@/lib/guest-mode";
 import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
 
-import appCss from "../styles.css?url";
-import adaptiveDesignCss from "../adaptive-design-2026.css?url";
-import interactionMotionCss from "../interaction-motion-2026.css?url";
-import studyComfortCss from "../study-comfort.css?url";
-import landingV3Css from "../landing-v3.css?url";
-import dashboardFocusCss from "../dashboard-focus.css?url";
-import exploreCss from "../explore-2026.css?url";
-import explanationLessonCss from "../explanation-lesson.css?url";
-import minimalLayoutCss from "../minimal-layout-2026.css?url";
-import modernWorkspaceCss from "../modern-workspace-2026.css?url";
-import editorialFormsCss from "../editorial-forms-2026.css?url";
-import editorialLearningCss from "../editorial-learning-2026.css?url";
-import solutionsLibraryCss from "../solutions-library.css?url";
-import quietLearningCss from "../quiet-learning-2026.css?url";
-import referenceStudyCss from "../reference-study-2026.css?url";
-import atlasSelectableCss from "../styles/atlas-selectable.css?url";
-import academyPolishCss from "../academy-polish.css?url";
-import winterPremiumCss from "../winter-premium.css?url";
-import examPrintCss from "../exam-print.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "@/components/AppHeader";
 import { RelaunchScreen } from "@/components/RelaunchScreen";
@@ -141,34 +123,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      {
-        rel: "stylesheet",
-        href: adaptiveDesignCss,
-      },
-      {
-        rel: "stylesheet",
-        href: interactionMotionCss,
-      },
-      { rel: "stylesheet", href: studyComfortCss },
-      { rel: "stylesheet", href: landingV3Css },
-      { rel: "stylesheet", href: dashboardFocusCss },
-      { rel: "stylesheet", href: exploreCss },
-      { rel: "stylesheet", href: explanationLessonCss },
-      { rel: "stylesheet", href: minimalLayoutCss },
-      { rel: "stylesheet", href: modernWorkspaceCss },
-      { rel: "stylesheet", href: editorialFormsCss },
-      { rel: "stylesheet", href: editorialLearningCss },
-      { rel: "stylesheet", href: solutionsLibraryCss },
-      { rel: "stylesheet", href: atlasSelectableCss },
-      { rel: "stylesheet", href: quietLearningCss },
-      { rel: "stylesheet", href: referenceStudyCss },
-      { rel: "stylesheet", href: academyPolishCss },
-      { rel: "stylesheet", href: winterPremiumCss },
-      { rel: "stylesheet", href: examPrintCss },
       { rel: "icon", href: "/shtemarm-logo.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
@@ -176,7 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400..800&family=Noto+Sans:wght@400..800&family=Noto+Serif+Armenian:wght@400..700&family=Literata:opsz,wght@7..72,400..700&display=swap",
       },
     ],
   }),
