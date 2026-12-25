@@ -10,6 +10,8 @@ export const getRouter = () => {
     context: { queryClient },
     scrollRestoration: true,
     defaultViewTransition: true,
+    // Fetch a page while the user hovers or touches its link, so taps feel instant.
+    defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
   });
 
