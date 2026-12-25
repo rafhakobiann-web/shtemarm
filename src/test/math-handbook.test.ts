@@ -117,7 +117,7 @@ describe("Math handbook source alignment",()=>{
       const topic = byId(id);
       expect(topic, id).toBeDefined();
       expect(topic!.formula, id).toContain("$");
-      expect((topic!.formula.match(/\\$/g) ?? []).length % 2, id).toBe(0);
+      expect((topic!.formula.match(/\$/g) ?? []).length % 2, id).toBe(0);
       for (const locale of ["hy", "en", "ru"] as const) {
         expect(topic!.title[locale].length, id + " title " + locale).toBeGreaterThan(5);
         expect(topic!.steps[locale], id + " steps " + locale).toHaveLength(3);
