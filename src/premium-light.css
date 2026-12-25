@@ -104,3 +104,8 @@
 }
 @keyframes premium-fade-out { to { opacity: 0; } }
 @keyframes premium-fade-in { from { opacity: 0; } }
+
+/* Signup intro: each step eases in. Motion is removed for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  .sht-intro-step { animation: premium-rise 360ms var(--premium-ease) backwards; }
+}
