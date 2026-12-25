@@ -8,14 +8,14 @@ The handbook is available from the Explore tools directory and from the Physics/
 
 | Area | Existing indexed content | Formula lessons in handbook |
 | --- | --- | ---: |
-| Mathematics | 2 question books, 46 indexed sections | 59 |
+| Mathematics | 2 question books, 46 indexed sections | 67 |
 | Physics | Practice headings: Mechanics, Energy, Thermal phenomena, Electricity, Optics; original 2017 source PDFs are scanned | 15 |
 | Chemistry | Practice headings: Atomic structure, Periodic table, Chemical bond, Acids and bases, Reactions, Organic chemistry | 7 |
 | Biology | Original-index chapters in volumes III–IV, including cell/metabolism, heredity and problems | 3 |
 
 Every science formula record has Armenian, English and Russian title, explanation, variable/unit notes, a worked example, and one or more mapped topic headings. The existing mathematics lessons retain their own worked examples and common-mistake notes.
 
-## Mapping rules
+Mathematics was expanded from 59 to 67 lessons in the same Draft PR with eight additional exam-focused lessons: cubic identities, sine/cosine addition, double-angle identities, triangle area using two sides and the included angle, trapezoid area, parallelogram area, cylinder surface area, and permutations. These have three-language explanations, worked examples and topic-category mappings. This is an incremental expansion, not a completed source-by-source audit.\n\n## Mapping rules
 
 - Mathematics links are generated from the 46 actual mathematics workbook section headings and the existing category mapping. A category match means a topic-level suggestion, not that every task in the section uses every formula.
 - Physics application labels are matched against the current Shtemarm physics practice-bank section headings. The two 2017 source PDFs are scanned image documents; their full topic-by-topic formula contents have **not** been independently transcribed. Do not claim that the practice headings are a verified index of every formula in the scanned originals.
