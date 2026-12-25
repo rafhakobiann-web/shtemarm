@@ -108,11 +108,12 @@ describe("Math handbook source alignment",()=>{
   it("includes the high-priority entrance-exam formula set with checked results", () => {
     const required = [
       "cube-identities", "trig-addition", "trig-double-angle",
+      "trig-tan-cot", "trig-periodic-equations", "trig-reduction", "trig-product-sum",
       "triangle-area-sine", "trapezoid-area", "parallelogram-area",
       "cylinder-surface", "permutations",
     ];
     const byId = (id: string) => MATH_HANDBOOK_TOPICS.find(topic => topic.id === id);
-    expect(MATH_HANDBOOK_TOPICS.length).toBeGreaterThanOrEqual(67);
+    expect(MATH_HANDBOOK_TOPICS.length).toBeGreaterThanOrEqual(71);
     for (const id of required) {
       const topic = byId(id);
       expect(topic, id).toBeDefined();
@@ -126,6 +127,10 @@ describe("Math handbook source alignment",()=>{
     }
     expect(byId("cube-identities")?.answer).toBe("$x^3+6x^2+12x+8$");
     expect(byId("trig-double-angle")?.answer).toBe("$\\frac{24}{25}$");
+    expect(byId("trig-tan-cot")?.answer).toContain("3");
+    expect(byId("trig-periodic-equations")?.answer).toContain("\\mathbb Z");
+    expect(byId("trig-reduction")?.answer).toBe("$\\frac12$");
+    expect(byId("trig-product-sum")?.answer).toBe("$1+\\frac{\\sqrt3}{2}$");
     expect(byId("triangle-area-sine")?.answer).toBe("$12$");
     expect(byId("trapezoid-area")?.answer).toBe("$36$");
     expect(byId("parallelogram-area")?.answer).toBe("$20$");
