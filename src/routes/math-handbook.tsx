@@ -229,7 +229,7 @@ function MathHandbookPage() {
           {lessons.length?lessons.map(item=><MathTopicCard key={item.id} topic={item} lang={lang} selected={topicId===item.id}/>):
             <p role="status" className="rounded-xl border bg-card p-5 text-sm text-muted-foreground">{t.notFound}</p>}
         </section>
-        <section className="space-y-4 rounded-3xl border bg-card p-5 sm:p-6" aria-label="Գիտական առարկաների բանաձևեր">
+        <section className="space-y-4 rounded-3xl border bg-card p-5 sm:p-6" id="science-formulas" aria-label="Գիտական առարկաների բանաձևեր">
           <div className="space-y-1">
             <h2 className="text-xl font-black">{lang==="en"?"Science formulas":lang==="ru"?"Формулы естественных наук":"Ֆիզիկայի, քիմիայի և կենսաբանության բանաձևեր"}</h2>
             <p className="text-sm text-muted-foreground">{lang==="en"?"Each entry includes meaning, variables, units, a worked example and linked study topics.":lang==="ru"?"Каждая запись содержит объяснение, обозначения, единицы, пример и связанные темы.":"Յուրաքանչյուր գրառում ունի բացատրություն, նշանակումներ, չափման միավորներ, օրինակ և կիրառության թեմաներ։"}</p>
