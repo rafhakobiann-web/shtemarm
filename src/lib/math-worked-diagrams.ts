@@ -20,6 +20,17 @@ const WORKED_EXAMPLE_DIAGRAMS: Readonly<Record<string, DiagramSpec>> = {
     title: "Կոն․ r = 3, h = 4, V = 12π" },
   "vectors": { type: "vectors", ax: 2, ay: -1, bx: 3, by: 4,
     title: "a=(2,−1), b=(3,4), a+b=(5,3)" },
+  "trig-basic": { type: "right-triangle", legA: "դիմացի էջ", legB: "հարակից էջ", hypotenuse: "ներքնաձիգ",
+    title: "sin α = դիմացի էջ ÷ ներքնաձիգ · cos α = հարակից էջ ÷ ներքնաձիգ" },
+  "vieta": { type: "function", shape: "quadratic", a: 1, b: -5, c: 6, xmin: -1, xmax: 6,
+    title: "x² − 5x + 6 = 0 · արմատները 2 և 3, գումար 5, արտադրյալ 6" },
+  "dot-product": { type: "vectors", ax: 3, ay: 1, bx: 1, by: 3,
+    title: "a·b = 3·1 + 1·3 = 6" },
+  "geometry-sine-law": { type: "triangle", labels: ["A", "B", "C"], sides: ["a", "b", "c"],
+    title: "Եռանկյուն ABC՝ կողմերը a, b, c" },
+  "geometry-cosine-law": { type: "triangle", labels: ["A", "B", "C"], sides: ["a", "b", "c"],
+    title: "Եռանկյուն ABC՝ կողմերը a, b, c" },
+  "stereometry-sphere": { type: "circle", radius: "R", title: "Գունդ՝ S = 4πR²" },
 };
 export function diagramForWorkedExample(topicId: string): DiagramSpec | null {
   return WORKED_EXAMPLE_DIAGRAMS[topicId] ?? null;

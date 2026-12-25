@@ -11,7 +11,7 @@ android {
         minSdk = 24
         targetSdk = 35
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = providers.gradleProperty("shtemarm.versionCode").orNull?.toIntOrNull() ?: 13
+        versionCode = providers.gradleProperty("shtemarm.versionCode").orNull?.toIntOrNull() ?: 14
         versionName = providers.gradleProperty("shtemarm.versionName").orNull ?: "0.4.0"
     }
     // Release signing is configured ONLY when a secure CI keystore is supplied.

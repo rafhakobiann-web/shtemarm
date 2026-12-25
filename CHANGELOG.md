@@ -1,5 +1,11 @@
 # 🗞️ Shtemarm — Changelog
 
+## 🟣 December 25, 2026 — Premium dark look and Android 0.4.0
+- 🎨 Refined the dark theme with a deeper background, warmer text and gold accents.
+- 📱 Android app official release 0.4.0 (build 14).
+- These are code changes; availability can still depend on the website or app release.
+
+
 ## 🟣 December 14, 2026 — Easier reading while practising
 - 📖 Improved access to reading passages while working through the questions connected to them.
 - ⌨️ Made the passage area keyboard-accessible, so it can be focused and navigated without a mouse.
