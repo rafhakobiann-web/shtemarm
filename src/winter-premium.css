@@ -131,3 +131,38 @@ html.dark:not(.user-high-contrast) .sht-landing.sht-v3 .sht-feature:nth-child(2)
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Final interface polish: consistent rhythm, crisp type and restrained interaction. */
+html:not(.user-high-contrast) {
+  scroll-padding-top: 5rem;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html:not(.user-high-contrast) body {
+  min-height: 100svh;
+}
+html:not(.user-high-contrast) :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+html:not(.user-high-contrast) :is(.sht-home-subject-card, .sht-home-quick-link, .academy-bento, .question-card) {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not(.user-high-contrast) :is(.sht-home-subject-card, .sht-home-quick-link, .academy-bento):hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+    box-shadow: 0 14px 32px -24px rgb(23 43 67 / 34%);
+  }
+}
+@media (max-width: 640px) {
+  html:not(.user-high-contrast) :is(.sht-home-subject-card, .sht-home-quick-link) {
+    border-radius: .9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.user-high-contrast) :is(.sht-home-subject-card, .sht-home-quick-link, .academy-bento, .question-card) {
+    transition: none !important;
+  }
+}
