@@ -34,7 +34,7 @@ describe("Shtemarm V3 real interactive learning playground", () => {
     fireEvent.click(armenianTab);
     expect(armenianTab).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText(/Ո՞ր բառը գոյական է/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "գիրք" }));
+    fireEvent.click(screen.getByRole("button", { name: /գիրք/ }));
     expect(screen.getByText(/ցույց է տալիս առարկա/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Հաջորդ հարցը/ }));
     expect(screen.getByText(/Ո՞ր բայն է անցյալ ժամանակով/)).toBeInTheDocument();
