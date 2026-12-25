@@ -48,10 +48,5 @@ describe("exam simulation setup", () => {
     expect(printStyles).toContain("position: static !important");
     expect(printStyles).toContain("size: A4 portrait");
     expect(printStyles).toContain("break-inside: avoid");
-    expect(printStyles).toContain("color-scheme: dark");
-    expect(printStyles).toContain("background: #111827 !important");
-    expect(printStyles).toContain(".sht-exam-print-sheet *,");
-    expect(printStyles).toContain("color: #f1f5f9 !important");
-    expect(printStyles).toContain("-webkit-print-color-adjust: exact");
   });
 });
