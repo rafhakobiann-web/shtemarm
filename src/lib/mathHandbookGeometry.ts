@@ -100,7 +100,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The graph of y=ax²+bx+c is a parabola. Its vertex has x=−b/(2a); substitute for y.",
       "ru": "График y=ax²+bx+c — парабола. Абсцисса вершины −b/(2a), ордината — подстановкой."
     },
-    "formula": "$x_{\\mathrm{vertex}}=-\\frac{b}{2a}$",
+    "formula": "$x_{\\text{գագաթ}}=-\\frac{b}{2a}$",
     "problem": {
       "hy": "Գտնել y=x²−4x+1-ի գագաթը։",
       "en": "Find the vertex of y=x²−4x+1.",
@@ -186,7 +186,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "In a right triangle, sin of an acute angle equals opposite/hypotenuse; cos equals adjacent/hypotenuse.",
       "ru": "В прямоугольном треугольнике sin острого угла — противолежащий катет/гипотенуза, cos — прилежащий/гипотенуза."
     },
-    "formula": "$\\sin\\alpha=\\frac{\\mathrm{opp}}{\\mathrm{hyp}},\\quad \\cos\\alpha=\\frac{\\mathrm{adj}}{\\mathrm{hyp}}$",
+    "formula": "$\\sin\\alpha=\\frac{\\text{դիմացի էջ}}{\\text{ներքնաձիգ}},\\quad \\cos\\alpha=\\frac{\\text{հարակից էջ}}{\\text{ներքնաձիգ}}$",
     "problem": {
       "hy": "Ուղղանկյուն եռանկյան սուր անկյան դիմացի էջը 3 է, ներքնաձիգը՝ 5։ Գտնել sin α։",
       "en": "In a right triangle, opposite side is 3 and hypotenuse 5. Find sin α.",
@@ -272,7 +272,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "In a right triangle, the squares of the legs sum to the square of the hypotenuse. It does not apply directly to arbitrary triangles.",
       "ru": "В прямоугольном треугольнике сумма квадратов катетов равна квадрату гипотенузы. Для произвольного треугольника формула неприменима."
     },
-    "formula": "$a^2+b^2=c^2$ (c = hypotenuse)",
+    "formula": "$a^2+b^2=c^2$ (c՝ ներքնաձիգ)",
     "problem": {
       "hy": "Երկու էջերն են 6 և 8։ Գտնել ներքնաձիգը։",
       "en": "Legs are 6 and 8. Find the hypotenuse.",
@@ -444,7 +444,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The interior-angle sum of a convex n-gon is (n−2)×180°. Divide by n for each interior angle of a regular n-gon.",
       "ru": "Сумма внутренних углов выпуклого n-угольника равна (n−2)×180°. Для правильного многоугольника делите на n."
     },
-    "formula": "$\\Sigma\\mathrm{angles}=(n-2)\\cdot180^\\circ$",
+    "formula": "$\\text{Անկյունների գումար}=(n-2)\\cdot180^\\circ$",
     "problem": {
       "hy": "Գտնել կանոնավոր վեցանկյան մեկ ներքին անկյունը։",
       "en": "Find each interior angle of a regular hexagon.",
@@ -487,7 +487,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The volume of a prism or cylinder is base area times perpendicular height. A cylinder has a circular base πr².",
       "ru": "Объём призмы или цилиндра — площадь основания на высоту. У цилиндра основание πr²."
     },
-    "formula": "$V=S_{\\mathrm{base}}h,\\quad V_{\\mathrm{cyl}}=\\pi r^2h$",
+    "formula": "$V=S_{\\text{հիմք}}h,\\quad V_{\\text{գլան}}=\\pi r^2h$",
     "problem": {
       "hy": "Գտնել r=2, h=5 գլանի ծավալը։",
       "en": "Find volume of a cylinder with r=2, h=5.",
@@ -530,7 +530,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "Pyramid or cone volume is one-third of base area times perpendicular height. Cone base area is πr².",
       "ru": "Объём пирамиды или конуса равен одной трети площади основания на высоту. Основание конуса — πr²."
     },
-    "formula": "$V=\\frac{1}{3}S_{\\mathrm{base}}h$",
+    "formula": "$V=\\frac{1}{3}S_{\\text{հիմք}}h$",
     "problem": {
       "hy": "Գտնել r=3, h=4 կոնի ծավալը։",
       "en": "Find cone volume for r=3, h=4.",

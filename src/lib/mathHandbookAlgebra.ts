@@ -443,7 +443,7 @@ export const MATH_ALGEBRA: MathTopic[] = [
       "en": "Amount of a component equals total mass times concentration fraction. In a lossless mixture, component amounts add.",
       "ru": "Масса компонента равна общей массе, умноженной на долю концентрации. При смешивании без потерь массы компонентов складываются."
     },
-    "formula": "$c=\\frac{m_{\\mathrm{solute}}}{m_{\\mathrm{mixture}}}\\cdot100\\%$",
+    "formula": "$c=\\frac{m_{\\text{լուծված նյութ}}}{m_{\\text{խառնուրդ}}}\\cdot100\\%$",
     "problem": {
       "hy": "2 կգ 10% լուծույթին ավելացրին 1 կգ մաքուր ջուր։ Որքա՞ն տոկոս է նոր լուծույթը։",
       "en": "Add 1 kg pure water to 2 kg of 10% solution. New concentration?",
