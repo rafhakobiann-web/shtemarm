@@ -140,7 +140,7 @@ export const MATH_HANDBOOK_CALCULUS: MathTopic[] = [
       en:"Logs with the same valid base turn products into sums. The base must be positive and unequal to one; arguments must be positive.",
       ru:"Логарифм произведения положительных чисел равен сумме логарифмов при одинаковом основании. Основание положительно и не равно единице."
     },
-    formula:"$\\log_a(xy)=\\log_a x+\\log_a y,\\quad\\log_a(x^k)=k\\log_a x$",
+    formula:"$\\log_a(xy)=\\log_a x+\\log_a y,\\quad\\log_a(x^k)=k\\log_a x$ ($a>0,\\ a\\ne1,\\ x,y>0$)",
     problem:{
       hy:"Հաշվել $\\log_2 8+\\log_2 4$։",
       en:"Evaluate $\\log_2 8+\\log_2 4$.",
