@@ -6,7 +6,7 @@ export const PRIVATE_BETA_URL =
   "https://github.com/rafhakobiann-web/shtemarm/actions/workflows/android-020-verify.yml";
 
 export const LATEST_ANDROID_VERSION = "0.4.0";
-export const PUBLIC_ANDROID_VERSION = "0.1.1-beta.1";
+export const PUBLIC_ANDROID_VERSION = "0.4.0";
 export const LATEST_ANDROID_VERSION_CODE = 13;
 
 /** Only HTTPS public APKs or same-origin /downloads/*.apk files are valid. */
