@@ -144,7 +144,11 @@ describe("Math handbook source alignment",()=>{
     const solidSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՏԱՐԱԾԱՉԱՓՈՒԹՅՈՒՆ"));
     const combinatoricsSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՄԻԱՑՈՒԹՅՈՒՆՆԵՐ"));
     expect(expressionSections.some(s => mathTopicsForSection(s).some(t => t.id === "cube-identities"))).toBe(true);
+    const crossListedTrigonometry = ["trig-addition", "trig-double-angle", "trig-tan-cot", "trig-reduction", "trig-product-sum"];
+    expect(expressionSections.some(s => crossListedTrigonometry.every(id => mathTopicsForSection(s).some(t => t.id === id)))).toBe(true);
     expect(functionSections.some(s => mathTopicsForSection(s).some(t => t.id === "trig-addition"))).toBe(true);
+    const equationSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՀԱՎԱՍԱՐՈՒՄՆԵՐ"));
+    expect(equationSections.some(s => mathTopicsForSection(s).some(t => t.id === "trig-periodic-equations"))).toBe(true);
     expect(planeSections.some(s => mathTopicsForSection(s).some(t => t.id === "trapezoid-area"))).toBe(true);
     expect(solidSections.some(s => mathTopicsForSection(s).some(t => t.id === "cylinder-surface"))).toBe(true);
     expect(combinatoricsSections.some(s => mathTopicsForSection(s).some(t => t.id === "permutations"))).toBe(true);
