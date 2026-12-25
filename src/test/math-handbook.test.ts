@@ -105,6 +105,45 @@ describe("Math handbook source alignment",()=>{
     expect(mathTopicsForSection(expressions).some(t=>t.id==="logarithm-base-change")).toBe(true);
     expect(4*Math.sin(Math.PI/3)/Math.sin(Math.PI/6)).toBeCloseTo(4*Math.sqrt(3));
   });
+  it("includes the high-priority entrance-exam formula set with checked results", () => {
+    const required = [
+      "cube-identities", "trig-addition", "trig-double-angle",
+      "triangle-area-sine", "trapezoid-area", "parallelogram-area",
+      "cylinder-surface", "permutations",
+    ];
+    const byId = (id: string) => MATH_HANDBOOK_TOPICS.find(topic => topic.id === id);
+    expect(MATH_HANDBOOK_TOPICS.length).toBeGreaterThanOrEqual(67);
+    for (const id of required) {
+      const topic = byId(id);
+      expect(topic, id).toBeDefined();
+      expect(topic!.formula, id).toContain("$");
+      expect((topic!.formula.match(/\\$/g) ?? []).length % 2, id).toBe(0);
+      for (const locale of ["hy", "en", "ru"] as const) {
+        expect(topic!.title[locale].length, id + " title " + locale).toBeGreaterThan(5);
+        expect(topic!.steps[locale], id + " steps " + locale).toHaveLength(3);
+        expect(topic!.mistake[locale].length, id + " mistake " + locale).toBeGreaterThan(10);
+      }
+    }
+    expect(byId("cube-identities")?.answer).toBe("$x^3+6x^2+12x+8$");
+    expect(byId("trig-double-angle")?.answer).toBe("$\\frac{24}{25}$");
+    expect(byId("triangle-area-sine")?.answer).toBe("$12$");
+    expect(byId("trapezoid-area")?.answer).toBe("$36$");
+    expect(byId("parallelogram-area")?.answer).toBe("$20$");
+    expect(byId("cylinder-surface")?.answer).toBe("$S_{lat}=20\\pi$, $S_{tot}=28\\pi$");
+    expect(byId("permutations")?.answer).toBe("$24$");
+    expect(0.5 * 6 * 8 * Math.sin(Math.PI / 6)).toBe(12);
+    expect(4 * 3 * 2 * 1).toBe(24);
+    const expressionSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ԱՐՏԱՀԱՅՏՈՒԹՅՈՒՆՆԵՐԻ"));
+    const functionSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՖՈՒՆԿՑԻԱՆԵՐ"));
+    const planeSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՀԱՐԹԱՉԱՓՈՒԹՅՈՒՆ"));
+    const solidSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՏԱՐԱԾԱՉԱՓՈՒԹՅՈՒՆ"));
+    const combinatoricsSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ՄԻԱՑՈՒԹՅՈՒՆՆԵՐ"));
+    expect(expressionSections.some(s => mathTopicsForSection(s).some(t => t.id === "cube-identities"))).toBe(true);
+    expect(functionSections.some(s => mathTopicsForSection(s).some(t => t.id === "trig-addition"))).toBe(true);
+    expect(planeSections.some(s => mathTopicsForSection(s).some(t => t.id === "trapezoid-area"))).toBe(true);
+    expect(solidSections.some(s => mathTopicsForSection(s).some(t => t.id === "cylinder-surface"))).toBe(true);
+    expect(combinatoricsSections.some(s => mathTopicsForSection(s).some(t => t.id === "permutations"))).toBe(true);
+  });
   it("has complete multilingual manually worked lessons and no topic ID collisions",()=>{
     expect(MATH_HANDBOOK_TOPICS.length).toBeGreaterThanOrEqual(36);
     expect(new Set(MATH_HANDBOOK_TOPICS.map(t=>t.id)).size).toBe(MATH_HANDBOOK_TOPICS.length);
