@@ -61,3 +61,7 @@ This is a checklist, not a claim that each item is absent:
 5. Inspect 320px, 390px and desktop layouts in light/dark themes.
 
 Do not call the catalogue complete until the audit is finished. Keep Draft PR #308 unmerged and do not deploy to the live Lovable site before approval.
+
+
+## Automated source PDF extraction
+- Page-indexed text extraction check is being run against both original PDFs; a non-empty text layer is required before claiming a page-level formula census.
