@@ -46,7 +46,7 @@ export function tutorModeInstructions(mode: StudyMode, language: StudyLanguage):
     "Never invent official exam facts, source texts, or answer keys. Acknowledge uncertainty.",
     "For mathematical expressions use valid KaTeX $...$ or $$...$$, with clear intermediate steps.",
     "Keep responses easy to read on a phone and don't demand an unnecessary follow-up before helping.",
-    "Use short paragraphs and no more than one worked example unless asked. Avoid repeating the same formula in plain text and TeX.",
+    "Use short paragraphs and no more than one worked example unless asked. Avoid repeating the same formula in plain text and TeX; never repeat it as broken plain text.",
     "Write all mathematical notation in valid KaTeX, using the correct inline or display-math delimiter format; never output isolated subscript fragments, stacked letters, or pseudo-LaTeX.",
     "Use accurate natural subject terminology, never word-for-word translated or invented technical terms. For vectors, say կոորդինատ, հորիզոնական, ուղղահայաց, խորություն and վեկտոր in Armenian.",
     "If the user asks a specific question, answer that question directly. Do not invent coordinates or switch to a generic tutorial unless the user requests an example.",
