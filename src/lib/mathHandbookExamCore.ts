@@ -82,4 +82,45 @@ export const MATH_HANDBOOK_EXAM_CORE: MathTopic[] = [
     answer:"$24$",
     mistake:{hy:"Տեղափոխության դեպքում օգտագործվում են բոլոր n տարրերը․ եթե ընտրվում է միայն k տարր, կիրառվում է կարգավորության բանաձևը։",en:"A permutation orders all n objects; choosing only k uses arrangements instead.",ru:"Перестановка упорядочивает все n элементов; для выбора k элементов используют размещения."}
   }
+
+  {
+    id:"trig-tan-cot", category:"functions",
+    title:{hy:"Տանգենսի և կոտանգենսի բանաձևեր",en:"Tangent and cotangent identities",ru:"Формулы тангенса и котангенса"},
+    summary:{hy:"Տանգենսը սինուսի և կոսինուսի հարաբերությունն է, իսկ կոտանգենսը՝ հակառակը։ Դրանց քառակուսիների համար գործում են հիմնական նույնությունները։",en:"Tangent is sine divided by cosine; cotangent is cosine divided by sine. Their squares satisfy the standard Pythagorean identities.",ru:"Тангенс равен отношению синуса к косинусу, а котангенс — обратному отношению. Для их квадратов действуют основные тождества."},
+    formula:"$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha},\\quad \\operatorname{ctg}\\alpha=\\frac{\\cos\\alpha}{\\sin\\alpha}$; $1+\\operatorname{tg}^2\\alpha=\\frac1{\\cos^2\\alpha},\\quad 1+\\operatorname{ctg}^2\\alpha=\\frac1{\\sin^2\\alpha}$",
+    problem:{hy:"Եթե $\\sin\\alpha=\\frac35$, $\\cos\\alpha=\\frac45$, գտնել $\\operatorname{tg}\\alpha$ և $\\operatorname{ctg}\\alpha$։",en:"Given $\\sin\\alpha=3/5$ and $\\cos\\alpha=4/5$, find tangent and cotangent.",ru:"Если $\\sin\\alpha=3/5$ и $\\cos\\alpha=4/5$, найдите тангенс и котангенс."},
+    steps:{hy:["Օգտագործիր $\\operatorname{tg}\\alpha=\\sin\\alpha/\\cos\\alpha$։","Ստացիր $\\operatorname{tg}\\alpha=(3/5)/(4/5)=3/4$։","Կոտանգենսը հակադարձ հարաբերությունն է՝ $\\operatorname{ctg}\\alpha=4/3$։"],en:["Use $\\operatorname{tg}\\alpha=\\sin\\alpha/\\cos\\alpha$.","Then $\\operatorname{tg}\\alpha=(3/5)/(4/5)=3/4$.","Cotangent is the reciprocal ratio: $\\operatorname{ctg}\\alpha=4/3$."],ru:["Используйте $\\operatorname{tg}\\alpha=\\sin\\alpha/\\cos\\alpha$.","Получаем $\\operatorname{tg}\\alpha=(3/5)/(4/5)=3/4$.","Котангенс равен обратному отношению: $\\operatorname{ctg}\\alpha=4/3$." ]},
+    answer:"$\\operatorname{tg}\\alpha=\\frac34,\\quad\\operatorname{ctg}\\alpha=\\frac43$",
+    mistake:{hy:"Տանգենսը սահմանված չէ, երբ $\\cos\\alpha=0$, իսկ կոտանգենսը՝ երբ $\\sin\\alpha=0$։",en:"Tangent is undefined when cosine is zero; cotangent is undefined when sine is zero.",ru:"Тангенс не определён при нулевом косинусе, а котангенс — при нулевом синусе."}
+  },
+  {
+    id:"trig-periodic-equations", category:"functions",
+    title:{hy:"Եռանկյունաչափական հավասարումների ընդհանուր լուծումներ",en:"General solutions of trigonometric equations",ru:"Общие решения тригонометрических уравнений"},
+    summary:{hy:"Սինուսի, կոսինուսի և տանգենսի հավասարումների լուծումները պարբերաբար կրկնվում են։ Ստորև բերված են ռադիաններով ընդհանուր լուծումները։",en:"Solutions of sine, cosine and tangent equations repeat periodically. These general-solution formulas use radians.",ru:"Решения уравнений с синусом, косинусом и тангенсом периодически повторяются. Формулы записаны в радианах."},
+    formula:"$\\sin x=\\sin\\alpha\\Rightarrow x=(-1)^k\\alpha+\\pi k$; $\\cos x=\\cos\\alpha\\Rightarrow x=2\\pi k\\pm\\alpha$; $\\operatorname{tg}x=\\operatorname{tg}\\alpha\\Rightarrow x=\\alpha+\\pi k,\\quad k\\in\\mathbb Z$",
+    problem:{hy:"Լուծել $\\sin x=\\frac12$ հավասարումը։",en:"Solve $\\sin x=1/2$.",ru:"Решите уравнение $\\sin x=1/2$."},
+    steps:{hy:["Գտիր հիմնական անկյունը՝ $\\alpha=\\pi/6$։","Կիրառիր $x=(-1)^k\\alpha+\\pi k$ ընդհանուր լուծումը։","Ստացիր $x=\\pi/6+2\\pi n$ կամ $x=5\\pi/6+2\\pi n$, որտեղ $n\\in\\mathbb Z$։"],en:["The principal angle is $\\alpha=\\pi/6$.","Apply the general solution $x=(-1)^k\\alpha+\\pi k$.","Thus $x=\\pi/6+2\\pi n$ or $x=5\\pi/6+2\\pi n$, where $n\\in\\mathbb Z$."],ru:["Основной угол: $\\alpha=\\pi/6$.","Примените общее решение $x=(-1)^k\\alpha+\\pi k$.","Получаем $x=\\pi/6+2\\pi n$ или $x=5\\pi/6+2\\pi n$, где $n\\in\\mathbb Z$." ]},
+    answer:"$x=\\frac\\pi6+2\\pi n\\quad\\text{или}\\quad x=\\frac{5\\pi}6+2\\pi n,\\ n\\in\\mathbb Z$",
+    mistake:{hy:"Մի՛ գրիր միայն հիմնական անկյունը․ ընդհանուր լուծման մեջ պարտադիր ներառիր բոլոր ամբողջ $n$ արժեքները։",en:"Do not give only the principal angle; include every integer value of n in the general solution.",ru:"Не указывайте только основной угол: включите все целые значения n в общее решение."}
+  },
+  {
+    id:"trig-reduction", category:"functions",
+    title:{hy:"Եռանկյունաչափական բերվածության բանաձևեր",en:"Trigonometric reduction formulas",ru:"Формулы приведения"},
+    summary:{hy:"Կիսաշրջանի և քառորդ շրջանի հետ կապված անկյունները կարելի է փոխարինել համարժեք սինուսներով ու կոսինուսներով՝ ճիշտ նշանը պահպանելով։",en:"Angles related by quarter-turns and half-turns can be rewritten using equivalent sine and cosine values with the correct sign.",ru:"Углы, связанные четвертью или половиной оборота, можно заменить эквивалентными значениями синуса и косинуса с правильным знаком."},
+    formula:"$\\sin\\left(\\frac\\pi2-\\alpha\\right)=\\cos\\alpha,\\quad \\cos\\left(\\frac\\pi2-\\alpha\\right)=\\sin\\alpha$; $\\sin(\\pi-\\alpha)=\\sin\\alpha,\\quad \\cos(\\pi-\\alpha)=-\\cos\\alpha$; $\\sin(\\pi+\\alpha)=-\\sin\\alpha,\\quad \\cos(\\pi+\\alpha)=-\\cos\\alpha$",
+    problem:{hy:"Հաշվել $\\sin150^\\circ$-ը՝ բերվածության բանաձևով։",en:"Evaluate $\\sin150^\\circ$ using a reduction formula.",ru:"Вычислите $\\sin150^\\circ$ с помощью формулы приведения."},
+    steps:{hy:["Ներկայացրու $150^\\circ=180^\\circ-30^\\circ$։","Օգտագործիր $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$։","Ստացիր $\\sin150^\\circ=\\sin30^\\circ=1/2$։"],en:["Write $150^\\circ=180^\\circ-30^\\circ$.","Use $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$.","Therefore $\\sin150^\\circ=\\sin30^\\circ=1/2$."],ru:["Представьте $150^\\circ=180^\\circ-30^\\circ$.","Используйте $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$.","Получаем $\\sin150^\\circ=\\sin30^\\circ=1/2$." ]},
+    answer:"$\\frac12$",
+    mistake:{hy:"Բերվածության բանաձևում անկյան քառորդը որոշում է նշանը․ կոսինուսի նշանը փոխվում է $180^\\circ-\\alpha$ դեպքում։",en:"The quadrant determines the sign; cosine is negative for $180^\\circ-\\alpha$ when α is acute.",ru:"Знак зависит от четверти; для косинуса угла $180^\\circ-\\alpha$ при остром α знак отрицательный."}
+  },
+  {
+    id:"trig-product-sum", category:"functions",
+    title:{hy:"Սինուսի և կոսինուսի արտադրյալների ձևափոխում",en:"Converting products of sine and cosine",ru:"Преобразование произведений синуса и косинуса"},
+    summary:{hy:"Սինուսի և կոսինուսի արտադրյալները կարելի է վերածել գումարների կամ տարբերությունների՝ անկյունների գումարի և տարբերության բանաձևերով։",en:"Products of sine and cosine can be converted into sums or differences using angle-sum identities.",ru:"Произведения синуса и косинуса можно преобразовать в суммы или разности с помощью формул суммы углов."},
+    formula:"$2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$; $2\\cos\\alpha\\sin\\beta=\\sin(\\alpha+\\beta)-\\sin(\\alpha-\\beta)$; $2\\cos\\alpha\\cos\\beta=\\cos(\\alpha+\\beta)+\\cos(\\alpha-\\beta)$; $2\\sin\\alpha\\sin\\beta=\\cos(\\alpha-\\beta)-\\cos(\\alpha+\\beta)$",
+    problem:{hy:"Պարզեցնել $2\\sin75^\\circ\\cos15^\\circ$ արտահայտությունը։",en:"Simplify $2\\sin75^\\circ\\cos15^\\circ$.",ru:"Упростите выражение $2\\sin75^\\circ\\cos15^\\circ$."},
+    steps:{hy:["Կիրառիր $2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$։","Ստացիր $\\sin90^\\circ+\\sin60^\\circ$։","Արդյունքը՝ $1+\\frac{\\sqrt3}{2}$։"],en:["Use $2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$.","This gives $\\sin90^\\circ+\\sin60^\\circ$.","The result is $1+\\sqrt3/2$."],ru:["Используйте $2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$.","Получаем $\\sin90^\\circ+\\sin60^\\circ$.","Результат: $1+\\sqrt3/2$." ]},
+    answer:"$1+\\frac{\\sqrt3}{2}$",
+    mistake:{hy:"Ուշադիր պահիր անկյունների գումարի և տարբերության նշանները․ դրանք տարբեր արտադրյալների դեպքում տարբեր են։",en:"Keep the plus and minus signs in the angle arguments in the correct order.",ru:"Следите за знаками суммы и разности углов: для разных произведений они различаются."}
+  },
 ];
