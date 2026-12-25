@@ -1,73 +1,35 @@
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 14mm 13mm 16mm;
-  }
-
-  html,
-  body {
-    background: #fff !important;
-    color: #111 !important;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-
-  body:has(.sht-exam-print-sheet) * {
-    visibility: hidden !important;
-  }
-
-  .sht-exam-print-sheet,
-  .sht-exam-print-sheet * {
-    visibility: visible !important;
-  }
-
+  @page { size: A4 portrait; margin: 14mm 13mm 16mm; }
+  html, body { background: #fff !important; color: #111 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body:has(.sht-exam-print-sheet) * { visibility: hidden !important; }
+  .sht-exam-print-sheet, .sht-exam-print-sheet * { visibility: visible !important; }
   .sht-exam-print-sheet {
-    display: block !important;
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
-    color: #111 !important;
-    background: #fff !important;
-    font-family: Arial, "Noto Sans Armenian", sans-serif;
-    font-size: 10pt;
+    display: block !important; position: absolute; inset: 0 auto auto 0; width: 100%;
+    color: #111 !important; background: #fff !important;
+    font-family: Arial, "Noto Sans Armenian", sans-serif; font-size: 10pt;
   }
-
   .sht-exam-print-sheet .sht-exam-print-question {
-    break-inside: avoid;
-    page-break-inside: avoid;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 7mm;
+    break-inside: avoid; page-break-inside: avoid; border-bottom: 1px solid #ddd; padding-bottom: 7mm;
   }
-
   .sht-exam-print-sheet button,
   .sht-exam-print-sheet [role="button"],
   .sht-exam-print-sheet .sht-prestudy-explanation,
   .sht-exam-print-sheet .translation-control,
-  .sht-exam-print-sheet [data-radix-collection-item] {
-    display: none !important;
-  }
-
+  .sht-exam-print-sheet [data-radix-collection-item] { display: none !important; }
   .sht-exam-print-sheet .question-card,
   .sht-exam-print-sheet .passage {
-    box-shadow: none !important;
-    background: #fff !important;
-    border-color: #bbb !important;
-    color: #111 !important;
+    box-shadow: none !important; background: #fff !important; border-color: #bbb !important; color: #111 !important;
   }
-
   .sht-exam-print-sheet input[type="radio"],
   .sht-exam-print-sheet input[type="checkbox"] {
-    appearance: none;
-    width: 3.5mm;
-    height: 3.5mm;
-    border: 1px solid #333;
-    border-radius: 50%;
-    margin-right: 2mm;
-    vertical-align: middle;
+    appearance: none; width: 3.5mm; height: 3.5mm; border: 1px solid #333;
+    border-radius: 50%; margin-right: 2mm; vertical-align: middle;
   }
-
-  .sht-exam-print-sheet img {
-    max-width: 100% !important;
-    break-inside: avoid;
+  .sht-exam-print-sheet img { max-width: 100% !important; break-inside: avoid; }
+  .assessment-paper {
+    width: 100%; border: 0 !important; border-radius: 0 !important; padding: 0 !important;
+    color: #111 !important; background: #fff !important;
+    font-family: Arial, "Noto Sans Armenian", sans-serif;
   }
+  .assessment-paper .answer-key { break-before: page; page-break-before: always; }
 }
