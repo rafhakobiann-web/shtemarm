@@ -1,6 +1,12 @@
 @media print {
   @page { size: A4 portrait; margin: 14mm 13mm 16mm; }
-  html, body { background: #fff !important; color: #111 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, body {
+    background: #0b1220 !important;
+    color: #f1f5f9 !important;
+    color-scheme: dark;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 
   /* Hide the interactive app, then explicitly restore the printable sheet.
      Keep the scoped selectors at higher specificity than the blanket hide rule. */
@@ -10,39 +16,74 @@
     visibility: visible !important;
   }
 
-  .sht-exam-print-sheet {
+  .sht-exam-print-sheet,
+  .assessment-paper {
     display: block !important;
     position: static !important;
     inset: auto !important;
     width: auto !important;
     margin: 0 !important;
-    color: #111 !important;
-    background: #fff !important;
+    padding: 7mm !important;
+    border: 1px solid #334155 !important;
+    border-radius: 0 !important;
+    color: #f1f5f9 !important;
+    background: #111827 !important;
+    color-scheme: dark;
     font-family: Arial, "Noto Sans Armenian", sans-serif;
     font-size: 10pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Tailwind text utilities and nested components must not override the
+     high-contrast print palette (especially in light-mode app sessions). */
+  .sht-exam-print-sheet *,
+  .assessment-paper * {
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
   .sht-exam-print-sheet .sht-exam-print-question {
-    break-inside: avoid; page-break-inside: avoid; border-bottom: 1px solid #ddd; padding-bottom: 7mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom: 1px solid #475569 !important;
+    padding-bottom: 7mm;
   }
   .sht-exam-print-sheet button,
   .sht-exam-print-sheet [role="button"],
   .sht-exam-print-sheet .sht-prestudy-explanation,
   .sht-exam-print-sheet .translation-control,
   .sht-exam-print-sheet [data-radix-collection-item] { display: none !important; }
+
   .sht-exam-print-sheet .question-card,
-  .sht-exam-print-sheet .passage {
-    box-shadow: none !important; background: #fff !important; border-color: #bbb !important; color: #111 !important;
+  .sht-exam-print-sheet .passage,
+  .assessment-paper .question-card,
+  .assessment-paper .passage {
+    box-shadow: none !important;
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f1f5f9 !important;
   }
   .sht-exam-print-sheet input[type="radio"],
   .sht-exam-print-sheet input[type="checkbox"] {
-    appearance: none; width: 3.5mm; height: 3.5mm; border: 1px solid #333;
-    border-radius: 50%; margin-right: 2mm; vertical-align: middle;
+    appearance: none;
+    width: 3.5mm;
+    height: 3.5mm;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 50%;
+    margin-right: 2mm;
+    vertical-align: middle;
+    background: transparent !important;
   }
-  .sht-exam-print-sheet img { max-width: 100% !important; break-inside: avoid; }
-  .assessment-paper {
-    width: 100%; border: 0 !important; border-radius: 0 !important; padding: 0 !important;
-    color: #111 !important; background: #fff !important;
-    font-family: Arial, "Noto Sans Armenian", sans-serif;
+  .sht-exam-print-sheet img,
+  .assessment-paper img {
+    max-width: 100% !important;
+    break-inside: avoid;
+    filter: none !important;
   }
-  .assessment-paper .answer-key { break-before: page; page-break-before: always; }
+  .assessment-paper .answer-key {
+    break-before: page;
+    page-break-before: always;
+  }
 }
