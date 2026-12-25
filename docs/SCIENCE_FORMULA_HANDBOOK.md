@@ -15,7 +15,9 @@ The handbook is available from the Explore tools directory and from the Physics/
 
 Every science formula record has Armenian, English and Russian title, explanation, variable/unit notes, a worked example, and one or more mapped topic headings. The existing mathematics lessons retain their own worked examples and common-mistake notes.
 
-Mathematics was expanded from 59 to 67 lessons in the same Draft PR with eight additional exam-focused lessons: cubic identities, sine/cosine addition, double-angle identities, triangle area using two sides and the included angle, trapezoid area, parallelogram area, cylinder surface area, and permutations. These have three-language explanations, worked examples and topic-category mappings. This is an incremental expansion, not a completed source-by-source audit.\n\n## Mapping rules
+Mathematics was expanded from 59 to 71 lessons in the same Draft PR with twelve exam-focused additions. The additions cover cubic identities; sine/cosine addition and double-angle identities; triangle, trapezoid and parallelogram areas; cylinder surface area; permutations; tangent/cotangent identities; general trigonometric-equation solutions; reduction formulas; and product-to-sum identities. Each has Armenian, English and Russian explanations, worked examples and common-mistake notes. Trigonometric identities are cross-listed into expression-transformation sections, while general trigonometric equations are linked to equation sections. This is an incremental expansion, not a completed source-by-source audit.
+
+## Mapping rules
 
 - Mathematics links are generated from the 46 actual mathematics workbook section headings and the existing category mapping. A category match means a topic-level suggestion, not that every task in the section uses every formula.
 - Physics application labels are matched against the current Shtemarm physics practice-bank section headings. The two 2017 source PDFs are scanned image documents; their full topic-by-topic formula contents have **not** been independently transcribed. Do not claim that the practice headings are a verified index of every formula in the scanned originals.
