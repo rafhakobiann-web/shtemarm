@@ -14,9 +14,7 @@ import { cn } from "@/lib/utils";
 import { useLang, useTx } from "@/lib/lang";
 import { biologyBookTitle, biologySectionPageTitle } from "@/lib/biology-headings";
 import { recordUnitMistakes, subjectForBookId } from "@/lib/unitMistakes";
-import { useSignedIn } from "@/lib/guest-trial";
-import { guestPreviewUnits } from "@/lib/guest-preview";
-import { useGuestMode } from "@/lib/guest-mode";
+import { publicLearningUnits } from "@/lib/guest-preview";
 
 export const Route = createFileRoute("/study/$bookId/$sectionId")({
   staticData: { sitemap: false },
@@ -52,21 +50,18 @@ function StudyPage() {
   const { mode } = Route.useSearch();
   const { data: book, error, isPending, isFetching, refetch } = useBook(Number(bookId));
   const section = book?.sections.find((s) => s.n === Number(sectionId));
-  // Show only two complete source tasks to guests, including whole English texts.
-  // Signed-in students retain the original units and all progress identities.
-  const signedIn = useSignedIn();
-  const guest = useGuestMode();
-  const previewUnits = section ? guestPreviewUnits(section.units, signedIn === true || guest) : [];
-  const showGuestSignup = !guest && signedIn !== true && !!section && section.units.length > previewUnits.length;
+  // Workbook tasks are intentionally public; accounts protect progress and
+  // account-only services rather than the published learning material.
+  const learningUnits = section ? publicLearningUnits(section.units) : [];
 
   // A navigation hint only: no answer payloads, progress values or account details.
   // Save after a real section has loaded, never for broken or empty book links.
   const loadedSectionTitle = section ? (biologyTitle ? `${biologyTitle} · ${secTitle(section)}` : secTitle(section)) : "";
   useEffect(() => {
-    if (section && section.units.length > 0 && previewUnits.length > 0) {
+    if (section && section.units.length > 0 && learningUnits.length > 0) {
       saveRecentStudy({ bookId, sectionId, title: loadedSectionTitle, mode });
     }
-  }, [bookId, sectionId, loadedSectionTitle, mode, section?.units.length, previewUnits.length]);
+  }, [bookId, sectionId, loadedSectionTitle, mode, section?.units.length, learningUnits.length]);
 
   useEffect(() => {
     update((p) => (p.mode === mode ? p : { ...p, mode }));
@@ -107,7 +102,7 @@ function StudyPage() {
         className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/25 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10">
         {lang==="en"?"Learn rules for this section":lang==="ru"?"Правила этого раздела":"Սովորել այս բաժնի կանոնները"}
       </Link>}
-      {section && previewUnits.length > 0 && <StudyScratchpad bookId={bookId} sectionId={sectionId} />}
+      {section && learningUnits.length > 0 && <StudyScratchpad bookId={bookId} sectionId={sectionId} />}
       {error && !book ? (
         <LoadError onRetry={() => void refetch()} retrying={isFetching} detail={error instanceof Error ? error.message : String(error)} />
       ) : isPending && !book ? (
@@ -127,11 +122,10 @@ function StudyPage() {
           <Button asChild variant="outline"><Link to="/book/$bookId" params={{bookId}}>{tx("Վերադառնալ բաժիններին")}</Link></Button>
         </div>
       ) : mode === "game" ? (
-        <Game key={`study-game:${bookId}:${sectionId}`} units={previewUnits} instr={section.instr_hy} instrEn={section.instr_en} bookId={bookId} />
+        <Game key={`study-game:${bookId}:${sectionId}`} units={learningUnits} instr={section.instr_hy} instrEn={section.instr_en} bookId={bookId} />
       ) : (
-        <Classic key={`study-classic:${bookId}:${sectionId}`} units={previewUnits} instr={section.instr_hy} instrEn={section.instr_en} bookId={bookId} />
+        <Classic key={`study-classic:${bookId}:${sectionId}`} units={learningUnits} instr={section.instr_hy} instrEn={section.instr_en} bookId={bookId} />
       )}
-      {showGuestSignup && <GuestSignupPrompt bookId={bookId} sectionId={sectionId} />}
     </div>
   );
 }
@@ -190,27 +184,6 @@ function PhysicsSourceJump({unit}:{unit:Unit}){
     className="inline-flex min-h-10 items-center rounded-lg border border-primary/25 bg-primary/5 px-3 text-xs font-semibold text-primary hover:bg-primary/10">
     {tx("Համեմատել բնօրինակ PDF-ի էջ {page}",{page:annotated.sourcePage!})}
   </Link>;
-}
-
-const GUEST_PROMPT = {
-  hy: { title: "Ամբողջ բաժինը բացելու համար մուտք գործիր", body: "Առանց հաշվի կարող ես փորձել յուրաքանչյուր բաժնի առաջին 2 առաջադրանքը (անգլերենում՝ 2 տեքստ)։ Մուտք գործիր՝ մյուսներն ու ուսուցչի գործիքները բացելու համար։", action: "Մուտք գործել" },
-  en: { title: "Sign in for the full section", body: "Try the first 2 tasks in every section (2 texts in English reading sections) without an account. Sign in to unlock the rest and tutor tools.", action: "Sign in" },
-  ru: { title: "Войди, чтобы открыть весь раздел", body: "Без аккаунта доступны первые 2 задания в каждом разделе (2 текста в разделах чтения английского). Войди, чтобы открыть остальные задания.", action: "Войти" },
-};
-
-/** Shown below the two accessible guest source tasks. */
-function GuestSignupPrompt({ bookId, sectionId }: { bookId: string; sectionId: string }) {
-  const lang = useLang();
-  const t = lang === "en" ? GUEST_PROMPT.en : lang === "ru" ? GUEST_PROMPT.ru : GUEST_PROMPT.hy;
-  return (
-    <section aria-labelledby="guest-signup-title" className="space-y-3 rounded-2xl border border-primary/25 bg-primary/5 p-5">
-      <h2 id="guest-signup-title" className="text-lg font-black">{t.title}</h2>
-      <p className="text-sm leading-relaxed text-muted-foreground">{t.body}</p>
-      <Button asChild className="min-h-11">
-        <Link to="/auth" search={{ next: `/study/${bookId}/${sectionId}` }}>{t.action}</Link>
-      </Button>
-    </section>
-  );
 }
 
 /* ---------------- Classic ---------------- */

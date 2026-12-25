@@ -64,7 +64,7 @@
       {
         "name": "get_questions",
         "title": "Get section questions",
-        "description": "Get the questions of one section of a question book, including passages, options and official answer keys. Use list_books and list_sections to find valid IDs. Large sections are truncated to the first 100 questions.",
+        "description": "Get the questions of one section of a question book, including passages and options. Correct answer keys are intentionally withheld. Use list_books and list_sections to find valid IDs. Large sections are truncated to the first 100 questions.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

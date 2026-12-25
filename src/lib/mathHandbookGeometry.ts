@@ -358,7 +358,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "Corresponding angles are equal and sides proportional. Their areas are in the square of the similarity ratio.",
       "ru": "У подобных треугольников соответствующие углы равны, стороны пропорциональны. Площади относятся как квадраты коэффициента подобия."
     },
-    "formula": "$\\frac{S_1}{S_2}=k^2$",
+    "formula": "$\\frac{S_1}{S_2}=k^2,\\quad k>0$",
     "problem": {
       "hy": "Նմանության գործակիցը 2 է։ Մակերեսների հարաբերությունը ո՞րն է։",
       "en": "Similarity scale factor is 2. What is the area ratio?",
@@ -444,7 +444,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The interior-angle sum of a convex n-gon is (n−2)×180°. Divide by n for each interior angle of a regular n-gon.",
       "ru": "Сумма внутренних углов выпуклого n-угольника равна (n−2)×180°. Для правильного многоугольника делите на n."
     },
-    "formula": "$\\text{Անկյունների գումար}=(n-2)\\cdot180^\\circ$",
+    "formula": "$\\text{Անկյունների գումար}=(n-2)\\cdot180^\\circ,\\quad n\\in\\mathbb Z,\\ n\\ge3$",
     "problem": {
       "hy": "Գտնել կանոնավոր վեցանկյան մեկ ներքին անկյունը։",
       "en": "Find each interior angle of a regular hexagon.",

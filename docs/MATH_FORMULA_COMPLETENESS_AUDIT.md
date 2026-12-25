@@ -18,21 +18,21 @@ The formula library is now organized by subject rather than combining unrelated 
 
 Current science catalogue counts are 15 Physics, 7 Chemistry and 3 Biology entries. These are current catalogue counts, not a complete claim about every source-book formula.
 
-## Handbook formula review — all 73 lessons
+## Formula review of the current website catalogue — 73/73 topics
 
-A content-level review was performed across every formula field in the seven handbook modules (73 unique topic IDs across 11 categories). The pass checked formula notation, common domain restrictions, exceptional cases, and consistency with the worked-example descriptions. It resulted in these clarifications:
+The handbook contains 73 unique mathematics topics across 11 categories. Every displayed `formula` field in the seven handbook modules was extracted and reviewed for mathematical notation, duplicate IDs, domain restrictions, special cases, and consistency with the adjacent lesson explanation.
 
-- Fractions: include addition, subtraction, multiplication and division, with nonzero denominator/divisor conditions.
-- Percentages: show both increase and decrease multipliers.
-- Proportions: state nonzero denominator conditions.
-- Logarithms: state valid base and positive argument conditions in the displayed identities and logarithm laws.
+This pass improves the displayed rules in these areas:
+- Fractions, percentages and proportions: show all four fraction operations, percent increase/decrease multipliers, and nonzero denominator/divisor conditions.
+- Logarithms: state valid base and positive-argument conditions in the definition and product/power laws.
 - Inequalities: show the solved interval for the quadratic example and both strict absolute-value cases.
-- Progressions: include the second arithmetic-series form and the geometric-series special case when q = 1.
-- Functions: state the nonvertical-line condition for the slope formula and a ≠ 0 for a quadratic.
-- Vectors/combinatorics: state nonzero-vector and integer-range conditions.
-- Trigonometry: state tangent/cotangent denominator conditions and that general periodic-equation angles are in radians.
+- Progressions: include the second arithmetic-series form and the geometric-series special case for q = 1, including the worked lesson.
+- Functions and geometry: state slope and quadratic-function conditions; add triangle inradius/circumradius and circle-sector area relations.
+- Vectors and counting: include vector magnitude/angle relation, nonzero-vector conditions, and integer/range restrictions.
+- Trigonometry: state tangent/cotangent denominator conditions and clarify radian use in periodic equations and reduction identities.
+- Similarity, polygons and permutations: state the scale-factor and integer-domain conditions.
 
-This is a content and mathematical-consistency pass over the handbook's displayed formulas. It does **not** certify that every possible formula appearing anywhere in the two source PDFs has been transcribed into the handbook. That separate source-completeness claim remains blocked on the manual review of rendered PDF pages listed below.
+The formula audit is limited to the handbook's 73 displayed lessons. It does not yet prove that every formula or identity appearing anywhere in both source PDFs is represented. The separate rendered-page comparison remains open below.
 
 ## Added in this pass
 1. Cubes of a sum and difference.
@@ -92,8 +92,8 @@ This is a checklist, not a claim that each item is absent:
 4. Run focused handbook tests, math validators, full tests and production build.
 5. Inspect 320px, 390px and desktop layouts in light/dark themes.
 
-Do not call the catalogue complete until the audit is finished. Keep Draft PR #310 unmerged and do not deploy to the live Lovable site before approval.
+Do not claim full source-PDF completeness until the rendered-page comparison is finished. Keep PR #310 unmerged and do not deploy to the live Lovable site before approval.
 
 
 ## Automated source PDF extraction
-- Page-indexed text extraction completed for both original PDFs: 288/288 Math I pages and 320/320 Math II pages have extractable text. A supplementary pass also inspected candidate lines on PDF pages 101 onward. Legacy-font Armenian encoding is garbled in portions of the extracted text; candidate lines must still be reviewed against rendered pages before confirming every individual formula.
+- Page-indexed text extraction completed for both original PDFs: 288/288 Math I pages and 320/320 Math II pages have extractable text. A supplementary pass has extracted candidate text on PDF pages 101 onward; the candidate lines still require visual verification against rendered pages. Legacy-font Armenian encoding is garbled in portions of the extracted text; candidate lines must still be reviewed against rendered pages before confirming every individual formula.

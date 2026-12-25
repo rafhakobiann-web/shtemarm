@@ -1,8 +1,8 @@
 {
-  "path": "/downloads/shtemarm-android.apk",
-  "version": "0.1.1-beta.1",
-  "version_code": 4,
+  "path": "https://github.com/rafhakobiann-web/shtemarm/releases/download/0.4.0/app-debug.apk",
+  "version": "0.4.0",
+  "version_code": 13,
   "channel": "debug-beta",
-  "size": 19331250,
-  "sha256": "8b73106fb52f2a2facac432311646cc88d79bd93455060b46ac8efd80e248ffa"
+  "size": 21734461,
+  "sha256": "2538c1766110e74f6091ed78d0c2e10290f435ac89cad280c2b2cab2d2636ac5"
 }

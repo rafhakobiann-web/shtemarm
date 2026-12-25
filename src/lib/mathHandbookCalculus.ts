@@ -114,7 +114,7 @@ export const MATH_HANDBOOK_CALCULUS: MathTopic[] = [
       en:"A positive derivative implies increasing behaviour, a negative one decreasing. Check sign changes around critical points.",
       ru:"При положительной производной функция возрастает, при отрицательной убывает. В критических точках проверяйте смену знака."
     },
-    formula:"$f'(x)>0\\Rightarrow\\nearrow,\\qquad f'(x)<0\\Rightarrow\\searrow$",
+    formula:"$f'(x)>0\\Rightarrow\\text{աճում է},\\qquad f'(x)<0\\Rightarrow\\text{նվազում է}$",
     problem:{
       hy:"Գտնել $f(x)=x^3-3x$ ֆունկցիայի տեղային առավելագույնն ու նվազագույնը։",
       en:"Find the local maximum and minimum of $f(x)=x^3-3x$.",

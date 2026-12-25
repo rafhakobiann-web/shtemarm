@@ -5,7 +5,7 @@ export const MATH_ADDITIONAL_EXPLANATIONS: MathTopic[] = [
     id:"geometric-progression-worked",category:"sequences",
     title:{hy:"Երկրաչափական պրոգրեսիա՝ քայլ առ քայլ",en:"Geometric progression step by step",ru:"Геометрическая прогрессия по шагам"},
     summary:{hy:"Երկրաչափական պրոգրեսիայում յուրաքանչյուր հաջորդ անդամը ստացվում է նախորդը նույն q թվով բազմապատկելով։",en:"Each term of a geometric progression is the preceding term multiplied by the same ratio q.",ru:"Каждый следующий член геометрической прогрессии равен предыдущему, умноженному на одно и то же число q."},
-    formula:"$b_n=b_1q^{n-1},\\quad S_n=\\frac{b_1(1-q^n)}{1-q}\\quad(q\\ne1)$",
+    formula:"$b_n=b_1q^{n-1},\\quad S_n=\\frac{b_1(1-q^n)}{1-q}\\quad(q\\ne1);\\quad q=1\\Rightarrow S_n=nb_1$",
     problem:{hy:"Տրված է 2, 6, 18, …։ Գտիր չորրորդ անդամը և առաջին չորս անդամների գումարը։",en:"Given 2, 6, 18, …, find the fourth term and the sum of the first four.",ru:"Дано 2, 6, 18, … . Найдите четвёртый член и сумму первых четырёх."},
     steps:{
       hy:["Գտնում ենք հայտարարը՝ q = 6/2 = 3։ Ստուգում՝ 18/6 = 3։","Չորրորդ անդամը՝ b₄ = 2 · 3³ = 54։","Գումարը՝ S₄ = 2 + 6 + 18 + 54 = 80։"],

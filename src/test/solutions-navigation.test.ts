@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { findSourceTaskIndex, guestSubQuestionLimit, sourceTaskPage, SOURCE_TASK_PAGE_SIZE } from "@/lib/source-solutions-navigation";
+import { findSourceTaskIndex, sourceTaskPage, SOURCE_TASK_PAGE_SIZE } from "@/lib/source-solutions-navigation";
 
 const file=(path:string)=>readFileSync(path,"utf8");
 const tasks=[
@@ -21,17 +21,6 @@ describe("Focused solutions navigation",()=>{
     expect(sourceTaskPage(0)).toBe(0);
     expect(sourceTaskPage(3)).toBe(1);
     expect(sourceTaskPage(7)).toBe(2);
-  });
-
-  it("restricts the guest preview by question count, even within a multi-part task",()=>{
-    expect(guestSubQuestionLimit(tasks,0)).toBe(1);
-    expect(guestSubQuestionLimit(tasks,1)).toBe(1);
-    expect(guestSubQuestionLimit(tasks,2)).toBe(0);
-    expect(guestSubQuestionLimit(tasks,3)).toBe(0);
-    expect(guestSubQuestionLimit(tasks,-1)).toBe(0);
-    expect(guestSubQuestionLimit(tasks,8)).toBe(0);
-    expect(guestSubQuestionLimit(tasks,1,4)).toBe(3);
-    expect(guestSubQuestionLimit([{task:1,sub_count:4,answers:null}],0)).toBe(2);
   });
 
   it("opens on a calm overview, then keeps solutions, rules and questions in separate routes",()=>{
