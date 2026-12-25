@@ -38,6 +38,16 @@ export function findMathSection(book: string, chapter: number, section: number):
 export function mathTopicsForSection(section:MathHandbookSection):MathTopic[] {
   const categories=new Set(categoriesForMathSection(section.title));
   const items=MATH_HANDBOOK_TOPICS.filter(t=>categories.has(t.category));
+  // Trigonometric identities are exercised in both expression-transformation and function sections.
+  if (categories.has("expressions")) {
+    const crossListed = new Set([
+      "trig-addition", "trig-double-angle", "trig-tan-cot",
+      "trig-reduction", "trig-product-sum",
+    ]);
+    for (const topic of MATH_HANDBOOK_TOPICS) {
+      if (crossListed.has(topic.id) && !items.some(item => item.id === topic.id)) items.push(topic);
+    }
+  }
   // Third chapters test statements; a counterexample strategy applies to all their subjects.
   if (section.chapter===3) {
     const checker=MATH_HANDBOOK_TOPICS.find(t=>t.id==="true-false-check");
