@@ -36,7 +36,7 @@ const LABELS = {
   hy: {
     home:"Գլխավոր էջ", title:"Մաթեմատիկայի ուսումնական ձեռնարկ", subtitle:"2 շտեմարան · բանաձևեր և քայլ առ քայլ լուծումներ",
     chooseBook:"Շտեմարան", part:"Մաս", chapter:"Գլուխ", section:"Բաժին", pages:"Էջեր", tasks:"Առաջադրանք", search:"Փնտրել թեմա կամ բանաձև…",
-    all:"Բոլոր թեմաները", formula:"Բանաձև", problem:"Լուծված օրինակ", steps:"Լուծման քայլերը", result:"Պատասխան", mistake:"Տարածված սխալ",
+    all:"Բոլոր թեմաները", formula:"Բանաձև", applications:"Կիրառվում է հետևյալ թեմաներում", problem:"Լուծված օրինակ", steps:"Լուծման քայլերը", result:"Պատասխան", mistake:"Տարածված սխալ",
     goBook:"Բացել բաժնի բոլոր առաջադրանքները", practice:"Լուծել խաղային ռեժիմով", test:"Անցնել բաժնի թեստը",
     tip:"Թեմաները կապված են բաժնի բովանդակության հետ։ Օրինակները ձեռնարկի հեղինակային օրինակներ են, ոչ թե բնօրինակ շտեմարանի յուրաքանչյուր հարցի անհատական լուծումներ։",
     notFound:"Համապատասխան թեմա չգտնվեց։ Փորձիր այլ որոնում։", topics:"Կանոններ և մեթոդներ", review:"Սխալների տետր",
@@ -44,7 +44,7 @@ const LABELS = {
   en: {
     home:"Home", title:"Mathematics learning handbook", subtitle:"2 question books · formulas and worked examples",
     chooseBook:"Question book", part:"Part", chapter:"Chapter", section:"Section", pages:"Pages", tasks:"Tasks", search:"Search topic or formula…",
-    all:"All topics", formula:"Formula", problem:"Worked example", steps:"Solution steps", result:"Answer", mistake:"Common mistake",
+    all:"All topics", formula:"Formula", applications:"Used in these topics", problem:"Worked example", steps:"Solution steps", result:"Answer", mistake:"Common mistake",
     goBook:"Open this section's exercises", practice:"Practise in game mode", test:"Take a section test",
     tip:"Topics are related to each section. Worked examples are original teaching examples, not individual solutions to every source question.",
     notFound:"No matching lesson. Try another search.", topics:"Rules and methods", review:"Mistake notebook",
@@ -52,7 +52,7 @@ const LABELS = {
   ru: {
     home:"Главная", title:"Справочник по математике", subtitle:"2 сборника · формулы и решения по шагам",
     chooseBook:"Сборник", part:"Часть", chapter:"Глава", section:"Раздел", pages:"Страницы", tasks:"Задания", search:"Поиск темы или формулы…",
-    all:"Все темы", formula:"Формула", problem:"Разобранный пример", steps:"Шаги решения", result:"Ответ", mistake:"Типичная ошибка",
+    all:"Все темы", formula:"Формула", applications:"Применяется в следующих темах", problem:"Разобранный пример", steps:"Шаги решения", result:"Ответ", mistake:"Типичная ошибка",
     goBook:"Открыть задания раздела", practice:"Практика в игровом режиме", test:"Пройти тест раздела",
     tip:"Темы привязаны к разделам. Разобранные примеры — авторские учебные задачи, а не решения каждого задания сборника.",
     notFound:"Тема не найдена. Попробуйте другой запрос.", topics:"Правила и методы", review:"Тетрадь ошибок",
@@ -77,6 +77,12 @@ function sectionTitle(section:MathHandbookSection,lang:MathLocale) {
   return categories.length ? categories.map(cat=>CATEGORIES[cat][lang]).join(" & ") : section.title;
 }
 
+function applicationSections(category:MathCategory) {
+  return MATH_HANDBOOK_SECTIONS.filter(section =>
+    categoriesForMathSection(section.title).includes(category)
+  );
+}
+
 function MathTopicCard({topic,lang,selected}:{topic:MathTopic;lang:MathLocale;selected:boolean}) {
   const t=LABELS[lang];
   const workedDiagram=diagramForWorkedExample(topic.id);
@@ -92,6 +98,16 @@ function MathTopicCard({topic,lang,selected}:{topic:MathTopic;lang:MathLocale;se
       <section className="space-y-2 rounded-xl bg-muted/60 p-3">
         <h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.formula}</h4>
         <div className="overflow-x-auto text-base font-semibold"><MathContent text={topic.formula}/></div>
+      </section>
+      <section className="space-y-2 rounded-xl border p-3">
+        <h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.applications}</h4>
+        <div className="flex flex-wrap gap-2">
+          {applicationSections(topic.category).map(item=><Link key={item.book+"-"+item.chapter+"-"+item.section}
+            to="/math-handbook" search={{book:item.book,chapter:item.chapter,section:item.section,topic:topic.id}}
+            className="inline-flex min-h-9 items-center rounded-lg border bg-card px-3 py-1.5 text-xs font-semibold hover:border-primary/50 hover:bg-muted">
+            {item.book==="matem-1"?"Շտեմարան 1":"Շտեմարան 2"} · {item.chapter}.{item.section} · {sectionTitle(item,lang)}
+          </Link>)}
+        </div>
       </section>
       <section className="space-y-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
         <h4 className="flex items-center gap-2 text-sm font-bold"><Calculator className="size-4 text-primary"/>{t.problem}</h4>
