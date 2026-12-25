@@ -8,7 +8,7 @@ The handbook is available from the Explore tools directory and from the Physics/
 
 | Area | Existing indexed content | Formula lessons in handbook |
 | --- | --- | ---: |
-| Mathematics | 2 question books, 46 indexed sections | 67 |
+| Mathematics | 2 question books, 46 indexed sections | 71 |
 | Physics | Practice headings: Mechanics, Energy, Thermal phenomena, Electricity, Optics; original 2017 source PDFs are scanned | 15 |
 | Chemistry | Practice headings: Atomic structure, Periodic table, Chemical bond, Acids and bases, Reactions, Organic chemistry | 7 |
 | Biology | Original-index chapters in volumes III–IV, including cell/metabolism, heredity and problems | 3 |
@@ -28,7 +28,7 @@ This is a substantial, searchable starting catalogue, **not yet a claim that eve
 1. Physics needs page-by-page review of the scanned 2017 PDFs, including diagrams and formula variants.
 2. Chemistry needs a source syllabus/book index before the practice-only headings can be treated as a complete official topic map.
 3. Biology needs review of all chapter exercises to identify any additional quantitative relationships.
-4. Mathematics needs a formula-by-formula comparison with both original workbooks; its existing 59 lessons are not a guarantee that every possible identity or method in every task is represented.
+4. Mathematics needs a formula-by-formula comparison with both original workbooks; its current 71 lessons are not a guarantee that every possible identity or method in every task is represented.
 
 Do not mark the catalogue “complete” until these source audits and a second-person content review are finished.
 
