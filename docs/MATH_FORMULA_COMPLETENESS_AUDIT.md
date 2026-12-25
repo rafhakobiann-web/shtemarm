@@ -6,6 +6,22 @@
 - 5,676 question records in the question bank.
 - Lessons include Armenian, English and Russian explanations, worked examples and common mistakes.
 
+## Formula review of the current website catalogue — 71/71 topics
+
+The current `main` handbook contains 71 unique mathematics topics across 11 categories. Every displayed `formula` field in the seven handbook modules was extracted and reviewed for mathematical notation, duplicate IDs, domain restrictions, special cases, and consistency with the adjacent lesson explanation.
+
+This pass improves the displayed rules in these areas:
+- Fractions, percentages and proportions: show all four fraction operations, percent increase/decrease multipliers, and nonzero denominator/divisor conditions.
+- Logarithms: state valid base and positive-argument conditions in the definition and product/power laws.
+- Inequalities: show the solved interval for the quadratic example and both strict absolute-value cases.
+- Progressions: include the second arithmetic-series form and the geometric-series special case for q = 1, including the worked lesson.
+- Functions and geometry: state slope and quadratic-function conditions; add triangle inradius/circumradius and circle-sector area relations.
+- Vectors and counting: include vector magnitude/angle relation, nonzero-vector conditions, and integer/range restrictions.
+- Trigonometry: state tangent/cotangent denominator conditions and clarify radian use in periodic equations and reduction identities.
+- Similarity, polygons and permutations: state the scale-factor and integer-domain conditions.
+
+The formula audit is limited to the handbook's 71 displayed lessons. It does not yet prove that every formula or identity appearing anywhere in both source PDFs is represented. The separate rendered-page comparison remains open below.
+
 ## Added in this pass
 1. Cubes of a sum and difference.
 2. Sine/cosine sum and difference identities.
@@ -60,8 +76,8 @@ This is a checklist, not a claim that each item is absent:
 4. Run focused handbook tests, math validators, full tests and production build.
 5. Inspect 320px, 390px and desktop layouts in light/dark themes.
 
-Do not call the catalogue complete until the audit is finished. Keep Draft PR #308 unmerged and do not deploy to the live Lovable site before approval.
+Do not claim full source-PDF completeness until the rendered-page comparison is finished. Keep the formula-audit pull request in Draft and do not deploy to the live Lovable site before approval.
 
 
 ## Automated source PDF extraction
-- Page-indexed text extraction completed for both original PDFs: 288/288 Math I pages and 320/320 Math II pages have extractable text. A supplementary pass is checking formula candidates on PDF pages 101 onward. Legacy-font Armenian encoding is garbled in portions of the extracted text; candidate lines must still be reviewed against rendered pages before confirming every individual formula.
+- Page-indexed text extraction completed for both original PDFs: 288/288 Math I pages and 320/320 Math II pages have extractable text. A supplementary pass has extracted candidate text on PDF pages 101 onward; the candidate lines still require visual verification against rendered pages. Legacy-font Armenian encoding is garbled in portions of the extracted text; candidate lines must still be reviewed against rendered pages before confirming every individual formula.
