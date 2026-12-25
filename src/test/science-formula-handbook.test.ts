@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   SCIENCE_FORMULAS, SCIENCE_SUBJECT_LABELS, scienceFormulasFor,
   scienceFormulaCountBySubject,
 } from "@/lib/scienceFormulaHandbook";
+
+const load = (name: string) => JSON.parse(readFileSync("public/data/" + name + ".json", "utf8"));
 
 describe("science formula handbook", () => {
   it("keeps a unique, non-empty multilingual formula catalogue", () => {
@@ -55,6 +58,23 @@ describe("science formula handbook", () => {
       "Բազմացում, ժառանգականություն և փոփոխականություն",
       "Խնդիրներ",
     ]) expect(topics).toContain(topic);
+  });
+
+  it("uses only topic headings present in the repository's current subject indexes", () => {
+    const physics = load("original-physics");
+    const chemistry = load("original-chemistry");
+    const biology3 = load("biology-original-volume3-index");
+    const biology4 = load("biology-original-volume4-index");
+    const headings = {
+      physics: new Set(physics.sections.map((section: { title?: string; label?: string }) => section.title ?? section.label)),
+      chemistry: new Set(chemistry.sections.map((section: { title?: string; label?: string }) => section.title ?? section.label)),
+      biology: new Set([...biology3.chapters, ...biology4.chapters].map((chapter: { title: string }) => chapter.title)),
+    };
+    for (const item of SCIENCE_FORMULAS) {
+      for (const application of item.applications) {
+        expect(headings[item.subject].has(application.hy), item.id + " -> " + application.hy).toBe(true);
+      }
+    }
   });
 
   it("filters by subject and Armenian topic, formula or application text", () => {
