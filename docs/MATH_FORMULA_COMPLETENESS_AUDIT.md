@@ -6,6 +6,22 @@
 - 5,676 question records in the question bank.
 - Lessons include Armenian, English and Russian explanations, worked examples and common mistakes.
 
+## Handbook formula review — all 73 lessons
+
+A content-level review was performed across every formula field in the seven handbook modules (73 unique topic IDs across 11 categories). The pass checked formula notation, common domain restrictions, exceptional cases, and consistency with the worked-example descriptions. It resulted in these clarifications:
+
+- Fractions: include addition, subtraction, multiplication and division, with nonzero denominator/divisor conditions.
+- Percentages: show both increase and decrease multipliers.
+- Proportions: state nonzero denominator conditions.
+- Logarithms: state valid base and positive argument conditions in the displayed identities and logarithm laws.
+- Inequalities: show the solved interval for the quadratic example and both strict absolute-value cases.
+- Progressions: include the second arithmetic-series form and the geometric-series special case when q = 1.
+- Functions: state the nonvertical-line condition for the slope formula and a ≠ 0 for a quadratic.
+- Vectors/combinatorics: state nonzero-vector and integer-range conditions.
+- Trigonometry: state tangent/cotangent denominator conditions and that general periodic-equation angles are in radians.
+
+This is a content and mathematical-consistency pass over the handbook's displayed formulas. It does **not** certify that every possible formula appearing anywhere in the two source PDFs has been transcribed into the handbook. That separate source-completeness claim remains blocked on the manual review of rendered PDF pages listed below.
+
 ## Added in this pass
 1. Cubes of a sum and difference.
 2. Sine/cosine sum and difference identities.
@@ -64,7 +80,7 @@ This is a checklist, not a claim that each item is absent:
 4. Run focused handbook tests, math validators, full tests and production build.
 5. Inspect 320px, 390px and desktop layouts in light/dark themes.
 
-Do not call the catalogue complete until the audit is finished. Keep Draft PR #308 unmerged and do not deploy to the live Lovable site before approval.
+Do not call the catalogue complete until the audit is finished. Keep Draft PR #310 unmerged and do not deploy to the live Lovable site before approval.
 
 
 ## Automated source PDF extraction
