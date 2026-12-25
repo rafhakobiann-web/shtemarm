@@ -50,8 +50,12 @@ describe("exam simulation setup", () => {
     expect(printStyles).toContain("break-inside: avoid");
     expect(printStyles).toContain("color-scheme: dark");
     expect(printStyles).toContain("background: #111827 !important");
-    expect(printStyles).toContain(".sht-exam-print-sheet *,");
+    expect(printStyles).toContain(".sht-exam-print-sheet * {");
     expect(printStyles).toContain("color: #f1f5f9 !important");
+    expect(printStyles).toContain(".assessment-paper * {");
+    expect(printStyles).toContain("color: #111827 !important");
+    expect(printStyles).toContain("background: #ffffff !important");
+    expect(printStyles).toContain("background: #f1f5f9 !important");
     expect(printStyles).toContain("-webkit-print-color-adjust: exact");
   });
 });
