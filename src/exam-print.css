@@ -1,12 +1,25 @@
 @media print {
   @page { size: A4 portrait; margin: 14mm 13mm 16mm; }
   html, body { background: #fff !important; color: #111 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  /* Hide the interactive app, then explicitly restore the printable sheet.
+     Keep the scoped selectors at higher specificity than the blanket hide rule. */
   body:has(.sht-exam-print-sheet) * { visibility: hidden !important; }
-  .sht-exam-print-sheet, .sht-exam-print-sheet * { visibility: visible !important; }
+  body:has(.sht-exam-print-sheet) .sht-exam-print-sheet,
+  body:has(.sht-exam-print-sheet) .sht-exam-print-sheet * {
+    visibility: visible !important;
+  }
+
   .sht-exam-print-sheet {
-    display: block !important; position: absolute; inset: 0 auto auto 0; width: 100%;
-    color: #111 !important; background: #fff !important;
-    font-family: Arial, "Noto Sans Armenian", sans-serif; font-size: 10pt;
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    font-family: Arial, "Noto Sans Armenian", sans-serif;
+    font-size: 10pt;
   }
   .sht-exam-print-sheet .sht-exam-print-question {
     break-inside: avoid; page-break-inside: avoid; border-bottom: 1px solid #ddd; padding-bottom: 7mm;
