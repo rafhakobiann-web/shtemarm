@@ -4,6 +4,7 @@ import { MATH_ADDITIONAL_EXPLANATIONS } from "./mathHandbookAdditional";
 import { MATH_GEOMETRY } from "./mathHandbookGeometry";
 import { MATH_HANDBOOK_CALCULUS } from "./mathHandbookCalculus";
 import { MATH_HANDBOOK_ADVANCED } from "./mathHandbookAdvanced";
+import { MATH_HANDBOOK_EXAM_CORE } from "./mathHandbookExamCore";
 import { MATH_HANDBOOK_SECTIONS, type MathHandbookSection } from "./mathHandbookSections";
 import type { MathCategory, MathTopic } from "./mathHandbookTypes";
 export type { MathTopic, MathCategory, MathLocale, MathText } from "./mathHandbookTypes";
@@ -11,7 +12,7 @@ export { MATH_HANDBOOK_SECTIONS };
 export type { MathHandbookSection } from "./mathHandbookSections";
 
 export const MATH_HANDBOOK_TOPICS: readonly MathTopic[] = [
-  ...MATH_FOUNDATIONS, ...MATH_ALGEBRA, ...MATH_GEOMETRY, ...MATH_HANDBOOK_CALCULUS, ...MATH_HANDBOOK_ADVANCED, ...MATH_ADDITIONAL_EXPLANATIONS
+  ...MATH_FOUNDATIONS, ...MATH_ALGEBRA, ...MATH_GEOMETRY, ...MATH_HANDBOOK_CALCULUS, ...MATH_HANDBOOK_ADVANCED, ...MATH_HANDBOOK_EXAM_CORE, ...MATH_ADDITIONAL_EXPLANATIONS
 ];
 
 /** Match actual math-book section headings, not guessed per-question keywords. */
