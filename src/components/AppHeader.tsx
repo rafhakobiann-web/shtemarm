@@ -98,7 +98,7 @@ export function AppHeader() {
             <Search className="size-5" aria-hidden="true"/>
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
-            <Button variant="outline" size="icon" className="size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>
+            <Button variant="outline" size="icon" className="sht-menu-trigger size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>
               <Menu className="size-5" aria-hidden="true" />
             </Button>
             <SheetContent side="right" className="flex w-[min(22rem,92vw)] flex-col gap-5 overflow-y-auto">

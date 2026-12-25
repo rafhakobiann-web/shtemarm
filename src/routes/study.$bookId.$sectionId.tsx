@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Heart, Zap, Loader2, RotateCcw, Trophy } from "lucide-react";
+import { ArrowLeft, Heart, Zap, RotateCcw, Trophy } from "lucide-react";
 import { z } from "zod";
 import { useBook } from "@/lib/useBook";
 import { ALL_BOOKS, questionAnswerKey, questionForAnswerKey, secTitle, type Unit } from "@/lib/books";
@@ -15,6 +15,7 @@ import { useLang, useTx } from "@/lib/lang";
 import { biologyBookTitle, biologySectionPageTitle } from "@/lib/biology-headings";
 import { recordUnitMistakes, subjectForBookId } from "@/lib/unitMistakes";
 import { publicLearningUnits } from "@/lib/guest-preview";
+import { QuestionSkeleton } from "@/components/LoadingSkeleton";
 
 export const Route = createFileRoute("/study/$bookId/$sectionId")({
   staticData: { sitemap: false },
@@ -106,10 +107,7 @@ function StudyPage() {
       {error && !book ? (
         <LoadError onRetry={() => void refetch()} retrying={isFetching} detail={error instanceof Error ? error.message : String(error)} />
       ) : isPending && !book ? (
-        <div role="status" className="grid place-items-center gap-3 py-20">
-          <Loader2 className="animate-spin text-primary" />
-          <span className="text-sm text-muted-foreground">{tx("Բեռնվում է…")}</span>
-        </div>
+        <QuestionSkeleton label={tx("Բեռնվում է…")} />
       ) : !section ? (
         <div role="alert" className="space-y-4 rounded-2xl border bg-card p-8 text-center">
           <h2 className="font-bold">{tx("Այս բաժինը չի գտնվել։")}</h2>

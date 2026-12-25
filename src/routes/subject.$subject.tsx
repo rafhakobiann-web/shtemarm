@@ -13,6 +13,7 @@ import { update } from "@/lib/progress";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { PhysicsWorkspace } from "@/components/PhysicsWorkspace";
+import { QuestionSkeleton } from "@/components/LoadingSkeleton";
 
 const SUBJECTS = { physics: 51, chemistry: 52, geography: 53, russian: 54 } as const;
 type SubjectId = keyof typeof SUBJECTS;
@@ -77,7 +78,7 @@ function StarterSubjectPage() {
         <section className="space-y-5 rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
           <ExamBuilderTitle />
           <p className="rounded-xl border bg-muted/40 p-4 text-sm">{tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
-          {book.isPending ? <p role="status">{tx("Բեռնվում է…")}</p> :
+          {book.isPending ? <QuestionSkeleton label={tx("Բեռնվում է…")} count={2} /> :
           book.isError ? <Button onClick={() => void book.refetch()}>{tx("Կրկին փորձել")}</Button> : (
             <fieldset className="space-y-2">
               <legend className="font-bold">{tx("Բաժիններ")}</legend>

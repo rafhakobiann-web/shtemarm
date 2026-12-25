@@ -105,6 +105,63 @@
 @keyframes premium-fade-out { to { opacity: 0; } }
 @keyframes premium-fade-in { from { opacity: 0; } }
 
+/* ---------- Winter feel ---------- */
+/* A soft snow cap on the subject icons: static, so it never competes with reading. */
+html:not(.user-high-contrast) .sht-subject-icon {
+  position: relative;
+  overflow: visible;
+}
+html:not(.user-high-contrast) .sht-subject-icon::after {
+  content: "";
+  position: absolute;
+  top: -.2rem;
+  left: 50%;
+  width: 70%;
+  height: .42rem;
+  translate: -50% 0;
+  border-radius: 50% 50% 40% 40% / 100% 100% 35% 35%;
+  background: linear-gradient(180deg, #ffffff 0%, #e6f1fb 100%);
+  box-shadow: 0 1px 1px rgb(16 39 62 / 18%);
+  pointer-events: none;
+}
+html.dark:not(.user-high-contrast) .sht-subject-icon::after {
+  background: linear-gradient(180deg, #f2f8ff 0%, #bcd6ec 100%);
+}
+
+/* Menu button: its three lines respond to hover and press, like a frost-touched bar. */
+html:not(.user-high-contrast) .sht-menu-trigger svg line {
+  transform-box: view-box;
+  transition: transform 220ms var(--premium-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not(.user-high-contrast) .sht-menu-trigger:hover svg line:nth-child(1) { transform: translateX(-2px); }
+  html:not(.user-high-contrast) .sht-menu-trigger:hover svg line:nth-child(2) { transform: translateX(2px); }
+  html:not(.user-high-contrast) .sht-menu-trigger:hover svg line:nth-child(3) { transform: translateX(-1px); }
+}
+html:not(.user-high-contrast) .sht-menu-trigger:active svg line { transform: scaleX(.86); }
+
+/* Skeletons: a gentle shimmer instead of a spinner. Still for reduced motion. */
+html:not(.user-high-contrast) .sht-skeleton .animate-pulse {
+  position: relative;
+  overflow: hidden;
+  animation: none;
+  background-color: color-mix(in srgb, var(--primary) 9%, var(--card));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.user-high-contrast) .sht-skeleton .animate-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 55%) 50%, transparent 80%);
+    translate: -100% 0;
+    animation: sht-shimmer 1.6s var(--premium-ease) infinite;
+  }
+  html.dark:not(.user-high-contrast) .sht-skeleton .animate-pulse::after {
+    background: linear-gradient(100deg, transparent 20%, rgb(180 210 235 / 14%) 50%, transparent 80%);
+  }
+}
+@keyframes sht-shimmer { to { translate: 100% 0; } }
+
 /* Signup intro: each step eases in. Motion is removed for reduced-motion users. */
 @media (prefers-reduced-motion: no-preference) {
   .sht-intro-step { animation: premium-rise 360ms var(--premium-ease) backwards; }

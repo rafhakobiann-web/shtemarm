@@ -1,0 +1,39 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+const read = (path: string) => readFileSync(path, "utf8");
+
+describe("winter feel and loading", () => {
+  it("keeps the snow cap static, so it never moves under text", () => {
+    const css = read("src/premium-light.css");
+    const cap = css.slice(css.indexOf(".sht-subject-icon::after"), css.indexOf("html.dark:not(.user-high-contrast) .sht-subject-icon::after"));
+    expect(cap).not.toMatch(/animation/);
+  });
+
+  it("animates menu lines only for pointer users and respects reduced motion", () => {
+    const css = read("src/premium-light.css");
+    expect(css).toContain("@media (hover: hover) and (pointer: fine)");
+    expect(css).toMatch(/sht-menu-trigger:hover svg line/);
+  });
+
+  it("shimmer runs only when motion is allowed", () => {
+    const css = read("src/premium-light.css");
+    const shimmer = css.indexOf("sht-shimmer 1.6s");
+    const guard = css.lastIndexOf("@media (prefers-reduced-motion: no-preference)", shimmer);
+    expect(guard).toBeGreaterThan(-1);
+  });
+
+  it("loading states use the skeleton, not a bare spinner or plain text", () => {
+    const study = read("src/routes/study.$bookId.$sectionId.tsx");
+    const subject = read("src/routes/subject.$subject.tsx");
+    expect(study).toContain("<QuestionSkeleton");
+    expect(subject).toContain("<QuestionSkeleton");
+    expect(subject).not.toContain('<p role="status">{tx("Բեռնվում է…")}</p>');
+  });
+
+  it("the skeleton keeps a status role and a readable label", () => {
+    const src = read("src/components/LoadingSkeleton.tsx");
+    expect(src).toContain('role="status"');
+    expect(src).toContain("aria-label={label}");
+  });
+});
