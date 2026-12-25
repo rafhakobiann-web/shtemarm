@@ -271,7 +271,7 @@ export const MATH_ALGEBRA: MathTopic[] = [
       "en": "Factor or find zeros, then determine the sign on intervals. Whether endpoints are included depends on strict vs non-strict signs.",
       "ru": "Найдите нули и определите знак на промежутках. Включение концов зависит от строгого или нестрогого знака."
     },
-    "formula": "$x^2-5x+6=(x-2)(x-3)$",
+    "formula": "$x^2-5x+6\\le0\\iff(x-2)(x-3)\\le0\\iff 2\\le x\\le3$",
     "problem": {
       "hy": "Լուծել x²−5x+6≤0։",
       "en": "Solve x²−5x+6≤0.",
@@ -314,7 +314,7 @@ export const MATH_ALGEBRA: MathTopic[] = [
       "en": "For a>0, |x|<a means −a<x<a; |x|>a means x<−a or x>a.",
       "ru": "При a>0: |x|<a означает −a<x<a; |x|>a означает x<−a или x>a."
     },
-    "formula": "$|x|<a\\iff-a<x<a\\ (a>0)$",
+    "formula": "$|x|<a\\iff-a<x<a;\\quad |x|>a\\iff x<-a\\text{ or }x>a\\ (a>0)$",
     "problem": {
       "hy": "Լուծել |x−2|<3։",
       "en": "Solve |x−2|<3.",
@@ -486,7 +486,7 @@ export const MATH_ALGEBRA: MathTopic[] = [
       "en": "Consecutive terms differ by a constant d. The first n terms sum to n times the average of first and last.",
       "ru": "Разность соседних членов постоянна и равна d. Сумма n членов — n на среднее первого и последнего."
     },
-    "formula": "$a_n=a_1+(n-1)d$; $S_n=\\frac{n(a_1+a_n)}{2}$",
+    "formula": "$a_n=a_1+(n-1)d$; $S_n=\\frac{n(a_1+a_n)}{2}=\\frac n2(2a_1+(n-1)d)$",
     "problem": {
       "hy": "Տրված է a₁=3, d=2։ Գտնել a₅-ը և S₅-ը։",
       "en": "Given a₁=3 and d=2, find a₅ and S₅.",
@@ -529,7 +529,7 @@ export const MATH_ALGEBRA: MathTopic[] = [
       "en": "Each term is multiplied by a constant ratio q to get the next. The sum formula differs from arithmetic progression.",
       "ru": "Каждый следующий член получается умножением на q. Формула суммы отличается от арифметической."
     },
-    "formula": "$b_n=b_1q^{n-1}$, $S_n=b_1\\frac{q^n-1}{q-1}$ ($q\\ne1$)",
+    "formula": "$b_n=b_1q^{n-1}$; $S_n=b_1\\frac{q^n-1}{q-1}$ ($q\\ne1$); $q=1\\Rightarrow S_n=nb_1$",
     "problem": {
       "hy": "b₁=2, q=3։ Գտնել b₄-ը և S₄-ը։",
       "en": "Given b₁=2 and q=3, find b₄ and S₄.",
