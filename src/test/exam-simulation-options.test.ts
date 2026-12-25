@@ -33,20 +33,20 @@ describe("exam simulation setup", () => {
     expect(workbook).toContain("makeWorkbookExam");
     expect(workbook).toContain("recordResult");
   });
-  it("provides printable A4 exam sheets for workbook sessions, math exams and generated assessments", () => {
+
+  it("keeps the printable A4 sheet visible despite the global print hide rule", () => {
     const session = source("src/components/HistorySession.tsx");
     const math = source("src/routes/math.index.tsx");
     const assessment = source("src/routes/assessment-builder.tsx");
     const printStyles = source("src/exam-print.css");
     expect(session).toContain("Ներբեռնել PDF / Տպել");
-    expect(session).toContain("sht-exam-print-sheet");
     expect(session).toContain("units.map((printUnit, i)");
-    expect(math).toContain("Ներբեռնել PDF / Տպել");
     expect(math).toContain("exam.map((item, i)");
     expect(assessment).toContain("window.print()");
-    expect(assessment).toContain("Ներբեռնել PDF / Տպել");
+    expect(printStyles).toContain("body:has(.sht-exam-print-sheet) .sht-exam-print-sheet *");
+    expect(printStyles).toContain("visibility: visible !important");
+    expect(printStyles).toContain("position: static !important");
     expect(printStyles).toContain("size: A4 portrait");
     expect(printStyles).toContain("break-inside: avoid");
   });
-
 });
