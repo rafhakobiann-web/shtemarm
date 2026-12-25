@@ -57,7 +57,7 @@ export const MATH_FOUNDATIONS: MathTopic[] = [
       "en": "Use a common denominator for addition/subtraction. Multiply numerators and denominators; division uses the reciprocal.",
       "ru": "Для сложения и вычитания нужен общий знаменатель. При умножении перемножайте числители и знаменатели, при делении переворачивайте вторую дробь."
     },
-    "formula": "$\\frac{a}{b}+\\frac{c}{d}=\\frac{ad+bc}{bd}$, $b,d\\ne0$",
+    "formula": "$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}$; $\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}$; $\\frac{a}{b}\\div\\frac{c}{d}=\\frac{ad}{bc}$, $b,d,c\\ne0$",
     "problem": {
       "hy": "Հաշվել 1/3 + 1/6։",
       "en": "Compute 1/3 + 1/6.",
@@ -100,7 +100,7 @@ export const MATH_FOUNDATIONS: MathTopic[] = [
       "en": "p% means p/100. For a percent increase multiply by 1+p/100; for a decrease by 1−p/100.",
       "ru": "p% означает p/100. После увеличения умножайте на 1+p/100, после уменьшения — на 1−p/100."
     },
-    "formula": "$p\\%=\\frac{p}{100}$",
+    "formula": "$p\\%=\\frac{p}{100}$; $A_{new}=A(1\\pm\\frac{p}{100})$",
     "problem": {
       "hy": "Գտնել 200-ի 15%-ը։",
       "en": "Find 15% of 200.",
@@ -143,7 +143,7 @@ export const MATH_FOUNDATIONS: MathTopic[] = [
       "en": "In a proportion, cross-products are equal, provided the denominators are nonzero.",
       "ru": "В пропорции произведения крест-накрест равны, если знаменатели ненулевые."
     },
-    "formula": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc$",
+    "formula": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc,\\quad b,d\\ne0$",
     "problem": {
       "hy": "Լուծել x/5 = 6/10։",
       "en": "Solve x/5 = 6/10.",
@@ -444,7 +444,7 @@ export const MATH_FOUNDATIONS: MathTopic[] = [
       "en": "logₐ b is the power to which a is raised to obtain b. Require a>0, a≠1, and b>0.",
       "ru": "logₐ b — показатель, в который нужно возвести a для получения b. Требуются a>0, a≠1, b>0."
     },
-    "formula": "$\\log_a b=c\\iff a^c=b$",
+    "formula": "$\\log_a b=c\\iff a^c=b,\\quad a>0,\\ a\\ne1,\\ b>0$",
     "problem": {
       "hy": "Հաշվել log₂ 32։",
       "en": "Evaluate log₂ 32.",

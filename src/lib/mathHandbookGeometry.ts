@@ -57,7 +57,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "y=kx+b graphs as a line. k is slope and b is the y-intercept.",
       "ru": "График y=kx+b — прямая. k — угловой коэффициент, b — пересечение с осью y."
     },
-    "formula": "$y=kx+b$, $k=\\frac{y_2-y_1}{x_2-x_1}$",
+    "formula": "$y=kx+b$, $k=\\frac{y_2-y_1}{x_2-x_1}$ ($x_2\\ne x_1$)",
     "problem": {
       "hy": "Գտնել (1,3) և (3,7) կետերով անցնող ուղղի k-ն։",
       "en": "Find the slope through (1,3) and (3,7).",
@@ -100,7 +100,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The graph of y=ax²+bx+c is a parabola. Its vertex has x=−b/(2a); substitute for y.",
       "ru": "График y=ax²+bx+c — парабола. Абсцисса вершины −b/(2a), ордината — подстановкой."
     },
-    "formula": "$x_{\\text{գագաթ}}=-\\frac{b}{2a}$",
+    "formula": "$x_{\\text{գագաթ}}=-\\frac{b}{2a}$ ($a\\ne0$)",
     "problem": {
       "hy": "Գտնել y=x²−4x+1-ի գագաթը։",
       "en": "Find the vertex of y=x²−4x+1.",
@@ -315,7 +315,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "Area is base×corresponding height/2. With three sides, use Heron's formula after checking triangle inequalities.",
       "ru": "Площадь — основание×соответствующая высота/2. По трём сторонам используйте формулу Герона, сначала проверив неравенства треугольника."
     },
-    "formula": "$S=\\frac{ah}{2}$; $p=\\frac{a+b+c}{2}$; $S=\\sqrt{p(p-a)(p-b)(p-c)}$",
+    "formula": "$S=\\frac{ah}{2}$; $p=\\frac{a+b+c}{2}$; $S=\\sqrt{p(p-a)(p-b)(p-c)}=pr=\\frac{abc}{4R}$",
     "problem": {
       "hy": "Հիմքը 10 է, բարձրությունը՝ 6։ Գտնել մակերեսը։",
       "en": "Base 10, corresponding height 6. Find area.",
@@ -358,7 +358,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "Corresponding angles are equal and sides proportional. Their areas are in the square of the similarity ratio.",
       "ru": "У подобных треугольников соответствующие углы равны, стороны пропорциональны. Площади относятся как квадраты коэффициента подобия."
     },
-    "formula": "$\\frac{S_1}{S_2}=k^2$",
+    "formula": "$\\frac{S_1}{S_2}=k^2,\\quad k>0$",
     "problem": {
       "hy": "Նմանության գործակիցը 2 է։ Մակերեսների հարաբերությունը ո՞րն է։",
       "en": "Similarity scale factor is 2. What is the area ratio?",
@@ -401,7 +401,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "Circumference is 2πr, area is πr². Arc length scales with its central angle.",
       "ru": "Длина окружности 2πr, площадь круга πr². Длина дуги пропорциональна центральному углу."
     },
-    "formula": "$C=2\\pi r,\\quad S=\\pi r^2,\\quad l=\\frac{\\theta}{360^\\circ}2\\pi r$",
+    "formula": "$C=2\\pi r,\\quad S=\\pi r^2,\\quad l=\\frac{\\theta}{360^\\circ}2\\pi r,\\quad S_{sector}=\\frac{\\theta}{360^\\circ}\\pi r^2$",
     "problem": {
       "hy": "Գտնել r=3 շրջանագծի երկարությունն ու շրջանի մակերեսը։",
       "en": "For r=3, find circumference and disk area.",
@@ -444,7 +444,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The interior-angle sum of a convex n-gon is (n−2)×180°. Divide by n for each interior angle of a regular n-gon.",
       "ru": "Сумма внутренних углов выпуклого n-угольника равна (n−2)×180°. Для правильного многоугольника делите на n."
     },
-    "formula": "$\\text{Անկյունների գումար}=(n-2)\\cdot180^\\circ$",
+    "formula": "$\\text{Անկյունների գումար}=(n-2)\\cdot180^\\circ,\\quad n\\in\\mathbb Z,\\ n\\ge3$",
     "problem": {
       "hy": "Գտնել կանոնավոր վեցանկյան մեկ ներքին անկյունը։",
       "en": "Find each interior angle of a regular hexagon.",
@@ -702,7 +702,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The dot product is the sum of pairwise component products. A zero dot product between nonzero vectors means perpendicularity.",
       "ru": "Скалярное произведение — сумма произведений соответствующих координат. Нуль для ненулевых векторов означает перпендикулярность."
     },
-    "formula": "$\\vec a\\cdot\\vec b=a_xb_x+a_yb_y$",
+    "formula": "$\\vec a\\cdot\\vec b=a_xb_x+a_yb_y$; $|\\vec a|=\\sqrt{a_x^2+a_y^2}$; $\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$ ($\\vec a,\\vec b\\ne\\vec0$)",
     "problem": {
       "hy": "Տրված են a=(1,2), b=(2,−1)։ Գտնել սկալյար արտադրյալը։",
       "en": "Find the dot product of a=(1,2), b=(2,−1).",
@@ -788,7 +788,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "Choose k from n distinct objects: use C(n,k) if order does not matter, A(n,k) if order matters.",
       "ru": "При выборе k из n различных объектов используйте C(n,k), если порядок не важен, и A(n,k), если важен."
     },
-    "formula": "$C_n^k=\\frac{n!}{k!(n-k)!}$",
+    "formula": "$C_n^k=\\frac{n!}{k!(n-k)!},\\quad n,k\\in\\mathbb Z,\\ 0\\le k\\le n$",
     "problem": {
       "hy": "5 աշակերտից ընտրել 2 հոգանոց խումբ․ քանի՞ ձև։",
       "en": "Choose a 2-person team from 5 students.",
