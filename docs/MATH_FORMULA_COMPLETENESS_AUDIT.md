@@ -1,14 +1,26 @@
 # Mathematics formula completeness audit
 
 ## Current verified inventory
-- 71 handbook lessons after twelve new exam-focused additions.
+- 73 handbook lessons after fourteen new exam-focused additions.
 - Two original-format math books and 46/46 indexed sections aligned by book, chapter, section, title, page range and task count.
 - 5,676 question records in the question bank.
 - Lessons include Armenian, English and Russian explanations, worked examples and common mistakes.
 
-## Formula review of the current website catalogue — 71/71 topics
+## Subject-separated formula pages
 
-The current `main` handbook contains 71 unique mathematics topics across 11 categories. Every displayed `formula` field in the seven handbook modules was extracted and reviewed for mathematical notation, duplicate IDs, domain restrictions, special cases, and consistency with the adjacent lesson explanation.
+The formula library is now organized by subject rather than combining unrelated sciences on the mathematics page:
+- `/formulas` is the subject-selection page.
+- Mathematics opens the dedicated `/math-handbook` topic catalogue.
+- Physics, Chemistry and Biology open `/science-formulas?subject=...`, each filtered to one subject.
+- The former combined science-formula block has been removed from the mathematics handbook.
+- Armenian section headings are displayed in normal sentence-style casing instead of all capitals.
+- Explore links to the subject-selection page.
+
+Current science catalogue counts are 15 Physics, 7 Chemistry and 3 Biology entries. These are current catalogue counts, not a complete claim about every source-book formula.
+
+## Formula review of the current website catalogue — 73/73 topics
+
+The handbook contains 73 unique mathematics topics across 11 categories. Every displayed `formula` field in the seven handbook modules was extracted and reviewed for mathematical notation, duplicate IDs, domain restrictions, special cases, and consistency with the adjacent lesson explanation.
 
 This pass improves the displayed rules in these areas:
 - Fractions, percentages and proportions: show all four fraction operations, percent increase/decrease multipliers, and nonzero denominator/divisor conditions.
@@ -20,7 +32,7 @@ This pass improves the displayed rules in these areas:
 - Trigonometry: state tangent/cotangent denominator conditions and clarify radian use in periodic equations and reduction identities.
 - Similarity, polygons and permutations: state the scale-factor and integer-domain conditions.
 
-The formula audit is limited to the handbook's 71 displayed lessons. It does not yet prove that every formula or identity appearing anywhere in both source PDFs is represented. The separate rendered-page comparison remains open below.
+The formula audit is limited to the handbook's 73 displayed lessons. It does not yet prove that every formula or identity appearing anywhere in both source PDFs is represented. The separate rendered-page comparison remains open below.
 
 ## Added in this pass
 1. Cubes of a sum and difference.
@@ -35,6 +47,8 @@ The formula audit is limited to the handbook's 71 displayed lessons. It does not
 10. General trigonometric-equation solutions.
 11. Trigonometric reduction formulas.
 12. Product-to-sum identities.
+13. Coordinate line equation through two points.
+14. Lateral and total surface areas of prisms, regular pyramids and cones.
 
 These lessons map to existing workbook topic categories. A category link is a study aid, not proof that every exercise in a section uses that formula.
 
@@ -43,7 +57,9 @@ These lessons map to existing workbook topic categories. A category link is a st
 - A page-aware extraction pass processed both source PDFs: Math I has 288/288 pages with extractable text and 316 formula-like candidate lines; Math II has 320/320 pages with extractable text and 355 candidate lines. Candidate lines include exercise statements, not only standalone identities.
 - The text layer contains legacy-font Armenian encoding errors on some pages; mathematical symbols and much of the formula text remain available. This pass is evidence for topic selection, not a fully human-verified formula census.
 - Repeated trigonometric expressions and equation exercises appear in Math I around PDF pages 14–34, 39–54 and 237–240; Math II around pages 18–35, 41–54, 161–172 and 257–259.
-- The earlier 67-topic handbook already covered sine/cosine definitions, the Pythagorean identity, angle addition/subtraction and double-angle identities. It did not have standalone lessons for tangent/cotangent ratios, general trigonometric-equation solutions, reduction formulas, or product-to-sum transformations. Four multilingual lessons for these source-relevant families have now been added.
+- Coordinate/vector exercises include line equations and vector-angle questions in Math I around pages 134–146 and Math II around pages 144–158.
+- Solid-geometry exercises include cylinder, cone, prism and pyramid questions in Math I around pages 211–220 and 275–285, and Math II around pages 219–227 and 308–318. New surface-area coverage supplements the existing volume lessons.
+- The earlier 67-topic handbook already covered sine/cosine definitions, the Pythagorean identity, angle addition/subtraction and double-angle identities. It did not have standalone lessons for tangent/cotangent ratios, general trigonometric-equation solutions, reduction formulas, or product-to-sum transformations. Four multilingual lessons for these source-relevant families were added, followed by coordinate-line and solid-surface-area coverage.
 
 ## High-priority source-audit queue
 A previous heuristic scan flagged 626 possible flattened mathematical-expression prompts in SVG-linked explanation text: 354 in Math I and 272 in Math II. These are candidates only, not confirmed errors or missing formulas.
@@ -76,7 +92,7 @@ This is a checklist, not a claim that each item is absent:
 4. Run focused handbook tests, math validators, full tests and production build.
 5. Inspect 320px, 390px and desktop layouts in light/dark themes.
 
-Do not claim full source-PDF completeness until the rendered-page comparison is finished. Keep the formula-audit pull request in Draft and do not deploy to the live Lovable site before approval.
+Do not claim full source-PDF completeness until the rendered-page comparison is finished. Keep PR #310 unmerged and do not deploy to the live Lovable site before approval.
 
 
 ## Automated source PDF extraction

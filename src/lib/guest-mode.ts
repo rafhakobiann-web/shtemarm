@@ -35,7 +35,7 @@ export function useGuestMode(): boolean {
 
 const PUBLIC_LEARNING = new Set([
   "/dashboard", "/explore", "/learn", "/english-tests", "/english-grammar",
-  "/study-tools", "/calc", "/math-handbook", "/mini-games", "/flashcards",
+  "/study-tools", "/calc", "/math-handbook", "/formulas", "/science-formulas", "/mini-games", "/flashcards",
   "/assessment-builder", "/solutions", "/changelog", "/history", "/history-book", "/biology",
 ]);
 /** This is only public content access, not permission for account/server data. */

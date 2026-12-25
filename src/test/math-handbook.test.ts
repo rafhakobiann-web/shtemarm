@@ -107,13 +107,13 @@ describe("Math handbook source alignment",()=>{
   });
   it("includes the high-priority entrance-exam formula set with checked results", () => {
     const required = [
-      "cube-identities", "trig-addition", "trig-double-angle",
+      "cube-identities", "trig-addition", "trig-double-angle", "line-equation", "solid-surface-areas",
       "trig-tan-cot", "trig-periodic-equations", "trig-reduction", "trig-product-sum",
       "triangle-area-sine", "trapezoid-area", "parallelogram-area",
       "cylinder-surface", "permutations",
     ];
     const byId = (id: string) => MATH_HANDBOOK_TOPICS.find(topic => topic.id === id);
-    expect(MATH_HANDBOOK_TOPICS).toHaveLength(71);
+    expect(MATH_HANDBOOK_TOPICS).toHaveLength(73);
     for (const id of required) {
       const topic = byId(id);
       expect(topic, id).toBeDefined();
@@ -136,6 +136,11 @@ describe("Math handbook source alignment",()=>{
     expect(byId("parallelogram-area")?.answer).toBe("$20$");
     expect(byId("cylinder-surface")?.answer).toBe("$S_{lat}=20\\pi$, $S_{tot}=28\\pi$");
     expect(byId("permutations")?.answer).toBe("$24$");
+    expect(byId("line-equation")?.answer).toBe("$y=2x$");
+    expect(byId("solid-surface-areas")?.answer).toBe("$l=5$, $S_{lat}=15\\pi$, $S_{tot}=24\\pi$");
+    expect(byId("geometry-area")?.formula).toContain("pr=");
+    expect(byId("geometry-circles")?.formula).toContain("S_{sector}");
+    expect(byId("dot-product")?.formula).toContain("\\cos\\theta");
     expect(0.5 * 6 * 8 * Math.sin(Math.PI / 6)).toBeCloseTo(12, 10);
     expect(4 * 3 * 2 * 1).toBe(24);
     const expressionSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ԱՐՏԱՀԱՅՏՈՒԹՅՈՒՆՆԵՐԻ"));
@@ -151,6 +156,9 @@ describe("Math handbook source alignment",()=>{
     expect(equationSections.some(s => mathTopicsForSection(s).some(t => t.id === "trig-periodic-equations"))).toBe(true);
     expect(planeSections.some(s => mathTopicsForSection(s).some(t => t.id === "trapezoid-area"))).toBe(true);
     expect(solidSections.some(s => mathTopicsForSection(s).some(t => t.id === "cylinder-surface"))).toBe(true);
+    expect(solidSections.some(s => mathTopicsForSection(s).some(t => t.id === "solid-surface-areas"))).toBe(true);
+    const coordinateSections = MATH_HANDBOOK_SECTIONS.filter(s => s.title.includes("ԿՈՈՐԴԻՆԱՏՆԵՐԻ"));
+    expect(coordinateSections.some(s => mathTopicsForSection(s).some(t => t.id === "line-equation"))).toBe(true);
     expect(combinatoricsSections.some(s => mathTopicsForSection(s).some(t => t.id === "permutations"))).toBe(true);
   });
   it("checks displayed formula conditions, special cases and variants",()=>{
@@ -181,6 +189,7 @@ describe("Math handbook source alignment",()=>{
     expect(get("permutations").formula).toContain("n\\in\\mathbb Z");
     expect(get("geometry-similarity").formula).toContain("k>0");
     expect(get("geometry-polygons").formula).toContain("n\\ge3");
+    expect(new Set(MATH_HANDBOOK_TOPICS.map(topic=>topic.id)).size).toBe(73);
   });
   it("has complete multilingual manually worked lessons and no topic ID collisions",()=>{
     expect(MATH_HANDBOOK_TOPICS.length).toBeGreaterThanOrEqual(36);

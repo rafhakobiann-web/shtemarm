@@ -134,7 +134,7 @@ function AssessmentBuilder() {
       <div className="no-print flex flex-wrap gap-2">
         <Button type="button" variant="outline" onClick={()=>setMode("setup")}><ArrowLeft className="mr-2 size-4"/>{tx("Փոխել կարգավորումները")}</Button>
         <Button type="button" onClick={()=>setMode("test")}>{tx("Լուծել առցանց")}</Button>
-        <Button type="button" variant="secondary" onClick={()=>window.print()}><Printer className="mr-2 size-4"/>{tx("Տպել աշխատանքը")}</Button>
+        <Button type="button" variant="secondary" onClick={()=>window.print()}><Printer className="mr-2 size-4"/>{tx("Ներբեռնել PDF / Տպել")}</Button>
         <Button type="button" variant="outline" onClick={()=>setShowKey(s=>!s)}>{tx(showKey?"Թաքցնել պատասխանները":"Ցուցադրել պատասխանների բանալին")}</Button>
         <Button type="button" variant="outline" onClick={generate}><RefreshCw className="mr-2 size-4"/>{tx("Նոր տարբերակ")}</Button>
       </div>

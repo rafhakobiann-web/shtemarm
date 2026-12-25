@@ -311,9 +311,9 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "ru": "Площадь треугольника и формула Герона"
     },
     "summary": {
-      "hy": "Եռանկյան մակերեսը՝ հիմք×համապատասխան բարձրություն/2։ Երեք կողմերով կարելի է կիրառել Հերոնի բանաձևը՝ նախ ստուգելով եռանկյան գոյությունը։",
-      "en": "Area is base×corresponding height/2. With three sides, use Heron's formula after checking triangle inequalities.",
-      "ru": "Площадь — основание×соответствующая высота/2. По трём сторонам используйте формулу Герона, сначала проверив неравенства треугольника."
+      "hy": "Եռանկյան մակերեսը կարելի է գտնել հիմքով ու բարձրությամբ, Հերոնի բանաձևով կամ ներգծած/արտագծած շրջանագծերի շառավիղներով։",
+      "en": "Find triangle area using a base and height, Heron's formula, or the inradius/circumradius relations.",
+      "ru": "Площадь треугольника находят по основанию и высоте, формуле Герона или радиусам вписанной и описанной окружностей."
     },
     "formula": "$S=\\frac{ah}{2}$; $p=\\frac{a+b+c}{2}$; $S=\\sqrt{p(p-a)(p-b)(p-c)}=pr=\\frac{abc}{4R}$",
     "problem": {
@@ -340,9 +340,9 @@ export const MATH_GEOMETRY: MathTopic[] = [
     },
     "answer": "30",
     "mistake": {
-      "hy": "Բարձրությունը պետք է ուղղահայաց լինի ընտրված հիմքին։",
-      "en": "Height must be perpendicular to the chosen base.",
-      "ru": "Высота должна быть перпендикулярна основанию."
+      "hy": "Բարձրությունը պետք է ուղղահայաց լինի հիմքին։ Այստեղ r-ը ներգծած, R-ը՝ արտագծած շրջանագծի շառավիղն է։",
+      "en": "Height must be perpendicular to the base. Here r is the inradius and R the circumradius.",
+      "ru": "Высота должна быть перпендикулярна основанию. Здесь r — радиус вписанной, R — описанной окружности."
     }
   },
   {
@@ -397,9 +397,9 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "ru": "Окружность, круг и дуги"
     },
     "summary": {
-      "hy": "Շրջանագծի երկարությունը 2πr է, շրջանի մակերեսը πr²։ Կենտրոնական անկյանը համապատասխան աղեղի երկարությունը համեմատական է անկյանը։",
-      "en": "Circumference is 2πr, area is πr². Arc length scales with its central angle.",
-      "ru": "Длина окружности 2πr, площадь круга πr². Длина дуги пропорциональна центральному углу."
+      "hy": "Շրջանագծի երկարությունը 2πr է, շրջանի մակերեսը՝ πr²։ Կենտրոնական անկյան համար կարելի է հաշվել և՛ աղեղի երկարությունը, և՛ սեկտորի մակերեսը։",
+      "en": "Circumference is 2πr and disk area is πr². A central angle determines both arc length and sector area.",
+      "ru": "Длина окружности равна 2πr, площадь круга — πr². По центральному углу находят длину дуги и площадь сектора."
     },
     "formula": "$C=2\\pi r,\\quad S=\\pi r^2,\\quad l=\\frac{\\theta}{360^\\circ}2\\pi r,\\quad S_{sector}=\\frac{\\theta}{360^\\circ}\\pi r^2$",
     "problem": {
@@ -426,9 +426,9 @@ export const MATH_GEOMETRY: MathTopic[] = [
     },
     "answer": "C=6π; S=9π",
     "mistake": {
-      "hy": "Շրջանի մակերեսը πr² է, ոչ թե 2πr։",
-      "en": "Area πr² is not circumference 2πr.",
-      "ru": "Площадь πr² — не длина окружности 2πr."
+      "hy": "Շրջանի մակերեսը πr² է, ոչ թե 2πr։ Սեկտորի բանաձևում θ-ն աստիճաններով կենտրոնական անկյունն է։",
+      "en": "Area πr² is not circumference 2πr. In the sector formula, θ is the central angle in degrees.",
+      "ru": "Площадь πr² — не длина окружности 2πr. В формуле сектора θ — центральный угол в градусах."
     }
   },
   {
@@ -647,6 +647,37 @@ export const MATH_GEOMETRY: MathTopic[] = [
     }
   },
   {
+    "id": "line-equation",
+    "category": "coordinates",
+    "title": {
+      "hy": "Ուղղի հավասարում կոորդինատային հարթությունում",
+      "en": "Equation of a line in the coordinate plane",
+      "ru": "Уравнение прямой на координатной плоскости"
+    },
+    "summary": {
+      "hy": "Երկու տարբեր x կոորդինատներով կետերի միջոցով գտնիր թեքության գործակիցը, ապա գրիր կետ-թեքություն տեսքով ուղղի հավասարումը։",
+      "en": "Use two points with distinct x-coordinates to find the slope, then write the point-slope equation of the line.",
+      "ru": "По двум точкам с разными абсциссами найдите наклон, затем запишите уравнение прямой через точку и наклон."
+    },
+    "formula": "$m=\\frac{y_2-y_1}{x_2-x_1}$; $y-y_1=m(x-x_1)$, $x_2\\ne x_1$",
+    "problem": {
+      "hy": "Գտնել (1,2) և (3,6) կետերով անցնող ուղղի հավասարումը։",
+      "en": "Find the equation of the line through (1,2) and (3,6).",
+      "ru": "Найдите уравнение прямой через точки (1,2) и (3,6)."
+    },
+    "steps": {
+      "hy": ["Գտիր թեքությունը՝ $m=\\frac{6-2}{3-1}=2$։", "Տեղադրիր (1,2) կետը՝ $y-2=2(x-1)$։", "Պարզեցրու՝ $y=2x$։"],
+      "en": ["Find the slope: $m=\\frac{6-2}{3-1}=2$.", "Substitute (1,2): $y-2=2(x-1)$.", "Simplify: $y=2x$."],
+      "ru": ["Найдите наклон: $m=\\frac{6-2}{3-1}=2$.", "Подставьте точку (1,2): $y-2=2(x-1)$.", "Упростите: $y=2x$."]
+    },
+    "answer": "$y=2x$",
+    "mistake": {
+      "hy": "Հայտարարը x կոորդինատների տարբերությունն է։ Եթե $x_1=x_2$, ուղիղը ուղղահայաց է՝ $x=x_1$։",
+      "en": "The denominator is the difference in x-coordinates. If $x_1=x_2$, the line is vertical: $x=x_1$.",
+      "ru": "В знаменателе разность абсцисс. Если $x_1=x_2$, прямая вертикальна: $x=x_1$."
+    }
+  },
+  {
     "id": "vectors",
     "category": "coordinates",
     "title": {
@@ -698,9 +729,9 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "ru": "Скалярное произведение"
     },
     "summary": {
-      "hy": "Սկալյար արտադրյալը կոորդինատային տեսքով համապատասխան բաղադրիչների արտադրյալների գումարն է։ Զրո ոչ-զրոյական վեկտորների դեպքում նշանակում է ուղղահայացություն։",
-      "en": "The dot product is the sum of pairwise component products. A zero dot product between nonzero vectors means perpendicularity.",
-      "ru": "Скалярное произведение — сумма произведений соответствующих координат. Нуль для ненулевых векторов означает перпендикулярность."
+      "hy": "Սկալյար արտադրյալը բաղադրիչների արտադրյալների գումարն է։ Այն նաև թույլ է տալիս գտնել երկու ոչ զրոյական վեկտորների կազմած անկյունը։",
+      "en": "The dot product sums pairwise component products and also determines the angle between two nonzero vectors.",
+      "ru": "Скалярное произведение — сумма произведений соответствующих координат; оно также определяет угол между ненулевыми векторами."
     },
     "formula": "$\\vec a\\cdot\\vec b=a_xb_x+a_yb_y$; $|\\vec a|=\\sqrt{a_x^2+a_y^2}$; $\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$ ($\\vec a,\\vec b\\ne\\vec0$)",
     "problem": {
@@ -727,9 +758,9 @@ export const MATH_GEOMETRY: MathTopic[] = [
     },
     "answer": "0",
     "mistake": {
-      "hy": "Սկալյար արտադրյալի արդյունքը թիվ է, ոչ վեկտոր։",
-      "en": "A dot product yields a scalar, not a vector.",
-      "ru": "Скалярное произведение — число, а не вектор."
+      "hy": "Սկալյար արտադրյալը թիվ է։ Անկյան բանաձևը կիրառիր միայն ոչ զրոյական վեկտորների համար։",
+      "en": "The dot product is a scalar. Use the angle formula only for nonzero vectors.",
+      "ru": "Скалярное произведение — число. Формулу угла применяйте только для ненулевых векторов."
     }
   },
   {
