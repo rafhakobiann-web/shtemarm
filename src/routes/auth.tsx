@@ -11,6 +11,8 @@ import { useLang, useTx } from "@/lib/lang";
 import { authFeedback } from "@/lib/auth-feedback";
 import { googleOAuthMethod, googleOAuthRedirect, hasAuthenticatedSession } from "@/lib/google-oauth-routing";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
+import { SignupIntro } from "@/components/SignupIntro";
+import { introSeen } from "@/lib/signup-intro";
 
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
@@ -48,6 +50,13 @@ function AuthPage() {
   const [mode, setMode] = useState<AuthMode>(requestedMode === "up" ? "up" : "in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  // First visit on this device: a short, skippable intro before the sign-up form.
+  // Not shown for OAuth consent (next) or guest upgrades, which must finish quickly.
+  const [intro, setIntro] = useState(false);
+  useEffect(() => {
+    if (!upgrade && !next && !introSeen()) setIntro(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [showPassword, setShowPassword] = useState(false);
   const [username, setUsername] = useState("");
   const [user, setUser] = useState<string | null>(null);
@@ -415,6 +424,12 @@ function AuthPage() {
   }[lang];
   const heading = mode === "up" ? ui.signup : isForgot ? tx("Վերականգնել գաղտնաբառը") :
     isRecovery ? tx("Նոր գաղտնաբառ") : ui.signin;
+
+  if (intro) return (
+    <main className="min-h-screen bg-background">
+      <SignupIntro lang={lang} onFinish={(choice) => { setMode(choice === "signup" ? "up" : "in"); setIntro(false); }} />
+    </main>
+  );
 
   return (
     <div className="sht-auth-layout">
