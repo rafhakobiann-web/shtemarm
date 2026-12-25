@@ -57,7 +57,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "y=kx+b graphs as a line. k is slope and b is the y-intercept.",
       "ru": "График y=kx+b — прямая. k — угловой коэффициент, b — пересечение с осью y."
     },
-    "formula": "$y=kx+b$, $k=\\frac{y_2-y_1}{x_2-x_1}$",
+    "formula": "$y=kx+b$, $k=\\frac{y_2-y_1}{x_2-x_1}$ ($x_2\\ne x_1$)",
     "problem": {
       "hy": "Գտնել (1,3) և (3,7) կետերով անցնող ուղղի k-ն։",
       "en": "Find the slope through (1,3) and (3,7).",
@@ -100,7 +100,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The graph of y=ax²+bx+c is a parabola. Its vertex has x=−b/(2a); substitute for y.",
       "ru": "График y=ax²+bx+c — парабола. Абсцисса вершины −b/(2a), ордината — подстановкой."
     },
-    "formula": "$x_{\\mathrm{vertex}}=-\\frac{b}{2a}$",
+    "formula": "$x_{\\mathrm{vertex}}=-\\frac{b}{2a}$ ($a\\ne0$)",
     "problem": {
       "hy": "Գտնել y=x²−4x+1-ի գագաթը։",
       "en": "Find the vertex of y=x²−4x+1.",
@@ -733,7 +733,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "The dot product sums pairwise component products and also determines the angle between two nonzero vectors.",
       "ru": "Скалярное произведение — сумма произведений соответствующих координат; оно также определяет угол между ненулевыми векторами."
     },
-    "formula": "$\\vec a\\cdot\\vec b=a_xb_x+a_yb_y$; $|\\vec a|=\\sqrt{a_x^2+a_y^2}$; $\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$",
+    "formula": "$\\vec a\\cdot\\vec b=a_xb_x+a_yb_y$; $|\\vec a|=\\sqrt{a_x^2+a_y^2}$; $\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$ ($\\vec a,\\vec b\\ne\\vec0$)",
     "problem": {
       "hy": "Տրված են a=(1,2), b=(2,−1)։ Գտնել սկալյար արտադրյալը։",
       "en": "Find the dot product of a=(1,2), b=(2,−1).",
@@ -819,7 +819,7 @@ export const MATH_GEOMETRY: MathTopic[] = [
       "en": "Choose k from n distinct objects: use C(n,k) if order does not matter, A(n,k) if order matters.",
       "ru": "При выборе k из n различных объектов используйте C(n,k), если порядок не важен, и A(n,k), если важен."
     },
-    "formula": "$C_n^k=\\frac{n!}{k!(n-k)!}$",
+    "formula": "$C_n^k=\\frac{n!}{k!(n-k)!},\\quad n,k\\in\\mathbb Z,\\ 0\\le k\\le n$",
     "problem": {
       "hy": "5 աշակերտից ընտրել 2 հոգանոց խումբ․ քանի՞ ձև։",
       "en": "Choose a 2-person team from 5 students.",
