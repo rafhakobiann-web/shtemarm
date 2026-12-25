@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Printer } from "lucide-react";
 import { UnitCard, scoreUnit, isAnswered, type UnitAnswer } from "@/components/UnitCard";
 import { KIND_HY, type Unit } from "@/lib/books";
 import { useHistoryProgress } from "@/lib/history-progress";
@@ -80,7 +81,7 @@ export function HistorySession({
   ), [index, units.length, unit?.label]);
   if (!unit) return null;
   return (
-    <div className="mx-auto max-w-4xl space-y-5 pb-12">
+    <div className="sht-history-session mx-auto max-w-4xl space-y-5 pb-12">
       <div className="space-y-3 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-7">
         <p className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
           {tx(practice ? "Ուսուցում" : "Քննություն")}
@@ -113,7 +114,7 @@ export function HistorySession({
             {tx("Չավարտված՝ {n}", { n: units.length - answered })} ·{" "}
             {total ? Math.round((score / total) * 100) : 0}%
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="no-print flex flex-wrap gap-2">
             <Button onClick={() => setReview(!review)}>
               {tx(review ? "Թաքցնել պատասխանները" : "Վերանայել պատասխանները")}
             </Button>
@@ -160,7 +161,7 @@ export function HistorySession({
             revealed={revealAnswer}
             header={header}
           />
-          <div className="flex flex-wrap justify-between gap-3">
+          <div className="no-print flex flex-wrap justify-between gap-3">
             <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>
               {tx("Նախորդը")}
             </Button>
@@ -182,8 +183,36 @@ export function HistorySession({
           </div>
         </>
       )}
+      <section className="sht-exam-print-sheet hidden print:block" aria-label={tx("Տպվող քննություն")}>
+        <header className="mb-8 border-b-2 border-black pb-5 text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest">Shtemarm</p>
+          <h1 className="mt-2 text-2xl font-bold">{title}</h1>
+          <p className="mt-2 text-sm">{units.length} {tx("առաջադրանք")}</p>
+          <p className="mt-5 text-left text-sm">
+            {tx("Անուն, ազգանուն")}: ________________________________
+            <span className="ml-6">{tx("Ամսաթիվ")}: ______________</span>
+          </p>
+        </header>
+        <ol className="space-y-7">
+          {units.map((printUnit, i) => (
+            <li key={printUnit.id} className="sht-exam-print-question break-inside-avoid">
+              <p className="mb-2 text-sm font-bold">{i + 1}. {printUnit.label}</p>
+              <UnitCard
+                unit={printUnit}
+                instruction={tx(KIND_HY[printUnit.kind])}
+                value={undefined}
+                onChange={() => undefined}
+                revealed={() => false}
+              />
+              <p className="mt-4 border-b border-dotted border-black pb-3 text-xs">
+                {tx("Պատասխան")}: ______________________________________________________
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
       {!finished && (
-        <div className="rounded-2xl border bg-card p-4 space-y-3">
+        <div className="no-print rounded-2xl border bg-card p-4 space-y-3">
           {confirm ? (
             <>
               <p>{tx("Ավարտե՞լ թեստը։ Չպատասխանած առաջադրանքները կստանան 0 միավոր։")}</p>
