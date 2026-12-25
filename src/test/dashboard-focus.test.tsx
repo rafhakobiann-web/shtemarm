@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import type { Progress } from "@/lib/progress";
 import { readFileSync } from "node:fs";
@@ -21,10 +21,12 @@ function makeProgress(overrides: Partial<Progress> = {}): Progress {
 describe("dashboard focuses on the actual student's work", () => {
   it("replaces the oversized Biology tile but retains direct access to exams", () => {
     const dashboard = readFileSync("src/routes/dashboard.tsx", "utf8");
-    expect(dashboard).toContain('<Link to="/biology" className="inline-flex min-h-12');
-    expect(dashboard).toContain('tx("Կենսաբանության քննություններ")');
-    expect(dashboard).not.toContain('tx("Բոլոր կենսաբանության թեստերը")');
-    expect(dashboard).toContain('title={tx("Կենսաբանություն · Փորձնական քննություն")}');
+    expect(dashboard).toContain('<Link to="/explore" hash="exams"');
+    expect(dashboard).toContain('id="exams"');
+    expect(dashboard).not.toContain('<Link to="/biology" className="inline-flex min-h-12');
+    const explore = readFileSync("src/routes/explore.tsx", "utf8");
+    expect(explore).toContain('id="exams"');
+    expect(explore).toContain('to="/biology"');
   });
 
   it("shares landing design tokens without changing student data or route logic", () => {
@@ -73,19 +75,21 @@ describe("dashboard focuses on the actual student's work", () => {
     const { container } = render(<DashboardOverview name="Ada" progress={makeProgress({
       answers: { one: 1, two: 0, three: 0 }, xp: 200,
     })} />);
-    expect(screen.getByRole("heading", { name: "Your study dashboard" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Prepare at your pace." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Review mistakes/ })).toHaveAttribute("href", "/mistakes");
-    expect(screen.getByRole("link", { name: /My Profile/ })).toHaveAttribute("href", "/profile");
-    expect(screen.getByText("3 questions answered · 2 questions to review")).toBeInTheDocument();
-    expect(container.querySelectorAll(".academy-bento")).toHaveLength(1);
+    expect(screen.queryByRole("link", { name: /My Profile/ })).not.toBeInTheDocument();
+    expect(screen.getByText("questions answered")).toBeInTheDocument();
+    expect(screen.getByText("questions to review")).toBeInTheDocument();
+    expect(container.querySelectorAll(".sht-quiet-overview")).toHaveLength(1);
+    expect(container.querySelectorAll(".academy-bento")).toHaveLength(0);
     expect(container.querySelectorAll("select, [role=progressbar], [data-achievement]")).toHaveLength(0);
   });
 
   it("starts with a subject picker when no answers are recorded", () => {
     render(<DashboardOverview progress={makeProgress()} />);
-    expect(screen.getByText("Your first practice session starts with one question.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Explore subjects/ })).toHaveAttribute("href", "/explore");
-    expect(screen.getByRole("link", { name: /My Profile/ })).toHaveAttribute("href", "/profile");
+    expect(screen.getByRole("heading", { name: "Prepare at your pace." })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Choose a subject/ })).toHaveAttribute("href", "/explore");
+    expect(screen.queryByRole("link", { name: /My Profile/ })).not.toBeInTheDocument();
   });
 
   it("keeps book routes and exposes a simpler discovery entry", () => {
