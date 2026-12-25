@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import type { Progress } from "@/lib/progress";
 import { readFileSync } from "node:fs";
@@ -58,7 +58,9 @@ describe("dashboard focuses on the actual student's work", () => {
       exams: [{ date: "2026-11-05", book: 2, score: 12, total: 15 }],
     })} subjects={["math", "physics"]} />);
     expect(screen.getByRole("heading", { name: "Welcome back, Ada" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Review mistakes/ })).toHaveAttribute("href", "/mistakes");
+    const reviewLinks = screen.getAllByRole("link", { name: /Review mistakes/ });
+    expect(reviewLinks).toHaveLength(2);
+    reviewLinks.forEach(link => expect(link).toHaveAttribute("href", "/mistakes"));
     expect(screen.getByRole("link", { name: /View landing page/ })).toHaveAttribute("href", "/");
     expect(screen.getByText("12 / 15")).toBeInTheDocument();
     expect(screen.getByText("Physics")).toBeInTheDocument();
