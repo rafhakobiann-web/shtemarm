@@ -5,7 +5,7 @@ import { useMathBookIndex, type MathBookTask, type MathTranscriptionRef } from "
 import { MathQuestionText } from "@/components/MathQuestionText";
 import { MathDemandReference } from "@/components/MathDemandReference";
 import { MathContent } from "@/components/MathText";
-import { ArrowLeft, Loader2, Timer, RefreshCw, Trophy, ListChecks } from "lucide-react";
+import { ArrowLeft, Loader2, Timer, RefreshCw, Trophy, ListChecks, Printer } from "lucide-react";
 import { useMathProgress, isRight, isOpenTask } from "@/lib/math-progress";
 import { Button } from "@/components/ui/button";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";
@@ -551,6 +551,27 @@ function MathPage() {
 
   return (
     <div className="sht-reference-tests mx-auto max-w-2xl space-y-4 px-3 pb-24 pt-4 lg:max-w-3xl">
+      {exam && <section className="sht-exam-print-sheet hidden print:block" aria-label={tx("Տպվող քննություն")}>
+        <header className="mb-8 border-b-2 border-black pb-5 text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest">Shtemarm</p>
+          <h1 className="mt-2 text-2xl font-bold">{tx("Մաթեմատիկա · Փորձնական քննություն")}</h1>
+          <p className="mt-2 text-sm">{exam.length} {tx("հարց")}</p>
+          <p className="mt-5 text-left text-sm">{tx("Անուն, ազգանուն")}: ________________________________　{tx("Ամսաթիվ")}: ______________</p>
+        </header>
+        <ol className="space-y-7">
+          {exam.map((item, i) => (
+            <li key={item.id} className="sht-exam-print-question break-inside-avoid border-b pb-5">
+              <p className="mb-2 text-sm font-bold">{i + 1}. {tx("Գիրք {book} · Գլուխ {chapter} · Բաժին {section} · Առաջադրանք {task}", { book: tx(BOOK_NAMES[item.book]), chapter: item.chapter, section: item.section, task: item.task })}</p>
+              {!item.prompt && <TaskCrop book={item.book} segments={item.segments} />}
+              {item.prompt && <MathQuestionText question={{ prompt: item.prompt, transcription: item.transcription }} />}
+              {item.options && <ol className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                {item.options.map((option, optionIndex) => <li key={optionIndex}>{optionIndex + 1}) <MathContent text={option} /></li>)}
+              </ol>}
+              <p className="mt-4 border-b border-dotted border-black pb-3 text-xs">{tx("Պատասխան")}: ______________________________________________________</p>
+            </li>
+          ))}
+        </ol>
+      </section>}
       {exam && <h1 className="sr-only">{tx("Մաթեմատիկա · Քննություն")}</h1>}
       <div className="flex flex-wrap items-center gap-3">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
@@ -772,6 +793,9 @@ function MathPage() {
               </p>
             </div>
             <div className="flex items-center gap-3">
+              {submitted && <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+                <Printer className="mr-1 size-4" />{tx("Ներբեռնել PDF / Տպել")}
+              </Button>}
               <span className="flex items-center gap-1 font-mono text-sm">
                 <Timer className="size-4" />
                 {Math.floor(displaySeconds / 60)}:{String(displaySeconds % 60).padStart(2, "0")}
