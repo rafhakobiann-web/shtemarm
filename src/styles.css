@@ -8,7 +8,7 @@
   --font-sans: "Noto Sans Armenian", "Noto Sans", system-ui, sans-serif;
   --font-display: "Noto Sans Armenian", "Noto Sans", sans-serif;
   --font-reading: "Literata", "Noto Serif Armenian", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
