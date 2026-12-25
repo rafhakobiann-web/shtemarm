@@ -39,7 +39,7 @@ describe("Learning-first AI in Shtemarm",()=>{
     expect(page).toContain('<div className={cn("whitespace-pre-line rounded-2xl');
     expect(page).toContain('<RichText text={m.content} katex={katex} />');
     expect(instructions).toContain("$...$");
-    expect(instructions).toContain("Never repeat it as broken plain text");
+    expect(instructions).toContain("Avoid repeating the same formula in plain text and TeX");
   });
 
   it("only shares aggregate study progress with the tutor after explicit opt-in", () => {
