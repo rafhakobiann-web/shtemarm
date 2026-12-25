@@ -1,12 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
 import { supabase, hasSupabaseConfig, ensureBrowserSupabaseConfig } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useProgress } from "@/lib/progress";
+import { completeGuestUpgrade, useProgress } from "@/lib/progress";
 import { useLang, useTx } from "@/lib/lang";
 import { authFeedback } from "@/lib/auth-feedback";
 import { googleOAuthMethod, googleOAuthRedirect, hasAuthenticatedSession } from "@/lib/google-oauth-routing";
@@ -16,8 +16,11 @@ export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
   // OAuth consent sends unauthenticated users here with a return target.
   // Return {} when absent so `next` stays optional for plain /auth links.
-  validateSearch: (search: Record<string, unknown>) =>
-    typeof search["next"] === "string" ? { next: search["next"] } : {},
+  validateSearch: (search: Record<string, unknown>) => ({
+    ...(typeof search["next"] === "string" ? { next: search["next"] } : {}),
+    ...(search["mode"] === "up" ? { mode: "up" as const } : {}),
+    ...(search["upgrade"] === "guest" ? { upgrade: "guest" as const } : {}),
+  }),
   head: () => ({
     meta: [
       { property: "og:title", content: "Մուտք և գրանցում · Shtemarm" },
@@ -36,13 +39,13 @@ function AuthPage() {
   const tx = useTx();
   const lang = useLang();
   const nav = useNavigate();
-  const { next } = Route.useSearch();
+  const { next, mode: requestedMode, upgrade } = Route.useSearch();
   // Validated same-origin return target (e.g. back to the OAuth consent page).
   const returnPath = oauthReturnPath(next);
   const progress = useProgress();
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [configurationAttempt, setConfigurationAttempt] = useState(0);
-  const [mode, setMode] = useState<AuthMode>("in");
+  const [mode, setMode] = useState<AuthMode>(requestedMode === "up" ? "up" : "in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -51,6 +54,8 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [problem, setProblem] = useState("");
+  const upgradeInFlight = useRef<Promise<void> | null>(null);
+  const upgradeFinished = useRef(false);
 
   // During hydration, a Lovable Cloud backend may have public Supabase
   // connection values only in the server environment. Fetch public-only
@@ -115,6 +120,21 @@ function AuthPage() {
     toast.error(message);
   };
 
+  const saveGuestProgress = async () => {
+    if (upgrade !== "guest" || upgradeFinished.current) return;
+    if (!upgradeInFlight.current) {
+      upgradeInFlight.current = completeGuestUpgrade().then(() => {
+        upgradeFinished.current = true;
+        setNotice(tx("Հյուրի առաջընթացը պահպանված է հաշվում։"));
+        toast.success(tx("Առաջընթացը պահպանված է։"));
+      }).catch((error: unknown) => {
+        console.warn("[Shtemarm] Guest progress upgrade unavailable", error);
+        setNotice(tx("Հաշիվը պատրաստ է։ Առաջընթացը կպահպանվի, երբ կապը վերականգնվի։"));
+      }).finally(() => { upgradeInFlight.current = null; });
+    }
+    await upgradeInFlight.current;
+  };
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!configured || busy) return;
@@ -149,6 +169,7 @@ function AuthPage() {
           throw new Error("No active session after sign-in");
         }
         setPassword("");
+        await saveGuestProgress();
         if (returnPath !== "/") {
           window.location.assign(returnPath);
           return;
@@ -171,6 +192,7 @@ function AuthPage() {
         setMode("in");
         return;
       }
+      await saveGuestProgress();
       await nav({ to: "/" });
     } catch (error) {
       showError(error);
@@ -201,6 +223,7 @@ function AuthPage() {
         if (!hasAuthenticatedSession(data.session)) {
           throw new Error("No active session after Google sign-in");
         }
+        await saveGuestProgress();
         if (returnPath !== "/") {
           window.location.assign(returnPath);
           return;
