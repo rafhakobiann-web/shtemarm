@@ -104,6 +104,11 @@ export function HistorySession({
           value={answered}
           aria-label={tx("Առաջընթաց")}
         />
+        <div className="no-print flex justify-end">
+          <Button type="button" variant="outline" onClick={() => window.print()}>
+            <Printer className="mr-2 size-4" />{tx("Ներբեռնել PDF / Տպել")}
+          </Button>
+        </div>
       </div>
       {finished && (
         <section role="status" className="space-y-4 rounded-3xl border bg-secondary p-6">
