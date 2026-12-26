@@ -67,7 +67,7 @@ describe("History session", () => {
     fireEvent.click(screen.getAllByText("pick 1")[0]);
     expect(screen.getAllByText("hidden")[0]).toBeTruthy();
     fireEvent.click(screen.getAllByText("pick 2")[0]);
-    expect(screen.getByTestId("choice").textContent).toBe("2");
+    expect(screen.getAllByTestId("choice")[0].textContent).toBe("2");
     fireEvent.click(screen.getAllByText("Ավարտել և տեսնել արդյունքը")[0]);
     expect(addExam).not.toHaveBeenCalled();
     fireEvent.click(screen.getAllByText("Այո, ավարտել")[0]);
@@ -75,7 +75,7 @@ describe("History session", () => {
     fireEvent.click(screen.getAllByText("Վերանայել պատասխանները")[0]);
     expect(screen.getAllByText("revealed")[0]).toBeTruthy();
     fireEvent.click(screen.getAllByText("pick 1")[0]);
-    expect(screen.getByTestId("choice").textContent).toBe("2");
+    expect(screen.getAllByTestId("choice")[0].textContent).toBe("2");
   });
   it("checks practice answers only when requested", () => {
     render(
@@ -86,7 +86,7 @@ describe("History session", () => {
     fireEvent.click(screen.getAllByText("Ստուգել պատասխանը")[0]);
     expect(screen.getAllByText("revealed")[0]).toBeTruthy();
     fireEvent.click(screen.getAllByText("pick 2")[0]);
-    expect(screen.getByTestId("choice").textContent).toBe("1");
+    expect(screen.getAllByTestId("choice")[0].textContent).toBe("1");
   });
   it("automatically finishes at the deadline with the latest answers", () => {
     vi.useFakeTimers();
