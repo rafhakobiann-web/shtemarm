@@ -11,7 +11,7 @@ const biologyBuilder = source("src/components/BiologyWorkspace.tsx");
 
 describe("Biology section test routing regression (wrong Physics page)", () => {
   it("opens the Biology exam builder with the selected book and section from all four book parts", () => {
-    const card = bookPage.split('className="mt-auto grid grid-cols-3 gap-2">')[1] ?? "";
+    const card = bookPage.split('mt-auto grid grid-cols-3 gap-2">')[1] ?? "";
     expect(card).toContain('id >= 31 && id <= 34 ? (');
     expect(card).toContain('to="/biology" search={{ book: id, section: s.n }}');
     expect(card.indexOf('id >= 31 && id <= 34 ? (')).toBeLessThan(
@@ -21,7 +21,7 @@ describe("Biology section test routing regression (wrong Physics page)", () => {
   });
 
   it("never falls back to Physics for other unrelated textbooks", () => {
-    const card = bookPage.split('className="mt-auto grid grid-cols-3 gap-2">')[1] ?? "";
+    const card = bookPage.split('mt-auto grid grid-cols-3 gap-2">')[1] ?? "";
     expect(card).toContain('id >= 21 && id <= 23 ? (');
     expect(card).toContain('to="/history"');
     expect(card).toContain('id === 63 || id === 64 ? (');

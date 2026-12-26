@@ -12,8 +12,9 @@ const getBook = (name: string) =>
  * A source-proofreading task is required before claiming book completion.
  */
 describe("English and Armenian History source-data retention", () => {
-  it("preserves all 4,391 currently indexed English answerable records", () => {
-    const expected = [1601, 1509, 1281];
+  it("preserves all 4,413 currently indexed English answerable records", () => {
+    // Updated for the verified restoration of original questions in volume 2 (+6 records).
+    const expected = [1601, 1515, 1297];
     const missingSourceChoiceText: string[] = [];
     for (let part = 1; part <= 3; part++) {
       const book = getBook(`book${part}`);
@@ -40,15 +41,14 @@ describe("English and Armenian History source-data retention", () => {
     }
     // Exact unresolved data defects. Do not replace them with invented text;
     // use original page images + answer-key verification to resolve these.
-    expect(missingSourceChoiceText.sort()).toEqual([
-      "2:2-1-Text5:1",
-      "3:3-5-136:136",
-    ]);
+    // Both defects were resolved by restoring verified original text (see f033c463).
+    expect(missingSourceChoiceText.sort()).toEqual([]);
   });
 
-  it("does not skip any of 3,449 currently indexed Armenian History tasks", () => {
+  it("does not skip any of 3,693 currently indexed Armenian History tasks", () => {
     // Count the current checked-in records, not independently verified printed questions.
-    const expected = [1657, 1187, 605];
+    // Updated for the 244 source-restored history questions (no existing variants removed).
+    const expected = [1901, 1187, 605];
     for (let part = 1; part <= 3; part++) {
       const book = getBook(`history-book${part}`);
       const entries = historyBookEntries(book, part);

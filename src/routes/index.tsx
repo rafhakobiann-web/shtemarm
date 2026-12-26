@@ -314,6 +314,20 @@ function LandingPage() {
       </header>
 
       <section className="sht-hero" aria-labelledby="sht-hero-title">
+        <div className="sht-hero-snow" aria-hidden="true">
+          <span style={{ left: "6%", width: "4px", height: "4px", animationDelay: "0s", animationDuration: "9s" }} />
+          <span style={{ left: "14%", width: "3px", height: "3px", animationDelay: "2.1s", animationDuration: "12s" }} />
+          <span style={{ left: "23%", width: "5px", height: "5px", animationDelay: "4.4s", animationDuration: "10s" }} />
+          <span style={{ left: "31%", width: "3px", height: "3px", animationDelay: "1.2s", animationDuration: "13s" }} />
+          <span style={{ left: "40%", width: "4px", height: "4px", animationDelay: "3.3s", animationDuration: "11s" }} />
+          <span style={{ left: "48%", width: "6px", height: "6px", animationDelay: "5.6s", animationDuration: "14s" }} />
+          <span style={{ left: "56%", width: "3px", height: "3px", animationDelay: "0.7s", animationDuration: "10s" }} />
+          <span style={{ left: "63%", width: "4px", height: "4px", animationDelay: "2.8s", animationDuration: "12s" }} />
+          <span style={{ left: "71%", width: "5px", height: "5px", animationDelay: "4.9s", animationDuration: "11s" }} />
+          <span style={{ left: "79%", width: "3px", height: "3px", animationDelay: "1.7s", animationDuration: "13s" }} />
+          <span style={{ left: "87%", width: "4px", height: "4px", animationDelay: "3.6s", animationDuration: "10s" }} />
+          <span style={{ left: "94%", width: "5px", height: "5px", animationDelay: "0.4s", animationDuration: "12s" }} />
+        </div>
         <div className="sht-hero-copy">
           <span className="sht-eyebrow"><Sparkles className="size-4" aria-hidden="true" />{t.tag}</span>
           <h1 id="sht-hero-title">{t.hero}<span className="sht-hero-period">.</span></h1>
