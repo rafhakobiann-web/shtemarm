@@ -292,11 +292,23 @@ function groupItems(items: Item[]) {
   return groups;
 }
 
-function TaskCrop({ book, segments }: { book: string; segments: Segment[] }) {
+function TaskCrop({ book, segments, task }: { book: string; segments: Segment[]; task?: number }) {
   const tx = useTx();
+  const [failed, setFailed] = useState(false);
+  const usable = segments.filter(s => s.y1 - s.y0 > 0);
+  // Without a crop the printed sheet used to show a blank gap. Say what is missing instead.
+  if (!usable.length || failed) {
+    return (
+      <p role="note" className="rounded-xl border border-dashed border-current px-3 py-2 text-sm font-semibold text-destructive print:text-black">
+        {task
+          ? tx("Առաջադրանք {t}ի պահանջը բացակայում է այս տարբերակում։ Տե՛ս գրքի բնօրինակը՝ {b}։", { t: task, b: tx(BOOK_NAMES[book]) })
+          : tx("Առաջադրանքի պահանջը բացակայում է այս տարբերակում։ Տե՛ս գրքի բնօրինակը։")}
+      </p>
+    );
+  }
   return (
     <div className="space-y-3">
-      {segments.map((s, i) => {
+      {usable.map((s, i) => {
         const h = s.y1 - s.y0;
         if (h <= 0) return null;
         const src = `/math/books/${book}/p-${String(s.page).padStart(3, "0")}.jpg`;
@@ -307,6 +319,7 @@ function TaskCrop({ book, segments }: { book: string; segments: Segment[] }) {
                 src={src}
                 alt=""
                 decoding="async"
+                onError={() => setFailed(true)}
                 className="block w-full max-w-none"
                 style={{ marginTop: `-${(s.y0 / PAGE_W) * 100}%` }}
               />
@@ -562,7 +575,7 @@ function MathPage() {
           {exam.map((item, i) => (
             <li key={item.id} className="sht-exam-print-question break-inside-avoid border-b pb-5">
               <p className="mb-2 text-sm font-bold">{i + 1}. {tx("Գիրք {book} · Գլուխ {chapter} · Բաժին {section} · Առաջադրանք {task}", { book: tx(BOOK_NAMES[item.book]), chapter: item.chapter, section: item.section, task: item.task })}</p>
-              {!item.prompt && <TaskCrop book={item.book} segments={item.segments} />}
+              {!item.prompt && <TaskCrop book={item.book} segments={item.segments} task={item.task} />}
               {item.prompt && <MathQuestionText question={{ prompt: item.prompt, transcription: item.transcription }} />}
               {item.options && <ol className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
                 {item.options.map((option, optionIndex) => <li key={optionIndex}>{optionIndex + 1}) <MathContent text={option} /></li>)}
@@ -830,7 +843,7 @@ function MathPage() {
               <div className="space-y-4">
                 {g.rows.map((it) => (
                   <div key={it.id} className="space-y-2 rounded-2xl bg-muted/20 p-2 sm:p-3">
-                    {!it.prompt && <TaskCrop book={it.book} segments={it.segments} />}
+                    {!it.prompt && <TaskCrop book={it.book} segments={it.segments} task={it.task} />}
                     <AnswerRow
                     key={it.id}
                     item={it}
