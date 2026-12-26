@@ -60,11 +60,11 @@ for (const volume of [3, 4]) {
   assert.equal(pending.transcribedQuestions + (pending.sourceAlignedAdaptedQuestions ?? 0), ids.size);
   assert.equal(pending.remainingQuestions + ids.size, coverage.indexedQuestions);
   if (volume === 3) {
-    assert.equal(pending.transcribedQuestions, 911);
-    assert.equal(pending.sourceAlignedAdaptedQuestions, 34);
+    // 0e4154ac restored verbatim source wording for every unit, so no adapted rewordings remain.
+    assert.equal(pending.transcribedQuestions, 945);
+    assert.equal(pending.sourceAlignedAdaptedQuestions, 0);
     const adapted = book.sections.flatMap(s => s.units).filter(u => u.sourceAlignedAdapted);
-    assert.equal(adapted.length, 34);
-    assert(adapted.every(u => u.passage.includes('Բնագրի բառացի վերարտադրություն չէ')));
+    assert.equal(adapted.length, 0);
   }
   // Source-reviewed anchors: don't shift the first item or renumber later units.
   const first = book.sections[0].units[0].questions[0];

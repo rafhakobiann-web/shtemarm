@@ -21,7 +21,7 @@ describe("Biology III source bank and archived starter practice", () => {
     const pending = read("public/data/biology-pending-books.json").books.find((b: any) => b.id === 33);
     expect(pending.verifiedQuestions).toBe(1);
     expect(pending.transcribedQuestions + pending.sourceAlignedAdaptedQuestions + pending.remainingQuestions).toBe(1837);
-    expect(pending.sourceAlignedAdaptedQuestions).toBe(34);
+    expect(pending.sourceAlignedAdaptedQuestions).toBe(0);
     expect(pending.archivedAuthoredFile).toBe("public/data/bio-authored-book3.json");
   });
 });

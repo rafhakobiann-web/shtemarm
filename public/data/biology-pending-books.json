@@ -18,11 +18,11 @@
       "sourcePageIndex": "public/data/biology-original-volume3-index.json",
       "sourceIndexedQuestions": 1837,
       "sourceChoiceAnswerKeys": 945,
-      "transcribedQuestions": 911,
+      "transcribedQuestions": 945,
       "coverageFile": "public/data/biology-volume3-coverage.json",
       "remainingQuestions": 892,
       "archivedAuthoredFile": "public/data/bio-authored-book3.json",
-      "sourceAlignedAdaptedQuestions": 34,
+      "sourceAlignedAdaptedQuestions": 0,
       "note": "Առկա է 911 բնօրինակ տեքստով հարց և 34 թեմատիկ վերաշարադրված ուսումնական հարց՝ բնօրինակ 1–4 բաժինների համարներով։ Դեռ բացակայում է 892 առաջադրանք։"
     },
     {
@@ -34,9 +34,9 @@
       "sourcePageIndex": "public/data/biology-original-volume4-index.json",
       "sourceIndexedQuestions": 1688,
       "sourceChoiceAnswerKeys": 812,
-      "transcribedQuestions": 777,
+      "transcribedQuestions": 812,
       "coverageFile": "public/data/biology-volume4-coverage.json",
-      "remainingQuestions": 911,
+      "remainingQuestions": 876,
       "sourceYear": 2018
     }
   ]
