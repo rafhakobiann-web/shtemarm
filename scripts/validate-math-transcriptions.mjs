@@ -108,6 +108,8 @@ for (const source of sourceFormulaPrompts) {
   const rows = bank[source.book]?.[source.section]?.[source.task];
   assert.ok(rows, "Missing restored formula task: "+source.book+"/"+source.section+"/"+source.task);
   for (const [index,row] of rows.entries()) {
+    // Fragments belong to one sub-question when `sub` is set; other rows in the task are unrelated.
+    if (source.sub !== undefined && index !== source.sub) continue;
     const expected = [...source.fragments, ...(source.extras ? [source.extras[index]] : [])];
     for (const fragment of expected) {
       assert.ok(row?.prompt?.includes(fragment),

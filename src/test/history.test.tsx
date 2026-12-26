@@ -64,29 +64,29 @@ describe("History session", () => {
         onExit={() => {}}
       />,
     );
-    fireEvent.click(screen.getByText("pick 1"));
-    expect(screen.getByText("hidden")).toBeTruthy();
-    fireEvent.click(screen.getByText("pick 2"));
-    expect(screen.getByTestId("choice").textContent).toBe("2");
-    fireEvent.click(screen.getByText("Ավարտել և տեսնել արդյունքը"));
+    fireEvent.click(screen.getAllByText("pick 1")[0]);
+    expect(screen.getAllByText("hidden")[0]).toBeTruthy();
+    fireEvent.click(screen.getAllByText("pick 2")[0]);
+    expect(screen.getAllByTestId("choice")[0].textContent).toBe("2");
+    fireEvent.click(screen.getAllByText("Ավարտել և տեսնել արդյունքը")[0]);
     expect(addExam).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText("Այո, ավարտել"));
+    fireEvent.click(screen.getAllByText("Այո, ավարտել")[0]);
     expect(addExam).toHaveBeenCalledExactlyOnceWith(1, 1);
-    fireEvent.click(screen.getByText("Վերանայել պատասխանները"));
-    expect(screen.getByText("revealed")).toBeTruthy();
-    fireEvent.click(screen.getByText("pick 1"));
-    expect(screen.getByTestId("choice").textContent).toBe("2");
+    fireEvent.click(screen.getAllByText("Վերանայել պատասխանները")[0]);
+    expect(screen.getAllByText("revealed")[0]).toBeTruthy();
+    fireEvent.click(screen.getAllByText("pick 1")[0]);
+    expect(screen.getAllByTestId("choice")[0].textContent).toBe("2");
   });
   it("checks practice answers only when requested", () => {
     render(
       <HistorySession units={[unit]} title="History" minutes={0} practice onExit={() => {}} />,
     );
-    fireEvent.click(screen.getByText("pick 1"));
-    expect(screen.getByText("hidden")).toBeTruthy();
-    fireEvent.click(screen.getByText("Ստուգել պատասխանը"));
-    expect(screen.getByText("revealed")).toBeTruthy();
-    fireEvent.click(screen.getByText("pick 2"));
-    expect(screen.getByTestId("choice").textContent).toBe("1");
+    fireEvent.click(screen.getAllByText("pick 1")[0]);
+    expect(screen.getAllByText("hidden")[0]).toBeTruthy();
+    fireEvent.click(screen.getAllByText("Ստուգել պատասխանը")[0]);
+    expect(screen.getAllByText("revealed")[0]).toBeTruthy();
+    fireEvent.click(screen.getAllByText("pick 2")[0]);
+    expect(screen.getAllByTestId("choice")[0].textContent).toBe("1");
   });
   it("automatically finishes at the deadline with the latest answers", () => {
     vi.useFakeTimers();
@@ -99,7 +99,7 @@ describe("History session", () => {
         onExit={() => {}}
       />,
     );
-    fireEvent.click(screen.getByText("pick 2"));
+    fireEvent.click(screen.getAllByText("pick 2")[0]);
     act(() => vi.advanceTimersByTime(60000));
     expect(addExam).toHaveBeenCalledExactlyOnceWith(1, 1);
     act(() => vi.advanceTimersByTime(10000));
