@@ -83,7 +83,8 @@ describe("Shtemarm V3 real interactive learning playground", () => {
     expect(route).toContain('className="sht-landing sht-v3"');
     expect(route).toContain("<LandingHeroLab lang={lang} entryTo={entryTo} />");
     expect(route).toContain("<LandingExperiences lang={lang} entryTo={entryTo} />");
-    expect(root).toContain('href: landingV3Css');
+    expect(root).toContain('import "../site-styles.css";');
+    expect(readFileSync("src/site-styles.css", "utf8")).toContain("./landing-v3.css");
     expect(css).toContain("var(--primary)");
     expect(css).toContain("var(--foreground)");
     expect(css).toContain("var(--card)");

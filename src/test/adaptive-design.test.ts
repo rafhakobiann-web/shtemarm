@@ -43,7 +43,8 @@ describe("matte responsive study design", () => {
     expect(dashboard).toContain("sht-quiet-shortcuts");
     expect(exam).toContain("sht-exam-hero");
     expect(exam).toContain("sht-exam-metric");
-    expect(root).toContain("href: adaptiveDesignCss");
+    expect(root).toContain('import "../site-styles.css";');
+    expect(read("src/site-styles.css")).toContain("./adaptive-design-2026.css");
     expect(css).toContain(".sht-exam-hero");
     expect(css).toContain(".sht-dashboard-bento");
     expect(css).toContain(".sht-palette-picker");

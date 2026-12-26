@@ -47,7 +47,8 @@ for (const volume of [3, 4]) {
       for (const text of [question.stem, ...Object.values(question.options)]) {
         assert(text.trim().length);
         // U+00BB (») is a valid Armenian quotation mark, not legacy mojibake.
-        assert(!/\ufffd|www\.|atc\.am|[\u00b2-\u00ba\u00bc-\u00ff]/i.test(text));
+        // ² and ³ are valid units (см³, м²), so only the other Latin-1 range flags mojibake.
+        assert(!/\ufffd|www\.|atc\.am|[\u00b4-\u00ba\u00bc-\u00ff]/i.test(text));
       }
     }
     assert.equal(report.imported, section?.units.length ?? 0);

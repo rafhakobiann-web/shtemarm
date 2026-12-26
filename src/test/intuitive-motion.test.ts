@@ -55,6 +55,7 @@ describe("Shtemarm intuitive interactive motion", () => {
     expect(motion).toContain("html.user-reduced-motion");
     expect(motion).not.toContain("animation-iteration-count: infinite");
     expect(motion).not.toContain("backdrop-filter: blur(");
-    expect(root).toContain("href: interactionMotionCss");
+    expect(root).toContain('import "../site-styles.css";');
+    expect(source("src/site-styles.css")).toContain("./interaction-motion-2026.css");
   });
 });

@@ -166,3 +166,50 @@ html:not(.user-high-contrast) .sht-skeleton .animate-pulse {
 @media (prefers-reduced-motion: no-preference) {
   .sht-intro-step { animation: premium-rise 360ms var(--premium-ease) backwards; }
 }
+
+/* ---------- Winter, made visible ---------- */
+/* Larger snow caps: at 48px icons the first cap was too thin to read. */
+html:not(.user-high-contrast) .sht-subject-icon::after {
+  width: 84%;
+  height: .62rem;
+  top: -.36rem;
+  border-radius: 50% 50% 42% 42% / 100% 100% 30% 30%;
+}
+
+/* Falling snow in the landing hero. Decorative only; off for reduced motion. */
+.sht-hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sht-hero > :not(.sht-hero-snow) { position: relative; z-index: 1; }
+.sht-hero-snow span {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 0 6px rgb(255 255 255 / 60%);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.user-high-contrast) .sht-hero-snow span {
+    animation-name: sht-snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sht-hero-snow { display: none; }
+}
+html.user-reduced-motion .sht-hero-snow { display: none; }
+@keyframes sht-snowfall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  10% { opacity: .9; }
+  50% { transform: translate3d(14px, 50vh, 0); }
+  90% { opacity: .7; }
+  100% { opacity: 0; transform: translate3d(-10px, 110vh, 0); }
+}
+.sht-hero { position: relative; }
