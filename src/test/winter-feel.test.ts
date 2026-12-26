@@ -36,4 +36,12 @@ describe("winter feel and loading", () => {
     expect(src).toContain('role="status"');
     expect(src).toContain("aria-label={label}");
   });
+
+  it("hero snowfall is decorative and turns off for reduced motion", () => {
+    const home = read("src/routes/index.tsx");
+    expect(home).toContain('className="sht-hero-snow" aria-hidden="true"');
+    const css = read("src/premium-light.css");
+    expect(css).toContain("@keyframes sht-snowfall");
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.sht-hero-snow \{ display: none; \}/);
+  });
 });
