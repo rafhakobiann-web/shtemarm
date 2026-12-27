@@ -16,7 +16,7 @@ vi.mock("@tanstack/react-router", async () => {
 });
 vi.mock("@/lib/lang",()=>({useLang:()=> "en",useTx:()=> (s:string)=>s}));
 import { EXPLORE_SUBJECTS, ExplorePage } from "@/routes/explore";
-import { STUDY_TOOL_GROUPS, STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
+import { EXPLORE_PRIMARY_TOOL_PATHS, STUDY_TOOL_GROUPS, STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
 import { MOBILE_TAB_TARGETS, getMobileNavIndex } from "@/components/MobileNav";
 
 describe("exploration-first information architecture",()=>{
@@ -40,14 +40,16 @@ describe("exploration-first information architecture",()=>{
     const destinations = STUDY_TOOL_LINKS.map(item => item.to);
     expect(new Set(destinations).size).toBe(destinations.length);
     render(<ExplorePage/>);
-    const links = screen.getAllByRole("link");
-    for (const item of STUDY_TOOL_LINKS) {
-      const link = links.find(candidate => candidate.getAttribute("href") === item.to);
-      expect(link, item.to).toBeDefined();
-      expect(link).toHaveTextContent(item.title.en);
+    expect(EXPLORE_PRIMARY_TOOL_PATHS).toHaveLength(6);
+    for (const path of EXPLORE_PRIMARY_TOOL_PATHS) {
+      const item = STUDY_TOOL_LINKS.find(candidate => candidate.to === path);
+      expect(item, path).toBeDefined();
+      expect(screen.getByRole("link", {name: new RegExp(item!.title.en)})).toBeInTheDocument();
     }
+    expect(screen.getByRole("link", {name: /Browse all tools/})).toHaveAttribute("href", "/study-tools");
     const directory = readFileSync("src/routes/study-tools.tsx","utf8");
     expect(directory).toContain("STUDY_TOOL_GROUPS.map");
+    expect(directory).not.toContain("<StudyTools />");
   });
 
   it("lets students search directly for a subject",()=>{
@@ -75,7 +77,7 @@ describe("exploration-first information architecture",()=>{
   it("finds tools without forcing students to browse every category",()=>{
     render(<ExplorePage/>);
     fireEvent.change(screen.getByRole("searchbox"),{target:{value:"AI tutor"}});
-    expect(screen.getByRole("heading",{name:"Helpful tools, when you need them"})).toBeInTheDocument();
+    expect(screen.getByRole("heading",{name:"Essential study tools"})).toBeInTheDocument();
     expect(screen.getByRole("link",{name:/AI tutor/})).toBeInTheDocument();
     expect(screen.queryByRole("heading",{name:"Choose a subject"})).not.toBeInTheDocument();
   });
