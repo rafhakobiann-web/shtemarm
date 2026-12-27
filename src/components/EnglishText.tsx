@@ -6,7 +6,6 @@ import { useTx } from "@/lib/lang";
 import { translateEnglish } from "@/lib/translate.functions";
 import { englishTokens, TRANSLATION_LANGUAGES, type TranslationInput, type TranslationLanguage } from "@/lib/translation";
 import { addVocabularyEntry } from "@/lib/vocabulary";
-import { getDictionaryTranslation } from "@/lib/local-word-translation";
 
 const TranslationContext = createContext<((word: string, context: string) => void) | null>(null);
 const CACHE_PREFIX = "shtemarm-word-translation-v2:";
@@ -31,6 +30,13 @@ function saveCached(word: string, language: TranslationLanguage, value: string) 
   try { window.localStorage.setItem(CACHE_PREFIX + key, value); } catch { /* Keep memory cache. */ }
 }
 
+// The offline dictionary is large, so it loads on the first word lookup instead of with the page.
+let localLookup: Promise<typeof import("@/lib/local-word-translation")> | null = null;
+function lookupDictionary(word: string, language: TranslationLanguage): Promise<string | null> {
+  localLookup ??= import("@/lib/local-word-translation");
+  return localLookup.then(module => module.getDictionaryTranslation(word, language));
+}
+
 export function TranslationProvider({ children }: { children: ReactNode }) {
   const tx = useTx();
   const translate = useServerFn(translateEnglish);
@@ -51,10 +57,12 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     const selectedLanguage = languageRef.current;
     setSaved(false);
     const cached = readCached(word, selectedLanguage);
-    const dictionaryMeaning = getDictionaryTranslation(word, selectedLanguage);
-    const savedMeaning = dictionaryMeaning ?? cached;
-    setResult({ word, context, text: savedMeaning ?? "", loading: !savedMeaning, error: false });
+    setResult({ word, context, text: cached ?? "", loading: !cached, error: false });
+    const dictionaryMeaning = cached ? null : await lookupDictionary(word, selectedLanguage);
+    if (id !== request.current) return;
+    const savedMeaning = cached ?? dictionaryMeaning;
     if (savedMeaning) {
+      if (!cached && dictionaryMeaning) setResult({ word, context, text: dictionaryMeaning, loading: false, error: false });
       if (!cached && dictionaryMeaning) saveCached(word, selectedLanguage, dictionaryMeaning);
       return;
     }
@@ -73,8 +81,10 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     const id = ++request.current;
     setSaved(false);
     const cached = readCached(result.word, next);
-    const dictionaryMeaning = getDictionaryTranslation(result.word, next);
-    const savedMeaning = dictionaryMeaning ?? cached;
+    setResult({ ...result, text: cached ?? "", loading: !cached, error: false });
+    const dictionaryMeaning = cached ? null : await lookupDictionary(result.word, next);
+    if (id !== request.current) return;
+    const savedMeaning = cached ?? dictionaryMeaning;
     if (savedMeaning) {
       if (!cached && dictionaryMeaning) saveCached(result.word, next, dictionaryMeaning);
       setResult({ ...result, text: savedMeaning, loading: false, error: false });
