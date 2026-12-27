@@ -77,7 +77,7 @@ jobs:
 
   publish:
     name: Publish public video assets
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     needs: render
     runs-on: ubuntu-latest
     permissions:
