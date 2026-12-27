@@ -13,7 +13,7 @@ export type TranslationLanguage = (typeof TRANSLATION_LANGUAGES)[number]["code"]
 export type TranslationInput = { text: string; kind: "word" | "passage"; context: string; language?: TranslationLanguage };
 
 export function englishTokens(text: string) {
-  return text.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g);
+  return text.split(/([\p{Script=Latin}]+(?:['’-][\p{Script=Latin}]+)*)/gu);
 }
 
 export async function translationKey(input: TranslationInput) {
