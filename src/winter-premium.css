@@ -168,58 +168,6 @@ html:not(.user-high-contrast) :is(.sht-home-subject-card, .sht-home-quick-link, 
 }
 
 
-/* Site-wide snowfall: layered depth, soft focus and gentle cross-wind. */
-.global-snow {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-  mix-blend-mode: screen;
-}
-.global-snowflake {
-  position: absolute;
-  top: -8vh;
-  display: block;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 96%);
-  filter: blur(var(--snow-blur, 0px));
-  box-shadow: 0 0 5px rgb(255 255 255 / 42%);
-  will-change: transform;
-  animation-name: sht-global-snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-.global-snowflake-depth-0 {
-  box-shadow: 0 0 8px rgb(255 255 255 / 62%);
-}
-.global-snowflake-depth-1 {
-  box-shadow: 0 0 5px rgb(255 255 255 / 44%);
-}
-.global-snowflake-depth-2 {
-  box-shadow: 0 0 3px rgb(255 255 255 / 28%);
-}
-@keyframes sht-global-snowfall {
-  0% {
-    transform: translate3d(0, -8vh, 0);
-  }
-  50% {
-    transform: translate3d(calc(var(--snow-drift) * .55), 52vh, 0);
-  }
-  100% {
-    transform: translate3d(var(--snow-drift), 112vh, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .global-snow { display: none; }
-}
-html.user-reduced-motion .global-snow,
-html.user-high-contrast .global-snow {
-  display: none;
-}
-
-
 /* Ambient depth, soft contact shadows and consistent interaction easing. */
 :root:not(.user-high-contrast) {
   --ambient-shadow:
@@ -315,109 +263,41 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
 }
 
-/* Directional blur is limited to the moving snow; content and text stay sharp. */
-.global-snowflake::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 70%;
-  width: 1px;
-  height: clamp(7px, calc(var(--snow-drift) * -0.12 + 12px), 17px);
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0%), rgb(255 255 255 / 42%));
-  filter: blur(1px);
-  opacity: .58;
+
+
+/* Visible, passive snowfall on every route, including light mode. */
+.global-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html:not(.user-high-contrast) :is(
-    .bg-card,
-    .academy-bento,
-    .sht-home-subject-card,
-    .sht-home-quick-link,
-    .question-card,
-    .study-tools,
-    .site-settings-sheet,
-    .sht-feature,
-    .sht-subject-card,
-    .sht-step,
-    .sht-faq-item,
-    button,
-    a,
-    input,
-    textarea,
-    select,
-    [role="button"],
-    [role="tab"],
-    [role="menuitem"],
-    [role="combobox"]
-  ) {
-    transition-duration: 0.01ms !important;
-  }
-}
-html.user-reduced-motion :is(
-  .bg-card,
-  .academy-bento,
-  .sht-home-subject-card,
-  .sht-home-quick-link,
-  .question-card,
-  .study-tools,
-  .site-settings-sheet,
-  .sht-feature,
-  .sht-subject-card,
-  .sht-step,
-  .sht-faq-item,
-  button,
-  a,
-  input,
-  textarea,
-  select,
-  [role="button"],
-  [role="tab"],
-  [role="menuitem"],
-  [role="combobox"]
-) {
-  transition: none !important;
-}
-
-
-/* Interactive winter layer: cursor/touch movement pushes flakes into a soft breeze. */
 .global-snowflake {
-  translate: var(--snow-gust-x, 0px) 0;
-  transition: translate 460ms cubic-bezier(.16, .72, .25, 1);
+  position: absolute;
+  top: -8vh;
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgb(91 132 169 / 28%);
+  box-shadow: 0 0 4px 1px rgb(74 117 156 / 42%), 0 0 10px rgb(255 255 255 / 90%);
+  will-change: transform;
+  animation: sht-global-snowfall linear infinite;
 }
-
-/* Subtle velocity blur follows page scroll, then settles back to crisp focus. */
-:root {
-  --site-motion-blur: 0px;
+.global-snowflake-depth-0 {
+  box-shadow: 0 0 6px 2px rgb(74 117 156 / 48%), 0 0 12px rgb(255 255 255 / 95%);
 }
-#main-content,
-.site-header,
-.site-mobile-nav,
-.winter-banner {
-  filter: blur(var(--site-motion-blur));
-  transition: filter 180ms ease-out;
+.global-snowflake-depth-1 { opacity: .82; }
+.global-snowflake-depth-2 { opacity: .68; }
+@keyframes sht-global-snowfall {
+  from { transform: translate3d(0, -8vh, 0); }
+  50% { transform: translate3d(calc(var(--snow-drift) * .55), 52vh, 0); }
+  to { transform: translate3d(var(--snow-drift), 112vh, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --site-motion-blur: 0px !important;
-  }
-  #main-content,
-  .site-header,
-  .site-mobile-nav,
-  .winter-banner,
   .global-snowflake {
-    filter: none !important;
-    transition: none !important;
-    translate: none !important;
+    animation: none !important;
+    top: var(--snow-static-top, 50%) !important;
   }
-}
-html.user-reduced-motion #main-content,
-html.user-reduced-motion .site-header,
-html.user-reduced-motion .site-mobile-nav,
-html.user-reduced-motion .winter-banner {
-  filter: none !important;
-  transition: none !important;
 }
