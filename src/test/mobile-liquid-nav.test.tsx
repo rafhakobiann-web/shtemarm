@@ -50,7 +50,7 @@ describe("Quiet mobile navigation", () => {
       ["/subject/physics","",1],["/exam/english","",2],["/math","",2],
       ["/biology","",2],["/study-tools","",3],["/mini-games","",3],
       ["/flashcards","",3],["/calc","",3],["/chat","",3],["/study-plan","",3],
-      ["/profile","",-1],["/achievements","",-1],["/learning-insights","",-1],
+      ["/profile","",-1],["/achievements","",3],["/learning-insights","",-1],
       ["/english-grammar","",3],["/english-tests","",3],["/math-videos","",3],
       ["/study-library","",3],["/solutions","",3],["/science-formulas","",3],
       ["/formulas","",3],["/search","",3],["/learn","",3],["/math/play","",3],
