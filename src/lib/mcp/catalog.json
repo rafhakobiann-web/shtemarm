@@ -271,31 +271,31 @@
     "n": 1,
     "title": "1. Տարեթվեր",
     "units": 4,
-    "questions": 445
+    "questions": 546
    },
    {
     "n": 2,
     "title": "2. Փաստեր և երևույթներ",
     "units": 4,
-    "questions": 523
+    "questions": 602
    },
    {
     "n": 3,
     "title": "3. Աշխատանք սկզբնաղբյուրների հետ",
     "units": 4,
-    "questions": 42
+    "questions": 59
    },
    {
     "n": 4,
     "title": "4. Պատմական տերմիններ և հասկացություններ",
     "units": 4,
-    "questions": 78
+    "questions": 102
    },
    {
     "n": 5,
     "title": "5. Իրադարձությունների պատճառներ և հետևանքներ",
     "units": 6,
-    "questions": 56
+    "questions": 79
    },
    {
     "n": 6,
@@ -603,50 +603,56 @@
    {
     "n": 1,
     "title": "Հնչյունաբանություն և բառագիտություն",
-    "units": 1,
-    "questions": 16
+    "units": 11,
+    "questions": 200
    },
    {
     "n": 2,
     "title": "Ձևաբանություն",
-    "units": 1,
-    "questions": 16
+    "units": 10,
+    "questions": 181
    },
    {
     "n": 3,
     "title": "Շարահյուսություն և կետադրություն",
-    "units": 1,
-    "questions": 16
+    "units": 17,
+    "questions": 322
    },
    {
     "n": 4,
     "title": "Հայ գրականություն",
-    "units": 1,
-    "questions": 16
+    "units": 20,
+    "questions": 394
    },
    {
     "n": 5,
     "title": "Կապակցված խոսք",
-    "units": 1,
-    "questions": 8
+    "units": 3,
+    "questions": 35
    },
    {
     "n": 6,
     "title": "Ընդհանուր գիտելիքներ հայոց լեզվի մասին",
-    "units": 1,
-    "questions": 8
+    "units": 2,
+    "questions": 12
    },
    {
     "n": 7,
     "title": "Ոճագիտություն",
-    "units": 1,
-    "questions": 8
+    "units": 2,
+    "questions": 22
    },
    {
     "n": 8,
     "title": "Գրականություն",
-    "units": 1,
-    "questions": 8
+    "units": 13,
+    "questions": 228
+   },
+   {
+    "n": 9,
+    "title": "Պնդումների փունջ",
+    "units": 48,
+    "questions": 288
    }
   ]
  },
