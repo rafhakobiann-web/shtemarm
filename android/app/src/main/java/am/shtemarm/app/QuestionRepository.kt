@@ -38,7 +38,7 @@ object BookCatalog {
         StudyBook("Հայոց պատմություն", "Շտեմարան 2", "history-book2.json"),
         StudyBook("Հայոց պատմություն", "Շտեմարան 3", "history-book3.json"),
         StudyBook("Հայոց պատմություն", "2026 թեստերի հարցեր", "history-tests.json"),
-        StudyBook("Հայոց պատմություն", "Ստուգված հարցաշար · Մաս 1", "history-bank-book1.json"),
+        StudyBook("Հայոց պատմություն", "Աղբյուրային հարցաշար · Մաս 1 · մասնակի ստուգված", "history-bank-book1.json"),
         StudyBook("Կենսաբանություն", "Շտեմարան 1", "bio-book1.json"),
         StudyBook("Կենսաբանություն", "Շտեմարան 2", "bio-book2.json"),
         StudyBook("Կենսաբանություն", "Շտեմարան 3", "bio-book3.json"),
