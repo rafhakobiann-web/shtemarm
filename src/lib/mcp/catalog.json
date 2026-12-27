@@ -660,7 +660,7 @@
   "id": 42,
   "subject": "Armenian Language",
   "title": "Հայոց լեզու և հայ գրականություն",
-  "sub": "Մաս II",
+  "sub": "Մաս II · հեղինակային ուսումնական վարժանքներ · 10 հարց",
   "dataFile": "/data/armenian-book2.json",
   "sections": [
    {
@@ -675,7 +675,7 @@
   "id": 43,
   "subject": "Armenian Language",
   "title": "Հայոց լեզու և հայ գրականություն",
-  "sub": "Մաս III",
+  "sub": "Մաս III · հեղինակային ուսումնական վարժանքներ · 10 հարց",
   "dataFile": "/data/armenian-book3.json",
   "sections": [
    {
@@ -690,7 +690,7 @@
   "id": 44,
   "subject": "Armenian Language",
   "title": "Հայոց լեզու և հայ գրականություն",
-  "sub": "Մաս IV",
+  "sub": "Մաս IV · հեղինակային ուսումնական վարժանքներ · 10 հարց",
   "dataFile": "/data/armenian-book4.json",
   "sections": [
    {
