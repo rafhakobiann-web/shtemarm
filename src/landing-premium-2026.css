@@ -1,0 +1,109 @@
+/*
+ * Landing polish: about 70% premium (calm type, hairline surfaces, soft depth)
+ * and 30% playful (springy hovers, rounder icon tiles, a warm glow).
+ * Transform and opacity only, no infinite animations, no backdrop blur.
+ */
+
+.sht-landing {
+  --landing-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --landing-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Premium: a quiet gradient wash behind the hero, not a busy pattern. */
+.sht-landing .sht-hero {
+  isolation: isolate;
+}
+.sht-landing .sht-hero::before {
+  content: "";
+  position: absolute;
+  inset: -8% -6% auto;
+  height: 80%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 22% 18%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 88% 30%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 72%);
+}
+
+/* Premium: tighter, confident headline. */
+.sht-landing .sht-hero h1 {
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+/* Premium: body copy reads calmer with more air. */
+.sht-landing .sht-hero-description {
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground));
+}
+
+/* Playful: the eyebrow pill has a little personality on hover. */
+.sht-landing .sht-eyebrow {
+  transition: transform .45s var(--landing-spring), border-color .25s var(--landing-ease);
+}
+.sht-landing .sht-eyebrow:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+/* Playful: primary buttons bounce a little, then settle. */
+.sht-landing .sht-button-primary,
+.sht-landing .sht-button-secondary {
+  transition: transform .35s var(--landing-spring), box-shadow .3s var(--landing-ease), background-color .25s ease, border-color .25s ease;
+}
+.sht-landing .sht-button-primary:hover,
+.sht-landing .sht-button-secondary:hover {
+  transform: translateY(-2px);
+}
+.sht-landing .sht-button-primary:active,
+.sht-landing .sht-button-secondary:active {
+  transform: translateY(0) scale(.98);
+}
+.sht-landing .sht-button-primary:hover {
+  box-shadow: 0 18px 32px -18px var(--primary);
+}
+
+/* Playful: icon tiles look fluffier, with a soft wiggle on hover. */
+.sht-landing .sht-feature-icon,
+.sht-landing .sht-subject-icon,
+.sht-landing .sht-preview-icon {
+  border-radius: 1.1rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 10%, transparent);
+  transition: transform .4s var(--landing-spring);
+}
+.sht-landing .sht-feature-icon svg,
+.sht-landing .sht-subject-icon svg,
+.sht-landing .sht-preview-icon svg {
+  stroke-width: 2.2;
+}
+.sht-landing .sht-bento-grid > *:hover .sht-feature-icon,
+.sht-landing .sht-subject-grid > *:hover .sht-subject-icon {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+/* Premium: cards lift with a soft, layered shadow instead of a hard border change. */
+.sht-landing .sht-bento-grid > *,
+.sht-landing .sht-subject-grid > * {
+  transition: transform .45s var(--landing-ease), box-shadow .45s var(--landing-ease), border-color .3s ease;
+}
+.sht-landing .sht-bento-grid > *:hover,
+.sht-landing .sht-subject-grid > *:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -28px color-mix(in srgb, var(--foreground) 45%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
+}
+
+/* Less distraction: the hero snow sits further back. */
+.sht-landing .sht-hero-snow {
+  opacity: .45;
+}
+
+/* Keep motion gentle for everyone who asked for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  .sht-landing :is(.sht-eyebrow, .sht-button-primary, .sht-button-secondary,
+    .sht-feature-icon, .sht-subject-icon, .sht-bento-grid > *, .sht-subject-grid > *) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
