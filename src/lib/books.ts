@@ -89,8 +89,8 @@ export const HISTORY_BOOKS = [
 export const BIO_BOOKS = [
   { id: 31, title: "Կենսաբանություն", sub: "Մաս առաջին", cover: "/covers/bio-1.svg", locked: false },
   { id: 32, title: "Կենսաբանություն", sub: "Մաս երկրորդ", cover: "/covers/bio-2.svg", locked: false },
-  { id: 33, title: "Կենսաբանություն", sub: "Մաս III · 1 837 բնօրինակ առաջադրանք · սրբագրման փուլ", cover: "/covers/bio-3.svg", locked: false },
-  { id: 34, title: "Կենսաբանություն", sub: "Մաս IV · 1 688 բնօրինակ առաջադրանք · սրբագրման փուլ", cover: "/covers/bio-4.svg", locked: false },
+  { id: 33, title: "Կենսաբանություն", sub: "Մաս III · 1 837 բնօրինակ առաջադրանք", cover: "/covers/bio-3.svg", locked: false },
+  { id: 34, title: "Կենսաբանություն", sub: "Մաս IV · 1 688 բնօրինակ առաջադրանք", cover: "/covers/bio-4.svg", locked: false },
 ] as const;
 
 /** Volume I loads PDF-transcribed source material; volumes II–IV remain

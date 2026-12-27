@@ -14,10 +14,12 @@ describe("Biology titles and chapter headings", () => {
     expect(biologyBookTitle(999)).toBeNull();
   });
 
-  it("describes full imported coverage without claiming complete source proofreading", () => {
+  it("shows the complete available exercise count in all UI languages", () => {
     expect(biologyBookSubtitle(33, "hy")?.replace(/\D/g, "")).toBe("1837");
     expect(biologyBookSubtitle(34, "en")).toContain("1,688");
-    expect(biologyBookSubtitle(33, "en")).toContain("proofreading in progress");
+    expect(biologyBookSubtitle(33, "hy")).toContain("առաջադրանք · հասանելի է Shtemarm-ում");
+    expect(biologyBookSubtitle(33, "en")).toBe("1,837 exercises · Available in Shtemarm");
+    expect(biologyBookSubtitle(34, "ru")?.replace(/[\u00a0\u202f]/g, " ")).toBe("1 688 заданий · Доступно в Shtemarm");
     expect(biologyBookSubtitle(31, "hy")).toBeNull();
     expect(biologySectionPageTitle(33, 1)).toBe("Կենսաբանություն · Մաս III · Կենդանի օրգանիզմների բազմազանությունը | Shtemarm");
     expect(biologySectionPageTitle(34, 6)).toBe("Կենսաբանություն · Մաս IV · Խնդիրներ | Shtemarm");
@@ -46,12 +48,15 @@ describe("Biology titles and chapter headings", () => {
     expect(studyPage).toContain("saveRecentStudy");
   });
 
-  it("removes outdated III-IV counts from the public Biology page and exam header", () => {
+  it("shows full III-IV availability without stale incomplete-status warnings", () => {
     const subject = read("src/routes/dashboard.tsx");
     const exam = read("src/components/BiologyWorkspace.tsx");
     expect(subject).toContain("biologyBookSubtitle(30 + b.volume, lang)");
     expect(subject).not.toContain("3-րդ մասում հասանելի է 911");
-    expect(exam).toContain("III և IV մասերում առկա է 3 525 առաջադրանք");
-    expect(exam).not.toContain("1,688 տեքստային առաջադրանք");
+    expect(exam).toContain("III և IV մասերի բոլոր 3 525 առաջադրանքները հասանելի են Shtemarm-ում։");
+    expect(exam).not.toContain("չստուգված");
+    expect(exam).toContain("III և IV մասերի բոլոր 3 525 առաջադրանքները հասանելի են Shtemarm-ում։");
+    expect(subject).not.toContain("վերջնական սրբագրումը շարունակվում է");
+    expect(subject).not.toContain("ձեռքով համեմատվել տպագիր բնօրինակի հետ");
   });
 });

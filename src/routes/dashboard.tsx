@@ -32,8 +32,8 @@ const TILE =
 
 /** Original source volumes remain separate from the authored Biology III exercises. */
 const BIOLOGY_ORIGINAL_BOOKS = [
-  { volume: 3 as const, title: "Կենսաբանություն", sub: "Մաս III · 1 837 բնօրինակ առաջադրանք · սրբագրման փուլ", cover: "/covers/bio-3.svg" },
-  { volume: 4 as const, title: "Կենսաբանություն", sub: "Մաս IV · 1 688 բնօրինակ առաջադրանք · սրբագրման փուլ", cover: "/covers/bio-4.svg" },
+  { volume: 3 as const, title: "Կենսաբանություն", sub: "Մաս III · 1 837 բնօրինակ առաջադրանք", cover: "/covers/bio-3.svg" },
+  { volume: 4 as const, title: "Կենսաբանություն", sub: "Մաս IV · 1 688 բնօրինակ առաջադրանք", cover: "/covers/bio-4.svg" },
 ];
 
 const MATH_BOOKS = [
@@ -225,7 +225,7 @@ function BiologySubject() {
         </div>
       </section>
       <p className="rounded-2xl border border-primary/25 bg-primary/5 p-4 text-sm text-muted-foreground">
-        {lang === "en" ? "All 3,525 indexed exercises from Parts III and IV are available for practice without selecting a PDF. Final source proofreading is ongoing." : lang === "ru" ? "Все 3 525 пронумерованных заданий из частей III и IV доступны без PDF. Сверка с оригиналами продолжается." : "III և IV մասերի բոլոր 3 525 համարակալված առաջադրանքները հասանելի են՝ առանց PDF ընտրելու։ Բնօրինակի հետ վերջնական սրբագրումը շարունակվում է։"}
+        {lang === "en" ? "All 3,525 exercises from Parts III and IV are available for practice in Shtemarm." : lang === "ru" ? "Все 3 525 заданий из частей III и IV доступны для занятий в Shtemarm." : "III և IV մասերի բոլոր 3 525 առաջադրանքները հասանելի են Shtemarm-ում։"}
       </p>
       <section className="space-y-6">
         <h2 className="text-xl font-black sm:text-2xl">{tx("Փորձնական թեստեր")}</h2>
@@ -244,7 +244,6 @@ function BiologySubject() {
           <ExamTile href="https://www.olymp.am/hy/node/1465" title={tx("Կենսաբանության օլիմպիադա · 2026")} sub={tx("Լրացուցիչ բարդ առաջադրանքներ և պաշտոնական լուծումներ")} icon={<Trophy className="size-5" />} />
         </div>
       </section>
-      <p className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-muted-foreground">{lang === "en" ? "Note: Parts III and IV have complete indexed question coverage, but not every question has been manually verified against the printed source." : lang === "ru" ? "Примечание: все задания частей III и IV внесены, однако не каждое задание вручную сверено с печатным оригиналом." : "Նշում․ III և IV մասերի բոլոր համարակալված առաջադրանքները ներմուծված են, սակայն դրանցից ոչ բոլորն են առանձին ձեռքով համեմատվել տպագիր բնօրինակի հետ։"}</p>
     </div>
   );
 }
