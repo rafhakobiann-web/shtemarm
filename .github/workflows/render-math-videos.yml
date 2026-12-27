@@ -9,12 +9,16 @@ on:
       - feat/math-video-studio
     paths:
       - "scripts/math_videos/**"
+      - "scripts/validate-math-videos.mjs"
       - "src/lib/math-videos.ts"
+      - "src/routes/math-videos.tsx"
       - ".github/workflows/render-math-videos.yml"
   pull_request:
     paths:
       - "scripts/math_videos/**"
+      - "scripts/validate-math-videos.mjs"
       - "src/lib/math-videos.ts"
+      - "src/routes/math-videos.tsx"
       - ".github/workflows/render-math-videos.yml"
 
 concurrency:
@@ -37,7 +41,7 @@ jobs:
           bun-version: "1.3.14"
       - name: Install app dependencies
         run: bun install --frozen-lockfile
-      - name: Validate math video catalog
+      - name: Validate math video catalog and integration
         run: bun run validate:math-videos
       - name: Build the website
         run: bun run build
@@ -55,6 +59,8 @@ jobs:
           python -m pip install -r scripts/math_videos/requirements.txt
       - name: Check Python source
         run: python -m py_compile scripts/math_videos/render.py scripts/math_videos/scenes.py
+      - name: Test narration retry and fallback behavior
+        run: python -m unittest discover -s scripts/math_videos -p "test_*.py" -v
       - name: Render Armenian, English, and Russian videos
         run: python scripts/math_videos/render.py --output-dir public/math-videos --quality m
       - name: Verify all localized videos contain video and audio
@@ -88,7 +94,7 @@ jobs:
         with:
           name: shtemarm-math-videos
           path: public/math-videos
-      - name: Create or update public GitHub Release
+      - name: Create or update public video release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
