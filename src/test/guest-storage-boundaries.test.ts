@@ -1,0 +1,63 @@
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { learningStorage, setLearningUserId, setGuestMode } from "@/lib/guest-mode";
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  setGuestMode(false);
+  setLearningUserId(undefined);
+});
+afterEach(() => {
+  setGuestMode(false);
+  setLearningUserId(undefined);
+  localStorage.clear();
+  sessionStorage.clear();
+});
+
+describe("student-scoped learning storage", () => {
+  it("keeps saved learning records separate for different accounts", () => {
+    setLearningUserId("student-a");
+    learningStorage.setItem("mistakes", JSON.stringify(["a-only"]));
+    expect(learningStorage.getItem("mistakes")).toBe(JSON.stringify(["a-only"]));
+
+    setLearningUserId("student-b");
+    expect(learningStorage.getItem("mistakes")).toBeNull();
+    learningStorage.setItem("mistakes", JSON.stringify(["b-only"]));
+
+    setLearningUserId("student-a");
+    expect(learningStorage.getItem("mistakes")).toBe(JSON.stringify(["a-only"]));
+    expect(localStorage.getItem("shtemarm:user:student-b:mistakes")).toBe(JSON.stringify(["b-only"]));
+  });
+
+  it("keeps signed-out activity in session storage, not a previous account's namespace", () => {
+    setLearningUserId("student-a");
+    learningStorage.setItem("mistakes", "private-account-data");
+
+    setLearningUserId(null);
+    expect(learningStorage.getItem("mistakes")).toBeNull();
+    learningStorage.setItem("mistakes", "anonymous-session-data");
+
+    expect(sessionStorage.getItem("shtemarm:anonymous-session:mistakes")).toBe("anonymous-session-data");
+    expect(localStorage.getItem("shtemarm:user:student-a:mistakes")).toBe("private-account-data");
+    expect(localStorage.getItem("mistakes")).toBeNull();
+  });
+
+  it("does not expose or overwrite saved records while guest mode is active", () => {
+    setLearningUserId("student-a");
+    learningStorage.setItem("mistakes", "private-account-data");
+    setGuestMode(true);
+
+    expect(learningStorage.getItem("mistakes")).toBeNull();
+    learningStorage.setItem("mistakes", "guest-data");
+    learningStorage.removeItem("mistakes");
+
+    expect(localStorage.getItem("shtemarm:user:student-a:mistakes")).toBe("private-account-data");
+    setGuestMode(false);
+    expect(learningStorage.getItem("mistakes")).toBe("private-account-data");
+  });
+
+  it("preserves the legacy device-only namespace before account identity is known", () => {
+    localStorage.setItem("device-preference", "offline");
+    expect(learningStorage.getItem("device-preference")).toBe("offline");
+  });
+});
