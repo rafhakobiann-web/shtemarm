@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
-  ArrowRight, BookOpen, Compass, Download, GraduationCap, HeartHandshake,
+  ArrowRight, BookOpen, Clapperboard, Compass, Download, GraduationCap, HeartHandshake,
   History, House, Languages, Menu, MessageCircle, Moon, Search, Sun, UserRound, Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ const COPY = {
     nav:"Հիմնական նավարկում", home:"Գլխավոր", explore:"Բացահայտել", exams:"Քննություններ",
     tools:"Գործիքներ", profile:"Իմ պրոֆիլը", more:"Ավելին", menu:"Նավարկում",
     account:"Հաշիվ", dark:"Մուգ տեսք", language:"Լեզու", browse:"Գտիր անհրաժեշտը",
-    resources:"Այլ հղումներ", download:"Ներբեռնել հավելվածը", updates:"Թարմացումներ",
+    resources:"Այլ հղումներ", videos:"Մաթեմատիկայի տեսադասեր", download:"Ներբեռնել հավելվածը", updates:"Թարմացումներ",
     support:"Աջակցություն", feedback:"Գրել մեզ", landing:"Ներկայացման էջ",
     examHint:"Քննություններ և վարժանքներ՝ ըստ առարկայի",
   },
@@ -26,7 +26,7 @@ const COPY = {
     nav:"Main navigation", home:"Home", explore:"Explore", exams:"Exams", tools:"Tools",
     profile:"My Profile", more:"More",menu:"Navigation",account:"Account",
     dark:"Dark mode",language:"Language",browse:"Find what you need",
-    resources:"Other links",download:"Download app",updates:"What's new",
+    resources:"Other links",videos:"Math video lessons",download:"Download app",updates:"What's new",
     support:"Support",feedback:"Contact us",landing:"About Shtemarm",
     examHint:"Exams and practice by subject",
   },
@@ -34,7 +34,7 @@ const COPY = {
     nav:"Основное меню",home:"Главная",explore:"Обзор",exams:"Экзамены",tools:"Инструменты",
     profile:"Мой профиль",more:"Ещё",menu:"Навигация",account:"Аккаунт",
     dark:"Тёмная тема",language:"Язык",browse:"Найди нужное",
-    resources:"Другие ссылки",download:"Скачать приложение",updates:"Обновления",
+    resources:"Другие ссылки",videos:"Видеоуроки по математике",download:"Скачать приложение",updates:"Обновления",
     support:"Поддержка",feedback:"Связаться",landing:"О Shtemarm",
     examHint:"Экзамены и задания по предметам",
   },
@@ -117,6 +117,7 @@ export function AppHeader() {
 
               <div className="space-y-1 border-t pt-4">
                 <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.resources}</p>
+                <Link to="/math-videos" onClick={close} className={menuClass}><Clapperboard className="size-4"/>{t.videos}</Link>
                 <Link to="/download" onClick={close} className={menuClass}><Download className="size-4"/>{t.download}</Link>
                 <Link to="/changelog" onClick={close} className={menuClass}><History className="size-4"/>{t.updates}</Link>
                 <Link to="/feedback" onClick={close} className={menuClass}><MessageCircle className="size-4"/>{t.feedback}</Link>

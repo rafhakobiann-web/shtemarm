@@ -169,6 +169,9 @@ function MathHandbookPage() {
       <Link to="/solutions" className="mr-2 inline-flex min-h-11 items-center rounded-xl border border-primary/20 bg-card px-4 py-2 text-sm font-bold text-primary hover:bg-muted">
         {lang==="en"?"Worked solutions library":lang==="ru"?"Библиотека решений":"Լուծումների գրադարան"}
       </Link>
+      <Link to="/math-videos" className="mr-2 inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-bold text-primary hover:bg-primary/10">
+        {lang==="en"?"Math video lessons":lang==="ru"?"Видеоуроки по математике":"Մաթեմատիկայի տեսադասեր"}
+      </Link>
       <Link to="/math-review" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-bold text-primary hover:bg-primary/10">
         <CheckCircle2 className="size-4"/>{t.review}{pendingCount>0?` · ${pendingCount}`:""}
       </Link>

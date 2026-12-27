@@ -18,7 +18,8 @@
     "validate:math": "node scripts/validate-math-books.mjs",
     "audit:math": "node scripts/audit-math-bank.mjs",
     "audit:math:formulas": "node scripts/audit-math-formula-integrity.mjs",
-    "validate:math:text": "node scripts/validate-math-transcriptions.mjs"
+    "validate:math:text": "node scripts/validate-math-transcriptions.mjs",
+    "validate:math-videos": "node scripts/validate-math-videos.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1",

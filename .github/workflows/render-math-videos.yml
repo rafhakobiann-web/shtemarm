@@ -1,0 +1,77 @@
+name: Render math video lessons
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/math_videos/**"
+      - "src/lib/math-videos.ts"
+      - ".github/workflows/render-math-videos.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: math-video-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render and validate lesson videos
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/math_videos/requirements.txt
+
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm
+          python -m pip install --upgrade pip
+          python -m pip install -r scripts/math_videos/requirements.txt
+
+      - name: Check Python source
+        run: python -m py_compile scripts/math_videos/render.py scripts/math_videos/scenes.py
+
+      - name: Render MP4
+        run: python scripts/math_videos/render.py --output-dir public/math-videos --quality m
+
+      - name: Verify rendered file
+        run: |
+          test -s public/math-videos/quadratic-equation.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/math-videos/quadratic-equation.mp4
+
+      - name: Upload render artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shtemarm-math-videos
+          path: public/math-videos/*.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish to Supabase public storage when configured
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "Supabase upload skipped: configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY Actions secrets."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            --request POST \
+            --header "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            --header "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            --header "Content-Type: video/mp4" \
+            --header "x-upsert: true" \
+            --data-binary "@public/math-videos/quadratic-equation.mp4" \
+            "$SUPABASE_URL/storage/v1/object/math-videos/quadratic-equation.mp4"
