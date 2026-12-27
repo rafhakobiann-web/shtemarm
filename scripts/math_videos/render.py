@@ -2,14 +2,15 @@
 from __future__ import annotations
 
 import argparse
-import asyncio
 import os
 import shutil
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
-
-import edge_tts
+from xml.sax.saxutils import escape
 
 NARRATION = {
     "hy": (
@@ -77,11 +78,15 @@ NARRATION = {
     ),
 }
 
+# Azure's multilingual neural voice supports Armenian (hy-AM), English, and Russian.
+# The <lang> SSML element selects the actual language for each narration.
 TTS_VOICE = {
-    "hy": "hy-AM-AnahitNeural",
-    "en": "en-US-AriaNeural",
-    "ru": "ru-RU-SvetlanaNeural",
+    "hy": "hy-AM",
+    "en": "en-US",
+    "ru": "ru-RU",
 }
+AZURE_MULTILINGUAL_VOICE = "en-US-AvaMultilingualNeural"
+AZURE_OUTPUT_FORMAT = "audio-24khz-160kbitrate-mono-mp3"
 
 
 class RenderError(RuntimeError):
@@ -98,33 +103,68 @@ def probe_duration(path: Path) -> float:
 
 
 
-async def synthesize_narration(text: str, language: str, destination: Path) -> str:
-    """Generate speech with bounded retries and same-language fallback voices."""
-    fallback_voices = {
-        "hy": ["hy-AM-HaykNeural"],
-        "en": ["en-US-JennyNeural"],
-        "ru": ["ru-RU-DmitryNeural"],
-    }
-    voices = [TTS_VOICE[language], *fallback_voices[language]]
-    failures = []
+def synthesize_narration(text: str, language: str, destination: Path) -> str:
+    """Synthesize localized narration with Azure Speech and bounded retries."""
+    key = os.environ.get("AZURE_SPEECH_KEY", "").strip()
+    region = os.environ.get("AZURE_SPEECH_REGION", "").strip()
+    if not key or not region:
+        raise RenderError(
+            "Azure Speech is not configured. Add AZURE_SPEECH_KEY and "
+            "AZURE_SPEECH_REGION as GitHub Actions secrets."
+        )
+    if language not in TTS_VOICE:
+        raise RenderError(f"Unsupported narration language: {language}")
 
-    for voice in voices:
-        for attempt in range(1, 4):
-            destination.unlink(missing_ok=True)
-            try:
-                await edge_tts.Communicate(text=text, voice=voice).save(str(destination))
-                if not destination.exists() or destination.stat().st_size < 1024:
-                    raise RenderError(f"{voice} returned an empty or invalid audio file")
-                print(f"Generated {language} narration with {voice} (attempt {attempt})", flush=True)
-                return voice
-            except Exception as error:
-                failures.append(f"{voice}, attempt {attempt}: {type(error).__name__}: {error}")
-                print(f"TTS attempt failed for {language}/{voice} ({attempt}/3): {error}", flush=True)
-                if attempt < 3:
-                    await asyncio.sleep(2 ** attempt)
+    locale = TTS_VOICE[language]
+    ssml = (
+        '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
+        'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="en-US">'
+        f'<voice name="{AZURE_MULTILINGUAL_VOICE}">'
+        f'<lang xml:lang="{locale}">{escape(text)}</lang>'
+        '</voice></speak>'
+    )
+    endpoint = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
+    request = urllib.request.Request(
+        endpoint,
+        data=ssml.encode("utf-8"),
+        headers={
+            "Ocp-Apim-Subscription-Key": key,
+            "Content-Type": "application/ssml+xml",
+            "X-Microsoft-OutputFormat": AZURE_OUTPUT_FORMAT,
+            "User-Agent": "Shtemarm-Math-Video-Renderer",
+        },
+        method="POST",
+    )
+
+    failures = []
+    for attempt in range(1, 4):
+        destination.unlink(missing_ok=True)
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                audio = response.read()
+            if len(audio) < 1024:
+                raise RenderError("Azure Speech returned an empty or invalid audio file")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(audio)
+            print(
+                f"Generated {language} narration with Azure Speech "
+                f"({AZURE_MULTILINGUAL_VOICE}, attempt {attempt})",
+                flush=True,
+            )
+            return AZURE_MULTILINGUAL_VOICE
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", errors="replace")[:1000]
+            failures.append(f"HTTP {error.code}: {detail}")
+            # Authentication and configuration errors will not improve on retry.
+            if error.code in (400, 401, 403, 404):
+                break
+        except (urllib.error.URLError, TimeoutError, OSError, RenderError) as error:
+            failures.append(f"{type(error).__name__}: {error}")
+        if attempt < 3:
+            time.sleep(2 ** attempt)
 
     raise RenderError(
-        f"Could not generate {language} narration with any supported voice. "
+        f"Azure Speech could not generate {language} narration. "
         + " | ".join(failures)
     )
 
@@ -136,7 +176,7 @@ def render(output_dir: Path, language: str, quality: str = "m") -> Path:
     narration = work_dir / f"{stem}.mp3"
     destination = output_dir / f"{stem}.mp4"
 
-    asyncio.run(synthesize_narration(NARRATION[language], language, narration))
+    synthesize_narration(NARRATION[language], language, narration)
     audio_duration = probe_duration(narration)
 
     environment = os.environ.copy()
