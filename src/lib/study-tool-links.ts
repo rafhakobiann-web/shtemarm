@@ -74,3 +74,13 @@ export const STUDY_TOOL_GROUPS: readonly StudyToolGroup[] = [
 ];
 
 export const STUDY_TOOL_LINKS: StudyToolItem[] = STUDY_TOOL_GROUPS.flatMap(group => [...group.items]);
+
+/** Keep the Explore landing page focused; the full directory remains one tap away. */
+export const EXPLORE_PRIMARY_TOOL_PATHS = [
+  "/chat",
+  "/vocabulary",
+  "/flashcards",
+  "/mistakes",
+  "/solutions",
+  "/formulas",
+] as const satisfies readonly StudyToolRoute[];

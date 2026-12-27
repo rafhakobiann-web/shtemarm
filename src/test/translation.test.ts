@@ -8,6 +8,7 @@ describe("English learning translations", () => {
     expect(englishTokens(text).join("")).toBe(text);
     expect(englishTokens(text)).toContain("don't");
     expect(englishTokens(text)).toContain("well-known");
+    expect(englishTokens("fiancé Gérard ﬂying").filter(token => /\p{Script=Latin}/u.test(token))).toEqual(["fiancé", "Gérard", "ﬂying"]);
   });
   it("does not share cached translations between word senses or full passages", async () => {
     const word = { text: "bank", kind: "word" as const, context: "river bank" };
