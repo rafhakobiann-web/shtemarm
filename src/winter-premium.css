@@ -265,74 +265,24 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
 
 
 
-/* Visible, passive snowfall on every route, including light mode. */
-.global-snow {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-}
-.global-snowflake {
-  position: absolute;
-  top: -8vh;
-  display: block;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid rgb(91 132 169 / 28%);
-  box-shadow: 0 0 4px 1px rgb(74 117 156 / 42%), 0 0 10px rgb(255 255 255 / 90%);
-  will-change: transform;
-  animation: sht-global-snowfall linear infinite;
-}
-.global-snowflake-depth-0 {
-  box-shadow: 0 0 6px 2px rgb(74 117 156 / 48%), 0 0 12px rgb(255 255 255 / 95%);
-}
-.global-snowflake-depth-1 { opacity: .82; }
-.global-snowflake-depth-2 { opacity: .68; }
+/* Quiet background snowfall: slow, sparse, and never competing with text. */
+.global-snow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; opacity: .72; }
+.global-snowflake { position: absolute; top: -5vh; display: block; border-radius: 50%; background: rgb(255 255 255 / 88%); border: 0; box-shadow: none; will-change: transform; animation: sht-global-snowfall linear infinite; }
+.global-snowflake-depth-0 { opacity: .32; }
+.global-snowflake-depth-1 { opacity: .22; }
+.global-snowflake-depth-2 { opacity: .14; }
 @keyframes sht-global-snowfall {
-  from { transform: translate3d(0, -8vh, 0); }
+  from { transform: translate3d(0, -5vh, 0); }
   50% { transform: translate3d(calc(var(--snow-drift) * .55), 52vh, 0); }
-  to { transform: translate3d(var(--snow-drift), 112vh, 0); }
+  to { transform: translate3d(var(--snow-drift), 108vh, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .global-snowflake {
-    animation: none !important;
-    top: var(--snow-static-top, 50%) !important;
-  }
+  .global-snowflake { animation: none !important; top: var(--snow-static-top, 50%) !important; }
 }
 
-
-/* Accumulated snowbanks add a quiet winter foreground to every route. */
-.global-snow::before,
-.global-snow::after {
-  content: "";
-  position: absolute;
-  left: -4vw;
-  right: -4vw;
-  bottom: -18px;
-  height: clamp(34px, 6vh, 68px);
-  pointer-events: none;
-  background: linear-gradient(180deg, #fff 0%, #edf6fc 58%, #dceaf5 100%);
-  border-radius: 48% 52% 0 0 / 30% 38% 0 0;
-  box-shadow: 0 -5px 18px rgb(255 255 255 / 48%), 0 -1px 5px rgb(91 132 169 / 12%);
-}
-.global-snow::after {
-  left: 28%;
-  right: -12%;
-  bottom: -27px;
-  height: clamp(24px, 4vh, 48px);
-  opacity: .88;
-  transform: rotate(-1.2deg);
-  border-radius: 55% 45% 0 0 / 42% 30% 0 0;
-}
-.dark .global-snow::before,
-.dark .global-snow::after {
-  background: linear-gradient(180deg, #e8f3fb 0%, #cbddea 58%, #a9c2d6 100%);
-  box-shadow: 0 -5px 18px rgb(192 220 241 / 18%), 0 -1px 5px rgb(0 0 0 / 12%);
-}
 
 /* Snow play is a separate control: the falling flakes remain pointer-transparent. */
+
 .snow-playground {
   position: fixed;
   z-index: 10001;
