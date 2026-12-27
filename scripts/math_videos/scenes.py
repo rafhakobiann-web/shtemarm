@@ -1,5 +1,5 @@
 """Original Manim scenes used by the Shtemarm math-video library."""
-import sys
+import os
 
 from manim import (
     Axes, Create, Dot, FadeIn, FadeOut, MathTex, Scene, Text,
@@ -32,7 +32,9 @@ class QuadraticEquationLesson(Scene):
     """A localized visual lesson connecting roots to a parabola's x-intercepts."""
 
     def construct(self):
-        language = sys.argv[-1] if sys.argv[-1] in COPY else "hy"
+        language = os.environ.get("MATH_VIDEO_LANGUAGE", "hy")
+        if language not in COPY:
+            raise ValueError(f"Unsupported math video language: {language}")
         copy = COPY[language]
         font = "Noto Sans Armenian" if language == "hy" else "Noto Sans"
 
