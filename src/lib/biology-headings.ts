@@ -15,14 +15,14 @@ export function biologyBookTitle(bookId: number, lang: Lang = "hy"): string | nu
   return `${subject} · ${part[lang]}`;
 }
 
-/** A short status line only; final proofreading remains explicitly pending. */
+/** Public-facing availability subtitle for the fully imported Biology III/IV question banks. */
 export function biologyBookSubtitle(bookId: number, lang: Lang = "hy"): string | null {
   if (bookId !== 33 && bookId !== 34) return null;
   const total = bookId === 33 ? 1837 : 1688;
   const number = new Intl.NumberFormat(lang === "hy" ? "hy-AM" : lang === "ru" ? "ru-RU" : "en-US").format(total);
-  if (lang === "en") return `${number} indexed exercises · Source proofreading in progress`;
-  if (lang === "ru") return `${number} заданий · Проверка по оригиналу продолжается`;
-  return `${number} առաջադրանք · բնօրինակի հետ ստուգումը շարունակվում է`;
+  if (lang === "en") return `${number} exercises · Available in Shtemarm`;
+  if (lang === "ru") return `${number} заданий · Доступно в Shtemarm`;
+  return `${number} առաջադրանք · հասանելի է Shtemarm-ում`;
 }
 
 /** Exactly the printed chapter headings used in the 2018 III/IV source indexes. */
