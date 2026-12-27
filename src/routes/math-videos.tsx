@@ -131,7 +131,7 @@ function MathVideosPage() {
                 </div>
                 <span className="relative grid size-14 place-items-center rounded-full border bg-background/90 text-primary shadow-lg"><Play className="ml-1 size-6" fill="currentColor" /></span>
                 <span className="absolute left-3 top-3 rounded-full border bg-background/90 px-2.5 py-1 text-[11px] font-bold">{t[lesson.level === "basic" ? "basics" : lesson.level]}</span>
-                <span className="absolute bottom-3 right-3 rounded-md bg-background/90 px-2 py-1 text-[11px] font-semibold">{lesson.duration}</span>
+                <span className="absolute bottom-3 right-3 rounded-md bg-background/90 px-2 py-1 text-[11px] font-semibold">{lesson.duration[lang]}</span>
               </div>
               <div className="space-y-3 p-4">
                 <div><p className="text-xs font-bold text-primary">{lesson.topic[lang]}</p><h3 className="mt-1 text-lg font-black">{lesson.title[lang]}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lesson.description[lang]}</p></div>
