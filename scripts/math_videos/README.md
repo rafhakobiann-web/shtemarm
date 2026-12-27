@@ -11,13 +11,17 @@ python -m pip install -r scripts/math_videos/requirements.txt
 python scripts/math_videos/render.py --output-dir public/math-videos
 ```
 
-The first lesson renders to `public/math-videos/quadratic-equation.mp4`. The React library reads that lesson from the public Supabase Storage bucket when `VITE_MATH_VIDEO_BASE_URL` or `VITE_SUPABASE_URL` is configured.
+The first lesson renders to `public/math-videos/quadratic-equation.mp4`.
 
-## Automated rendering
+## Automated rendering and publishing
 
-The `Render math video lessons` GitHub Actions workflow renders the lesson and uploads it as a build artifact. If the repository has the `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` Actions secrets and the `math-videos` bucket migration has been applied, the workflow also uploads the MP4 to the public bucket.
+The `Render math video lessons` GitHub Actions workflow renders the lesson, validates the MP4, and saves it as a workflow artifact. When run manually with **Run workflow**, a separate write-scoped job publishes the MP4 to the public GitHub Release tagged `math-video-assets`.
 
-Never expose the service-role key in a `VITE_*` variable or browser code. The browser only reads from the public bucket.
+The app reads videos from:
+
+`https://github.com/rafhakobiann-web/shtemarm/releases/download/math-video-assets/{filename}`
+
+No Supabase project, storage migration, service-role key, or third-party storage credentials are required. The publishing job receives write permission only on manual runs; pull-request rendering remains read-only.
 
 ## Adding a lesson
 
