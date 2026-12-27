@@ -9,7 +9,7 @@ describe("AI tutor task understanding", () => {
       expect(prompt).toContain("Extract the givens");
       expect(prompt).toContain("number of subparts");
       expect(prompt).toContain("every requested part once");
-      expect(prompt).toContain("quoted passages");
+      expect(prompt).toContain("quoted passage");
       expect(prompt).toContain("Never claim to have read an image");
     }
   });
