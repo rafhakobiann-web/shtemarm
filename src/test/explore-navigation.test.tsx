@@ -97,8 +97,11 @@ describe("exploration-first information architecture",()=>{
     expect(screen.getByRole("heading",{name:"Practice exams"})).toBeInTheDocument();
     expect(screen.queryByRole("heading",{name:"Choose a subject"})).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button",{name:"Tools"}));
-    expect(screen.getByRole("heading",{name:"Helpful tools, when you need them"})).toBeInTheDocument();
+    expect(screen.getByRole("heading",{name:"Essential study tools"})).toBeInTheDocument();
     expect(screen.queryByRole("heading",{name:"Practice exams"})).not.toBeInTheDocument();
+    for (const item of STUDY_TOOL_LINKS) {
+      expect(screen.getByRole("link", {name: new RegExp(item.title.en)})).toBeInTheDocument();
+    }
   });
 
   it("has a consistent four-tab navigation and keeps personal routes off the main tabs",()=>{
