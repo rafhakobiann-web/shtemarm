@@ -28,7 +28,6 @@ type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offl
 import { useKatex, RichText } from "@/components/MathText";
 
 
-const STARTERS = ["Ինչպե՞ս պատրաստվեմ անգլերենի քննությանը", "Բացատրիր Հայոց պատմության թեստի ձևաչափը", "Ի՞նչ է միտոքոնդրիումը"];
 const MODE_KEY = "shtemarm:tutor-mode:v1";
 function readPreferredMode(): StudyMode {
   try {
@@ -54,6 +53,11 @@ function ChatPage() {
     else { clearTutorMemory(); }
   };
   const forgetMemory = () => { clearTutorMemory(); setRemember(false); setPersonalize(false); setFocusTopic(""); };
+  const ui = {
+    hy: { brand:"Shtemarm · AI ուսուցիչ", greeting:"Ինչո՞վ կարող եմ օգնել այսօր?", intro:"Ուղարկիր առաջադրանքը կամ ընտրիր առաջարկներից մեկը։ Կօգնեմ հասկանալ հարցը և լուծել այն։", math:"Մաթեմատիկա", mathSub:"Լուծում՝ քայլ առ քայլ", explain:"Բացատրություն", explainSub:"Հասկանալի դաս՝ օրինակներով", english:"Անգլերեն", englishSub:"Քերականություն և բառապաշար", quiz:"Փոքրիկ թեստ", quizSub:"Ստուգիր գիտելիքներդ", mathPrompt:"Լուծիր այս մաթեմատիկական խնդիրը քայլ առ քայլ", explainPrompt:"Բացատրիր այս թեման պարզ օրինակներով", englishPrompt:"Օգնիր ինձ անգլերենի քերականության հարցում", quizPrompt:"Ստուգիր իմ գիտելիքները՝ կազմելով 5 հարցից բաղկացած փոքրիկ թեստ", placeholder:"Գրիր հարցդ կամ տեղադրիր առաջադրանքը…", enter:"Enter՝ ուղարկել · Shift + Enter՝ նոր տող", settings:"Ուսուցման կարգավորումներ", chatSettings:"Կարգավորումներ", next:"Գրիր հաջորդ հարցդ…", assistant:"Քննությունների և դասերի օգնական" },
+    en: { brand:"Shtemarm · AI tutor", greeting:"What can I help with today?", intro:"Send a task or choose a suggestion. I’ll help you understand the question and work through it.", math:"Mathematics", mathSub:"Step-by-step solutions", explain:"Explanation", explainSub:"Clear lessons with examples", english:"English", englishSub:"Grammar and vocabulary", quiz:"Quick quiz", quizSub:"Check your knowledge", mathPrompt:"Solve this math problem step by step", explainPrompt:"Explain this topic with simple examples", englishPrompt:"Help me with an English grammar question", quizPrompt:"Test my knowledge with a short 5-question quiz", placeholder:"Ask anything or paste a task…", enter:"Enter to send · Shift + Enter for a new line", settings:"Learning preferences", chatSettings:"Settings", next:"Ask your next question…", assistant:"Your study and exam assistant" },
+    ru: { brand:"Shtemarm · ИИ-учитель", greeting:"Чем я могу помочь сегодня?", intro:"Отправь задание или выбери подсказку. Я помогу понять вопрос и решить его.", math:"Математика", mathSub:"Решение по шагам", explain:"Объяснение", explainSub:"Понятные уроки с примерами", english:"Английский", englishSub:"Грамматика и словарный запас", quiz:"Мини-тест", quizSub:"Проверь свои знания", mathPrompt:"Реши эту задачу по математике пошагово", explainPrompt:"Объясни эту тему на простых примерах", englishPrompt:"Помоги мне с вопросом по английской грамматике", quizPrompt:"Проверь мои знания коротким тестом из 5 вопросов", placeholder:"Напиши вопрос или вставь задание…", enter:"Enter — отправить · Shift + Enter — новая строка", settings:"Настройки обучения", chatSettings:"Настройки", next:"Задай следующий вопрос…", assistant:"Помощник по учёбе и экзаменам" },
+  }[lang];
   const answerResults = Object.values(progress.answers);
   const studySummary = { reviewed: answerResults.length, incorrect: answerResults.filter(value => value === 0).length };
   const [mode,setMode] = useState<StudyMode>(STUDY_MODE_DEFAULT);
@@ -105,10 +109,10 @@ function ChatPage() {
   };
 
   const starterCards = [
-    { prompt: "Լուծիր այս մաթեմատիկական խնդիրը քայլ առ քայլ", title: "Մաթեմատիկա", subtitle: "Լուծում՝ քայլ առ քայլ", icon: "∑" },
-    { prompt: "Բացատրիր այս թեման պարզ օրինակներով", title: "Բացատրություն", subtitle: "Հասկանալի դաս՝ օրինակներով", icon: "✳" },
-    { prompt: "Օգնիր ինձ անգլերենի քերականության հարցում", title: "Անգլերեն", subtitle: "Քերականություն և բառապաշար", icon: "文" },
-    { prompt: "Ստուգիր իմ գիտելիքները՝ կազմելով 5 հարցից բաղկացած փոքրիկ թեստ", title: "Փոքրիկ թեստ", subtitle: "Ստուգիր գիտելիքներդ", icon: "✓" },
+    { prompt: ui.mathPrompt, title: ui.math, subtitle: ui.mathSub, icon: "∑" },
+    { prompt: ui.explainPrompt, title: ui.explain, subtitle: ui.explainSub, icon: "✳" },
+    { prompt: ui.englishPrompt, title: ui.english, subtitle: ui.englishSub, icon: "文" },
+    { prompt: ui.quizPrompt, title: ui.quiz, subtitle: ui.quizSub, icon: "✓" },
   ];
 
   return (
@@ -117,25 +121,25 @@ function ChatPage() {
         <section className="flex flex-1 flex-col items-center justify-center gap-7 py-8 text-center sm:py-12">
           <div className="grid size-14 place-items-center rounded-2xl border border-primary/15 bg-primary/8 text-primary"><Bot className="size-7" aria-hidden="true" /></div>
           <div className="max-w-2xl space-y-2">
-            <p className="text-sm font-semibold text-primary">{tx("Shtemarm · AI ուսուցիչ")}</p>
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{tx("Ինչո՞վ կարող եմ օգնել այսօր?")}</h1>
-            <p className="text-sm leading-6 text-muted-foreground sm:text-base">{tx("Ուղարկիր առաջադրանքը կամ ընտրիր առաջարկներից մեկը։ Կօգնեմ հասկանալ հարցը և լուծել այն։")}</p>
+            <p className="text-sm font-semibold text-primary">{ui.brand}</p>
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{ui.greeting}</h1>
+            <p className="text-sm leading-6 text-muted-foreground sm:text-base">{ui.intro}</p>
           </div>
           <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
-            {starterCards.map(card => <button key={card.title} type="button" onClick={() => void send(tx(card.prompt))} className="group flex min-h-[88px] items-center gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:border-primary/45 hover:bg-primary/[.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            {starterCards.map(card => <button key={card.title} type="button" onClick={() => void send(card.prompt)} className="group flex min-h-[88px] items-center gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:border-primary/45 hover:bg-primary/[.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-lg font-semibold text-primary">{card.icon}</span>
-              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">{tx(card.title)}</span><span className="mt-1 block text-xs text-muted-foreground">{tx(card.subtitle)}</span></span>
+              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">{card.title}</span><span className="mt-1 block text-xs text-muted-foreground">{card.subtitle}</span></span>
               <span aria-hidden="true" className="text-muted-foreground transition-transform group-hover:translate-x-0.5">→</span>
             </button>)}
           </div>
           <form className="w-full max-w-3xl" onSubmit={e => { e.preventDefault(); void send(input); }}>
             <div className="rounded-3xl border border-border bg-card p-2 shadow-[0_12px_38px_-28px_rgba(15,35,55,.35)] focus-within:border-primary/45">
-              <textarea value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }} rows={2} maxLength={2000} placeholder={tx("Գրիր հարցդ կամ տեղադրիր առաջադրանքը…")} aria-label={tx("Հաղորդագրություն")} className="min-h-16 w-full resize-none border-0 bg-transparent px-3 py-3 text-[0.95rem] outline-none ring-0 placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-0" />
-              <div className="flex items-center justify-between gap-3 px-2 pb-1"><span className="text-[11px] text-muted-foreground">{tx("Enter՝ ուղարկել · Shift + Enter՝ նոր տող")}</span><Button type="submit" disabled={loading || !input.trim()} aria-label={tx("Ուղարկել")} className="h-10 gap-2 rounded-xl px-4"><Send className="size-4" />{tx("Ուղարկել")}</Button></div>
+              <textarea value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }} rows={2} maxLength={2000} placeholder={ui.placeholder} aria-label={tx("Հաղորդագրություն")} className="min-h-16 w-full resize-none border-0 bg-transparent px-3 py-3 text-[0.95rem] outline-none ring-0 placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-0" />
+              <div className="flex items-center justify-between gap-3 px-2 pb-1"><span className="text-[11px] text-muted-foreground">{ui.enter}</span><Button type="submit" disabled={loading || !input.trim()} aria-label={tx("Ուղարկել")} className="h-10 gap-2 rounded-xl px-4"><Send className="size-4" />{tx("Ուղարկել")}</Button></div>
             </div>
           </form>
           <details className="w-full max-w-3xl rounded-2xl border border-border bg-card/80 text-left">
-            <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-foreground"><span className="flex items-center justify-between gap-3">{tx("Ուսուցման կարգավորումներ")}<span className="text-muted-foreground">⌄</span></span></summary>
+            <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-foreground"><span className="flex items-center justify-between gap-3">{ui.settings}<span className="text-muted-foreground">⌄</span></span></summary>
             <div className="space-y-4 border-t border-border p-4">
               <div><h2 className="mb-1 text-sm font-bold">{labels.title}</h2><p className="mb-3 text-xs text-muted-foreground">{labels.instruction}</p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -153,8 +157,8 @@ function ChatPage() {
         </section>
       ) : (
         <>
-          <header className="flex items-center justify-between gap-3"><div><h1 className="text-xl font-semibold">{tx("AI ուսուցիչ")}</h1><p className="text-xs text-muted-foreground">{tx("Քննությունների և դասերի օգնական")}</p></div>
-            <details className="relative"><summary className="cursor-pointer rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold">{tx("Կարգավորումներ")}⌄</summary>
+          <header className="flex items-center justify-between gap-3"><div><h1 className="text-xl font-semibold">{tx("AI ուսուցիչ")}</h1><p className="text-xs text-muted-foreground">{ui.assistant}</p></div>
+            <details className="relative"><summary className="cursor-pointer rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold">{ui.chatSettings}⌄</summary>
               <div className="absolute right-0 z-20 mt-2 w-[min(90vw,340px)] rounded-2xl border border-border bg-card p-4 shadow-xl"><p className="mb-2 text-sm font-bold">{labels.title}</p><div className="grid grid-cols-2 gap-2">
                 {(["hint","explain","quiz","adaptive"] as const).map(key => <button type="button" key={key} aria-pressed={mode===key} onClick={() => selectMode(key)} className={cn("rounded-xl border p-2 text-left text-xs",mode===key?"border-primary bg-primary/10":"border-border")}><span className="block font-semibold">{labels[key]}</span><span className="mt-1 block text-muted-foreground">{labels[key+"Description" as "hintDescription"|"explainDescription"|"quizDescription"|"adaptiveDescription"]}</span></button>)}
               </div><label className="mt-3 flex items-start gap-2 text-xs"><input type="checkbox" checked={personalize} onChange={event => setPersonalize(event.target.checked)} className="mt-0.5 size-4 accent-primary" /><span>{lang==="hy"?"Անհատականացնել առաջընթացով":lang==="ru"?"Учитывать прогресс":"Personalize with progress"}</span></label></div>
@@ -178,7 +182,7 @@ function ChatPage() {
             <div ref={endRef}/>
           </div>
           <form className="sticky bottom-2 flex items-end gap-2 rounded-2xl border border-border bg-card p-2 shadow-lg" onSubmit={e=>{e.preventDefault();void send(input);}}>
-            <textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();void send(input);}}} rows={2} maxLength={2000} placeholder={tx("Գրիր հաջորդ հարցդ…")} aria-label={tx("Հաղորդագրություն")} className="min-h-11 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-[0.95rem] outline-none focus-visible:ring-0"/>
+            <textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();void send(input);}}} rows={2} maxLength={2000} placeholder={ui.next} aria-label={tx("Հաղորդագրություն")} className="min-h-11 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-[0.95rem] outline-none focus-visible:ring-0"/>
             <Button type="submit" disabled={loading||!input.trim()} aria-label={tx("Ուղարկել")} className="h-11 gap-1"><Send className="size-4"/></Button>
           </form>
         </>
