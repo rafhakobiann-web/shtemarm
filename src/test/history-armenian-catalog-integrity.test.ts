@@ -36,6 +36,14 @@ function indexedQuestionCount(section: Section): number {
 }
 
 describe("Armenian History I–III source data and catalog", () => {
+  it("pins the currently indexed task inventory without claiming source-proof completeness", () => {
+    expect(historyBooks.map((book) => book.sections.map(indexedQuestionCount))).toEqual([
+      [546, 602, 59, 102, 79, 192, 121, 200],
+      [259, 328, 61, 83, 88, 144, 94, 130],
+      [98, 104, 20, 39, 34, 103, 58, 149],
+    ]);
+  });
+
   it("keeps all three book catalogs synchronized with their actual indexed tasks", () => {
     historyBooks.forEach((book, index) => {
       const entry = catalog.find((item) => item.id === 21 + index);
@@ -117,6 +125,13 @@ describe("Armenian Language I official transcription and catalog", () => {
     applyArmenianDiagramCorrections(sources, corrections),
     assertions,
   );
+
+  it("pins the actual Book I source-loader counts after diagram corrections", () => {
+    expect(built.sections.map(indexedQuestionCount)).toEqual([
+      200, 181, 322, 394, 35, 12, 22, 228, 288,
+    ]);
+    expect(built.sections.reduce((sum, section) => sum + indexedQuestionCount(section), 0)).toBe(1682);
+  });
 
   it("keeps the official eight sections and the 48 assertion groups represented in the catalog", () => {
     const entry = catalog.find((item) => item.id === 41);
