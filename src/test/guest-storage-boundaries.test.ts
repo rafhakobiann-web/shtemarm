@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { learningStorage, setLearningUserId, setGuestMode } from "@/lib/guest-mode";
 
@@ -54,6 +55,27 @@ describe("student-scoped learning storage", () => {
     expect(localStorage.getItem("shtemarm:user:student-a:mistakes")).toBe("private-account-data");
     setGuestMode(false);
     expect(learningStorage.getItem("mistakes")).toBe("private-account-data");
+  });
+
+  it("routes every personal learning store through the account-aware boundary", () => {
+    const files = [
+      "src/lib/legacyMistakeRecovery.ts",
+      "src/components/PhysicsSourceNotes.tsx",
+      "src/routes/study-plan.tsx",
+      "src/routes/search.tsx",
+      "src/routes/chat.tsx",
+      "src/lib/recent-study.ts",
+      "src/lib/study-scratchpad.ts",
+    ];
+    for (const path of files) {
+      const source = readFileSync(path, "utf8");
+      expect(source, path).toContain("learningStorage");
+      expect(source, path).not.toMatch(/\\blocalStorage\\.(?:getItem|setItem|removeItem)/);
+    }
+    const personalization = readFileSync("src/components/PersonalizationControls.tsx", "utf8");
+    expect(personalization).toContain("learningStorage.setItem(USERNAME_KEY");
+    expect(personalization).toContain("readUsername()");
+    expect(personalization).not.toContain("username: value.username");
   });
 
   it("preserves the legacy device-only namespace before account identity is known", () => {
