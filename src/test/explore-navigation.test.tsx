@@ -108,7 +108,7 @@ describe("exploration-first information architecture",()=>{
     expect(getMobileNavIndex("/profile")).toBe(-1);
     const root=readFileSync("src/routes/__root.tsx","utf8");
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/explore"/);
-    expect(root).toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/feedback"[^\]]*"\/support"/);
+    expect(root).toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/changelog"[^\]]*"\/feedback"[^\]]*"\/support"/);
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/profile"/);
     expect(root).toMatch(/status\s*===\s*"signed-out"\s*&&\s*!isPublic\s*&&\s*!isGuestTrial/);
     const dashboard=readFileSync("src/routes/dashboard.tsx","utf8");
