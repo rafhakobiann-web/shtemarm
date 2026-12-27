@@ -97,7 +97,7 @@ jobs:
 
   publish:
     name: Publish public video assets
-    if: needs.render.outputs.rendered == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
+    if: needs.render.outputs.rendered == 'true' && ((github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/multilingual-math-video-library')) || github.event_name == 'workflow_dispatch')
     needs: render
     runs-on: ubuntu-latest
     permissions:
