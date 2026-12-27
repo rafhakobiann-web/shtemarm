@@ -165,7 +165,7 @@ function RootComponent() {
   return <ActiveApp />;
 }
 
-const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos", "/feedback", "/support"]);
+const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos", "/changelog", "/feedback", "/support"]);
 // Signed-out visitors may open the dashboard, book and section pages for a short
 // answer trial (see src/lib/guest-trial.ts). Every other page still needs sign-in.
 const GUEST_TRIAL_PATH = /^\/(dashboard|book\/\d+|study\/\d+\/\d+)$/;
@@ -187,10 +187,10 @@ function AuthBoundary({children}:{children:ReactNode}) {
       try {
         const ready=await ensureBrowserSupabaseConfig();
         if(!active)return;
-        if(!ready){setStatus("unavailable");return;}
+        if(!ready){setLearningUserId(null);activateProgressAccount(null);setUserId("");setStatus("unavailable");return;}
         const {data,error}=await supabase.auth.getSession();
         if(!active)return;
-        if(error){setStatus("unavailable");return;}
+        if(error){setLearningUserId(null);activateProgressAccount(null);setUserId("");setStatus("unavailable");return;}
         setLearningUserId(data.session?.user.id ?? null);
         activateProgressAccount(data.session?.user.id ?? null);
         setUserId(data.session?.user.id??"");
@@ -203,7 +203,7 @@ function AuthBoundary({children}:{children:ReactNode}) {
           setStatus(session?"signed-in":"signed-out");
         });
         subscription=listener.data.subscription;
-      }catch{if(active)setStatus("unavailable");}
+      }catch{if(active){setLearningUserId(null);activateProgressAccount(null);setUserId("");setStatus("unavailable");}}
     };
     void check();
     return()=>{active=false;subscription?.unsubscribe()};
