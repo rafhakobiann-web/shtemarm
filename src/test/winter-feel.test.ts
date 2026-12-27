@@ -67,4 +67,25 @@ describe("winter feel and loading", () => {
     expect(css).toContain("html.user-reduced-motion :is(");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
   });
+
+  it("makes snowfall react to pointer movement and adds whole-page scroll motion blur", () => {
+    const component = read("src/components/GlobalSnow.tsx");
+    const css = read("src/winter-premium.css");
+    expect(component).toContain('window.addEventListener("pointermove", onPointerMove');
+    expect(component).toContain('window.addEventListener("pointerdown", onPointerDown');
+    expect(component).toContain('window.addEventListener("scroll", onScroll');
+    expect(component).toContain("--snow-gust-x");
+    expect(component).toContain("--site-motion-blur");
+    expect(css).toContain("#main-content");
+    expect(css).toContain("filter: blur(var(--site-motion-blur))");
+    expect(css).toContain("translate: var(--snow-gust-x, 0px) 0");
+  });
+
+  it("adds a small Santa hat to the shared Shtemarm logo asset", () => {
+    const logo = read("public/shtemarm-logo.svg");
+    expect(logo).toContain("Santa hat");
+    expect(logo).toContain("santa-red");
+    expect(logo).toContain('fill="#fff"');
+  });
+
 });
