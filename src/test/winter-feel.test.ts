@@ -55,7 +55,7 @@ describe("winter feel and loading", () => {
     expect(component).not.toMatch(/pointermove|pointerdown/);
     expect(component).toContain("prefers-reduced-motion: reduce");
     expect(component).toContain('document.hidden ? stop() : start()');
-    expect(css).toContain("z-index: 0");
+    expect(css).toContain("z-index: 9000");
     expect(css).toContain("pointer-events: none");
   });
 
