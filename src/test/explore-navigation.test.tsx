@@ -109,6 +109,9 @@ describe("exploration-first information architecture",()=>{
     const root=readFileSync("src/routes/__root.tsx","utf8");
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/explore"/);
     expect(root).toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/changelog"[^\]]*"\/feedback"[^\]]*"\/support"/);
+    expect(root).toContain("setLearningUserId(data.session?.user.id ?? null)");
+    expect(root).toContain("setLearningUserId(session?.user.id ?? null)");
+    expect(root).toContain("<Fragment key={userId || \"signed-out\"}>");
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/profile"/);
     expect(root).toMatch(/status\s*===\s*"signed-out"\s*&&\s*!isPublic\s*&&\s*!isGuestTrial/);
     const dashboard=readFileSync("src/routes/dashboard.tsx","utf8");
