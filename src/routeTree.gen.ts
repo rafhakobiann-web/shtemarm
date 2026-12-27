@@ -384,8 +384,6 @@ export interface FileRoutesByFullPath {
   '/math-handbook': typeof MathHandbookRoute
   '/math-review': typeof MathReviewRoute
   '/math-videos': typeof MathVideosRoute
-  '/math-videos': typeof MathVideosRoute
-  '/math-videos': typeof MathVideosRoute
   '/formulas': typeof FormulasRoute
   '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
@@ -445,6 +443,7 @@ export interface FileRoutesByTo {
   '/learning-insights': typeof LearningInsightsRoute
   '/math-handbook': typeof MathHandbookRoute
   '/math-review': typeof MathReviewRoute
+  '/math-videos': typeof MathVideosRoute
   '/formulas': typeof FormulasRoute
   '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
@@ -505,6 +504,7 @@ export interface FileRoutesById {
   '/learning-insights': typeof LearningInsightsRoute
   '/math-handbook': typeof MathHandbookRoute
   '/math-review': typeof MathReviewRoute
+  '/math-videos': typeof MathVideosRoute
   '/formulas': typeof FormulasRoute
   '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
@@ -567,8 +567,6 @@ export interface FileRouteTypes {
     | '/math-handbook'
     | '/math-review'
     | '/math-videos'
-    | '/math-videos'
-    | '/math-videos'
     | '/formulas'
     | '/science-formulas'
     | '/mcp'
@@ -628,6 +626,7 @@ export interface FileRouteTypes {
     | '/learning-insights'
     | '/math-handbook'
     | '/math-review'
+    | '/math-videos'
     | '/formulas'
     | '/science-formulas'
     | '/mcp'
@@ -687,6 +686,7 @@ export interface FileRouteTypes {
     | '/learning-insights'
     | '/math-handbook'
     | '/math-review'
+    | '/math-videos'
     | '/formulas'
     | '/science-formulas'
     | '/mcp'
