@@ -43,6 +43,16 @@ describe("student-scoped learning storage", () => {
     expect(localStorage.getItem("mistakes")).toBeNull();
   });
 
+  it("clears anonymous session records when a signed-in student signs out", () => {
+    setLearningUserId(null);
+    learningStorage.setItem("recent-study", "anonymous");
+    expect(sessionStorage.getItem("shtemarm:anonymous-session:recent-study")).toBe("anonymous");
+
+    setLearningUserId("student-a");
+    setLearningUserId(null);
+    expect(sessionStorage.getItem("shtemarm:anonymous-session:recent-study")).toBeNull();
+  });
+
   it("does not expose or overwrite saved records while guest mode is active", () => {
     setLearningUserId("student-a");
     learningStorage.setItem("mistakes", "private-account-data");
