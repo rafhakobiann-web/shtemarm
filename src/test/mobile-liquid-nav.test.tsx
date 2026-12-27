@@ -53,8 +53,12 @@ describe("Quiet mobile navigation", () => {
       ["/profile","",-1],["/achievements","",-1],["/learning-insights","",-1],
       ["/english-grammar","",3],["/english-tests","",3],["/math-videos","",3],
       ["/study-library","",3],["/solutions","",3],["/science-formulas","",3],
-      ["/formulas","",3],["/search","",3],["/learn","",3],
+      ["/formulas","",3],["/search","",3],["/learn","",3],["/math/play","",3],
+      ["/assessment-builder","",3],["/vocabulary","",3],["/mistakes","",3],
+      ["/math-handbook","",3],["/math-review","",3],["/study-preferences","",3],
       ["/about","",-1],["/download","",-1],["/changelog","",-1],
+      ["/practice-history","",-1],["/onboarding","",-1],["/admin/explanations","",-1],["/admin/feedback","",-1],
+      ["/biology/original","",1],["/physics/original","",1],["/physics/books","",1],["/history-book","",1],
       ["/feedback","",-1],["/support","",-1],["/auth","",-1],["/unknown-route","",-1],
     ];
     for (const [path,hash,index] of scenarios)
