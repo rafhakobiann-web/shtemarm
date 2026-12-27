@@ -6,7 +6,7 @@ import {
   Search, UserRound, X,
 } from "lucide-react";
 import { useLang } from "@/lib/lang";
-import { STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
+import { EXPLORE_PRIMARY_TOOL_PATHS, STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
 
 export const Route = createFileRoute("/explore")({
   staticData: { sitemap: false },
@@ -60,7 +60,7 @@ const UI = {
     openSubject:"Բացել առարկան", noResults:"Ոչինչ չգտնվեց։ Փորձիր այլ բառ կամ մաքրիր որոնումը։",
     clearFilters:"Ցույց տալ բոլորը", examHeading:"Փորձնական քննություններ",
     examHint:"Սկսիր քննության ռեժիմը համապատասխան առարկայից։",
-    toolsHeading:"Գործիքներ՝ երբ պետք են", toolsHint:"Բացատրություններ, կրկնություն և կանոններ՝ առանց լրացուցիչ էջերի խառնաշփոթի։",
+    toolsHeading:"Հիմնական գործիքներ", toolsHint:"Ամենօրյա ուսման համար անհրաժեշտ գործիքները՝ մեկ տեղում։", allTools:"Բոլոր գործիքները",
     yourSpace:"Քո անձնական տարածքը", profile:"Իմ պրոֆիլը", profileHint:"Առաջընթաց, նպատակներ և նվաճումներ",
     results:"Գտնված արդյունքներ", examSearch:"Քննություն",
     priority:"Սկսելու ամենահեշտ ճանապարհը", step1:"1. Ընտրիր առարկան",step2:"2. Բացիր գիրքը",step3:"3. Պատասխանիր հարցերին",
@@ -74,7 +74,7 @@ const UI = {
     openSubject:"Explore subject", noResults:"No matches found. Try another word or clear your search.",
     clearFilters:"Show all", examHeading:"Practice exams",
     examHint:"Choose a subject to enter its exam and practice options.",
-    toolsHeading:"Helpful tools, when you need them",toolsHint:"Rules, explanations, and revision in one easy-to-find place.",
+    toolsHeading:"Essential study tools",toolsHint:"The tools used most often, gathered in one simple place.",allTools:"Browse all tools",
     yourSpace:"Your personal space", profile:"My Profile", profileHint:"Progress, goals, and achievements",
     results:"Search results", examSearch:"Practice exam",
     priority:"The simplest way to begin",step1:"1. Pick a subject",step2:"2. Open a workbook",step3:"3. Answer questions",
@@ -88,7 +88,7 @@ const UI = {
     openSubject:"Открыть предмет",noResults:"Ничего не найдено. Попробуй другой запрос.",
     clearFilters:"Показать всё",examHeading:"Пробные экзамены",
     examHint:"Выбери предмет, чтобы начать тренировку.",
-    toolsHeading:"Полезные инструменты",toolsHint:"Правила, объяснения и повторение без лишнего шума.",
+    toolsHeading:"Основные инструменты",toolsHint:"Самые нужные инструменты для занятий в одном месте.",allTools:"Все инструменты",
     yourSpace:"Личное пространство", profile:"Мой профиль",profileHint:"Прогресс, цели и достижения",
     results:"Результаты поиска", examSearch:"Пробный экзамен",
     priority:"Простой путь к началу",step1:"1. Выбери предмет",step2:"2. Открой сборник",step3:"3. Ответь на вопросы",
@@ -156,6 +156,8 @@ export function ExplorePage() {
     [...Object.values(tool.title), ...Object.values(tool.description)]
       .some(label => label.toLocaleLowerCase().includes(clean));
   const matchingToolCount = studyTools.filter(matchesTool).length;
+  const primaryTools = studyTools.filter(tool => EXPLORE_PRIMARY_TOOL_PATHS.includes(tool.to as typeof EXPLORE_PRIMARY_TOOL_PATHS[number]));
+  const visibleTools = clean || filter === "tools" ? studyTools.filter(matchesTool) : primaryTools;
   const hasMatchingTools = matchingToolCount > 0;
   const includeSubjects = (filter === "all" || filter === "subjects") && (!clean || matches.length > 0);
   const examMatch = !clean || [t.exams, t.examHeading, t.examHint, t.examSearch, ...EXPLORE_SUBJECTS.slice(0,6).flatMap(subject => Object.values(subject.title))]
@@ -241,12 +243,15 @@ export function ExplorePage() {
         <div className="space-y-1"><h2 id="explore-tools" className="text-xl font-black sm:text-2xl">{t.toolsHeading}</h2>
           <p className="text-sm text-muted-foreground">{t.toolsHint}</p></div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {studyTools.filter(matchesTool).map(({to,title,Icon}) => (
+          {visibleTools.map(({to,title,Icon}) => (
             <Link key={to} to={to} className="explore-quick-link">
               <Icon className="size-5 shrink-0 text-primary"/>{title[lang]}<ArrowRight className="ml-auto size-4 shrink-0"/>
             </Link>
           ))}
         </div>
+        {!clean && filter === "all" && <Link to="/study-tools" className="inline-flex min-h-11 items-center gap-2 rounded-xl border bg-card px-4 text-sm font-bold text-primary transition-colors hover:bg-muted">
+          {t.allTools}<ArrowRight className="size-4" aria-hidden="true"/>
+        </Link>}
       </section>}
 
       <Link to="/profile" className="explore-profile-link flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-5 focus-visible:outline-2 focus-visible:outline-primary">
