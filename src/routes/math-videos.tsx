@@ -22,7 +22,7 @@ const COPY = {
     search: "Փնտրել թեմա…", all: "Բոլորը", equations: "Հավասարումներ", functions: "Ֆունկցիաներ",
     geometry: "Երկրաչափություն", basics: "Հիմնական", intermediate: "Միջին", advanced: "Բարձր",
     duration: "Տևողություն", play: "Դիտել տեսադասը", unavailable: "Տեսանյութը դեռ հասանելի չէ",
-    pipeline: "Այս տեսադասի MP4 ֆայլը դեռ հրապարակված չէ։ Այն կցուցադրվի GitHub Actions-ից տեսանյութը ստեղծելուց և math-videos պահոցը միացնելուց հետո։",
+    pipeline: "Տեսադասը կհրապարակվի այստեղ, երբ GitHub Actions-ը ստեղծի MP4 ֆայլը։",
     noResults: "Այս որոնմամբ տեսադաս չգտնվեց։", handbook: "Բացել բանաձևերի ձեռնարկը",
     featured: "Առաջին տեսադաս", available: "Տեսադասերի գրադարան", planned: "Հաջորդ թեմաները կավելացվեն փուլերով",
   },
@@ -32,7 +32,7 @@ const COPY = {
     search: "Search a topic…", all: "All", equations: "Equations", functions: "Functions",
     geometry: "Geometry", basics: "Basic", intermediate: "Intermediate", advanced: "Advanced",
     duration: "Duration", play: "Watch lesson", unavailable: "Video not available yet",
-    pipeline: "This lesson has not been published yet. It will appear here after GitHub Actions renders the MP4 and the public math-videos storage bucket is connected.",
+    pipeline: "This lesson will appear here after GitHub Actions creates and publishes its MP4 video.",
     noResults: "No lessons match this search.", handbook: "Open the formula handbook",
     featured: "First lesson", available: "Lesson library", planned: "More topics will be added in stages",
   },
@@ -42,7 +42,7 @@ const COPY = {
     search: "Поиск темы…", all: "Все", equations: "Уравнения", functions: "Функции",
     geometry: "Геометрия", basics: "Базовый", intermediate: "Средний", advanced: "Продвинутый",
     duration: "Длительность", play: "Смотреть урок", unavailable: "Видео пока недоступно",
-    pipeline: "Файл этого урока ещё не опубликован. Он появится здесь после рендеринга MP4 в GitHub Actions и подключения публичного хранилища math-videos.",
+    pipeline: "Урок появится здесь после создания и публикации MP4 через GitHub Actions.",
     noResults: "По этому запросу уроков не найдено.", handbook: "Открыть справочник формул",
     featured: "Первый урок", available: "Библиотека уроков", planned: "Новые темы будут добавляться поэтапно",
   },
@@ -71,7 +71,6 @@ function MathVideosPage() {
       <Link to="/math" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" />{t.back}
       </Link>
-
       <header className="relative isolate overflow-hidden rounded-3xl border bg-card p-6 sm:p-9">
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 -z-10 size-64 rounded-full bg-primary/10 blur-3xl" />
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">
@@ -88,7 +87,6 @@ function MathVideosPage() {
           </div>
           <div className="rounded-2xl border bg-background p-4">
             <svg viewBox="0 0 300 190" role="img" aria-label="Parabola graph with two x-axis intersections" className="w-full">
-              <defs><linearGradient id="math-video-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="currentColor" stopOpacity=".18"/><stop offset="100%" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs>
               <path d="M20 95H280 M150 12V178" stroke="currentColor" opacity=".35" strokeWidth="1.5" />
               <path d="M54 22 Q150 210 246 22" fill="none" stroke="hsl(var(--primary))" strokeWidth="3.5" strokeLinecap="round" />
               <circle cx="87" cy="95" r="5" fill="hsl(var(--primary))" /><circle cx="213" cy="95" r="5" fill="hsl(var(--primary))" />
@@ -99,7 +97,6 @@ function MathVideosPage() {
           </div>
         </div>
       </header>
-
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div><p className="text-xs font-bold uppercase tracking-wider text-primary">{t.featured}</p><h2 className="mt-1 text-xl font-black">{t.available}</h2></div>
@@ -120,7 +117,6 @@ function MathVideosPage() {
             ))}
           </div>
         </div>
-
         {lessons.length ? <div className="grid gap-4 md:grid-cols-2">
           {lessons.map((lesson) => {
             const videoUrl = getMathVideoUrl(lesson.file);
@@ -138,16 +134,16 @@ function MathVideosPage() {
               </div>
               <div className="space-y-3 p-4">
                 <div><p className="text-xs font-bold text-primary">{lesson.topic[lang]}</p><h3 className="mt-1 text-lg font-black">{lesson.title[lang]}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lesson.description[lang]}</p></div>
-                {videoUrl ? <video controls preload="metadata" playsInline className="w-full rounded-xl bg-black" aria-label={lesson.title[lang]}>
+                <video controls preload="metadata" playsInline className="w-full rounded-xl bg-black" aria-label={lesson.title[lang]}>
                   <source src={videoUrl} type="video/mp4" />
-                </video> : <p className="flex items-start gap-2 rounded-xl border border-dashed p-3 text-xs leading-relaxed text-muted-foreground"><Video className="mt-0.5 size-4 shrink-0" />{t.pipeline}</p>}
-                {videoUrl && <a href={videoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary hover:underline"><Play className="size-4" />{t.play}</a>}
+                </video>
+                <a href={videoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary hover:underline"><Play className="size-4" />{t.play}</a>
+                <noscript><p>{t.pipeline}</p></noscript>
               </div>
             </article>;
           })}
         </div> : <p role="status" className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">{t.noResults}</p>}
       </section>
-
       <footer className="flex items-start gap-3 rounded-2xl border bg-muted/30 p-4 text-sm text-muted-foreground">
         <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" /><p>{t.planned}</p>
       </footer>
