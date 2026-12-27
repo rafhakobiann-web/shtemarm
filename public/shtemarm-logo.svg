@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">Shtemarm educational logo</title>
+  <title id="title">Shtemarm educational logo with Santa hat</title>
   <defs>
     <linearGradient id="edu" x1="14" y1="18" x2="112" y2="112" gradientUnits="userSpaceOnUse">
       <stop stop-color="#7CE0CC"/><stop offset=".55" stop-color="#0B766B"/><stop offset="1" stop-color="#E3B95F"/>
+    </linearGradient>
+    <linearGradient id="santa-red" x1="38" y1="7" x2="88" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff7777"/><stop offset="1" stop-color="#c91f35"/>
     </linearGradient>
   </defs>
   <g stroke="url(#edu)" stroke-linecap="round" stroke-linejoin="round">
@@ -11,5 +14,11 @@
     <path d="M64 73v24" fill="none" stroke-width="4"/>
     <path d="M110 49v27" fill="none" stroke-width="4"/>
     <path d="M103 79h14l-2 9h-10l-2-9Z" fill="url(#edu)" stroke="none"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 38 47 11c3-7 10-8 16-4l27 22c-18-5-37-1-55 9Z" fill="url(#santa-red)" stroke="#a91f31" stroke-width="1.5"/>
+    <path d="M34 37c16-11 36-15 57-8l-2 10c-20-6-39-3-53 7l-2-9Z" fill="#fff" stroke="#dce7f0" stroke-width="2"/>
+    <circle cx="93" cy="30" r="7" fill="#fff" stroke="#dce7f0" stroke-width="2"/>
+    <path d="M45 12c4-5 10-7 15-5" fill="none" stroke="#ffb0b0" stroke-width="2"/>
   </g>
 </svg>
