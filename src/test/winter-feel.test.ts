@@ -44,4 +44,17 @@ describe("winter feel and loading", () => {
     expect(css).toContain("@keyframes sht-snowfall");
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.sht-hero-snow \{ display: none; \}/);
   });
+
+  it("mounts subtle site-wide snow and disables it for accessibility preferences", () => {
+    const root = read("src/routes/__root.tsx");
+    const component = read("src/components/GlobalSnow.tsx");
+    const css = read("src/winter-premium.css");
+    expect(root).toContain("<GlobalSnow />");
+    expect(component).toContain("FLAKE_COUNT = 48");
+    expect(component).toContain('aria-hidden="true"');
+    expect(css).toContain("@keyframes sht-global-snowfall");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(css).toContain("html.user-high-contrast .global-snow");
+    expect(css).toContain("pointer-events: none");
+  });
 });
