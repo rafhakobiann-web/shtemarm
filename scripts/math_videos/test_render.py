@@ -1,64 +1,72 @@
-"""Behavior tests for localized math-video narration generation."""
+"""Behavior tests for Azure Speech narration generation."""
+import os
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import MagicMock, patch
+import urllib.error
 
 import render
 
 
-class NarrationRetryTests(unittest.IsolatedAsyncioTestCase):
-    async def test_retries_primary_voice_then_uses_same_language_fallback(self):
-        calls = []
+class AzureNarrationTests(unittest.TestCase):
+    def setUp(self):
+        self.environment = patch.dict(
+            os.environ,
+            {"AZURE_SPEECH_KEY": "test-key", "AZURE_SPEECH_REGION": "eastus"},
+        )
+        self.environment.start()
+        self.addCleanup(self.environment.stop)
 
-        def communicate(*, text, voice):
-            calls.append(voice)
-
-            class FakeCommunication:
-                async def save(self, destination):
-                    if voice == render.TTS_VOICE["hy"]:
-                        raise ConnectionError("simulated transient TTS disconnect")
-                    Path(destination).write_bytes(b"x" * 2048)
-
-            return FakeCommunication()
-
+    def test_builds_language_specific_ssml_and_saves_audio(self):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"x" * 2048
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "narration.mp3"
-            with patch.object(render.edge_tts, "Communicate", side_effect=communicate), patch.object(
-                render.asyncio, "sleep", new=AsyncMock()
-            ):
-                selected = await render.synthesize_narration(
-                    render.NARRATION["hy"], "hy", destination
-                )
-                self.assertGreaterEqual(destination.stat().st_size, 1024)
+            with patch.object(render.urllib.request, "urlopen", return_value=response) as urlopen:
+                selected = render.synthesize_narration("Բարև & ողջույն", "hy", destination)
 
-        self.assertEqual(selected, "hy-AM-HaykNeural")
-        self.assertEqual(calls, [render.TTS_VOICE["hy"]] * 3 + ["hy-AM-HaykNeural"])
+            self.assertEqual(selected, "en-US-AvaMultilingualNeural")
+            self.assertEqual(destination.stat().st_size, 2048)
+            request = urlopen.call_args.args[0]
+            self.assertIn(b'xml:lang="hy-AM"', request.data)
+            self.assertIn(b"Բարև &amp; ողջույն", request.data)
+            self.assertEqual(request.get_header("Ocp-apim-subscription-key"), "test-key")
+            self.assertEqual(request.get_header("X-microsoft-outputformat"), render.AZURE_OUTPUT_FORMAT)
 
-    async def test_fails_clearly_after_all_voices_and_retries_fail(self):
-        calls = []
-
-        def communicate(*, text, voice):
-            calls.append(voice)
-
-            class FakeCommunication:
-                async def save(self, destination):
-                    raise ConnectionError("simulated service outage")
-
-            return FakeCommunication()
-
+    def test_retries_transient_service_error(self):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"y" * 2048
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "narration.mp3"
-            with patch.object(render.edge_tts, "Communicate", side_effect=communicate), patch.object(
-                render.asyncio, "sleep", new=AsyncMock()
-            ):
-                with self.assertRaisesRegex(render.RenderError, "Could not generate hy narration"):
-                    await render.synthesize_narration(
-                        render.NARRATION["hy"], "hy", destination
-                    )
+            with patch.object(
+                render.urllib.request,
+                "urlopen",
+                side_effect=[urllib.error.URLError("temporary outage"), response],
+            ) as urlopen, patch.object(render.time, "sleep"):
+                render.synthesize_narration("Welcome", "en", destination)
+            self.assertEqual(urlopen.call_count, 2)
+            self.assertEqual(destination.stat().st_size, 2048)
 
-        self.assertEqual(len(calls), 6)
-        self.assertFalse(destination.exists())
+    def test_reports_missing_secret_without_network_call(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(
+            render.urllib.request, "urlopen"
+        ) as urlopen:
+            with self.assertRaisesRegex(render.RenderError, "AZURE_SPEECH_KEY"):
+                render.synthesize_narration("Բարև", "hy", Path("unused.mp3"))
+            urlopen.assert_not_called()
+
+    def test_does_not_retry_authentication_errors(self):
+        error = urllib.error.HTTPError(
+            "https://example.invalid", 401, "Unauthorized", {}, None
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "narration.mp3"
+            with patch.object(render.urllib.request, "urlopen", side_effect=error) as urlopen:
+                with self.assertRaisesRegex(render.RenderError, "HTTP 401"):
+                    render.synthesize_narration("Hello", "en", destination)
+            self.assertEqual(urlopen.call_count, 1)
+            self.assertFalse(destination.exists())
 
 
 if __name__ == "__main__":
