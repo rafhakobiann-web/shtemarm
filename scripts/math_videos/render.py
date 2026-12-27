@@ -97,6 +97,37 @@ def probe_duration(path: Path) -> float:
     return float(result.stdout.strip())
 
 
+
+async def synthesize_narration(text: str, language: str, destination: Path) -> str:
+    """Generate speech with bounded retries and same-language fallback voices."""
+    fallback_voices = {
+        "hy": ["hy-AM-HaykNeural"],
+        "en": ["en-US-JennyNeural"],
+        "ru": ["ru-RU-DmitryNeural"],
+    }
+    voices = [TTS_VOICE[language], *fallback_voices[language]]
+    failures = []
+
+    for voice in voices:
+        for attempt in range(1, 4):
+            destination.unlink(missing_ok=True)
+            try:
+                await edge_tts.Communicate(text=text, voice=voice).save(str(destination))
+                if not destination.exists() or destination.stat().st_size < 1024:
+                    raise RenderError(f"{voice} returned an empty or invalid audio file")
+                print(f"Generated {language} narration with {voice} (attempt {attempt})", flush=True)
+                return voice
+            except Exception as error:
+                failures.append(f"{voice}, attempt {attempt}: {type(error).__name__}: {error}")
+                print(f"TTS attempt failed for {language}/{voice} ({attempt}/3): {error}", flush=True)
+                if attempt < 3:
+                    await asyncio.sleep(2 ** attempt)
+
+    raise RenderError(
+        f"Could not generate {language} narration with any supported voice. "
+        + " | ".join(failures)
+    )
+
 def render(output_dir: Path, language: str, quality: str = "m") -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     work_dir = output_dir / f".manim-{language}"
@@ -105,7 +136,7 @@ def render(output_dir: Path, language: str, quality: str = "m") -> Path:
     narration = work_dir / f"{stem}.mp3"
     destination = output_dir / f"{stem}.mp4"
 
-    asyncio.run(edge_tts.Communicate(text=NARRATION[language], voice=TTS_VOICE[language]).save(str(narration)))
+    asyncio.run(synthesize_narration(NARRATION[language], language, narration))
     audio_duration = probe_duration(narration)
 
     environment = os.environ.copy()
