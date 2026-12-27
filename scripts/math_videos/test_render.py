@@ -30,7 +30,7 @@ class AzureNarrationTests(unittest.TestCase):
             self.assertEqual(destination.stat().st_size, 2048)
             request = urlopen.call_args.args[0]
             self.assertIn(b'xml:lang="hy-AM"', request.data)
-            self.assertIn(b"Բարև &amp; ողջույն", request.data)
+            self.assertIn("Բարև &amp; ողջույն".encode("utf-8"), request.data)
             self.assertEqual(request.get_header("Ocp-apim-subscription-key"), "test-key")
             self.assertEqual(request.get_header("X-microsoft-outputformat"), render.AZURE_OUTPUT_FORMAT)
 
