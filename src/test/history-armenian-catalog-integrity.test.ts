@@ -1,0 +1,127 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  applyArmenianDiagramCorrections,
+  buildArmenianOriginalBook,
+  type ArmenianDiagramCorrections,
+  type ArmenianOriginalAssertions,
+  type ArmenianOriginalSection,
+} from "@/lib/armenian-original";
+
+type Question = { n: string; stem: string; answer: string; options?: Record<string, string> };
+type Unit = { id: string; kind: string; questions?: Question[]; answer?: unknown };
+type Section = { n: number; title?: string; units: Unit[] };
+type Book = { sections: Section[] };
+type CatalogSection = { n: number; title: string; units: number; questions: number };
+type CatalogBook = { id: number; sections: CatalogSection[]; sub?: string };
+
+const historyBooks = [1, 2, 3].map((number) =>
+  JSON.parse(readFileSync(`public/data/history-book${number}.json`, "utf8")) as Book,
+);
+const catalog = JSON.parse(readFileSync("src/lib/mcp/catalog.json", "utf8")) as CatalogBook[];
+
+function indexedQuestionCount(section: Section): number {
+  return section.units.reduce((total, unit) =>
+    total + (unit.kind === "mc" || unit.kind === "num"
+      ? unit.questions?.length ?? 0
+      : 1), 0);
+}
+
+describe("Armenian History I–III source data and catalog", () => {
+  it("keeps all three book catalogs synchronized with their actual indexed tasks", () => {
+    historyBooks.forEach((book, index) => {
+      const entry = catalog.find((item) => item.id === 21 + index);
+      expect(entry, `Missing History book ${index + 1} catalog entry`).toBeDefined();
+      expect(entry?.sections).toHaveLength(book.sections.length);
+      book.sections.forEach((section, sectionIndex) => {
+        const listed = entry?.sections[sectionIndex];
+        expect(listed?.n).toBe(section.n);
+        expect(listed?.units).toBe(section.units.length);
+        expect(listed?.questions).toBe(indexedQuestionCount(section));
+      });
+    });
+  });
+
+  it("has unique unit IDs and valid answer references across every history book", () => {
+    historyBooks.forEach((book, bookIndex) => {
+      const unitIds = new Set<string>();
+      book.sections.forEach((section) => section.units.forEach((unit) => {
+        expect(unit.id.trim()).toBeTruthy();
+        expect(unitIds.has(unit.id), `Duplicate History ${bookIndex + 1} unit ${unit.id}`).toBe(false);
+        unitIds.add(unit.id);
+        if (unit.kind === "mc") {
+          expect(unit.questions?.length).toBeGreaterThan(0);
+          unit.questions?.forEach((question) => {
+            expect(question.stem.trim()).toBeTruthy();
+            expect(question.options).toBeDefined();
+            expect(question.options?.[question.answer]?.trim()).toBeTruthy();
+          });
+        } else if (unit.kind === "set" || unit.kind === "seq") {
+          expect(Array.isArray(unit.answer)).toBe(true);
+          if (unit.kind === "seq") expect((unit.answer as unknown[]).length).toBeGreaterThan(0);
+        }
+      }));
+    });
+  });
+
+  it("uses the printed Book I answer table on page 429 for the source-checked section 5 items", () => {
+    const section = historyBooks[0].sections.find((item) => item.n === 5);
+    const unit = section?.units.find((item) => item.id === "1-5-Գ-3");
+    const answers = Object.fromEntries((unit?.questions ?? []).map((question) => [question.n, question.answer]));
+    // Zangak 2018 History I, printed answer table, page 429.
+    expect(answers).toMatchObject({
+      "1": "3",
+      "3": "4",
+      "4": "1",
+      "6": "3",
+      "7": "2",
+    });
+  });
+});
+
+describe("Armenian Language I official transcription and catalog", () => {
+  const sources = Array.from({ length: 8 }, (_, index) =>
+    JSON.parse(readFileSync(`public/data/armenian-official-1-section${index + 1}.json`, "utf8")) as ArmenianOriginalSection,
+  );
+  const assertions = JSON.parse(
+    readFileSync("public/data/armenian-official-1-assertions.json", "utf8"),
+  ) as ArmenianOriginalAssertions;
+  const corrections = JSON.parse(
+    readFileSync("public/data/armenian-official-1-diagrams.json", "utf8"),
+  ) as ArmenianDiagramCorrections;
+  const built = buildArmenianOriginalBook(
+    applyArmenianDiagramCorrections(sources, corrections),
+    assertions,
+  );
+
+  it("keeps the official eight sections and the 48 assertion groups represented in the catalog", () => {
+    const entry = catalog.find((item) => item.id === 41);
+    expect(entry).toBeDefined();
+    expect(entry?.sections).toHaveLength(9);
+    expect(entry?.sections.map((section) => section.title)).toEqual([
+      "Հնչյունաբանություն",
+      "Բառագիտություն",
+      "Ձևաբանություն",
+      "Շարահյուսություն",
+      "Կապակցված խոսք",
+      "Ընդհանուր գիտելիքներ հայոց լեզվի մասին",
+      "Ոճագիտություն",
+      "Գրականություն",
+      "Պնդումների փունջ",
+    ]);
+    built.sections.forEach((section, index) => {
+      const listed = entry?.sections[index];
+      expect(listed?.n).toBe(section.n);
+      expect(listed?.units).toBe(section.units.length);
+      expect(listed?.questions).toBe(indexedQuestionCount(section));
+    });
+  });
+
+  it("does not label the small Armenian II–IV practice samples as complete official books", () => {
+    [42, 43, 44].forEach((id) => {
+      const entry = catalog.find((item) => item.id === id);
+      expect(entry?.sub).toContain("ուսումնական վարժանքներ");
+      expect(entry?.sections.reduce((sum, section) => sum + section.questions, 0)).toBe(10);
+    });
+  });
+});
