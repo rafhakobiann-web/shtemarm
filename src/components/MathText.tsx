@@ -68,7 +68,7 @@ export function splitMath(text: string): Piece[] {
 }
 
 function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
-  const token = /(\*\*\*[\s\S]+?\*\*\*|\*\*[\s\S]+?\*\*|~~[^~\n]+?~~|\+\+[^+\n]+?\+\+|\*[^*\n]+?\*|_[^_\n]+?_|\\x60[^\\x60\n]+?\\x60|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\))/g;
+  const token = /(\*\*\*[\s\S]+?\*\*\*|\*\*[\s\S]+?\*\*|~~[^~\n]+?~~|\+\+[^+\n]+?\+\+|\*[^*\n]+?\*|_[^_\n]+?_|\x60[^\x60\n]+?\x60|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\))/g;
   const output: ReactNode[] = [];
   let last = 0;
   let index = 0;
@@ -113,7 +113,7 @@ function renderMathAndInline(text: string, katex: Katex | null, display: boolean
 }
 
 function isBlockStart(line: string): boolean {
-  return /^\s{0,3}(?:#{1,6}\s+|>\s?|[-*+]\s+|\d+[.)]\s+|\\x60{3})/.test(line);
+  return /^\s{0,3}(?:#{1,6}\s+|>\s?|[-*+]\s+|\d+[.)]\s+|\x60{3})/.test(line);
 }
 
 function renderMarkdown(text: string, katex: Katex | null, display: boolean): ReactNode[] {
@@ -125,11 +125,11 @@ function renderMarkdown(text: string, katex: Katex | null, display: boolean): Re
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
     const key = "block-" + blockIndex++;
-    if (/^\s{0,3}\\x60{3}/.test(line)) {
+    if (/^\s{0,3}\x60{3}/.test(line)) {
       const language = line.trim().slice(3).trim();
       const code: string[] = [];
       i++;
-      while (i < lines.length && !/^\s{0,3}\\x60{3}/.test(lines[i])) code.push(lines[i++]);
+      while (i < lines.length && !/^\s{0,3}\x60{3}/.test(lines[i])) code.push(lines[i++]);
       if (i < lines.length) i++;
       blocks.push(<pre key={key} className="my-2 max-w-full overflow-x-auto rounded-xl bg-muted p-3 text-xs"><code data-language={language || undefined}>{code.join("\n")}</code></pre>);
       continue;
