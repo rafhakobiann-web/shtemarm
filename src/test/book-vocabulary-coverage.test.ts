@@ -7,7 +7,7 @@ import { BOOK_VOCABULARY_COMPLETION_HY } from "@/lib/book-vocabulary-completion-
 function wordsIn(value: unknown, words: Set<string>) {
   if (typeof value === "string") {
     for (const token of englishTokens(value)) {
-      if (/^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(token)) words.add(token.toLowerCase().replaceAll("’", "'"));
+      if (/^\p{Script=Latin}+(?:['’-]\p{Script=Latin}+)*$/u.test(token)) words.add(token.normalize("NFKC").toLocaleLowerCase("en").replaceAll("’", "'"));
     }
   } else if (Array.isArray(value)) value.forEach(v => wordsIn(v, words));
   else if (value && typeof value === "object") for (const [key, v] of Object.entries(value)) {
@@ -20,7 +20,7 @@ describe("Armenian lookup for all three English books", () => {
     const words = new Set<string>();
     for (const n of [1, 2, 3]) wordsIn(JSON.parse(fs.readFileSync(`public/data/book${n}.json`, "utf8")), words);
     const missing = [...words].filter(word => !getDictionaryTranslation(word, "hy"));
-    expect(words.size).toBeGreaterThan(10000);
+    expect(words.size).toBeGreaterThan(12700);
     expect(missing).toEqual([]);
     for (const [word, meaning] of Object.entries(BOOK_VOCABULARY_COMPLETION_HY)) {
       expect(words.has(word), `Entry absent from books: ${word}`).toBe(true);
@@ -32,6 +32,10 @@ describe("Armenian lookup for all three English books", () => {
     expect(getDictionaryTranslation("perceiveing", "hy")).toContain("ոչ ստանդարտ");
     expect(getDictionaryTranslation("MYSELVES", "hy")).toContain("myself");
     expect(englishTokens("theinformation perceiveing").join("")).toBe("theinformation perceiveing");
+    expect(englishTokens("fiancé Gérard Württemberg ﬂying").filter(token => /\p{Script=Latin}/u.test(token))).toEqual(["fiancé", "Gérard", "Württemberg", "ﬂying"]);
+    expect(getDictionaryTranslation("fiancé", "hy")).toContain("նշանած");
+    expect(getDictionaryTranslation("Gérard", "hy")).toContain("Ժերար");
+    expect(getDictionaryTranslation("ﬂying", "hy")).not.toBeNull();
   });
   it("supports case and apostrophes, keeps other languages and unknown terms intact", () => {
     expect(getDictionaryTranslation(" Jim’s ", "hy")).toContain("Ջիմ");
