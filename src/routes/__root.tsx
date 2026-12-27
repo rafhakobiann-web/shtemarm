@@ -30,7 +30,7 @@ import { supabase, hasSupabaseConfig, ensureBrowserSupabaseConfig } from "@/inte
 import { readOnboarding, ONBOARDING_CHANGED } from "@/lib/onboarding";
 import type { Session } from "@supabase/supabase-js";
 import { useState } from "react";
-import { pullAndMerge } from "@/lib/progress";
+import { activateProgressAccount, pullAndMerge } from "@/lib/progress";
 import { TranslationProvider } from "@/components/EnglishText";
 import { THEME_INIT_SCRIPT, initAppearance } from "@/lib/theme";
 import { useLang } from "@/lib/lang";
@@ -191,10 +191,12 @@ function AuthBoundary({children}:{children:ReactNode}) {
         const {data,error}=await supabase.auth.getSession();
         if(!active)return;
         if(error){setStatus("unavailable");return;}
+        activateProgressAccount(data.session?.user.id ?? null);
         setUserId(data.session?.user.id??"");
         setStatus(data.session?"signed-in":"signed-out");
         const listener=supabase.auth.onAuthStateChange((_event,session:Session|null)=>{
           if(!active)return;
+          activateProgressAccount(session?.user.id ?? null);
           setUserId(session?.user.id??"");
           setStatus(session?"signed-in":"signed-out");
         });
