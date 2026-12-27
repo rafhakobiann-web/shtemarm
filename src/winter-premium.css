@@ -381,3 +381,43 @@ html.user-reduced-motion :is(
 ) {
   transition: none !important;
 }
+
+
+/* Interactive winter layer: cursor/touch movement pushes flakes into a soft breeze. */
+.global-snowflake {
+  translate: var(--snow-gust-x, 0px) 0;
+  transition: translate 460ms cubic-bezier(.16, .72, .25, 1);
+}
+
+/* Subtle velocity blur follows page scroll, then settles back to crisp focus. */
+:root {
+  --site-motion-blur: 0px;
+}
+#main-content,
+.site-header,
+.site-mobile-nav,
+.winter-banner {
+  filter: blur(var(--site-motion-blur));
+  transition: filter 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --site-motion-blur: 0px !important;
+  }
+  #main-content,
+  .site-header,
+  .site-mobile-nav,
+  .winter-banner,
+  .global-snowflake {
+    filter: none !important;
+    transition: none !important;
+    translate: none !important;
+  }
+}
+html.user-reduced-motion #main-content,
+html.user-reduced-motion .site-header,
+html.user-reduced-motion .site-mobile-nav,
+html.user-reduced-motion .winter-banner {
+  filter: none !important;
+  transition: none !important;
+}
