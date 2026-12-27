@@ -472,3 +472,22 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
 
 /* Christmas season decoration: a tree at the end of the page, pointer-transparent. */
 .christmas-tree { display: block; width: 84px; height: auto; margin: 8px auto 28px; pointer-events: none; filter: drop-shadow(0 6px 10px rgb(21 51 78 / 25%)); }
+
+/* Winter decoration: snow resting on the top edge of subject cards. */
+.explore-subject-card.explore-subject-snowy { position: relative; overflow: visible; }
+.explore-subject-card.explore-subject-snowy::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: -7px;
+  height: 14px;
+  border-radius: 999px 999px 40% 40%;
+  background:
+    radial-gradient(circle at 18% 60%, #fff 0 45%, transparent 46%),
+    radial-gradient(circle at 42% 45%, #fff 0 55%, transparent 56%),
+    radial-gradient(circle at 70% 55%, #fff 0 50%, transparent 51%),
+    linear-gradient(#fff, #eef6fb);
+  box-shadow: 0 2px 4px rgb(21 51 78 / 18%);
+  pointer-events: none;
+}
