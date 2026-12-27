@@ -135,7 +135,7 @@ export function HistoryWorkspace({ initialTest }: { initialTest?: number | undef
               {[1, 2, 3].map((n) => (
                 <option key={n} value={`book-${n}`}>{tx("Գիրք {n}", { n })}</option>
               ))}
-              <option value="bank">{tx("Առաջին գրքի ստուգված հարցաշար")}</option>
+              <option value="bank">{tx("Առաջին գրքի աղբյուրային հարցաշար · մասնակի ստուգված")}</option>
               <option value="samples">{tx("Բոլոր նմուշային թեստերը")}</option>
               {[1, 2, 3, 4].map((n) => (
                 <option key={n} value={`test-${n}`}>
