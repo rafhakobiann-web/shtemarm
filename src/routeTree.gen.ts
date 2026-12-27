@@ -31,6 +31,7 @@ import { Route as LearnRouteImport } from './routes/learn'
 import { Route as LearningInsightsRouteImport } from './routes/learning-insights'
 import { Route as MathHandbookRouteImport } from './routes/math-handbook'
 import { Route as MathReviewRouteImport } from './routes/math-review'
+import { Route as MathVideosRouteImport } from './routes/math-videos'
 import { Route as FormulasRouteImport } from './routes/formulas'
 import { Route as ScienceFormulasRouteImport } from './routes/science-formulas'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -175,6 +176,11 @@ const MathHandbookRoute = MathHandbookRouteImport.update({
 const MathReviewRoute = MathReviewRouteImport.update({
   id: '/math-review',
   path: '/math-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MathVideosRoute = MathVideosRouteImport.update({
+  id: '/math-videos',
+  path: '/math-videos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FormulasRoute = FormulasRouteImport.update({
@@ -377,6 +383,9 @@ export interface FileRoutesByFullPath {
   '/learning-insights': typeof LearningInsightsRoute
   '/math-handbook': typeof MathHandbookRoute
   '/math-review': typeof MathReviewRoute
+  '/math-videos': typeof MathVideosRoute
+  '/math-videos': typeof MathVideosRoute
+  '/math-videos': typeof MathVideosRoute
   '/formulas': typeof FormulasRoute
   '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
@@ -557,6 +566,9 @@ export interface FileRouteTypes {
     | '/learning-insights'
     | '/math-handbook'
     | '/math-review'
+    | '/math-videos'
+    | '/math-videos'
+    | '/math-videos'
     | '/formulas'
     | '/science-formulas'
     | '/mcp'
@@ -735,6 +747,7 @@ export interface RootRouteChildren {
   LearningInsightsRoute: typeof LearningInsightsRoute
   MathHandbookRoute: typeof MathHandbookRoute
   MathReviewRoute: typeof MathReviewRoute
+  MathVideosRoute: typeof MathVideosRoute
   FormulasRoute: typeof FormulasRoute
   ScienceFormulasRoute: typeof ScienceFormulasRoute
   McpRoute: typeof McpRoute
@@ -926,6 +939,13 @@ declare module '@tanstack/react-router' {
       path: '/math-review'
       fullPath: '/math-review'
       preLoaderRoute: typeof MathReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/math-videos': {
+      id: '/math-videos'
+      path: '/math-videos'
+      fullPath: '/math-videos'
+      preLoaderRoute: typeof MathVideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/formulas': {
@@ -1199,6 +1219,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearningInsightsRoute: LearningInsightsRoute,
   MathHandbookRoute: MathHandbookRoute,
   MathReviewRoute: MathReviewRoute,
+  MathVideosRoute: MathVideosRoute,
   FormulasRoute: FormulasRoute,
   ScienceFormulasRoute: ScienceFormulasRoute,
   McpRoute: McpRoute,
