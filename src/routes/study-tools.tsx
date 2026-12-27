@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen } from "lucide-react";
-import { StudyTools } from "@/components/StudyTools";
+import { ArrowLeft } from "lucide-react";
 import { useLang, useTx } from "@/lib/lang";
 import { STUDY_TOOL_GROUPS } from "@/lib/study-tool-links";
 
@@ -8,7 +7,7 @@ export const Route = createFileRoute("/study-tools")({
   staticData: { sitemap: true },
   head: () => ({ meta: [
       { property: "og:title", content: "Shtemarm · Ուսումնական գործիքներ" },
-      { property: "og:description", content: "Ուսումնական առաջընթացի տվյալներ և անհատական ուսումնական գործիքներ։" },
+      { property: "og:description", content: "Ուսումնական գործիքներ՝ կրկնության, դասերի և առաջադրանքների համար։" },
     { title: "Shtemarm · Ուսումնական գործիքներ" },
     { name: "description", content: "Ուսումնական առաջընթացի տվյալներ և անհատական ուսումնական գործիքներ։" },
   ] }),
@@ -25,8 +24,8 @@ function StudyToolsPage() {
       </Link>
       <header className="sht-tools-hero space-y-3">
         <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-sm font-bold text-primary"><BookOpen className="size-4" />{tx("Ուսումնական կենտրոն")}</span>
-        <h1 className="text-3xl font-black sm:text-4xl">{tx("Ուսումնական գործիքներ և առաջընթաց")}</h1>
-        <p className="max-w-2xl leading-relaxed text-muted-foreground">{tx("Հետևիր քո առաջընթացին, կրկնիր սխալ պատասխանները և օգտվիր հիշողության քարտերից ու մինի խաղերից։")}</p>
+        <h1 className="text-3xl font-black sm:text-4xl">{tx("Ուսումնական գործիքներ")}</h1>
+        <p className="max-w-2xl leading-relaxed text-muted-foreground">{tx("Ընտրիր անհրաժեշտ գործիքը՝ ըստ նպատակի։ Բոլոր բաժինները խմբավորված են երեք պարզ կատեգորիայի մեջ։")}</p>
       </header>
       <nav aria-label={lang === "en" ? "Learning tools" : lang === "ru" ? "Учебные инструменты" : "Ուսումնական գործիքներ"} className="space-y-7">
         {STUDY_TOOL_GROUPS.map(group => (
@@ -46,8 +45,6 @@ function StudyToolsPage() {
           </section>
         ))}
       </nav>
-      <StudyTools />
-      <Link to="/explore" className="inline-flex items-center gap-2 rounded-xl border bg-card px-4 py-3 text-sm font-bold transition-colors hover:bg-muted"><BookOpen className="size-4" />{tx("Ընտրել շտեմարան")}</Link>
     </div>
   );
 }
