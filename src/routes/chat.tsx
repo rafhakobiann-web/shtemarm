@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { learningStorage } from "@/lib/guest-mode";
 import { Loader2, Send, Bot, User, ThumbsDown, RotateCcw, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { chatReply } from "@/lib/chat.functions";
@@ -31,7 +32,7 @@ const STARTERS = ["Ինչպե՞ս պատրաստվեմ անգլերենի քնն
 const MODE_KEY = "shtemarm:tutor-mode:v1";
 function readPreferredMode(): StudyMode {
   try {
-    const saved = localStorage.getItem(MODE_KEY);
+    const saved = learningStorage.getItem(MODE_KEY);
     return saved === "hint" || saved === "explain" || saved === "quiz" || saved === "adaptive"
       ? saved : STUDY_MODE_DEFAULT;
   } catch { return STUDY_MODE_DEFAULT; }
@@ -59,7 +60,7 @@ function ChatPage() {
   // Save only the learning preference, never conversation text or signed tokens.
   const selectMode = (next:StudyMode) => {
     setMode(next);
-    try { localStorage.setItem(MODE_KEY, next); } catch { /* private browsing */ }
+    try { learningStorage.setItem(MODE_KEY, next); } catch { /* private browsing */ }
     if (remember) writeTutorMemory({ enabled: true, preferredMode: next, focusTopics: focusTopic ? [focusTopic] : [] });
   };
 
