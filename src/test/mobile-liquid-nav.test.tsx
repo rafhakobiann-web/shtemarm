@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { MOBILE_TAB_TARGETS, MobileNav, getMobileNavIndex } from "@/components/MobileNav";
+import { STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
 
 const mockLocation = vi.hoisted(() => ({pathname: "/", hash: ""}));
 vi.mock("@tanstack/react-router", async (importOriginal) => {
@@ -63,6 +64,8 @@ describe("Quiet mobile navigation", () => {
     ];
     for (const [path,hash,index] of scenarios)
       expect(getMobileNavIndex(path,hash), path + "#" + hash).toBe(index);
+    for (const tool of STUDY_TOOL_LINKS)
+      expect(getMobileNavIndex(tool.to), tool.to).toBe(3);
   });
 
   it("renders four accessible, keyboard-reachable links", () => {
