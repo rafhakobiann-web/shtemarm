@@ -42,11 +42,12 @@ describe("focused student dashboard and protected profile", () => {
 
   it("keeps all study and exam destinations in the dedicated explorer", () => {
     const explore = source("src/routes/explore.tsx");
+    const tools = source("src/lib/study-tool-links.ts");
     for (const route of [
       "/study-plan","/mistakes","/chat","/flashcards","/mini-games",
       "/math","/history","/biology","/study-tools",
     ]) {
-      expect(explore+dashboard).toContain(route);
+      expect(explore+dashboard+tools).toContain(route);
     }
     expect(explore).toContain("EXPLORE_SUBJECTS");
     expect(explore).toContain("type=\"search\"");
