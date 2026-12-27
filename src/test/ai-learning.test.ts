@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { RichText } from "@/components/MathText";
 import { readFileSync } from "node:fs";
 import { studyLabels, STUDY_MODE_DEFAULT, tutorModeInstructions } from "@/lib/ai-study-modes";
 
@@ -169,11 +172,11 @@ describe("Learning-first AI in Shtemarm",()=>{
   it("makes saved answer-key explanations reusable across student answer choices",()=>{
     const subject=read("src/lib/explain.functions.ts");
     const math=read("src/lib/math-explain.functions.ts");
-    expect(subject).toContain("shared-teaching-v2");
+    expect(subject).toContain("shared-teaching-v3");
     expect(subject).toContain("chosen: null");
     expect(subject).toContain("getSavedExplanation(cacheKey)");
     expect(subject).not.toContain('Աշակերտի պատասխանը: ${data.chosen}');
-    expect(math).toContain("math-shared-v5");
+    expect(math).toContain("math-shared-v6");
     expect(math).toContain("getSavedExplanation(cacheKey)");
     expect(math).not.toContain('data.correct, data.chosen ?? ""');
     expect(math).not.toContain('Աշակերտի պատասխանը: ${valueLabel(d.kind, d.chosen)}');
@@ -186,4 +189,25 @@ describe("Learning-first AI in Shtemarm",()=>{
     expect(chat).not.toContain("getSavedExplanation(");
     expect(cache).not.toContain("chatReply");
   });
+  it("renders tutor Markdown as formatting rather than literal marker characters", () => {
+    const html = renderToStaticMarkup(createElement(RichText, {
+      text: "**bold** *italic* ~~removed~~ ++underlined++",
+      katex: null,
+    }));
+    expect(html).toContain("<strong>bold</strong>");
+    expect(html).toContain("<em>italic</em>");
+    expect(html).toContain("<del>removed</del>");
+    expect(html).toContain("<u>underlined</u>");
+    expect(html).not.toContain("**bold**");
+    expect(html).not.toContain("~~removed~~");
+  });
+
+  it("tells the tutor to identify the requested action and all subparts", () => {
+    const prompt = tutorModeInstructions("explain", "hy");
+    expect(prompt).toContain("identify the exact action");
+    expect(prompt).toContain("number of parts");
+    expect(prompt).toContain("address every requested part exactly once");
+    expect(prompt).toContain("Never claim to have read an image");
+  });
+
 });
