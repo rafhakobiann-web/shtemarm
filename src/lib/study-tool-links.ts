@@ -1,13 +1,36 @@
 import {
   BookOpen, Brain, Calculator, CalendarCheck, ClipboardCheck, FileText,
   FlaskConical, Gamepad2, GraduationCap, Languages, Layers, LibraryBig,
-  ListChecks, RotateCcw, Search, Settings, Sparkles, Trophy, Video, Wrench,
+  RotateCcw, Search, Settings, Sparkles, Trophy, Video, Wrench,
+  type LucideIcon,
 } from "lucide-react";
 
-const copy = (hy: string, en: string, ru: string) => ({ hy, en, ru });
+type Lang = "hy" | "en" | "ru";
+type LocalizedCopy = Record<Lang, string>;
+type StudyToolRoute =
+  | "/study-plan" | "/mistakes" | "/flashcards" | "/mini-games" | "/vocabulary"
+  | "/achievements" | "/study-preferences" | "/study-library" | "/solutions"
+  | "/formulas" | "/science-formulas" | "/math-handbook" | "/math-review"
+  | "/english-grammar" | "/english-tests" | "/math-videos" | "/chat"
+  | "/assessment-builder" | "/calc" | "/search" | "/learn" | "/math/play";
+
+type StudyToolItem = {
+  to: StudyToolRoute;
+  title: LocalizedCopy;
+  description: LocalizedCopy;
+  Icon: LucideIcon;
+};
+
+type StudyToolGroup = {
+  id: "progress" | "resources" | "utilities";
+  title: LocalizedCopy;
+  items: readonly StudyToolItem[];
+};
+
+const copy = (hy: string, en: string, ru: string): LocalizedCopy => ({ hy, en, ru });
 
 /** One source of truth for every destination shown in the study-tools directory and Explore. */
-export const STUDY_TOOL_GROUPS = [
+export const STUDY_TOOL_GROUPS: readonly StudyToolGroup[] = [
   {
     id: "progress",
     title: copy("Ուսում և առաջընթաց", "Study and progress", "Учёба и прогресс"),
@@ -48,6 +71,6 @@ export const STUDY_TOOL_GROUPS = [
       { to: "/math/play", title: copy("Մաթեմատիկական վարժանք", "Math practice", "Практика по математике"), description: copy("Վարժվիր մաթեմատիկական առաջադրանքներով", "Practise with mathematics questions", "Решай математические задания"), Icon: Wrench },
     ],
   },
-] as const;
+];
 
-export const STUDY_TOOL_LINKS = STUDY_TOOL_GROUPS.flatMap((group) => group.items);
+export const STUDY_TOOL_LINKS: StudyToolItem[] = STUDY_TOOL_GROUPS.flatMap(group => [...group.items]);
