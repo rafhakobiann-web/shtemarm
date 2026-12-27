@@ -19,6 +19,14 @@ const historyBooks = [1, 2, 3].map((number) =>
   JSON.parse(readFileSync(`public/data/history-book${number}.json`, "utf8")) as Book,
 );
 const catalog = JSON.parse(readFileSync("src/lib/mcp/catalog.json", "utf8")) as CatalogBook[];
+type HistoryBank = {
+  title: string;
+  verified: { method: string };
+  questions: Array<{ source_run: number; num: number; answer: string }>;
+};
+const historyBank = JSON.parse(
+  readFileSync("public/data/history-bank-book1.json", "utf8"),
+) as HistoryBank;
 
 function indexedQuestionCount(section: Section): number {
   return section.units.reduce((total, unit) =>
@@ -61,6 +69,22 @@ describe("Armenian History I–III source data and catalog", () => {
           if (unit.kind === "seq") expect((unit.answer as unknown[]).length).toBeGreaterThan(0);
         }
       }));
+    });
+  });
+
+  it("does not present the auxiliary History bank as fully verified", () => {
+    expect(historyBank.title).toContain("մասամբ ստուգված");
+    expect(historyBank.verified.method).toContain("Full review of other imported entries remains pending.");
+    const sourceRun20 = Object.fromEntries(
+      historyBank.questions
+        .filter((question) => question.source_run === 20)
+        .map((question) => [question.num, question.answer]),
+    );
+    expect(sourceRun20).toMatchObject({
+      "1": "3",
+      "3": "4",
+      "4": "1",
+      "7": "2",
     });
   });
 
