@@ -105,7 +105,6 @@ function ChatPage() {
   };
 
   const greeting = lang === "hy" ? "Ինչո՞վ կարող եմ օգնել այսօր?" : lang === "ru" ? "Чем я могу помочь сегодня?" : "What can I help with today?";
-  const starters = ["Ինչպե՞ս պատրաստվեմ անգլերենի քննությանը", "Բացատրիր Հայոց պատմության թեստի ձևաչափը", "Ի՞նչ է միտոքոնդրիումը", "Լուծիր այս մաթեմատիկական խնդիրը քայլ առ քայլ"];
 
   const composer = (
     <form
@@ -202,20 +201,8 @@ function ChatPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100svh-10rem)] w-full max-w-3xl flex-col gap-6 px-4 py-6">
       {messages.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-8 py-10 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{greeting}</h1>
-          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
-            {starters.map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => void send(tx(s))}
-                className="rounded-2xl border border-border bg-card p-4 text-left text-sm font-medium hover:border-primary/50"
-              >
-                {tx(s)}
-              </button>
-            ))}
-          </div>
         </div>
       ) : (
         <div className="flex flex-1 flex-col gap-5">
