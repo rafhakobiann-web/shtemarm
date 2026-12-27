@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { isChristmasSeason } from "@/lib/seasonal";
+import { isWinterSeason } from "@/lib/seasonal";
 
 type Flake = {
   x: number;
@@ -50,7 +50,7 @@ export function GlobalSnow() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !isChristmasSeason()) return;
+    if (!canvas || !isWinterSeason()) return;
     const context = canvas.getContext("2d");
     if (!context) return;
 
@@ -145,6 +145,6 @@ export function GlobalSnow() {
     };
   }, []);
 
-  if (!isChristmasSeason()) return null;
+  if (!isWinterSeason()) return null;
   return <canvas ref={canvasRef} className="global-snow" aria-hidden="true" />;
 }

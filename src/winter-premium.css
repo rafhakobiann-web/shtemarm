@@ -469,3 +469,11 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
   .snow-playground *::before,
   .snow-playground *::after { transition: none !important; animation: none !important; }
 }
+
+/* Christmas season decorations: a tree and a song player, pointer-transparent except the player. */
+.christmas-tree { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: calc(4.5rem + env(safe-area-inset-bottom)); width: 54px; height: auto; z-index: 9001; pointer-events: none; filter: drop-shadow(0 6px 10px rgb(21 51 78 / 25%)); }
+.christmas-songs { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(9.75rem + env(safe-area-inset-bottom)); z-index: 10000; display: flex; align-items: center; gap: 6px; }
+.christmas-songs-toggle, .christmas-songs-next { border: 1px solid rgb(255 255 255 / 88%); background: linear-gradient(145deg, #fff, #e3f0fa); color: #244766; box-shadow: 0 5px 18px rgb(21 51 78 / 24%); cursor: pointer; }
+.christmas-songs-toggle { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
+.christmas-songs-next { border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700; }
+.christmas-songs button:focus-visible { outline: 3px solid var(--ring, #6b9bc5); outline-offset: 2px; }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/lang";
-import { isChristmasSeason } from "@/lib/seasonal";
+import { isWinterSeason } from "@/lib/seasonal";
 
 const COPY = {
   hy: {
@@ -30,7 +30,7 @@ export function WinterBanner() {
     return () => media.removeEventListener("change", update);
   }, []);
 
-  if (!isChristmasSeason()) return null;
+  if (!isWinterSeason()) return null;
   return (
     <div
       role="region"
