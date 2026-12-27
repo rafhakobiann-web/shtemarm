@@ -1,3 +1,5 @@
+import { learningStorage } from "@/lib/guest-mode";
+
 /** A local navigation shortcut. This does not record answers or change student progress. */
 export const RECENT_STUDY_KEY = "shtemarm:recent-study:v1";
 export const RECENT_STUDY_EVENT = "shtemarm:recent-study-changed";
@@ -27,7 +29,7 @@ type ReadStorage = Pick<Storage, "getItem">;
 type WriteStorage = Pick<Storage, "setItem">;
 
 function browserStorage(): Storage | null {
-  try { return typeof window === "undefined" ? null : window.localStorage; }
+  try { return typeof window === "undefined" ? null : learningStorage as Storage; }
   catch { return null; }
 }
 
