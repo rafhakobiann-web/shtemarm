@@ -28,8 +28,8 @@ export function normalizeRecentStudy(value: unknown): RecentStudy | null {
 type ReadStorage = Pick<Storage, "getItem">;
 type WriteStorage = Pick<Storage, "setItem">;
 
-function browserStorage(): Storage | null {
-  try { return typeof window === "undefined" ? null : learningStorage as Storage; }
+function browserStorage(): (ReadStorage & WriteStorage) | null {
+  try { return typeof window === "undefined" ? null : learningStorage; }
   catch { return null; }
 }
 
