@@ -1,0 +1,41 @@
+/*
+ * Site-wide premium layer, loaded last so it applies after every other
+ * stylesheet. Goals: smoother scrolling (no live backdrop blur on page
+ * surfaces), calmer depth, and a fuller, friendlier icon weight.
+ */
+
+/* Scrolling: live backdrop blur re-renders on every scroll frame. Solid,
+   slightly translucent surfaces keep the same layering without the cost. */
+*,
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Keep translucent surfaces readable now that they no longer blur. */
+[class*="backdrop-blur"],
+[class*="glass"] {
+  background-color: color-mix(in srgb, var(--card) 96%, transparent);
+}
+
+/* Icons: a little more body, softer edges, consistent across the site. */
+svg.lucide {
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Calm, premium surfaces: hairline borders and soft, layered depth. */
+[class*="shadow-xl"],
+[class*="shadow-2xl"] {
+  box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--foreground) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
