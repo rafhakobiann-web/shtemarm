@@ -43,7 +43,7 @@ const copy = {
 } as const;
 
 function savePreferences(value: Preferences) {
-  const { username: _username, ...devicePreferences } = value;
+  const devicePreferences = { textScale: value.textScale, highContrast: value.highContrast, reduceMotion: value.reduceMotion, dock: value.dock, accent: value.accent };
   try { localStorage.setItem(KEY, JSON.stringify(devicePreferences)); } catch { /* keep current-session preferences */ }
 }
 function applyPreferences(value: Preferences) {
