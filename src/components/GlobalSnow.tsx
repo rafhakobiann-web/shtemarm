@@ -1,25 +1,26 @@
 import type { CSSProperties } from "react";
 
-const FLAKE_COUNT = 64;
+const FLAKE_COUNT = 24;
 
 const flakes = Array.from({ length: FLAKE_COUNT }, (_, index) => {
   const depth = index % 3;
-  const duration = 18 + ((index * 7) % 18);
-  const size = depth === 0 ? 3.4 : depth === 1 ? 2.5 : 1.8;
+  const duration = 30 + ((index * 11) % 17);
+  const size = depth === 0 ? 2 : depth === 1 ? 1.6 : 1.2;
   const staticTop = (index * 37.7) % 96;
 
   return {
     id: index,
     depth,
     style: {
-      left: `${(index * 37.7) % 100}%`,
+      left: `${(index * 41.7) % 100}%`,
       top: `${staticTop}%`,
       width: `${size}px`,
       height: `${size}px`,
-      opacity: depth === 0 ? 0.95 : depth === 1 ? 0.82 : 0.68,
+      opacity: depth === 0 ? 0.32 : depth === 1 ? 0.22 : 0.14,
+      "--snow-static-top": `${staticTop}%`,
       animationDuration: `${duration}s`,
       animationDelay: `-${(index * 5.3) % duration}s`,
-      "--snow-drift": `${((index * 17) % 81) - 40}px`,
+      "--snow-drift": `${((index * 13) % 35) - 17}px`,
     } as CSSProperties,
   };
 });
