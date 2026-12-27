@@ -68,7 +68,7 @@ function MathVideosPage() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 pb-28 pt-5 sm:px-6">
-      <Link to="/math/" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
+      <Link to="/math" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" />{t.back}
       </Link>
 
