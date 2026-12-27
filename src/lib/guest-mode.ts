@@ -46,15 +46,52 @@ export function isGuestLearningPath(path: string): boolean {
     || /^\/(?:math(?:\/(?:books|play))?|physics\/(?:books|original|scan-practice)|biology\/original)$/.test(normalized);
 }
 
-/** Never read, overwrite or remove a previous student's saved learning data. */
+/**
+ * Select the storage namespace for the currently authenticated student.
+ * undefined = legacy device-only/offline mode before auth is configured;
+ * null = signed out (session-only data); string = one authenticated account.
+ */
+let activeLearningUserId: string | null | undefined = undefined;
+export function setLearningUserId(userId: string | null | undefined): void {
+  activeLearningUserId = userId;
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("shtemarm:learning-user-changed"));
+}
+
+function storageKey(key: string): string {
+  if (activeLearningUserId === undefined) return key;
+  if (activeLearningUserId === null) return "shtemarm:anonymous-session:" + key;
+  return "shtemarm:user:" + encodeURIComponent(activeLearningUserId) + ":" + key;
+}
+
+/**
+ * Learning records are private to the active account. Signed-out activity is
+ * session-only; guest mode deliberately reads and writes nothing so it cannot
+ * expose or overwrite a previous student's saved work.
+ */
 export const learningStorage: Pick<Storage, "getItem" | "setItem" | "removeItem"> = {
   getItem(key) {
-    return typeof window === "undefined" || isGuestMode() ? null : window.localStorage.getItem(key);
+    if (typeof window === "undefined" || isGuestMode()) return null;
+    try {
+      const name = storageKey(key);
+      return activeLearningUserId === null
+        ? window.sessionStorage.getItem(name)
+        : window.localStorage.getItem(name);
+    } catch { return null; }
   },
   setItem(key, value) {
-    if (typeof window !== "undefined" && !isGuestMode()) window.localStorage.setItem(key, value);
+    if (typeof window === "undefined" || isGuestMode()) return;
+    try {
+      const name = storageKey(key);
+      if (activeLearningUserId === null) window.sessionStorage.setItem(name, value);
+      else window.localStorage.setItem(name, value);
+    } catch { /* Storage can be blocked or full; learning continues in memory. */ }
   },
   removeItem(key) {
-    if (typeof window !== "undefined" && !isGuestMode()) window.localStorage.removeItem(key);
+    if (typeof window === "undefined" || isGuestMode()) return;
+    try {
+      const name = storageKey(key);
+      if (activeLearningUserId === null) window.sessionStorage.removeItem(name);
+      else window.localStorage.removeItem(name);
+    } catch { /* Storage can be unavailable. */ }
   },
 };
