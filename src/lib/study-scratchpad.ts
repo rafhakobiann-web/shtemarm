@@ -1,3 +1,5 @@
+import { learningStorage } from "@/lib/guest-mode";
+
 /** Browser-only personal notes for one study section. Never touches answer progress. */
 export const SCRATCHPAD_MAX_LENGTH = 2500;
 const PREFIX = "shtemarm:study-scratchpad:v1";
@@ -17,7 +19,7 @@ type ScratchpadStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 function browserStorage(): ScratchpadStorage | null {
   try {
-    return typeof window !== "undefined" ? window.localStorage : null;
+    return typeof window !== "undefined" ? learningStorage as ScratchpadStorage : null;
   } catch {
     return null;
   }
