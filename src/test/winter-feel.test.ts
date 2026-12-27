@@ -45,40 +45,28 @@ describe("winter feel and loading", () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.sht-hero-snow \{ display: none; \}/);
   });
 
-  it("mounts subtle site-wide snow and disables it for accessibility preferences", () => {
+  it("renders passive site-wide snow visibly above page content", () => {
     const root = read("src/routes/__root.tsx");
     const component = read("src/components/GlobalSnow.tsx");
     const css = read("src/winter-premium.css");
     expect(root).toContain("<GlobalSnow />");
-    expect(component).toContain("FLAKE_COUNT = 48");
+    expect(component).toContain("FLAKE_COUNT = 64");
     expect(component).toContain('aria-hidden="true"');
-    expect(css).toContain("@keyframes sht-global-snowfall");
-    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
-    expect(css).toContain("html.user-high-contrast .global-snow");
+    expect(component).not.toMatch(/pointermove|pointerdown|addEventListener/);
+    expect(css).toContain("z-index: 9999");
     expect(css).toContain("pointer-events: none");
+    expect(css).toContain("background: #fff");
+    expect(css).toContain("prefers-reduced-motion: reduce");
+    expect(css).toContain("--snow-static-top");
   });
 
-  it("adds layered ambient depth and keeps directional motion blur on snow only", () => {
-    const css = read("src/winter-premium.css");
-    expect(css).toContain("--ambient-shadow-raised");
-    expect(css).toContain("var(--ambient-shadow)");
-    expect(css).toContain(".global-snowflake::after");
-    expect(css).toContain("Directional blur is limited to the moving snow");
-    expect(css).toContain("html.user-reduced-motion :is(");
-    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
-  });
-
-  it("makes snowfall react to pointer movement and adds whole-page scroll motion blur", () => {
+  it("does not apply motion blur to the page or snow", () => {
     const component = read("src/components/GlobalSnow.tsx");
     const css = read("src/winter-premium.css");
-    expect(component).toContain('window.addEventListener("pointermove", onPointerMove');
-    expect(component).toContain('window.addEventListener("pointerdown", onPointerDown');
-    expect(component).toContain('window.addEventListener("scroll", onScroll');
-    expect(component).toContain("--snow-gust-x");
-    expect(component).toContain("--site-motion-blur");
-    expect(css).toContain("#main-content");
-    expect(css).toContain("filter: blur(var(--site-motion-blur))");
-    expect(css).toContain("translate: var(--snow-gust-x, 0px) 0");
+    expect(component).not.toContain("--site-motion-blur");
+    expect(css).not.toContain("--site-motion-blur");
+    expect(css).not.toContain("filter: blur(");
+    expect(css).not.toContain("translate: var(--snow-gust-x");
   });
 
   it("adds a small Santa hat to the shared Shtemarm logo asset", () => {
