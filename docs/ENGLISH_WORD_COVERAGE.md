@@ -25,3 +25,14 @@ Run `npx vitest run src/test/book-vocabulary-coverage.test.ts
 src/test/translation.test.ts` to check coverage against the actual three JSON
 books, token preservation, malformed-form explanations, apostrophes, language
 fallbacks, and the user's `theme` translation. Production build also passes.
+
+
+## Quality-review queue
+
+A source scan of the 3,057 completion entries found 116 entries explicitly marked
+as extraction artifacts, fused or split source text, malformed forms, or technical
+page fragments. These entries are useful for preserving clickable source text,
+but they should not be treated as 116 additional standard dictionary headwords.
+The next vocabulary pass should review these flagged entries against their original
+book context and keep source-preservation explanations separate from ordinary
+headword translations. No new missing source tokens were found by the coverage test.
