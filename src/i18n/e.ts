@@ -207,4 +207,5 @@ export const dict_e: Record<string, string> = {
   "Սպիտակ աղմուկ": "White noise",
   "Ծովի ալիքներ": "Ocean waves",
   "Օդափոխիչ": "Fan hum",
+  "Առաջին գրքի աղբյուրային հարցաշար · մասնակի ստուգված": "Book I source bank · partially checked",
 }
