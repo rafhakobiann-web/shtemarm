@@ -19,7 +19,7 @@ type ScratchpadStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 function browserStorage(): ScratchpadStorage | null {
   try {
-    return typeof window !== "undefined" ? learningStorage as ScratchpadStorage : null;
+    return typeof window !== "undefined" ? learningStorage : null;
   } catch {
     return null;
   }
