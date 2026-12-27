@@ -30,9 +30,9 @@ export const MATH_VIDEO_LESSONS: MathVideoLesson[] = [
   },
 ];
 
-export function getMathVideoUrl(file: string): string | null {
-  const configuredBase = import.meta.env.VITE_MATH_VIDEO_BASE_URL?.replace(/\/$/, "");
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, "");
-  const base = configuredBase || (supabaseUrl ? `${supabaseUrl}/storage/v1/object/public/math-videos` : "");
-  return base ? `${base}/${encodeURIComponent(file)}` : null;
+const MATH_VIDEO_RELEASE_BASE =
+  "https://github.com/rafhakobiann-web/shtemarm/releases/download/math-video-assets";
+
+export function getMathVideoUrl(file: string): string {
+  return `${MATH_VIDEO_RELEASE_BASE}/${encodeURIComponent(file)}`;
 }
