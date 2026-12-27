@@ -22,7 +22,7 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
     "/chat", "/vocabulary", "/mistakes", "/english-grammar", "/english-tests",
     "/math-handbook", "/math-review", "/study-plan", "/study-preferences",
     "/study-library", "/solutions", "/science-formulas", "/formulas", "/math-videos",
-    "/search", "/learn", "/math/play",
+    "/search", "/learn", "/math/play", "/achievements",
   ].includes(path)) return 3;
   if (
     path.startsWith("/book/") || path.startsWith("/study/") ||
