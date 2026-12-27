@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { StudyScratchpad } from "@/components/StudyScratchpad";
+import { setGuestMode } from "@/lib/guest-mode";
 import {
   readScratchpad, scratchpadKey, sanitizeScratchpad,
   SCRATCHPAD_MAX_LENGTH, writeScratchpad,
@@ -8,8 +9,8 @@ import {
 
 vi.mock("@/lib/lang", () => ({ useLang: () => "en" }));
 
-beforeEach(() => window.localStorage.clear());
-afterEach(() => { cleanup(); window.localStorage.clear(); });
+beforeEach(() => { window.localStorage.clear(); setGuestMode(false); });
+afterEach(() => { cleanup(); setGuestMode(false); window.localStorage.clear(); });
 
 describe("per-section study scratchpad", () => {
   it("uses separate keys for each valid book and section", () => {
@@ -30,6 +31,17 @@ describe("per-section study scratchpad", () => {
     expect(writeScratchpad(key, "")).toBe(true);
     expect(readScratchpad(key)).toBe("");
     expect(window.localStorage.getItem("shtemaran-progress-v1")).toBe("keep-progress");
+  });
+
+  it("does not expose or overwrite a previous student's notes in guest mode", () => {
+    const key = scratchpadKey("1", "2");
+    window.localStorage.setItem(key, "Private note from another student");
+    setGuestMode(true);
+    expect(readScratchpad(key)).toBe("");
+    expect(writeScratchpad(key, "Guest note")).toBe(true);
+    expect(window.localStorage.getItem(key)).toBe("Private note from another student");
+    setGuestMode(false);
+    expect(readScratchpad(key)).toBe("Private note from another student");
   });
 
   it("autosaves and restores notes for one section only", () => {
