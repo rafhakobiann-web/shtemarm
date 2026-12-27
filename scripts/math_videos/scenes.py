@@ -49,7 +49,10 @@ class QuadraticEquationLesson(Scene):
         target = float(os.environ.get("MATH_VIDEO_TARGET_DURATION", "110"))
         # Keep the visuals active throughout the narration instead of extending
         # a short clip with a frozen final frame.
-        pause = max(3.0, (target - 31.0) / 8.0)
+        # The eight waits account for the lesson pauses; the rendered transitions
+        # and scene animations take about 19 seconds in total at medium quality.
+        # Keep enough active screen time for the full narration in every language.
+        pause = max(3.0, (target - 19.0) / 8.0)
 
         title = Text(copy["title"], font=font, font_size=31).scale_to_fit_width(11.5)
         title.to_edge(UP)
