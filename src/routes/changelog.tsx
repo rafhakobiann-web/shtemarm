@@ -17,6 +17,20 @@ export const Route = createFileRoute("/changelog")({
 
 const updates = [
   {
+    date: "December 27, 2026",
+    label: "Math video lessons",
+    title: "Learn math with visual explanations",
+    titleHy: "Սովորիր մաթեմատիկան տեսադասերով",
+    titleRu: "Изучай математику с помощью видеоуроков",
+    icon: Sparkles,
+    tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    items: [
+      { emoji: "🎬", en: "A dedicated page brings math video lessons together in one place.", hy: "Մաթեմատիկայի տեսադասերն այժմ հավաքված են մեկ առանձին էջում։", ru: "Видеоуроки по математике собраны на отдельной странице." },
+      { emoji: "🇦🇲", en: "The first lesson is designed with Armenian explanations and narration.", hy: "Առաջին տեսադասը պատրաստված է հայերեն բացատրություններով և ձայնով։", ru: "Первый урок подготовлен с армянскими объяснениями и озвучкой." },
+      { emoji: "📚", en: "More topics can be added to the lesson library over time.", hy: "Ժամանակի ընթացքում տեսադասերի գրադարանում կավելանան նոր թեմաներ։", ru: "Со временем в библиотеке появятся новые темы." },
+    ],
+  },
+  {
     date: "December 14, 2026",
     label: "Easier reading while practising",
     title: "Keep the reading passage close to its questions",
