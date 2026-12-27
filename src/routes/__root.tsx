@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import "../site-styles.css";
 import { WinterBanner } from "@/components/WinterBanner";
 import { GlobalSnow } from "@/components/GlobalSnow";
+import { SnowPlayground } from "@/components/SnowPlayground";
 import { GuestModeNotice } from "@/components/GuestAccess";
 import { isGuestLearningPath, useGuestMode } from "@/lib/guest-mode";
 import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
@@ -256,6 +257,7 @@ function ActiveApp() {
   return (
     <QueryClientProvider client={queryClient}>
       <GlobalSnow />
+      <SnowPlayground />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a className="skip-link" href="#main-content">Skip to content</a>
       <WinterBanner />

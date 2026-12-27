@@ -76,4 +76,18 @@ describe("winter feel and loading", () => {
     expect(logo).toContain('fill="#fff"');
   });
 
+  it("mounts the snow play controls separately from passive falling flakes", () => {
+    const root = read("src/routes/__root.tsx");
+    const playground = read("src/components/SnowPlayground.tsx");
+    const css = read("src/winter-premium.css");
+    expect(root).toContain("<SnowPlayground />");
+    expect(playground).toContain("useLang()");
+    expect(playground).toContain("SNOWBALL_LIMIT = 3");
+    expect(playground).toContain("setSnowmanBuilt(true)");
+    expect(playground).toContain("aria-expanded");
+    expect(css).toContain(".global-snow::before");
+    expect(css).toContain(".global-snow::after");
+    expect(css).toContain(".snow-playground");
+    expect(css).toContain("env(safe-area-inset-bottom)");
+  });
 });

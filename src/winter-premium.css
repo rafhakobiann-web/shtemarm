@@ -301,3 +301,233 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
     top: var(--snow-static-top, 50%) !important;
   }
 }
+
+
+/* Accumulated snowbanks add a quiet winter foreground to every route. */
+.global-snow::before,
+.global-snow::after {
+  content: "";
+  position: absolute;
+  left: -4vw;
+  right: -4vw;
+  bottom: -18px;
+  height: clamp(34px, 6vh, 68px);
+  pointer-events: none;
+  background: linear-gradient(180deg, #fff 0%, #edf6fc 58%, #dceaf5 100%);
+  border-radius: 48% 52% 0 0 / 30% 38% 0 0;
+  box-shadow: 0 -5px 18px rgb(255 255 255 / 48%), 0 -1px 5px rgb(91 132 169 / 12%);
+}
+.global-snow::after {
+  left: 28%;
+  right: -12%;
+  bottom: -27px;
+  height: clamp(24px, 4vh, 48px);
+  opacity: .88;
+  transform: rotate(-1.2deg);
+  border-radius: 55% 45% 0 0 / 42% 30% 0 0;
+}
+.dark .global-snow::before,
+.dark .global-snow::after {
+  background: linear-gradient(180deg, #e8f3fb 0%, #cbddea 58%, #a9c2d6 100%);
+  box-shadow: 0 -5px 18px rgb(192 220 241 / 18%), 0 -1px 5px rgb(0 0 0 / 12%);
+}
+
+/* Snow play is a separate control: the falling flakes remain pointer-transparent. */
+.snow-playground {
+  position: fixed;
+  z-index: 10001;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  font-family: inherit;
+}
+.snow-playground-toggle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgb(255 255 255 / 88%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #e3f0fa);
+  color: #244766;
+  box-shadow: 0 5px 18px rgb(21 51 78 / 24%), 0 1px 0 #fff inset;
+  font-size: 25px;
+  cursor: pointer;
+}
+.snow-playground-toggle:focus-visible,
+.snow-playground button:focus-visible {
+  outline: 3px solid var(--ring, #6b9bc5);
+  outline-offset: 3px;
+}
+.snow-playground-panel {
+  position: absolute;
+  right: 0;
+  bottom: 56px;
+  width: min(320px, calc(100vw - 28px));
+  padding: 14px;
+  border: 1px solid #d6e5f1;
+  border-radius: 18px;
+  background: rgb(250 253 255 / 97%);
+  color: #193b5a;
+  box-shadow: 0 16px 44px rgb(17 42 65 / 26%), 0 1px 0 #fff inset;
+  backdrop-filter: none;
+}
+.dark .snow-playground-panel {
+  border-color: #526c83;
+  background: rgb(23 43 62 / 98%);
+  color: #edf6ff;
+}
+.snow-playground-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.snow-playground-close {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+.snow-playground-hint,
+.snow-playground-status {
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #526b82;
+}
+.dark .snow-playground-hint,
+.dark .snow-playground-status { color: #bdcede; }
+.snowball-tray {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 8px;
+}
+.snowball {
+  width: 30px;
+  height: 30px;
+  border: 1px dashed #9bb8cf;
+  border-radius: 50%;
+  background: #edf6fc;
+}
+.snowball-filled {
+  border: 1px solid #c1d8e9;
+  background: radial-gradient(circle at 32% 26%, #fff 0 18%, #e5f2fb 56%, #b9d1e4 100%);
+  box-shadow: 0 3px 8px rgb(53 91 122 / 20%);
+}
+.snow-playground-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.snow-playground-action {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #315f89;
+  border-radius: 10px;
+  background: #315f89;
+  color: white;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.snow-playground-secondary {
+  background: #e5eef7;
+  color: #244766;
+}
+.snow-playground-action:disabled {
+  cursor: not-allowed;
+  opacity: .42;
+}
+.snowman-result {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 142px;
+  padding-top: 18px;
+  filter: drop-shadow(0 5px 5px rgb(42 73 98 / 16%));
+}
+.snowman-head,
+.snowman-middle,
+.snowman-base {
+  position: relative;
+  display: block;
+  border: 1px solid #c5d9e8;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #fff 0 16%, #edf6fc 60%, #c8dce9 100%);
+}
+.snowman-head { z-index: 3; width: 39px; height: 39px; margin-bottom: -2px; }
+.snowman-middle { z-index: 2; width: 56px; height: 49px; margin-bottom: -3px; }
+.snowman-base { z-index: 1; width: 76px; height: 58px; }
+.snowman-head::before {
+  content: "••";
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  color: #263e52;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+.snowman-head i {
+  position: absolute;
+  top: 19px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-left: 10px solid #e98b42;
+}
+.snowman-middle::after {
+  content: "●  ●  ●";
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  color: #526b82;
+  font-size: 9px;
+}
+.snowman-hat {
+  position: absolute;
+  z-index: 4;
+  top: 7px;
+  width: 29px;
+  height: 13px;
+  border-radius: 4px 4px 1px 1px;
+  background: #b83c3c;
+  transform: rotate(-7deg);
+}
+.snowman-hat::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -3px;
+  width: 37px;
+  height: 5px;
+  border-radius: 5px;
+  background: #fff;
+}
+.snowman-arm {
+  position: absolute;
+  z-index: 4;
+  top: 75px;
+  width: 31px;
+  height: 3px;
+  border-radius: 3px;
+  background: #8a6849;
+}
+.snowman-arm-left { left: calc(50% - 48px); transform: rotate(-28deg); }
+.snowman-arm-right { right: calc(50% - 48px); transform: rotate(28deg); }
+@media (prefers-reduced-motion: reduce) {
+  .snow-playground *,
+  .snow-playground *::before,
+  .snow-playground *::after { transition: none !important; animation: none !important; }
+}
