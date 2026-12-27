@@ -34,3 +34,7 @@ assert.ok(!/SUPABASE/i.test(workflow));
 assert.ok(!/service_role|SERVICE_ROLE_KEY|SUPABASE/i.test(catalog));
 
 console.log("Math video catalog, localized scenes, player wiring, and workflow checks passed.");
+
+assert.ok(workflow.includes("AZURE_SPEECH_KEY"));
+assert.ok(workflow.includes("AZURE_SPEECH_REGION"));
+assert.ok(workflow.includes("steps.render_videos.outputs.rendered"));
