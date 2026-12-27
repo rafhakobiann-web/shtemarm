@@ -50,13 +50,6 @@ describe("exploration-first information architecture",()=>{
     expect(directory).toContain("STUDY_TOOL_GROUPS.map");
   });
 
-  it("lets students search directly for a subject",()=>{"))});
-      expect(link).toHaveAttribute("href", item.to);
-    }
-    const directory = readFileSync("src/routes/study-tools.tsx","utf8");
-    expect(directory).toContain("STUDY_TOOL_GROUPS.map");
-  });
-
   it("lets students search directly for a subject",()=>{
     render(<ExplorePage/>);
     expect(screen.getByRole("heading",{name:"Find a subject, exam, or tool"})).toBeInTheDocument();
