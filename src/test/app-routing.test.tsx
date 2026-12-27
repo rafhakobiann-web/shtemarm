@@ -21,7 +21,8 @@ describe("App routing", () => {
     "/mistakes", "/onboarding", "/physics/books", "/physics/original",
     "/physics/scan-practice", "/practice-history", "/solutions", "/science-formulas",
     "/study/33/1", "/study-plan", "/subject/math", "/support", "/test/33",
-    "/vocabulary",
+    "/vocabulary", "/mcp", "/sitemap.xml", "/.well-known/oauth-protected-resource",
+    "/api/public-auth-config", "/.lovable/oauth/consent",
   ];
 
   it.each(paths)("resolves %s to its actual route rather than the root/404", (path) => {
