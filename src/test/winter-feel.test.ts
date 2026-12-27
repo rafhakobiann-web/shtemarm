@@ -58,27 +58,25 @@ describe("winter feel and loading", () => {
     expect(css).toContain("pointer-events: none");
   });
 
-  it("adds layered ambient depth and keeps directional motion blur on snow only", () => {
+  it("adds layered ambient depth without applying motion blur", () => {
     const css = read("src/winter-premium.css");
     expect(css).toContain("--ambient-shadow-raised");
     expect(css).toContain("var(--ambient-shadow)");
-    expect(css).toContain(".global-snowflake::after");
-    expect(css).toContain("Directional blur is limited to the moving snow");
-    expect(css).toContain("html.user-reduced-motion :is(");
-    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(css).not.toContain("--site-motion-blur");
+    expect(css).not.toContain("filter: blur(");
   });
 
-  it("makes snowfall react to pointer movement and adds whole-page scroll motion blur", () => {
+  it("keeps snowfall passive and layered above every page without motion blur", () => {
     const component = read("src/components/GlobalSnow.tsx");
     const css = read("src/winter-premium.css");
-    expect(component).toContain('window.addEventListener("pointermove", onPointerMove');
-    expect(component).toContain('window.addEventListener("pointerdown", onPointerDown');
-    expect(component).toContain('window.addEventListener("scroll", onScroll');
-    expect(component).toContain("--snow-gust-x");
-    expect(component).toContain("--site-motion-blur");
-    expect(css).toContain("#main-content");
-    expect(css).toContain("filter: blur(var(--site-motion-blur))");
-    expect(css).toContain("translate: var(--snow-gust-x, 0px) 0");
+    expect(component).toContain("Decorative foreground snowfall");
+    expect(component).not.toContain("pointermove");
+    expect(component).not.toContain("pointerdown");
+    expect(component).not.toContain("scroll");
+    expect(css).toContain("z-index: 9999");
+    expect(css).toContain("pointer-events: none");
+    expect(css).not.toContain("--site-motion-blur");
+    expect(css).not.toContain("filter: blur(");
   });
 
   it("adds a small Santa hat to the shared Shtemarm logo asset", () => {
