@@ -104,7 +104,7 @@ export function AppHeader() {
             <Search className="size-5" aria-hidden="true"/>
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
-            <Button variant="outline" size="icon" className="sht-menu-trigger size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>
+            <Button variant="outline" size="icon" className="sht-menu-trigger relative size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>
               <Menu className="size-5" aria-hidden="true" />
               {!featureSeen && <span aria-label={t.newLabel} className="absolute right-2 top-2 size-2 rounded-full bg-destructive" />}
             </Button>
