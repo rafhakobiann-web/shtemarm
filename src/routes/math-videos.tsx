@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpenText, CheckCircle2, Clapperboard, Play, Search, Video } from "lucide-react";
 import { useLang } from "@/lib/lang";
@@ -55,6 +55,7 @@ function MathVideosPage() {
   const t = COPY[lang];
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const playbackTime = useRef(0);
   const lessons = useMemo(() => {
     const q = query.trim().toLocaleLowerCase();
     return MATH_VIDEO_LESSONS.filter((lesson) => {
@@ -119,7 +120,7 @@ function MathVideosPage() {
         </div>
         {lessons.length ? <div className="grid gap-4 md:grid-cols-2">
           {lessons.map((lesson) => {
-            const videoUrl = getMathVideoUrl(lesson.file);
+            const videoUrl = getMathVideoUrl(lesson.files[lang]);
             return <article key={lesson.id} className="overflow-hidden rounded-2xl border bg-card">
               <div className="relative grid aspect-video place-items-center overflow-hidden bg-muted/70">
                 <div className="absolute inset-0 grid place-items-center opacity-20">
@@ -134,7 +135,7 @@ function MathVideosPage() {
               </div>
               <div className="space-y-3 p-4">
                 <div><p className="text-xs font-bold text-primary">{lesson.topic[lang]}</p><h3 className="mt-1 text-lg font-black">{lesson.title[lang]}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lesson.description[lang]}</p></div>
-                <video controls preload="metadata" playsInline className="w-full rounded-xl bg-black" aria-label={lesson.title[lang]}>
+                <video key={videoUrl} controls preload="metadata" playsInline className="w-full rounded-xl bg-black" aria-label={lesson.title[lang]} onTimeUpdate={(event) => { playbackTime.current = event.currentTarget.currentTime; }} onLoadedMetadata={(event) => { const video = event.currentTarget; if (playbackTime.current > 0 && Number.isFinite(video.duration)) video.currentTime = Math.min(playbackTime.current, Math.max(0, video.duration - 0.25)); }}>
                   <source src={videoUrl} type="video/mp4" />
                 </video>
                 <a href={videoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary hover:underline"><Play className="size-4" />{t.play}</a>
