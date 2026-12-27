@@ -263,7 +263,6 @@ function ActiveApp() {
     <QueryClientProvider client={queryClient}>
       <GlobalSnow />
       <SnowPlayground />
-      <ChristmasTree />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a className="skip-link" href="#main-content">Skip to content</a>
       <WinterBanner />
@@ -274,6 +273,7 @@ function ActiveApp() {
         <GuestModeNotice />
         <TranslationProvider><AuthBoundary><Outlet /></AuthBoundary></TranslationProvider>
       </main>
+      <ChristmasTree />
       {!publicView && <MobileNav />}
       <StudyTutorDrawer showLauncher={false} />
       <Toaster />
