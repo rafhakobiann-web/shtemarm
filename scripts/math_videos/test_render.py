@@ -30,10 +30,10 @@ class NarrationRetryTests(unittest.IsolatedAsyncioTestCase):
                 selected = await render.synthesize_narration(
                     render.NARRATION["hy"], "hy", destination
                 )
+                self.assertGreaterEqual(destination.stat().st_size, 1024)
 
         self.assertEqual(selected, "hy-AM-HaykNeural")
         self.assertEqual(calls, [render.TTS_VOICE["hy"]] * 3 + ["hy-AM-HaykNeural"])
-        self.assertGreaterEqual(destination.stat().st_size, 1024)
 
     async def test_fails_clearly_after_all_voices_and_retries_fail(self):
         calls = []
