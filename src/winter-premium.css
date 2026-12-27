@@ -184,6 +184,7 @@ html:not(.user-high-contrast) :is(.sht-home-subject-card, .sht-home-quick-link, 
   display: block;
   border-radius: 50%;
   background: rgb(255 255 255 / 96%);
+  filter: blur(var(--snow-blur, 0px));
   box-shadow: 0 0 5px rgb(255 255 255 / 42%);
   will-change: transform;
   animation-name: sht-global-snowfall;
