@@ -1,11 +1,13 @@
+export type MathVideoLanguage = "hy" | "en" | "ru";
+
 export type MathVideoLesson = {
   id: string;
-  title: { hy: string; en: string; ru: string };
-  description: { hy: string; en: string; ru: string };
-  topic: { hy: string; en: string; ru: string };
-  duration: string;
+  title: Record<MathVideoLanguage, string>;
+  description: Record<MathVideoLanguage, string>;
+  topic: Record<MathVideoLanguage, string>;
+  duration: Record<MathVideoLanguage, string>;
   level: "basic" | "intermediate" | "advanced";
-  file: string;
+  files: Record<MathVideoLanguage, string>;
   tags: string[];
 };
 
@@ -18,14 +20,18 @@ export const MATH_VIDEO_LESSONS: MathVideoLesson[] = [
       ru: "Корни квадратного уравнения",
     },
     description: {
-      hy: "Պարաբոլի անիմացիա և հայերեն ձայնային բացատրություն՝ x² − 4 = 0 հավասարման արմատների մասին։",
-      en: "Explore the parabola, its x-intercepts, and the solutions of x² − 4 = 0.",
-      ru: "Изучи параболу, точки пересечения с осью и решения уравнения x² − 4 = 0.",
+      hy: "Տեսողական բացատրություն՝ պարաբոլի, x առանցքի հետ հատման կետերի և x² − 4 = 0 հավասարման լուծումների մասին։",
+      en: "A visual explanation of the parabola, its x-intercepts, and the solutions of x² − 4 = 0.",
+      ru: "Наглядное объяснение параболы, точек пересечения с осью x и решений уравнения x² − 4 = 0.",
     },
     topic: { hy: "Հավասարումներ", en: "Equations", ru: "Уравнения" },
-    duration: "≈ 15 sec",
+    duration: { hy: "Կարճ դաս", en: "Short lesson", ru: "Краткий урок" },
     level: "basic",
-    file: "quadratic-equation.mp4",
+    files: {
+      hy: "quadratic-equation-hy.mp4",
+      en: "quadratic-equation-en.mp4",
+      ru: "quadratic-equation-ru.mp4",
+    },
     tags: ["equations", "functions", "parabola"],
   },
 ];
