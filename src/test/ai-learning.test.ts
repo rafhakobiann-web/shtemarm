@@ -210,4 +210,16 @@ describe("Learning-first AI in Shtemarm",()=>{
     expect(prompt).toContain("Never claim to have read an image");
   });
 
+  it("verifies question instructions and answer keys before producing explanations", () => {
+    const subject = read("src/lib/explain.functions.ts");
+    const math = read("src/lib/math-explain.functions.ts");
+    const bank = read("src/lib/question-explanations.functions.ts");
+    expect(subject).toContain("ինչ է պահանջվում անել և ինչ արդյունք է սպասվում");
+    expect(math).toContain("կոնկրետ պահանջվող արդյունքը");
+    expect(bank).toContain("առաջադրանքի գործողությունը և պահանջվող արդյունքը");
+    expect(subject).toContain("Եթե բանալին հակասում է պայմանին");
+    expect(math).toContain("Բանալին օգտագործիր որպես ստուգման հղում, ոչ թե որպես ապացույց");
+    expect(bank).toContain("Եթե բանալին հակասում է պայմանի ստուգված լուծմանը");
+  });
+
 });
