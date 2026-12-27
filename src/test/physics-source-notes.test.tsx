@@ -1,10 +1,11 @@
-import { beforeEach,describe,expect,it,vi } from "vitest";
+import { afterEach,beforeEach,describe,expect,it,vi } from "vitest";
 import { fireEvent,render,screen } from "@testing-library/react";
 import { setGuestMode } from "@/lib/guest-mode";
 import { PhysicsSourceNotes,readPhysicsSourceAnswers,savePhysicsSourceAnswers,
   type SourceAnswer } from "@/components/PhysicsSourceNotes";
 
 beforeEach(()=>{window.localStorage.clear();setGuestMode(false);});
+afterEach(()=>setGuestMode(false));
 const answer:SourceAnswer={
   id:"source-1",question:145,page:34,answer:"3",checked:false,date:"2026-10-27T10:00:00.000Z",
 };
