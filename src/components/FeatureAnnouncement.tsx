@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clapperboard, Sparkles } from "lucide-react";
 import { useLang } from "@/lib/lang";
-import { isFeatureSeen, markFeatureSeen } from "@/lib/feature-discovery";
+import { dismissFeatureAnnouncement, isAnnouncementDismissed, markFeatureSeen } from "@/lib/feature-discovery";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
@@ -31,11 +31,11 @@ export function FeatureAnnouncement() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!isFeatureSeen()) setOpen(true);
+    if (!isAnnouncementDismissed()) setOpen(true);
   }, []);
 
   const dismiss = () => {
-    markFeatureSeen();
+    dismissFeatureAnnouncement();
     setOpen(false);
   };
 
@@ -56,7 +56,7 @@ export function FeatureAnnouncement() {
           <button type="button" onClick={dismiss} className="min-h-11 rounded-xl px-4 text-sm font-semibold text-muted-foreground hover:bg-muted">
             {t.later}
           </button>
-          <Link to="/math-videos" onClick={dismiss}
+          <Link to="/math-videos" onClick={() => { markFeatureSeen(); dismiss(); }}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90">
             {t.action}<ArrowRight className="size-4" aria-hidden="true" />
           </Link>
