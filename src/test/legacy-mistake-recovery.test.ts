@@ -17,7 +17,7 @@ const book = (id: number, unitId: string): Book => ({
 });
 
 describe("Recovery of pre-notebook wrong answers", () => {
-  beforeEach(() => window.localStorage.clear());
+  beforeEach(() => { window.localStorage.clear(); setGuestMode(false); });
 
   it("reconstructs an old wrong result with the original question without inventing an answer", () => {
     const found = matchHistoricalBookMistakes(
