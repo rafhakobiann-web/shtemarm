@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from gtts import gTTS
+import edge_tts
 
 NARRATION = {
     "hy": (
@@ -76,7 +77,11 @@ NARRATION = {
     ),
 }
 
-GTTS_LANGUAGE = {"hy": "hy", "en": "en", "ru": "ru"}
+TTS_VOICE = {
+    "hy": "hy-AM-AnahitNeural",
+    "en": "en-US-AriaNeural",
+    "ru": "ru-RU-SvetlanaNeural",
+}
 
 
 class RenderError(RuntimeError):
@@ -100,7 +105,7 @@ def render(output_dir: Path, language: str, quality: str = "m") -> Path:
     narration = work_dir / f"{stem}.mp3"
     destination = output_dir / f"{stem}.mp4"
 
-    gTTS(text=NARRATION[language], lang=GTTS_LANGUAGE[language], slow=False).save(str(narration))
+    asyncio.run(edge_tts.Communicate(text=NARRATION[language], voice=TTS_VOICE[language]).save(str(narration)))
     audio_duration = probe_duration(narration)
 
     environment = os.environ.copy()
