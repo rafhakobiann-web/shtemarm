@@ -16,7 +16,7 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
   const anchor = hash.replace(/^#/, "");
   if (path === "/" || path === "/dashboard") return 0;
   if (path === "/explore") return anchor === "exams" ? 2 : 1;
-  if (["/profile", "/achievements", "/learning-insights", "/practice-history", "/onboarding", "/auth", "/about", "/download", "/changelog", "/feedback", "/support", "/admin/explanations", "/admin/feedback"].includes(path)) return -1;
+  if (["/profile", "/learning-insights", "/practice-history", "/onboarding", "/auth", "/about", "/download", "/changelog", "/feedback", "/support", "/admin/explanations", "/admin/feedback"].includes(path)) return -1;
   if ([
     "/study-tools", "/flashcards", "/mini-games", "/assessment-builder", "/calc",
     "/chat", "/vocabulary", "/mistakes", "/english-grammar", "/english-tests",
