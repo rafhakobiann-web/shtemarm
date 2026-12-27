@@ -57,4 +57,14 @@ describe("winter feel and loading", () => {
     expect(css).toContain("html.user-high-contrast .global-snow");
     expect(css).toContain("pointer-events: none");
   });
+
+  it("adds layered ambient depth and keeps directional motion blur on snow only", () => {
+    const css = read("src/winter-premium.css");
+    expect(css).toContain("--ambient-shadow-raised");
+    expect(css).toContain("var(--ambient-shadow)");
+    expect(css).toContain(".global-snowflake::after");
+    expect(css).toContain("Directional blur is limited to the moving snow");
+    expect(css).toContain("html.user-reduced-motion :is(");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+  });
 });
