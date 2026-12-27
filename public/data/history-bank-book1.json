@@ -1,7 +1,7 @@
 {
  "subject": "history",
  "book": "patm-1",
- "title": "Հայոց պատմություն · Շտեմարան 1 · Միայն ստուգված միակողմանի հարցեր",
+ "title": "Հայոց պատմություն · Շտեմարան 1 · աղբյուրային հարցաշար (մասամբ ստուգված)",
  "verified": {
   "method": "Incremental Book 1 PDF review. Added questions checked against their printed pages and answer table. Full review of other imported entries remains pending.",
   "single_choice_only": true
