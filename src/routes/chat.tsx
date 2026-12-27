@@ -28,7 +28,6 @@ type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offl
 import { useKatex, RichText } from "@/components/MathText";
 
 
-const STARTERS = ["Ինչպե՞ս պատրաստվեմ անգլերենի քննությանը", "Բացատրիր Հայոց պատմության թեստի ձևաչափը", "Ի՞նչ է միտոքոնդրիումը"];
 const MODE_KEY = "shtemarm:tutor-mode:v1";
 function readPreferredMode(): StudyMode {
   try {
