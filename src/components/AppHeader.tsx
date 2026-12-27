@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { initLang, setLang, useLang, type Lang } from "@/lib/lang";
 import { resolvedTheme, setAppearance, useAppearance } from "@/lib/theme";
 import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";
+import { markFeatureSeen, useFeatureSeen } from "@/lib/feature-discovery";
 
 const LANG_NAMES: Record<Lang,string> = {hy:"Հայերեն",en:"English",ru:"Русский"};
 
@@ -20,7 +21,7 @@ const COPY = {
     account:"Հաշիվ", dark:"Մուգ տեսք", language:"Լեզու", browse:"Գտիր անհրաժեշտը",
     resources:"Այլ հղումներ", videos:"Մաթեմատիկայի տեսադասեր", download:"Ներբեռնել հավելվածը", updates:"Թարմացումներ",
     support:"Աջակցություն", feedback:"Գրել մեզ", landing:"Ներկայացման էջ",
-    examHint:"Քննություններ և վարժանքներ՝ ըստ առարկայի",
+    examHint:"Քննություններ և վարժանքներ՝ ըստ առարկայի", newLabel:"Նոր",
   },
   en: {
     nav:"Main navigation", home:"Home", explore:"Explore", exams:"Exams", tools:"Tools",
@@ -28,7 +29,7 @@ const COPY = {
     dark:"Dark mode",language:"Language",browse:"Find what you need",
     resources:"Other links",videos:"Math video lessons",download:"Download app",updates:"What's new",
     support:"Support",feedback:"Contact us",landing:"About Shtemarm",
-    examHint:"Exams and practice by subject",
+    examHint:"Exams and practice by subject", newLabel:"New",
   },
   ru: {
     nav:"Основное меню",home:"Главная",explore:"Обзор",exams:"Экзамены",tools:"Инструменты",
@@ -36,7 +37,7 @@ const COPY = {
     dark:"Тёмная тема",language:"Язык",browse:"Найди нужное",
     resources:"Другие ссылки",videos:"Видеоуроки по математике",download:"Скачать приложение",updates:"Обновления",
     support:"Поддержка",feedback:"Связаться",landing:"О Shtemarm",
-    examHint:"Экзамены и задания по предметам",
+    examHint:"Экзамены и задания по предметам", newLabel:"Новое",
   },
 } as const;
 
@@ -48,6 +49,11 @@ export function AppHeader() {
   const [hydrated,setHydrated] = useState(false);
   const [open,setOpen] = useState(false);
   const [email,setEmail] = useState<string|null>(null);
+  const featureSeen = useFeatureSeen();
+
+  useEffect(() => {
+    if (location.pathname === "/math-videos") markFeatureSeen();
+  }, [location.pathname]);
 
   useEffect(() => {initLang();setHydrated(true);}, []);
   useEffect(() => {
@@ -100,6 +106,7 @@ export function AppHeader() {
           <Sheet open={open} onOpenChange={setOpen}>
             <Button variant="outline" size="icon" className="sht-menu-trigger size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>
               <Menu className="size-5" aria-hidden="true" />
+              {!featureSeen && <span aria-label={t.newLabel} className="absolute right-2 top-2 size-2 rounded-full bg-destructive" />}
             </Button>
             <SheetContent side="right" className="flex w-[min(22rem,92vw)] flex-col gap-5 overflow-y-auto">
               <SheetHeader>
@@ -117,7 +124,10 @@ export function AppHeader() {
 
               <div className="space-y-1 border-t pt-4">
                 <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.resources}</p>
-                <Link to="/math-videos" onClick={close} className={menuClass}><Clapperboard className="size-4"/>{t.videos}</Link>
+                <Link to="/math-videos" onClick={() => { markFeatureSeen(); close(); }} className={menuClass}>
+                  <Clapperboard className="size-4"/><span className="min-w-0 flex-1">{t.videos}</span>
+                  {!featureSeen && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-extrabold text-primary">{t.newLabel}</span>}
+                </Link>
                 <Link to="/download" onClick={close} className={menuClass}><Download className="size-4"/>{t.download}</Link>
                 <Link to="/changelog" onClick={close} className={menuClass}><History className="size-4"/>{t.updates}</Link>
                 <Link to="/feedback" onClick={close} className={menuClass}><MessageCircle className="size-4"/>{t.feedback}</Link>
