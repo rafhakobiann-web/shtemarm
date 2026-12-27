@@ -247,6 +247,7 @@ export async function pullAndMerge() {
     await completeGuestUpgrade();
     return;
   }
+  if (isGuestMode()) setGuestMode(false);
   // Never merge the unscoped legacy device cache into an account: it may belong
   // to a different student who previously used this browser. Only the explicit
   // guest-upgrade flow may transfer an anonymous snapshot into an account.
