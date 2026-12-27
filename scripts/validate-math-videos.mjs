@@ -19,7 +19,7 @@ assert.match(scene, /class QuadraticEquationLesson/);
 assert.match(scene, /x\^2 - 4 = 0/);
 assert.match(scene, /x_1=-2/);
 assert.match(scene, /x_2=2/);
-assert.match(renderer, /gTTS\(text=NARRATION\[language\], lang=GTTS_LANGUAGE\[language\]/);
+assert.match(renderer, /edge_tts\.Communicate\(text=NARRATION\[language\], voice=TTS_VOICE\[language\]\)/);
 assert.match(page, /lesson\.files\[lang\]/);
 assert.match(page, /onLoadedMetadata/);
 assert.match(workflow, /fonts-noto-core/);
