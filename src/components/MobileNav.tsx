@@ -19,8 +19,10 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
   if (["/profile", "/achievements", "/learning-insights"].includes(path)) return -1;
   if ([
     "/study-tools", "/flashcards", "/mini-games", "/assessment-builder", "/calc",
-    "/chat", "/vocabulary", "/mistakes", "/english-grammar", "/math-handbook",
-    "/math-review", "/study-plan",
+    "/chat", "/vocabulary", "/mistakes", "/english-grammar", "/english-tests",
+    "/math-handbook", "/math-review", "/study-plan", "/study-preferences",
+    "/study-library", "/solutions", "/science-formulas", "/formulas", "/math-videos",
+    "/search", "/learn",
   ].includes(path)) return 3;
   if (
     path.startsWith("/book/") || path.startsWith("/study/") ||
@@ -34,7 +36,7 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
     path === "/history" || path === "/biology" ||
     path.startsWith("/physics/scan-practice")
   ) return 2;
-  return 0;
+  return -1;
 }
 
 export function MobileNav() {
