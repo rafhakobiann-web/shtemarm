@@ -3048,7 +3048,7 @@ export const BOOK_VOCABULARY_COMPLETION_HY: Record<string, string> = {
   "bushes": "թփեր",
   "playwrights": "դրամատուրգներ",
   "appetizing": "ախորժաբեր",
-  "exotic-looking": "արտասովոր տեսք ունեցող"
+  "exotic-looking": "արտասովոր տեսք ունեցող",
   "mc": "բազմակի ընտրությամբ առաջադրանքի նշում (multiple choice)",
   "ł": "ֆունտ ստերլինգի նշան․ աղբյուրում Ł-ը հավանաբար փոխարինում է £ նշանին",
   "déjà": "արդեն տեսած՝ déjà vu արտահայտության մաս",
