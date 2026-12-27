@@ -58,7 +58,7 @@ function readPreferences(): Preferences {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<Preferences> | null;
     if (saved) return { ...defaults, ...saved, accent: normalizeAccent(saved.accent), username: readUsername() };
   } catch { /* ignore invalid stored settings */ }
-  return defaults;
+  return { ...defaults, username: readUsername() };
 }
 
 function readUsername(): string {
