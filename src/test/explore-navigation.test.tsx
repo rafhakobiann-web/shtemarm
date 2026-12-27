@@ -40,8 +40,17 @@ describe("exploration-first information architecture",()=>{
     const destinations = STUDY_TOOL_LINKS.map(item => item.to);
     expect(new Set(destinations).size).toBe(destinations.length);
     render(<ExplorePage/>);
+    const links = screen.getAllByRole("link");
     for (const item of STUDY_TOOL_LINKS) {
-      const link = screen.getByRole("link", {name: new RegExp(item.title.en.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  it("lets students search directly for a subject",()=>{"))});
+      const link = links.find(candidate => candidate.getAttribute("href") === item.to);
+      expect(link, item.to).toBeDefined();
+      expect(link).toHaveTextContent(item.title.en);
+    }
+    const directory = readFileSync("src/routes/study-tools.tsx","utf8");
+    expect(directory).toContain("STUDY_TOOL_GROUPS.map");
+  });
+
+  it("lets students search directly for a subject",()=>{"))});
       expect(link).toHaveAttribute("href", item.to);
     }
     const directory = readFileSync("src/routes/study-tools.tsx","utf8");
