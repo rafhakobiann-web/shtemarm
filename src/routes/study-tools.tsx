@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import { useLang, useTx } from "@/lib/lang";
 import { STUDY_TOOL_GROUPS } from "@/lib/study-tool-links";
 
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/study-tools")({
       { property: "og:title", content: "Shtemarm · Ուսումնական գործիքներ" },
       { property: "og:description", content: "Ուսումնական գործիքներ՝ կրկնության, դասերի և առաջադրանքների համար։" },
     { title: "Shtemarm · Ուսումնական գործիքներ" },
-    { name: "description", content: "Ուսումնական առաջընթացի տվյալներ և անհատական ուսումնական գործիքներ։" },
+    { name: "description", content: "Ուսումնական գործիքներ՝ կրկնության, դասերի և առաջադրանքների համար։" },
   ] }),
   component: StudyToolsPage,
 });
