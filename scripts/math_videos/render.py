@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -68,14 +69,15 @@ def render(output_dir: Path, language: str, quality: str = "m") -> Path:
 
     gTTS(text=NARRATION[language], lang=GTTS_LANGUAGE[language], slow=False).save(str(narration))
 
+    environment = os.environ.copy()
+    environment["MATH_VIDEO_LANGUAGE"] = language
     command = [
         sys.executable, "-m", "manim", f"-q{quality}", "-r", "1280,720",
         "--format", "mp4", "--media_dir", str(work_dir),
         str(Path(__file__).with_name("scenes.py")), "QuadraticEquationLesson",
         "-o", f"{stem}-silent",
-        "--", language,
     ]
-    subprocess.run(command, check=True)
+    subprocess.run(command, check=True, env=environment)
     matches = list(work_dir.rglob(f"{stem}-silent.mp4"))
     if not matches:
         raise RenderError(f"Manim did not produce the {language} lesson video")
