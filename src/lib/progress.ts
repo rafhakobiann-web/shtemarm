@@ -14,6 +14,7 @@ export type Progress = {
 
 const KEY = "shtemaran-progress-v1";
 const GUEST_UPGRADE_KEY = "shtemarm:guest-progress-upgrade:v1";
+const userProgressKey = (userId: string) => `${KEY}:user:${userId}`;
 const empty: Progress = { answers: {}, xp: 0, streak: 0, lastDay: "", exams: [], mode: "game" };
 let pendingGuestProgress: Progress | null = null;
 let upgradePromise: Promise<void> | null = null;
@@ -51,6 +52,7 @@ export function normalizeProgress(value: unknown): Progress {
 }
 let state: Progress = { ...empty };
 let loaded = false;
+let activeUserId: string | null = null;
 const subs = new Set<() => void>();
 
 function load() {
@@ -73,7 +75,7 @@ function persist() {
   // Progress must remain usable even when storage is blocked or its quota is exhausted.
   if (typeof window !== "undefined" && !isGuestMode()) {
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(state));
+      window.localStorage.setItem(activeUserId ? userProgressKey(activeUserId) : KEY, JSON.stringify(state));
     } catch {
       // Keep the in-memory copy; storage can fail in private or restricted browser contexts.
     }
@@ -97,12 +99,31 @@ export function update(fn: (p: Progress) => Progress) {
 
 /** Start a clean guest session without reading or deleting a student's saved data. */
 export function resetGuestProgress() {
+  activeUserId = null;
   pendingGuestProgress = null;
   state = normalizeProgress(null);
   loaded = true;
   if (typeof window !== "undefined") {
     try { window.localStorage.removeItem(GUEST_UPGRADE_KEY); } catch { /* storage unavailable */ }
   }
+  subs.forEach((f) => f());
+}
+
+/** Activate an account-specific local cache before rendering its private progress. */
+export function activateProgressAccount(userId: string | null) {
+  if (userId === activeUserId && loaded) return;
+  activeUserId = userId;
+  if (!userId) {
+    if (!isGuestMode()) state = normalizeProgress(null);
+  } else {
+    try {
+      const raw = window.localStorage.getItem(userProgressKey(userId));
+      state = raw ? normalizeProgress(JSON.parse(raw)) : normalizeProgress(null);
+    } catch {
+      state = normalizeProgress(null);
+    }
+  }
+  loaded = true;
   subs.forEach((f) => f());
 }
 
@@ -174,10 +195,10 @@ function merge(a: Progress, b: Progress): Progress {
 }
 
 async function pushRemote() {
-  if (!hasSupabaseConfig() || isGuestMode()) return;
+  if (!hasSupabaseConfig() || isGuestMode() || !activeUserId) return;
   const { data } = await supabase.auth.getSession();
   const uid = data.session?.user.id;
-  if (!uid) return;
+  if (!uid || uid !== activeUserId) return;
   const { error } = await supabase.from("user_progress").upsert({ user_id: uid, data: state as never, updated_at: new Date().toISOString() });
   if (error) throw error;
 }
@@ -191,17 +212,12 @@ export function completeGuestUpgrade(): Promise<void> {
     if (sessionError) throw sessionError;
     const uid = sessionData.session?.user.id;
     if (!uid) throw new Error("Sign in required");
+    activateProgressAccount(uid);
     const guestProgress = readPendingGuestProgress();
-    if (!guestProgress) {
-      setGuestMode(false);
-      loaded = false;
-      state = normalizeProgress(null);
-      load();
-      return;
-    }
     const { data: row, error } = await supabase.from("user_progress").select("data").eq("user_id", uid).maybeSingle();
     if (error) throw error;
-    state = merge(guestProgress, normalizeProgress(row?.data));
+    const accountProgress = merge(state, normalizeProgress(row?.data));
+    state = guestProgress ? merge(guestProgress, accountProgress) : accountProgress;
     loaded = true;
     setGuestMode(false);
     persist();
@@ -219,24 +235,23 @@ export function completeGuestUpgrade(): Promise<void> {
 }
 
 export async function pullAndMerge() {
-  load();
   if (!hasSupabaseConfig()) return;
   const { data } = await supabase.auth.getSession();
   const uid = data.session?.user.id;
-  if (!uid) return;
+  if (!uid) {
+    activateProgressAccount(null);
+    return;
+  }
+  activateProgressAccount(uid);
   if (readPendingGuestProgress()) {
     await completeGuestUpgrade();
     return;
   }
-  if (isGuestMode()) {
-    // A normal account sign-in does not implicitly save guest answers.
-    setGuestMode(false);
-    loaded = false;
-    state = normalizeProgress(null);
-    load();
-  }
+  // Never merge the unscoped legacy device cache into an account: it may belong
+  // to a different student who previously used this browser. Only the explicit
+  // guest-upgrade flow may transfer an anonymous snapshot into an account.
   const { data: row, error } = await supabase.from("user_progress").select("data").eq("user_id", uid).maybeSingle();
   if (error) throw error;
-  if (row?.data) state = merge(state, normalizeProgress(row.data));
+  state = merge(state, normalizeProgress(row?.data));
   persist();
 }
