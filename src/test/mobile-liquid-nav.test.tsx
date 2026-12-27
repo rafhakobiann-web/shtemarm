@@ -51,6 +51,11 @@ describe("Quiet mobile navigation", () => {
       ["/biology","",2],["/study-tools","",3],["/mini-games","",3],
       ["/flashcards","",3],["/calc","",3],["/chat","",3],["/study-plan","",3],
       ["/profile","",-1],["/achievements","",-1],["/learning-insights","",-1],
+      ["/english-grammar","",3],["/english-tests","",3],["/math-videos","",3],
+      ["/study-library","",3],["/solutions","",3],["/science-formulas","",3],
+      ["/formulas","",3],["/search","",3],["/learn","",3],
+      ["/about","",-1],["/download","",-1],["/changelog","",-1],
+      ["/feedback","",-1],["/support","",-1],["/auth","",-1],["/unknown-route","",-1],
     ];
     for (const [path,hash,index] of scenarios)
       expect(getMobileNavIndex(path,hash), path + "#" + hash).toBe(index);
