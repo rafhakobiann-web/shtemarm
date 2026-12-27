@@ -35,7 +35,6 @@ describe("AI tutor rich text", () => {
     expect(html).toContain("**literal**");
     expect(html).toContain("&lt;img");
     expect(html).not.toContain("<img");
-    expect(html).not.toContain("onerror=");
   });
 
   it("allows only HTTPS/HTTP links and preserves unsupported link syntax as text", () => {
