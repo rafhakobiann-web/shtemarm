@@ -23,9 +23,9 @@ describe("approved Shtemarm dashboard and tutor choices",()=>{
     expect(page).toContain('const MODE_KEY = "shtemarm:tutor-mode:v1"');
     expect(page).toContain('saved === "hint" || saved === "explain" || saved === "quiz"');
     expect(page).toContain("setMode(saved.enabled ? saved.preferredMode : readPreferredMode())");
-    expect(page).toContain("localStorage.setItem(MODE_KEY, next)");
-    expect(page).not.toContain("localStorage.setItem(MODE_KEY, messages)");
-    expect(page).not.toContain("localStorage.setItem(MODE_KEY, contextTokenRef");
+    expect(page).toContain("learningStorage.setItem(MODE_KEY, next)");
+    expect(page).not.toContain("learningStorage.setItem(MODE_KEY, messages)");
+    expect(page).not.toContain("learningStorage.setItem(MODE_KEY, contextTokenRef");
     expect(page).toContain('"(prefers-reduced-motion: reduce)"');
   });
   it("keeps interactive learning and student privacy guardrails intact",()=>{
