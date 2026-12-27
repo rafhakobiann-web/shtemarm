@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { learningStorage } from "@/lib/guest-mode";
 import { useState } from "react";
 import { ALL_BOOKS, loadBook, type Book } from "@/lib/books";
 import { searchBookCatalog, searchLoadedBooks } from "@/lib/smartSearch";
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/search")({
 const HISTORY_KEY="shtemarm:search-history:v1";
 function readHistory():string[]{
   if(typeof window==="undefined")return [];
-  try{const data:unknown=JSON.parse(localStorage.getItem(HISTORY_KEY)??"[]");return Array.isArray(data)?data.filter((v):v is string=>typeof v==="string"&&v.length<=100).slice(0,8):[];}catch{return [];}
+  try{const data:unknown=JSON.parse(learningStorage.getItem(HISTORY_KEY)??"[]");return Array.isArray(data)?data.filter((v):v is string=>typeof v==="string"&&v.length<=100).slice(0,8):[];}catch{return [];}
 }
 function SmartSearchPage(){
   const lang=useLang();
@@ -32,7 +33,7 @@ function SmartSearchPage(){
   const saveHistory=(value:string)=>{
     const next=[value,...history.filter(item=>item!==value)].slice(0,8);
     setHistory(next);
-    try{localStorage.setItem(HISTORY_KEY,JSON.stringify(next));}catch{/* private browsing */}
+    try{learningStorage.setItem(HISTORY_KEY,JSON.stringify(next));}catch{/* private browsing */}
   };
   const search=async()=>{
     if(!normalized)return;
