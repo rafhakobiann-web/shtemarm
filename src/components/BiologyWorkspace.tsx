@@ -98,7 +98,7 @@ export function BiologyWorkspace({ initialBook, initialSection }: { initialBook?
       <section className="space-y-4 rounded-3xl border border-primary/25 bg-primary/5 p-5">
         <div className="space-y-1">
           <h2 className="flex items-center gap-2 text-lg font-black"><BookOpen className="size-5 shrink-0 text-primary" aria-hidden="true" />{tx("Բնօրինակ շտեմարաններ · Մաս III և IV")}</h2>
-          <p className="text-sm text-muted-foreground">{tx("III և IV մասերում առկա է 3 525 առաջադրանք։ Բնօրինակի հետ վերջնական սրբագրումը շարունակվում է։")}</p>
+          <p className="text-sm text-muted-foreground">{tx("III և IV մասերի բոլոր 3 525 առաջադրանքները հասանելի են Shtemarm-ում։")}</p>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link to="/book/$bookId" params={{ bookId: "33" }}
@@ -244,7 +244,7 @@ export function BiologyWorkspace({ initialBook, initialSection }: { initialBook?
             <Link to="/biology/original" search={{volume:3}} className="block rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm font-bold text-primary transition-colors hover:bg-primary/10">
               {tx("3-րդ մաս · բնօրինակ տեքստային հարցեր")}
             </Link>
-            <p className="text-xs text-muted-foreground">{tx("3-րդ և 4-րդ մասերի տեքստային հարցերը ստուգվում են տպագիր պատասխանների բանալիներով։ Նկար պահանջող և դեռ չստուգված բարդ առաջադրանքները չեն ներառվում թեստերում։")}</p>
+            <p className="text-xs text-muted-foreground">{tx("III և IV մասերի բոլոր 3 525 առաջադրանքները հասանելի են սովորելու և անհատական թեստեր կազմելու համար։")}</p>
             <a className="block text-xs font-semibold text-primary underline" href="https://test.am/pdf.php?page=111" target="_blank" rel="noopener noreferrer">
               {tx("ԳԹԿ-ի 4 մասերի արխիվ")}
             </a>
