@@ -19,6 +19,7 @@ import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
 
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "@/components/AppHeader";
+import { FeatureAnnouncement } from "@/components/FeatureAnnouncement";
 import { RelaunchScreen } from "@/components/RelaunchScreen";
 import { MobileNav } from "@/components/MobileNav";
 import { PersonalizationControls } from "@/components/PersonalizationControls";
@@ -257,6 +258,7 @@ function ActiveApp() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <WinterBanner />
       {!publicView && <AppHeader />}
+      {!publicView && location.pathname !== "/math-videos" && location.pathname !== "/auth" && <FeatureAnnouncement />}
       {!publicView && <PersonalizationControls inline />}
       <main id="main-content" data-study-focus={practiceView ? "true" : undefined} tabIndex={-1} className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10">
         <GuestModeNotice />
