@@ -29,6 +29,11 @@ jobs:
   render:
     name: Render and validate all language variants
     runs-on: ubuntu-latest
+    outputs:
+      rendered: ${{ steps.render_videos.outputs.rendered }}
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -62,8 +67,16 @@ jobs:
       - name: Test narration retry and fallback behavior
         run: python -m unittest discover -s scripts/math_videos -p "test_*.py" -v
       - name: Render Armenian, English, and Russian videos
-        run: python scripts/math_videos/render.py --output-dir public/math-videos --quality m
+        id: render_videos
+        if: ${{ env.AZURE_SPEECH_KEY != '' && env.AZURE_SPEECH_REGION != '' }}
+        run: |
+          python scripts/math_videos/render.py --output-dir public/math-videos --quality m
+          echo "rendered=true" >> "$GITHUB_OUTPUT"
+      - name: Explain skipped video rendering
+        if: ${{ env.AZURE_SPEECH_KEY == '' || env.AZURE_SPEECH_REGION == '' }}
+        run: echo "Video rendering skipped. Add AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in repository Actions secrets."
       - name: Verify all localized videos contain video and audio
+        if: ${{ steps.render_videos.outputs.rendered == 'true' }}
         run: |
           set -euo pipefail
           for language in hy en ru; do
@@ -74,6 +87,7 @@ jobs:
             ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file"
           done
       - name: Upload render artifact
+        if: ${{ steps.render_videos.outputs.rendered == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: shtemarm-math-videos
@@ -83,7 +97,7 @@ jobs:
 
   publish:
     name: Publish public video assets
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    if: needs.render.outputs.rendered == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
     needs: render
     runs-on: ubuntu-latest
     permissions:
