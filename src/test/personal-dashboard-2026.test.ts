@@ -6,14 +6,15 @@ describe("approved Shtemarm dashboard and tutor choices",()=>{
   it("keeps the dashboard focused while preserving personalized tools",()=>{
     const page=read("src/routes/dashboard.tsx");
     const explore=read("src/routes/explore.tsx");
+    const tools=read("src/lib/study-tool-links.ts");
     const profile=read("src/routes/profile.tsx");
     expect(page).toContain('sht-home-subject-grid');
     expect(page).toContain('id="subjects"');
     expect(page).toContain('to="/explore"');
     expect(page).toContain("DashboardOverview");
-    expect(explore).toContain('to="/study-plan"');
-    expect(explore).toContain('to="/mistakes"');
-    expect(explore).toContain('to="/chat"');
+    expect(tools).toContain('to: "/study-plan"');
+    expect(tools).toContain('to: "/mistakes"');
+    expect(tools).toContain('to: "/chat"');
     expect(profile).toContain("DashboardFocus");
     expect(page).not.toContain('to="/auth" className="inline-flex shrink-0');
   });
