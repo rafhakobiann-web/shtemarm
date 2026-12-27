@@ -50,12 +50,12 @@ describe("winter feel and loading", () => {
     const component = read("src/components/GlobalSnow.tsx");
     const css = read("src/winter-premium.css");
     expect(root).toContain("<GlobalSnow />");
-    expect(component).toContain("FLAKE_COUNT = 64");
+    expect(component).toContain("FLAKE_COUNT = 24");
     expect(component).toContain('aria-hidden="true"');
     expect(component).not.toMatch(/pointermove|pointerdown|addEventListener/);
-    expect(css).toContain("z-index: 9999");
+    expect(css).toContain("z-index: 0");
     expect(css).toContain("pointer-events: none");
-    expect(css).toContain("background: #fff");
+    expect(css).toContain("background: rgb(255 255 255 / 88%)");
     expect(css).toContain("prefers-reduced-motion: reduce");
     expect(css).toContain("--snow-static-top");
   });
@@ -85,8 +85,8 @@ describe("winter feel and loading", () => {
     expect(playground).toContain("SNOWBALL_LIMIT = 3");
     expect(playground).toContain("setSnowmanBuilt(true)");
     expect(playground).toContain("aria-expanded");
-    expect(css).toContain(".global-snow::before");
-    expect(css).toContain(".global-snow::after");
+    expect(css).not.toContain(".global-snow::before");
+    expect(css).not.toContain(".global-snow::after");
     expect(css).toContain(".snow-playground");
     expect(css).toContain("env(safe-area-inset-bottom)");
   });
