@@ -166,3 +166,54 @@ html:not(.user-high-contrast) :is(.sht-home-subject-card, .sht-home-quick-link, 
     transition: none !important;
   }
 }
+
+
+/* Site-wide snowfall: layered depth, soft focus and gentle cross-wind. */
+.global-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  mix-blend-mode: screen;
+}
+.global-snowflake {
+  position: absolute;
+  top: -8vh;
+  display: block;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 0 5px rgb(255 255 255 / 42%);
+  will-change: transform;
+  animation-name: sht-global-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.global-snowflake-depth-0 {
+  box-shadow: 0 0 8px rgb(255 255 255 / 62%);
+}
+.global-snowflake-depth-1 {
+  box-shadow: 0 0 5px rgb(255 255 255 / 44%);
+}
+.global-snowflake-depth-2 {
+  box-shadow: 0 0 3px rgb(255 255 255 / 28%);
+}
+@keyframes sht-global-snowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--snow-drift) * .55), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift), 112vh, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .global-snow { display: none; }
+}
+html.user-reduced-motion .global-snow,
+html.user-high-contrast .global-snow {
+  display: none;
+}
