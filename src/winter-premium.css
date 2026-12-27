@@ -265,20 +265,8 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
 
 
 
-/* Quiet background snowfall: slow, sparse, and never competing with text. */
-.global-snow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; opacity: .72; }
-.global-snowflake { position: absolute; top: -5vh; display: block; border-radius: 50%; background: rgb(255 255 255 / 88%); border: 0; box-shadow: none; will-change: transform; animation: sht-global-snowfall linear infinite; }
-.global-snowflake-depth-0 { opacity: .32; }
-.global-snowflake-depth-1 { opacity: .22; }
-.global-snowflake-depth-2 { opacity: .14; }
-@keyframes sht-global-snowfall {
-  from { transform: translate3d(0, -5vh, 0); }
-  50% { transform: translate3d(calc(var(--snow-drift) * .55), 52vh, 0); }
-  to { transform: translate3d(var(--snow-drift), 108vh, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .global-snowflake { animation: none !important; top: var(--snow-static-top, 50%) !important; }
-}
+/* Quiet background snowfall drawn on one canvas: never competing with text, never blocking clicks. */
+.global-snow { position: fixed; inset: 0; z-index: 0; display: block; pointer-events: none; contain: strict; opacity: .85; }
 
 
 /* Snow play is a separate control: the falling flakes remain pointer-transparent. */

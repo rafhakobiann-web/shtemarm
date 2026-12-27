@@ -50,14 +50,13 @@ describe("winter feel and loading", () => {
     const component = read("src/components/GlobalSnow.tsx");
     const css = read("src/winter-premium.css");
     expect(root).toContain("<GlobalSnow />");
-    expect(component).toContain("FLAKE_COUNT = 24");
-    expect(component).toContain('aria-hidden="true"');
-    expect(component).not.toMatch(/pointermove|pointerdown|addEventListener/);
+    expect(component).toContain("MAX_FLAKES = 70");
+    expect(component).toContain('<canvas ref={canvasRef} className="global-snow" aria-hidden="true" />');
+    expect(component).not.toMatch(/pointermove|pointerdown/);
+    expect(component).toContain("prefers-reduced-motion: reduce");
+    expect(component).toContain('document.hidden ? stop() : start()');
     expect(css).toContain("z-index: 0");
     expect(css).toContain("pointer-events: none");
-    expect(css).toContain("background: rgb(255 255 255 / 88%)");
-    expect(css).toContain("prefers-reduced-motion: reduce");
-    expect(css).toContain("--snow-static-top");
   });
 
   it("does not apply motion blur to the page or snow", () => {
