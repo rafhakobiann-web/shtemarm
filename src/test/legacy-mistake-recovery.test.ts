@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Book } from "@/lib/books";
+import { setGuestMode } from "@/lib/guest-mode";
 import {
   legacyMistakeStatus, markRecoveredMastered, matchHistoricalBookMistakes,
   readOldAnswers, removeRecoveredMistake,
@@ -16,7 +17,7 @@ const book = (id: number, unitId: string): Book => ({
 });
 
 describe("Recovery of pre-notebook wrong answers", () => {
-  beforeEach(() => window.localStorage.clear());
+  beforeEach(() => { window.localStorage.clear(); setGuestMode(false); });
 
   it("reconstructs an old wrong result with the original question without inventing an answer", () => {
     const found = matchHistoricalBookMistakes(
@@ -55,6 +56,20 @@ describe("Recovery of pre-notebook wrong answers", () => {
       answers: { "old:question": "3", "empty": null },
     }));
     expect(readOldAnswers("history-progress-v1")).toEqual({ "old:question": "3" });
+  });
+
+  it("does not expose or overwrite another student's old mistakes in guest mode", () => {
+    const key = "shtemarm:legacy-mistakes-state:v1";
+    const previous = { "book:21:old-question": "mastered" };
+    localStorage.setItem(key, JSON.stringify(previous));
+    localStorage.setItem("history-progress-v1", JSON.stringify({ answers: { "old:question": "3" } }));
+    setGuestMode(true);
+    expect(legacyMistakeStatus("book:21:old-question")).toBeUndefined();
+    expect(readOldAnswers("history-progress-v1")).toEqual({});
+    markRecoveredMastered("guest-question");
+    expect(JSON.parse(localStorage.getItem(key) ?? "{}")).toEqual(previous);
+    setGuestMode(false);
+    expect(legacyMistakeStatus("book:21:old-question")).toBe("mastered");
   });
 
   it("does not count a correct recorded answer as an old error", () => {

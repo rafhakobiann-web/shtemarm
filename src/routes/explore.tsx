@@ -2,11 +2,11 @@ import { createFileRoute, Link, useLocation, type ErrorComponentProps } from "@t
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowRight, Atom, BookOpen, BookText, Brain, Calculator, CheckCircle2,
-  Compass, Dna, FlaskConical, GraduationCap, Languages, LibraryBig, RotateCcw,
-  Search, Sparkles, Trophy, UserRound, Wrench, X,
+  ArrowRight, Atom, BookOpen, BookText, Calculator, Compass, Dna, LibraryBig,
+  Search, UserRound, X,
 } from "lucide-react";
 import { useLang } from "@/lib/lang";
+import { STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
 
 export const Route = createFileRoute("/explore")({
   staticData: { sitemap: false },
@@ -151,18 +151,11 @@ export function ExplorePage() {
     Object.values(subject.detail).some(text => text.toLocaleLowerCase().includes(clean)) ||
     subject.id.includes(clean)
   ), [clean]);
-  const studyTools = [
-    { to:"/study-plan", label:l("Ուսումնական պլան","Study plan","План занятий"), Icon:GraduationCap },
-    { to:"/mistakes", label:l("Իմ սխալները","Review mistakes","Повторение ошибок"), Icon:RotateCcw },
-    { to:"/solutions", label:l("Սովորել՝ կանոններ և լուծումներ","Learn: rules and solutions","Обучение: правила и решения"), Icon:BookOpen },
-    { to:"/formulas", label:l("Բանաձևեր ըստ առարկայի","Formulas by subject","Формулы по предметам"), Icon:Calculator },
-    { to:"/chat", label:l("AI ուսուցիչ","AI tutor","ИИ-учитель"), Icon:Brain },
-    { to:"/flashcards", label:l("Հիշողության քարտեր","Flashcards","Карточки"), Icon:BookText },
-    { to:"/mini-games", label:l("Ուսումնական խաղեր","Learning games","Учебные игры"), Icon:Sparkles },
-  ] as const;
-  const matchesTool = (index:number) => !clean || Object.values(studyTools[index].label)
-    .some(label => label.toLocaleLowerCase().includes(clean));
-  const matchingToolCount = studyTools.filter((_,index) => matchesTool(index)).length;
+  const studyTools = STUDY_TOOL_LINKS;
+  const matchesTool = (tool: typeof studyTools[number]) => !clean ||
+    [...Object.values(tool.title), ...Object.values(tool.description)]
+      .some(label => label.toLocaleLowerCase().includes(clean));
+  const matchingToolCount = studyTools.filter(matchesTool).length;
   const hasMatchingTools = matchingToolCount > 0;
   const includeSubjects = (filter === "all" || filter === "subjects") && (!clean || matches.length > 0);
   const examMatch = !clean || [t.exams, t.examHeading, t.examHint, t.examSearch, ...EXPLORE_SUBJECTS.slice(0,6).flatMap(subject => Object.values(subject.title))]
@@ -214,7 +207,7 @@ export function ExplorePage() {
         </button>)}
       </nav>
 
-      {clean && <p aria-live="polite" className="text-sm font-semibold text-muted-foreground">{t.results}: {(includeSubjects ? matches.length : 0) + (includeExams ? matchingExamCount : 0) + (includeTools ? studyTools.filter((_,index) => matchesTool(index)).length : 0)}</p>}
+      {clean && <p aria-live="polite" className="text-sm font-semibold text-muted-foreground">{t.results}: {(includeSubjects ? matches.length : 0) + (includeExams ? matchingExamCount : 0) + (includeTools ? studyTools.filter(matchesTool).length : 0)}</p>}
 
       {clean && ((filter === "subjects" && matches.length === 0) || (filter === "exams" && !includeExams) || (filter === "tools" && !hasMatchingTools) || (filter === "all" && !includeSubjects && !includeExams && !includeTools)) && <div role="status" className="rounded-2xl border bg-card p-5">
         <p className="text-sm text-muted-foreground">{t.noResults}</p>
@@ -248,12 +241,11 @@ export function ExplorePage() {
         <div className="space-y-1"><h2 id="explore-tools" className="text-xl font-black sm:text-2xl">{t.toolsHeading}</h2>
           <p className="text-sm text-muted-foreground">{t.toolsHint}</p></div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {matchesTool(0) && <Link to="/study-plan" className="explore-quick-link"><GraduationCap className="size-5 text-primary"/>{studyTools[0].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(1) && <Link to="/mistakes" className="explore-quick-link"><RotateCcw className="size-5 text-primary"/>{studyTools[1].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(2) && <Link to="/math-handbook" search={{book:"matem-1",chapter:1,section:1,topic:undefined}} className="explore-quick-link"><Calculator className="size-5 text-primary"/>{studyTools[2].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(3) && <Link to="/english-grammar" search={{book:1,section:2,topic:undefined}} className="explore-quick-link"><Languages className="size-5 text-primary"/>{studyTools[3].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(4) && <Link to="/chat" className="explore-quick-link"><Brain className="size-5 text-primary"/>{studyTools[4].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
-          {matchesTool(5) && <Link to="/flashcards" className="explore-quick-link"><BookText className="size-5 text-primary"/>{studyTools[5].label[lang]}<ArrowRight className="ml-auto size-4"/></Link>}
+          {studyTools.filter(matchesTool).map(({to,title,Icon}) => (
+            <Link key={to} to={to} className="explore-quick-link">
+              <Icon className="size-5 shrink-0 text-primary"/>{title[lang]}<ArrowRight className="ml-auto size-4 shrink-0"/>
+            </Link>
+          ))}
         </div>
       </section>}
 

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { learningStorage } from "@/lib/guest-mode";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, ListChecks, Sparkles, Target } from "lucide-react";
 import { useProgress } from "@/lib/progress";
@@ -38,7 +39,7 @@ type Settings = { subjects: StudyPlanSubject[]; minutes: number; activeDays: num
 const defaults: Settings = { subjects: ["english","math","armenian","history","biology"], minutes: 25, activeDays: [0,1,2,3,4,5,6] };
 function readSettings(): Settings {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    const parsed: unknown = JSON.parse(learningStorage.getItem(KEY) ?? "null");
     if (!parsed || typeof parsed !== "object") return defaults;
     const s = parsed as Partial<Settings>;
     const subjects = Array.isArray(s.subjects)
@@ -49,7 +50,7 @@ function readSettings(): Settings {
 }
 function readDone(): Record<string, string[]> {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(DONE_KEY) ?? "{}");
+    const parsed: unknown = JSON.parse(learningStorage.getItem(DONE_KEY) ?? "{}");
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
     return Object.fromEntries(Object.entries(parsed).filter(([day, value]) =>
       /^\d{4}-\d{2}-\d{2}$/.test(day) && Array.isArray(value) &&
@@ -85,7 +86,7 @@ function StudyPlanPage() {
   }, []);
   function changeSettings(next: Settings) {
     setSettings(next);
-    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* no storage */ }
+    try { learningStorage.setItem(KEY, JSON.stringify(next)); } catch { /* no storage */ }
   }
   const recommendedTasks = useMemo(() => buildStudyPlan(progress, mistakes, settings.subjects, settings.minutes), [progress,mistakes,settings]);
   const tasks = settings.activeDays.includes(new Date().getDay()) ? recommendedTasks : [];
@@ -96,7 +97,7 @@ function StudyPlanPage() {
     const nextIds = completed.includes(id) ? completed.filter(x => x !== id) : [...completed,id];
     const next = { ...done, [day]: nextIds };
     setDone(next);
-    try { localStorage.setItem(DONE_KEY, JSON.stringify(next)); } catch { /* no storage */ }
+    try { learningStorage.setItem(DONE_KEY, JSON.stringify(next)); } catch { /* no storage */ }
   }
   const finished = tasks.filter(task => completed.includes(task.id)).length;
   return <main className="mx-auto max-w-5xl space-y-6 px-4 pb-16 pt-6 sm:px-6">

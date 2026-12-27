@@ -12,7 +12,17 @@ describe("App routing", () => {
     "/", "/auth", "/dashboard", "/learn", "/chat", "/mistakes",
     "/study-library", "/search", "/learning-insights",
     "/practice-history", "/study-preferences", "/explore",
-    "/profile", "/study-tools",
+    "/profile", "/study-tools", "/about", "/achievements", "/admin/explanations",
+    "/admin/feedback", "/assessment-builder", "/biology", "/biology/original",
+    "/book/33", "/calc", "/changelog", "/download", "/english-grammar",
+    "/english-tests", "/exam/math", "/feedback", "/flashcards", "/formulas",
+    "/history", "/history-book", "/level-test/a1", "/math", "/math/books",
+    "/math/play", "/math-handbook", "/math-review", "/math-videos", "/mini-games",
+    "/mistakes", "/onboarding", "/physics/books", "/physics/original",
+    "/physics/scan-practice", "/practice-history", "/solutions", "/science-formulas",
+    "/study/33/1", "/study-plan", "/subject/math", "/support", "/test/33",
+    "/vocabulary", "/mcp", "/sitemap.xml", "/.well-known/oauth-protected-resource",
+    "/api/public-auth-config", "/.lovable/oauth/consent",
   ];
 
   it.each(paths)("resolves %s to its actual route rather than the root/404", (path) => {

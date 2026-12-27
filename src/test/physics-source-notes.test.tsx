@@ -1,9 +1,11 @@
-import { beforeEach,describe,expect,it,vi } from "vitest";
+import { afterEach,beforeEach,describe,expect,it,vi } from "vitest";
 import { fireEvent,render,screen } from "@testing-library/react";
+import { setGuestMode } from "@/lib/guest-mode";
 import { PhysicsSourceNotes,readPhysicsSourceAnswers,savePhysicsSourceAnswers,
   type SourceAnswer } from "@/components/PhysicsSourceNotes";
 
-beforeEach(()=>{window.localStorage.clear();});
+beforeEach(()=>{window.localStorage.clear();setGuestMode(false);});
+afterEach(()=>setGuestMode(false));
 const answer:SourceAnswer={
   id:"source-1",question:145,page:34,answer:"3",checked:false,date:"2026-10-27T10:00:00.000Z",
 };
@@ -16,6 +18,17 @@ describe("original source-book private answer notebook",()=>{
     expect(savePhysicsSourceAnswers(62,[{...answer,id:"source-2",answer:"125"}])).toBe(true);
     expect(readPhysicsSourceAnswers(61)).toEqual([answer]);
     expect(readPhysicsSourceAnswers(62)[0]?.answer).toBe("125");
+  });
+  it("does not show or overwrite a previous student's notes in guest mode",()=>{
+    const key="shtemarm-physics-source-notes-v1:61";
+    const previous=[answer];
+    window.localStorage.setItem(key,JSON.stringify(previous));
+    setGuestMode(true);
+    expect(readPhysicsSourceAnswers(61)).toEqual([]);
+    expect(savePhysicsSourceAnswers(61,[{...answer,answer:"guest"}])).toBe(true);
+    expect(window.localStorage.getItem(key)).toBe(JSON.stringify(previous));
+    setGuestMode(false);
+    expect(readPhysicsSourceAnswers(61)).toEqual(previous);
   });
   it("ignores invalid or corrupted stored answers",()=>{
     window.localStorage.setItem("shtemarm-physics-source-notes-v1:61","broken json");

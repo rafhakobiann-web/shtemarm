@@ -16,16 +16,18 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
   const anchor = hash.replace(/^#/, "");
   if (path === "/" || path === "/dashboard") return 0;
   if (path === "/explore") return anchor === "exams" ? 2 : 1;
-  if (["/profile", "/achievements", "/learning-insights"].includes(path)) return -1;
+  if (["/profile", "/learning-insights", "/practice-history", "/onboarding", "/auth", "/about", "/download", "/changelog", "/feedback", "/support", "/admin/explanations", "/admin/feedback"].includes(path)) return -1;
   if ([
     "/study-tools", "/flashcards", "/mini-games", "/assessment-builder", "/calc",
-    "/chat", "/vocabulary", "/mistakes", "/english-grammar", "/math-handbook",
-    "/math-review", "/study-plan",
+    "/chat", "/vocabulary", "/mistakes", "/english-grammar", "/english-tests",
+    "/math-handbook", "/math-review", "/study-plan", "/study-preferences",
+    "/study-library", "/solutions", "/science-formulas", "/formulas", "/math-videos",
+    "/search", "/learn", "/math/play", "/achievements",
   ].includes(path)) return 3;
   if (
     path.startsWith("/book/") || path.startsWith("/study/") ||
     path.startsWith("/math/books") || path === "/history-book" ||
-    path.startsWith("/physics/books") || path.startsWith("/physics/original") ||
+    path.startsWith("/physics/books") || path.startsWith("/physics/original") || path === "/biology/original" ||
     path.startsWith("/subject/")
   ) return 1;
   if (
@@ -34,7 +36,7 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
     path === "/history" || path === "/biology" ||
     path.startsWith("/physics/scan-practice")
   ) return 2;
-  return 0;
+  return -1;
 }
 
 export function MobileNav() {

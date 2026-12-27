@@ -10,13 +10,13 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Fragment, useEffect, type ReactNode } from "react";
 import "../site-styles.css";
 import { WinterBanner } from "@/components/WinterBanner";
 import { GlobalSnow } from "@/components/GlobalSnow";
 import { SnowPlayground } from "@/components/SnowPlayground";
 import { GuestModeNotice } from "@/components/GuestAccess";
-import { isGuestLearningPath, useGuestMode } from "@/lib/guest-mode";
+import { isGuestLearningPath, setLearningUserId, useGuestMode } from "@/lib/guest-mode";
 import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
 
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -30,7 +30,7 @@ import { supabase, hasSupabaseConfig, ensureBrowserSupabaseConfig } from "@/inte
 import { readOnboarding, ONBOARDING_CHANGED } from "@/lib/onboarding";
 import type { Session } from "@supabase/supabase-js";
 import { useState } from "react";
-import { pullAndMerge } from "@/lib/progress";
+import { activateProgressAccount, pullAndMerge } from "@/lib/progress";
 import { TranslationProvider } from "@/components/EnglishText";
 import { THEME_INIT_SCRIPT, initAppearance } from "@/lib/theme";
 import { useLang } from "@/lib/lang";
@@ -165,7 +165,7 @@ function RootComponent() {
   return <ActiveApp />;
 }
 
-const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos"]);
+const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos", "/changelog", "/feedback", "/support"]);
 // Signed-out visitors may open the dashboard, book and section pages for a short
 // answer trial (see src/lib/guest-trial.ts). Every other page still needs sign-in.
 const GUEST_TRIAL_PATH = /^\/(dashboard|book\/\d+|study\/\d+\/\d+)$/;
@@ -187,19 +187,23 @@ function AuthBoundary({children}:{children:ReactNode}) {
       try {
         const ready=await ensureBrowserSupabaseConfig();
         if(!active)return;
-        if(!ready){setStatus("unavailable");return;}
+        if(!ready){setLearningUserId(null);activateProgressAccount(null);setUserId("");setStatus("unavailable");return;}
         const {data,error}=await supabase.auth.getSession();
         if(!active)return;
-        if(error){setStatus("unavailable");return;}
+        if(error){setLearningUserId(null);activateProgressAccount(null);setUserId("");setStatus("unavailable");return;}
+        setLearningUserId(data.session?.user.id ?? null);
+        activateProgressAccount(data.session?.user.id ?? null);
         setUserId(data.session?.user.id??"");
         setStatus(data.session?"signed-in":"signed-out");
         const listener=supabase.auth.onAuthStateChange((_event,session:Session|null)=>{
           if(!active)return;
+          setLearningUserId(session?.user.id ?? null);
+          activateProgressAccount(session?.user.id ?? null);
           setUserId(session?.user.id??"");
           setStatus(session?"signed-in":"signed-out");
         });
         subscription=listener.data.subscription;
-      }catch{if(active)setStatus("unavailable");}
+      }catch{if(active){setLearningUserId(null);activateProgressAccount(null);setUserId("");setStatus("unavailable");}}
     };
     void check();
     return()=>{active=false;subscription?.unsubscribe()};
@@ -221,14 +225,14 @@ function AuthBoundary({children}:{children:ReactNode}) {
   },[status,userId,isPublic,isGuestLearning,isGuestTrial,pathname,navigate,onboardingVersion]);
   // The landing page and auth are public. All study pages fail closed while
   // the auth service is loading or unavailable. Never render protected content first.
-  if(isPublic||isGuestLearning||(isGuestTrial&&(status==="signed-out"||status==="unavailable")))return <>{children}</>;
+  if(isPublic||isGuestLearning||(isGuestTrial&&(status==="signed-out"||status==="unavailable")))return <Fragment key={userId || "signed-out"}>{children}</Fragment>;
   if(status==="loading"||status==="unavailable")return <div role="status" className="mx-auto max-w-lg rounded-2xl border bg-card p-6 text-sm text-muted-foreground">
     {status==="loading"?"Ստուգվում է մուտքը…":"Մուտքի ծառայությունը ժամանակավորապես անհասանելի է։ Փորձիր կրկին ավելի ուշ։"}
   </div>;
   if(status!=="signed-in"||!userId)return <div role="status" className="p-6 text-sm text-muted-foreground">Անցում մուտքի էջ…</div>;
   if(!readOnboarding(userId)&&pathname!=="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">Անցում ծանոթացման էջ…</div>;
   if(readOnboarding(userId)&&pathname==="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">Բացվում է Dashboard-ը…</div>;
-  return <>{children}</>;
+  return <Fragment key={userId}>{children}</Fragment>;
 }
 function ActiveApp() {
   const { queryClient } = Route.useRouteContext();

@@ -7,10 +7,12 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { resetAppearance, setAppearance, useAppearance, type ColorMode, type SurfaceTheme } from "@/lib/theme";
 import { ACCENT_SWATCHES, DEFAULT_ACCENT, DISPLAY_PREFERENCES_KEY, applyAccent, normalizeAccent, type Accent } from "@/lib/accent";
 import { setLang, useLang, type Lang } from "@/lib/lang";
+import { learningStorage } from "@/lib/guest-mode";
 
 type Dock = "left" | "right";
 type Preferences = { username: string; textScale: number; highContrast: boolean; reduceMotion: boolean; dock: Dock; accent: Accent };
 const KEY = DISPLAY_PREFERENCES_KEY;
+const USERNAME_KEY = "shtemarm:display-username:v1";
 const defaults: Preferences = { username: "", textScale: 100, highContrast: false, reduceMotion: false, dock: "right", accent: DEFAULT_ACCENT };
 const accents = ACCENT_SWATCHES;
 const copy = {
@@ -41,7 +43,8 @@ const copy = {
 } as const;
 
 function savePreferences(value: Preferences) {
-  try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* keep current-session preferences */ }
+  const devicePreferences = { textScale: value.textScale, highContrast: value.highContrast, reduceMotion: value.reduceMotion, dock: value.dock, accent: value.accent };
+  try { localStorage.setItem(KEY, JSON.stringify(devicePreferences)); } catch { /* keep current-session preferences */ }
 }
 function applyPreferences(value: Preferences) {
   const root = document.documentElement;
@@ -53,9 +56,16 @@ function applyPreferences(value: Preferences) {
 function readPreferences(): Preferences {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<Preferences> | null;
-    if (saved) return { ...defaults, ...saved, accent: normalizeAccent(saved.accent), username: typeof saved.username === "string" ? saved.username.slice(0, 24) : "" };
+    if (saved) return { ...defaults, ...saved, accent: normalizeAccent(saved.accent), username: readUsername() };
   } catch { /* ignore invalid stored settings */ }
-  return defaults;
+  return { ...defaults, username: readUsername() };
+}
+
+function readUsername(): string {
+  try {
+    const value = learningStorage.getItem(USERNAME_KEY) ?? "";
+    return value.slice(0, 24);
+  } catch { return ""; }
 }
 
 export function PersonalizationControls({ inline = false }: { inline?: boolean }) {
@@ -67,9 +77,14 @@ export function PersonalizationControls({ inline = false }: { inline?: boolean }
   const appearance = useAppearance();
 
   useEffect(() => {
-    const next = readPreferences();
-    setPrefs(next);
-    applyPreferences(next);
+    const refresh = () => {
+      const next = readPreferences();
+      setPrefs(next);
+      applyPreferences(next);
+    };
+    refresh();
+    window.addEventListener("shtemarm:learning-user-changed", refresh);
+    return () => window.removeEventListener("shtemarm:learning-user-changed", refresh);
   }, []);
 
   const update = (patch: Partial<Preferences>) => {
@@ -77,6 +92,7 @@ export function PersonalizationControls({ inline = false }: { inline?: boolean }
       const next = { ...current, ...patch };
       applyPreferences(next);
       savePreferences(next);
+      if (patch.username !== undefined) learningStorage.setItem(USERNAME_KEY, next.username.slice(0, 24));
       return next;
     });
   };

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { MOBILE_TAB_TARGETS, MobileNav, getMobileNavIndex } from "@/components/MobileNav";
+import { STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
 
 const mockLocation = vi.hoisted(() => ({pathname: "/", hash: ""}));
 vi.mock("@tanstack/react-router", async (importOriginal) => {
@@ -50,10 +51,21 @@ describe("Quiet mobile navigation", () => {
       ["/subject/physics","",1],["/exam/english","",2],["/math","",2],
       ["/biology","",2],["/study-tools","",3],["/mini-games","",3],
       ["/flashcards","",3],["/calc","",3],["/chat","",3],["/study-plan","",3],
-      ["/profile","",-1],["/achievements","",-1],["/learning-insights","",-1],
+      ["/profile","",-1],["/achievements","",3],["/learning-insights","",-1],
+      ["/english-grammar","",3],["/english-tests","",3],["/math-videos","",3],
+      ["/study-library","",3],["/solutions","",3],["/science-formulas","",3],
+      ["/formulas","",3],["/search","",3],["/learn","",3],["/math/play","",3],
+      ["/assessment-builder","",3],["/vocabulary","",3],["/mistakes","",3],
+      ["/math-handbook","",3],["/math-review","",3],["/study-preferences","",3],
+      ["/about","",-1],["/download","",-1],["/changelog","",-1],
+      ["/practice-history","",-1],["/onboarding","",-1],["/admin/explanations","",-1],["/admin/feedback","",-1],
+      ["/biology/original","",1],["/physics/original","",1],["/physics/books","",1],["/history-book","",1],
+      ["/feedback","",-1],["/support","",-1],["/auth","",-1],["/unknown-route","",-1],
     ];
     for (const [path,hash,index] of scenarios)
       expect(getMobileNavIndex(path,hash), path + "#" + hash).toBe(index);
+    for (const tool of STUDY_TOOL_LINKS)
+      expect(getMobileNavIndex(tool.to), tool.to).toBe(3);
   });
 
   it("renders four accessible, keyboard-reachable links", () => {

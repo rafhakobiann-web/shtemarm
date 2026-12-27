@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { learningStorage } from "@/lib/guest-mode";
 import { BookOpen, CheckCircle2, ListChecks, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
@@ -12,7 +13,7 @@ const STORAGE="shtemarm-physics-source-notes-v1:";
 export function readPhysicsSourceAnswers(volume:PhysicsVolume):SourceAnswer[]{
   if(typeof window==="undefined")return [];
   try{
-    const data=JSON.parse(localStorage.getItem(STORAGE+volume)??"[]");
+    const data=JSON.parse(learningStorage.getItem(STORAGE+volume)??"[]");
     if(!Array.isArray(data))return [];
     return data.filter((a):a is SourceAnswer=>
       typeof a?.id==="string" && a.id.length<100 &&
@@ -24,7 +25,7 @@ export function readPhysicsSourceAnswers(volume:PhysicsVolume):SourceAnswer[]{
   }catch{return [];}
 }
 export function savePhysicsSourceAnswers(volume:PhysicsVolume,notes:SourceAnswer[]):boolean{
-  try{localStorage.setItem(STORAGE+volume,JSON.stringify(notes.slice(-500)));return true;}
+  try{learningStorage.setItem(STORAGE+volume,JSON.stringify(notes.slice(-500)));return true;}
   catch{return false;}
 }
 export function PhysicsSourceNotes({volume,page,onJump}:{

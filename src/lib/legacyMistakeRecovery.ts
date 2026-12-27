@@ -1,4 +1,5 @@
 import { ALL_BOOKS, loadBook, questionAnswerKey, type Book, type Unit } from "@/lib/books";
+import { learningStorage } from "@/lib/guest-mode";
 import type { UnitAnswer } from "@/components/UnitCard";
 import { loadMathBookIndex } from "@/lib/math-bank";
 import { getMathMistakes, recordMathMistake } from "@/lib/mathMistakes";
@@ -27,7 +28,7 @@ function safeObject(value: unknown): Record<string, unknown> {
 export function readOldAnswers(key: string): Record<string, string> {
   if (typeof window === "undefined") return {};
   try {
-    const data = safeObject(JSON.parse(localStorage.getItem(key) ?? "{}"));
+    const data = safeObject(JSON.parse(learningStorage.getItem(key) ?? "{}"));
     return Object.fromEntries(Object.entries(safeObject(data.answers))
       .filter(([id, value]) => id.length < 256 && typeof value === "string" && value.length <= 200)) as Record<string, string>;
   } catch { return {}; }
@@ -35,7 +36,7 @@ export function readOldAnswers(key: string): Record<string, string> {
 function statuses(): Statuses {
   if (typeof window === "undefined") return {};
   try {
-    const data = safeObject(JSON.parse(localStorage.getItem(STATE_KEY) ?? "{}"));
+    const data = safeObject(JSON.parse(learningStorage.getItem(STATE_KEY) ?? "{}"));
     return Object.fromEntries(Object.entries(data).filter(([id, status]) =>
       id.length < 300 && (status === "mastered" || status === "removed"))) as Statuses;
   } catch { return {}; }
@@ -47,7 +48,7 @@ function setStatus(key: string, status: SavedStatus) {
   if (typeof window === "undefined") return;
   try {
     const next = { ...statuses(), [key]: status };
-    localStorage.setItem(STATE_KEY, JSON.stringify(next));
+    learningStorage.setItem(STATE_KEY, JSON.stringify(next));
     window.dispatchEvent(new Event(LEGACY_MISTAKES_CHANGED));
   } catch { /* The browser may disable local storage. */ }
 }

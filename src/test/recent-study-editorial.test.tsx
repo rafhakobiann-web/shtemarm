@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import type { Progress } from "@/lib/progress";
+import { setGuestMode } from "@/lib/guest-mode";
 import {
   RECENT_STUDY_KEY, readRecentStudy, saveRecentStudy, normalizeRecentStudy,
 } from "@/lib/recent-study";
@@ -30,6 +31,7 @@ function progress(answers: Progress["answers"] = {}): Progress {
 
 afterEach(() => {
   cleanup();
+  setGuestMode(false);
   window.localStorage.removeItem(RECENT_STUDY_KEY);
 });
 
@@ -52,6 +54,16 @@ describe("purposeful recent study navigation", () => {
     expect(saveRecentStudy(current)).toBe(true);
     expect(readRecentStudy()).toEqual(current);
     expect(window.localStorage.getItem("shtemaran-progress-v1")).toBe(savedProgress);
+  });
+
+  it("does not reveal or replace another student's recent study in guest mode", () => {
+    window.localStorage.setItem(RECENT_STUDY_KEY, JSON.stringify(current));
+    setGuestMode(true);
+    expect(readRecentStudy()).toBeNull();
+    expect(saveRecentStudy({ ...current, title: "Guest topic" })).toBe(true);
+    expect(JSON.parse(window.localStorage.getItem(RECENT_STUDY_KEY) ?? "null")).toEqual(current);
+    setGuestMode(false);
+    expect(readRecentStudy()).toEqual(current);
   });
 
   it("renders a useful resume action, review action and profile navigation", () => {

@@ -16,6 +16,7 @@ vi.mock("@tanstack/react-router", async () => {
 });
 vi.mock("@/lib/lang",()=>({useLang:()=> "en",useTx:()=> (s:string)=>s}));
 import { EXPLORE_SUBJECTS, ExplorePage } from "@/routes/explore";
+import { STUDY_TOOL_GROUPS, STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
 import { MOBILE_TAB_TARGETS, getMobileNavIndex } from "@/components/MobileNav";
 
 describe("exploration-first information architecture",()=>{
@@ -31,6 +32,22 @@ describe("exploration-first information architecture",()=>{
     const code=readFileSync("src/routes/explore.tsx","utf8");
     expect(code).toContain('to="/dashboard" search={{subject:item.id}}');
     expect(code).toContain('to="/subject/$subject" params={{subject:item.id}}');
+  });
+
+  it("uses one canonical list for every tool and links each label to its own route",()=>{
+    expect(STUDY_TOOL_GROUPS.length).toBe(3);
+    expect(STUDY_TOOL_LINKS.length).toBeGreaterThanOrEqual(18);
+    const destinations = STUDY_TOOL_LINKS.map(item => item.to);
+    expect(new Set(destinations).size).toBe(destinations.length);
+    render(<ExplorePage/>);
+    const links = screen.getAllByRole("link");
+    for (const item of STUDY_TOOL_LINKS) {
+      const link = links.find(candidate => candidate.getAttribute("href") === item.to);
+      expect(link, item.to).toBeDefined();
+      expect(link).toHaveTextContent(item.title.en);
+    }
+    const directory = readFileSync("src/routes/study-tools.tsx","utf8");
+    expect(directory).toContain("STUDY_TOOL_GROUPS.map");
   });
 
   it("lets students search directly for a subject",()=>{
@@ -91,6 +108,10 @@ describe("exploration-first information architecture",()=>{
     expect(getMobileNavIndex("/profile")).toBe(-1);
     const root=readFileSync("src/routes/__root.tsx","utf8");
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/explore"/);
+    expect(root).toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/changelog"[^\]]*"\/feedback"[^\]]*"\/support"/);
+    expect(root).toContain("setLearningUserId(data.session?.user.id ?? null)");
+    expect(root).toContain("setLearningUserId(session?.user.id ?? null)");
+    expect(root).toContain("<Fragment key={userId || \"signed-out\"}>");
     expect(root).not.toMatch(/PUBLIC_PATHS = new Set\(\[[^\]]*"\/profile"/);
     expect(root).toMatch(/status\s*===\s*"signed-out"\s*&&\s*!isPublic\s*&&\s*!isGuestTrial/);
     const dashboard=readFileSync("src/routes/dashboard.tsx","utf8");

@@ -11,6 +11,7 @@ import { initLang, setLang, useLang, type Lang } from "@/lib/lang";
 import { resolvedTheme, setAppearance, useAppearance } from "@/lib/theme";
 import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";
 import { markFeatureSeen, useFeatureSeen } from "@/lib/feature-discovery";
+import { getMobileNavIndex } from "@/components/MobileNav";
 
 const LANG_NAMES: Record<Lang,string> = {hy:"Հայերեն",en:"English",ru:"Русский"};
 
@@ -76,8 +77,9 @@ export function AppHeader() {
   const navClass = "inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary";
   const menuClass = "flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary";
   const route = location.pathname;
-  const examActive = route === "/explore" && location.hash?.replace(/^#/, "") === "exams";
-  const exploreActive = route === "/explore" && !examActive;
+  const navSection = getMobileNavIndex(route, typeof location.hash === "string" ? location.hash : "");
+  const examActive = navSection === 2;
+  const exploreActive = navSection === 1;
   const profileActive = route === "/profile";
   const studyFocus = /^\/(?:study|test|exam|level-test|history|biology|physics)(?:[/.]|$)/.test(route) || route === "/math/play";
   const current = (yes:boolean) => yes ? "bg-primary/10 text-primary" : "";
@@ -94,7 +96,7 @@ export function AppHeader() {
           <Link to="/dashboard" className={navClass+" "+current(route==="/dashboard")}><House className="size-4"/>{t.home}</Link>
           <Link to="/explore" className={navClass+" "+current(exploreActive)}><Compass className="size-4"/>{t.explore}</Link>
           <Link to="/explore" hash="exams" className={navClass+" "+current(examActive)}><GraduationCap className="size-4"/>{t.exams}</Link>
-          <Link to="/study-tools" className={navClass+" "+current(route==="/study-tools")}><Wrench className="size-4"/>{t.tools}</Link>
+          <Link to="/study-tools" className={navClass+" "+current(navSection===3)}><Wrench className="size-4"/>{t.tools}</Link>
           <Link to="/profile" className={navClass+" "+current(profileActive)}><UserRound className="size-4"/>{t.profile}</Link>
         </nav>
 
