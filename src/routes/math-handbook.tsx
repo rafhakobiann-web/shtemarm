@@ -157,7 +157,7 @@ function MathHandbookPage() {
         .some(v=>v.toLocaleLowerCase().includes(q)));
   },[showAll,query,current,selected,lang]);
   return <main className="sht-reference-topics mx-auto max-w-6xl space-y-6 pb-28">
-    <Link to="/formulas" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
+    <Link to="/formulas" search={{ subject: "math" }} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
       <ArrowLeft className="size-4"/>{t.subjects}
     </Link>
     <header className="space-y-3 rounded-3xl border border-primary/20 bg-card p-5 shadow-card sm:p-7">

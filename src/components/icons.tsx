@@ -34,6 +34,7 @@ export {
   IconMovie as Clapperboard,
   IconClipboardCheck as ClipboardCheck,
   IconClipboardList as ClipboardList,
+  IconClock as Clock,
   IconClock as Clock3,
   IconCopy as Copy,
   IconBackspace as Delete,
