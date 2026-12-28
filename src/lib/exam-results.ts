@@ -1,5 +1,5 @@
-import { isGtcClaimsBundle, questionAnswerKey, type Unit } from "@/lib/books";
-import { isAnswered, scoreUnit, type UnitAnswer } from "@/components/UnitCard";
+import { questionAnswerKey, type Unit } from "@/lib/books";
+import { isAnswered, isGtcClaimsBundle, scoreUnit, type UnitAnswer } from "@/components/UnitCard";
 
 export type ExamAnswerSummary = {
   total: number;
