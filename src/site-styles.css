@@ -20,3 +20,65 @@
 @import "./premium-light.css";
 @import "./site-premium-2026.css";
 @import "./exam-print.css";
+
+
+/* Editorial dashboard index — replace the subject-card wall with a calm, readable index. */
+:root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: 0;
+}
+:root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card {
+  min-height: 84px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+:root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card:hover {
+  transform: none;
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--muted) 38%, transparent);
+}
+:root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-mark {
+  width: 34px;
+  height: auto;
+  min-height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary);
+  font: 750 13px/1.2 ui-monospace, SFMono-Regular, monospace;
+}
+:root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card > svg {
+  margin-top: 0;
+  transition: transform .18s ease;
+}
+:root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card:hover > svg {
+  transform: translateX(3px);
+}
+:root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card strong {
+  font-size: 15px;
+  letter-spacing: -.015em;
+}
+@media (max-width: 640px) {
+  :root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card {
+    min-height: 72px;
+    padding: 13px 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card > svg {
+    transition: none;
+  }
+}
