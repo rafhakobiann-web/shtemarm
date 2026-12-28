@@ -17,6 +17,14 @@ type Flake = {
   soft: boolean; // far flakes use the softer sprite
 };
 
+type Ledge = {
+  element: Element;
+  left: number;
+  right: number;
+  top: number;
+  bins: Float32Array; // snow depth per horizontal bin, px
+};
+
 const MAX_FLAKES = 70;
 const MIN_FLAKES = 18;
 const FLAKES_PER_PIXEL_AREA = 1 / 22000;
@@ -24,6 +32,11 @@ const MAX_FRAME_SECONDS = 0.05; // avoid large jumps after the tab wakes up
 const SPRITE_SIZE = 48;
 const FALL_RESPONSE = 1.4; // how quickly a flake reaches its terminal speed, 1/s
 const BREEZE_STRENGTH = 16; // px/s of sideways push at the peak of a gust
+const PILE_BIN = 6; // px width of each snow-depth bin along a menu item's top edge
+const PILE_MAX = 5; // px, deepest a pile may grow
+const PILE_PER_FLAKE = 0.35; // px a landing flake adds to its bin
+const PILE_MELT = 0.08; // px per second the snow thins away
+const LEDGE_SELECTOR = "[data-snow-ledge] > a";
 
 function random(min: number, max: number) {
   return min + Math.random() * (max - min);
@@ -93,9 +106,10 @@ function breezeAt(time: number) {
  * inertia: it accelerates up to a terminal speed as it falls, is pushed
  * sideways by gusts (light flakes follow the air more closely than heavy
  * ones), and sways like a pendulum as it drops. Wind is slightly stronger
- * near the top of the screen. Motion is time-based, so it looks the same at
- * any frame rate. Nothing renders for reduced-motion users, and the animation
- * pauses while the tab is hidden.
+ * near the top of the screen. Flakes that land on the top edge of a menu item
+ * (marked with data-snow-ledge) build up a thin, melting drift there. Motion
+ * is time-based, so it looks the same at any frame rate. Nothing renders for
+ * reduced-motion users, and the animation pauses while the tab is hidden.
  */
 export function GlobalSnow() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -122,6 +136,8 @@ export function GlobalSnow() {
     let frame = 0;
     let lastTime = 0;
     let elapsed = 0;
+    // Snow depth per menu item, kept by element so it clears when the menu closes.
+    const piles = new WeakMap<Element, Float32Array>();
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -138,12 +154,30 @@ export function GlobalSnow() {
       flakes = Array.from({ length: target }, () => createFlake(width, height, false));
     };
 
+    /** Visible menu items that can hold snow, measured fresh each frame so scrolling and the menu's slide-in are followed. */
+    const collectLedges = (): Ledge[] => {
+      const ledges: Ledge[] = [];
+      document.querySelectorAll(LEDGE_SELECTOR).forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        if (rect.width < 1 || rect.bottom < 0 || rect.top > height) return;
+        const binCount = Math.max(1, Math.ceil(rect.width / PILE_BIN));
+        let bins = piles.get(element);
+        if (!bins || bins.length !== binCount) {
+          bins = new Float32Array(binCount);
+          piles.set(element, bins);
+        }
+        ledges.push({ element, left: rect.left, right: rect.right, top: rect.top, bins });
+      });
+      return ledges;
+    };
+
     const step = (time: number) => {
       const dt = lastTime ? Math.min((time - lastTime) / 1000, MAX_FRAME_SECONDS) : 0;
       lastTime = time;
       elapsed += dt;
 
       const gust = breezeAt(elapsed);
+      const ledges = collectLedges();
       context.clearRect(0, 0, width, height);
 
       for (const flake of flakes) {
@@ -157,6 +191,7 @@ export function GlobalSnow() {
         // Fall speed eases toward the flake's terminal speed.
         flake.vy += (flake.terminalSpeed - flake.vy) * (1 - Math.exp(-dt * FALL_RESPONSE));
 
+        const previousY = flake.y;
         flake.x += flake.vx * dt;
         flake.y += flake.vy * dt;
 
@@ -165,7 +200,26 @@ export function GlobalSnow() {
         const sway = Math.sin(flake.swayPhase) * flake.swayAmplitude;
         flake.tilt += dt * 0.25 * (0.5 + flake.depth * 0.5);
 
-        if (flake.y - flake.size > height) {
+        // A flake that comes down onto a menu item's top edge settles there and adds to the drift.
+        const drawX = flake.x + sway;
+        let landed = false;
+        for (const ledge of ledges) {
+          if (drawX < ledge.left || drawX >= ledge.right) continue;
+          const bin = Math.min(ledge.bins.length - 1, Math.floor((drawX - ledge.left) / PILE_BIN));
+          const surface = ledge.top - ledge.bins[bin];
+          if (previousY <= surface && flake.y >= surface) {
+            const amount = PILE_PER_FLAKE * (0.5 + flake.depth);
+            ledge.bins[bin] = Math.min(PILE_MAX, ledge.bins[bin] + amount);
+            if (bin > 0) ledge.bins[bin - 1] = Math.min(PILE_MAX, ledge.bins[bin - 1] + amount * 0.4);
+            if (bin < ledge.bins.length - 1) {
+              ledge.bins[bin + 1] = Math.min(PILE_MAX, ledge.bins[bin + 1] + amount * 0.4);
+            }
+            landed = true;
+            break;
+          }
+        }
+
+        if (landed || flake.y - flake.size > height) {
           Object.assign(flake, createFlake(width, height, true));
         }
         if (flake.x < -20) flake.x += width + 40;
@@ -179,7 +233,28 @@ export function GlobalSnow() {
         context.drawImage(flake.soft ? softSprite : sprite, -half, -half, flake.size, flake.size);
         context.restore();
       }
+
+      // Drifts on menu items: slowly thin away, then draw as soft mounds sitting on the top edge.
       context.globalAlpha = 1;
+      for (const ledge of ledges) {
+        const { bins } = ledge;
+        for (let i = 0; i < bins.length; i++) {
+          bins[i] = Math.max(0, bins[i] - PILE_MELT * dt);
+        }
+        const binWidth = (ledge.right - ledge.left) / bins.length;
+        context.beginPath();
+        context.moveTo(ledge.left, ledge.top + 1);
+        context.lineTo(ledge.left, ledge.top - bins[0]);
+        for (let i = 0; i < bins.length; i++) {
+          const x = ledge.left + (i + 0.5) * binWidth;
+          context.lineTo(x, ledge.top - bins[i]);
+        }
+        context.lineTo(ledge.right, ledge.top - bins[bins.length - 1]);
+        context.lineTo(ledge.right, ledge.top + 1);
+        context.closePath();
+        context.fillStyle = "rgba(255, 255, 255, 0.94)";
+        context.fill();
+      }
       frame = requestAnimationFrame(step);
     };
 
