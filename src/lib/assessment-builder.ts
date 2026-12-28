@@ -9,7 +9,7 @@ export const ASSESSMENT_SOURCES = [
   { key: "physics", label: "Ֆիզիկա", books: [61, 62, 63, 64] },
   { key: "chemistry", label: "Քիմիա", books: [52] },
   { key: "geography", label: "Աշխարհագրություն", books: [53] },
-  { key: "russian", label: "Ռուսաց լեզու", books: [54] },
+  { key: "russian", label: "Ռուսաց լեզու", books: [54, 55] },
 ] as const;
 export type AssessmentSubject = (typeof ASSESSMENT_SOURCES)[number]["key"];
 export type AssessmentKind = "thematic" | "summative";

@@ -15,7 +15,7 @@ import { useTx } from "@/lib/lang";
 import { PhysicsWorkspace } from "@/components/PhysicsWorkspace";
 import { QuestionSkeleton } from "@/components/LoadingSkeleton";
 
-const SUBJECTS = { physics: 51, chemistry: 52, geography: 53, russian: 54 } as const;
+const SUBJECTS = { physics: 51, chemistry: 52, geography: 53, russian: 55 } as const;
 type SubjectId = keyof typeof SUBJECTS;
 const field = "h-12 w-full rounded-xl border bg-background px-3 text-sm";
 export const Route = createFileRoute("/subject/$subject")({
@@ -71,13 +71,13 @@ function StarterSubjectPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-12">
       <ExamHero subject={guide.name} title={tx("{name} · Քննությունների պատրաստություն", { name: guide.name })}
-        description={tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և Shtemarm-ի հեղինակային ուսումնական հարցերը։ Պաշտոնական ամբողջական շտեմարանն առայժմ ներմուծված չէ։")}
-        sources={tx("Ուսումնական հարցաշար")} available={entries.length || undefined}
+        description={s === "russian" ? tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և շտեմարանի I մասի բնօրինակ առաջադրանքները։") : tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և Shtemarm-ի հեղինակային ուսումնական հարցերը։ Պաշտոնական ամբողջական շտեմարանն առայժմ ներմուծված չէ։")}
+        sources={s === "russian" ? tx("ԳԹԿ-ի շտեմարան · Մաս I") : tx("Ուսումնական հարցաշար")} available={entries.length || undefined}
         icon={<Atom className="size-5" />} />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section className="space-y-5 rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
           <ExamBuilderTitle />
-          <p className="rounded-xl border bg-muted/40 p-4 text-sm">{tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
+          <p className="rounded-xl border bg-muted/40 p-4 text-sm">{s === "russian" ? tx("Սա ԳԹԿ-ի ռուսաց լեզվի շտեմարանի I մասի առաջադրանքների թվայնացված տարբերակն է։") : tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
           {book.isPending ? <QuestionSkeleton label={tx("Բեռնվում է…")} count={2} /> :
           book.isError ? <Button onClick={() => void book.refetch()}>{tx("Կրկին փորձել")}</Button> : (
             <fieldset className="space-y-2">
