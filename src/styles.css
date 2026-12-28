@@ -1375,6 +1375,29 @@ html.user-high-contrast .sht-landing :is(.sht-landing-nav,.sht-feature,.sht-subj
 }
 
 /* Phase 4.2: gentle achievement reveal; no autoplay under reduced-motion settings. */
+.sht-book-title-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 11vw, 8.5rem);
+  line-height: .92;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sht-book-title-display {
+      animation: sht-title-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes sht-title-rise {
+  from { opacity: .15; transform: translateY(35%); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes sht-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .sht-reveal { animation: sht-reveal .3s cubic-bezier(.2,.75,.25,1) both; }
 @media (prefers-reduced-motion: reduce) { .sht-reveal { animation: none; } }
