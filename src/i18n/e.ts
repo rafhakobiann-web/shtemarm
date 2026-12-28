@@ -228,4 +228,7 @@ export const dict_e: Record<string, string> = {
   "Սկսել խաղը": "Start game",
   "Անցած ժամանակ": "Time elapsed",
   "Դադարեցնել և վերադառնալ": "Stop and return",
+  "Ճիշտ թե սխալ": "True or false",
+  "Համապատասխանեցում": "Matching",
+  "Թիմային խաղ": "Team game",
 }
