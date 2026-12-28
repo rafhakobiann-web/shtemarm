@@ -9,9 +9,9 @@ const mc: Unit = {
   label: "Reading",
   passage: "A short passage",
   questions: [
-    { n: 1, stem: "Q1", options: { "1": "A", "2": "B" }, answer: "1" },
-    { n: 2, stem: "Q2", options: { "1": "A", "2": "B" }, answer: "2" },
-    { n: 3, stem: "Q3", options: { "1": "A", "2": "B" }, answer: "1" },
+    { n: "1", stem: "Q1", options: { "1": "A", "2": "B" }, answer: "1" },
+    { n: "2", stem: "Q2", options: { "1": "A", "2": "B" }, answer: "2" },
+    { n: "3", stem: "Q3", options: { "1": "A", "2": "B" }, answer: "1" },
   ],
 };
 
