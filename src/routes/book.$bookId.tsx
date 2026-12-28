@@ -80,7 +80,7 @@ function BookPage() {
             <BookCover src={meta.cover} title={displayTitle} size="lg" />
             <div className="min-w-0 flex-1 space-y-2">
               <p className="text-xs font-bold uppercase tracking-wider text-primary">{tx("Ուսուցման շտեմարան · Shtemarm")}</p>
-              <h1 className="text-balance text-2xl font-black leading-tight tracking-tight sm:text-4xl">{displayTitle}</h1>
+              <h1 className="sht-book-title-display">{displayTitle}</h1>
               <p className="text-sm leading-relaxed text-muted-foreground">{displaySubtitle}</p>
             </div>
           </div>
