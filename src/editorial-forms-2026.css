@@ -413,6 +413,7 @@
 .sht-onboard-mobile-label { display: none; }
 .sht-onboard-step { min-width: 0; }
 .sht-onboard-step-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.25rem; }
+.sht-onboard-step-num[data-done="true"] { background: var(--primary); color: var(--primary-foreground, #fff); border-color: var(--primary); }
 .sht-onboard-step-num {
   display: grid;
   flex: 0 0 auto;

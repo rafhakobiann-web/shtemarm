@@ -67,7 +67,7 @@ function OnboardingPage() {
         <div className="sht-onboard-mobile-label">SHTEMARM <span>01 / 02</span></div>
         <section className="sht-onboard-step" aria-labelledby="sht-onboard-subjects-title">
           <div className="sht-onboard-step-head">
-            <span className="sht-onboard-step-num">01</span>
+            <span className="sht-onboard-step-num" data-done={complete ? "true" : undefined} aria-hidden="true">{complete ? "✓" : "01"}</span>
             <div>
               <p className="sht-onboard-step-overline">{tr("Քայլ առաջին", "First step", "Первый шаг")}</p>
               <h2 id="sht-onboard-subjects-title">{tr("Ո՞ր առարկաներն ես սովորում։", "What are you studying?", "Какие предметы ты изучаешь?")}</h2>

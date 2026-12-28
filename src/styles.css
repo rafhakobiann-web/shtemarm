@@ -1375,6 +1375,10 @@ html.user-high-contrast .sht-landing :is(.sht-landing-nav,.sht-feature,.sht-subj
 }
 
 /* Phase 4.2: gentle achievement reveal; no autoplay under reduced-motion settings. */
+@keyframes sht-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.sht-reveal { animation: sht-reveal .3s cubic-bezier(.2,.75,.25,1) both; }
+@media (prefers-reduced-motion: reduce) { .sht-reveal { animation: none; } }
+
 @keyframes achievement-reveal {
   from { opacity: .72; transform: translateY(5px) scale(.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }

@@ -104,6 +104,7 @@ function StudyPage() {
         {lang==="en"?"Learn rules for this section":lang==="ru"?"Правила этого раздела":"Սովորել այս բաժնի կանոնները"}
       </Link>}
       {section && learningUnits.length > 0 && <StudyScratchpad bookId={bookId} sectionId={sectionId} />}
+      <div key={isPending && !book ? "loading" : "ready"} className="sht-reveal">
       {error && !book ? (
         <LoadError onRetry={() => void refetch()} retrying={isFetching} detail={error instanceof Error ? error.message : String(error)} />
       ) : isPending && !book ? (
@@ -124,6 +125,7 @@ function StudyPage() {
       ) : (
         <Classic key={`study-classic:${bookId}:${sectionId}`} units={learningUnits} instr={section.instr_hy} instrEn={section.instr_en} bookId={bookId} />
       )}
+      </div>
     </div>
   );
 }
