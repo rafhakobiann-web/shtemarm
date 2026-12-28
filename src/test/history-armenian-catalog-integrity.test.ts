@@ -126,10 +126,12 @@ describe("Armenian Language I official transcription and catalog", () => {
     assertions,
   );
 
-  it("keeps the incomplete second-section item excluded until its missing option is visually checked", () => {
-    expect(sources[1].reviewRequiredMC).toContain("32");
-    expect(sources[1].mc.find((question) => question.n === "32")?.reviewRequired).toBe(true);
-    expect(indexedQuestionCount(built.sections[1])).toBe(180);
+  it("includes the second-section item 32 once its four options are restored from the clean PDF", () => {
+    expect(sources[1].reviewRequiredMC).not.toContain("32");
+    const item = sources[1].mc.find((question) => question.n === "32");
+    expect(item?.reviewRequired).toBeFalsy();
+    expect(Object.keys(item?.options ?? {})).toHaveLength(4);
+    expect(indexedQuestionCount(built.sections[1])).toBe(181);
   });
 
   it("pins the actual Book I source-loader counts after diagram corrections", () => {
