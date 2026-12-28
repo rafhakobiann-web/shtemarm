@@ -78,47 +78,47 @@ function MiniGamesPage(){
     <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
       <ArrowLeft className="size-4"/>{tx("Գլխավոր էջ")}
     </Link>
-    <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/15 via-card to-primary/10 p-5 sm:p-8">
+    <section className="border-b pb-6 sm:pb-8">
       <div className="flex items-start gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/15 text-primary">
+        <span className="grid size-11 shrink-0 place-items-center border border-border text-primary">
           <Gamepad2 className="size-6"/>
         </span>
         <div className="min-w-0 space-y-1">
-          <p className="text-xs font-bold text-primary sm:text-sm">{tx("Սովորիր խաղալով")}</p>
-          <h1 className="text-2xl font-black tracking-tight sm:text-4xl">{tx("Մինի խաղեր")}</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary sm:text-sm">{tx("Սովորիր խաղալով")}</p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{tx("Մինի խաղեր")}</h1>
         </div>
       </div>
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
         {tx("Ընտրիր խաղը և առարկան։ Հարցերը չեն կրկնվում նույն փուլում, իսկ լավագույն արդյունքը պահպանվում է սարքում։")}
       </p>
-      <div className="mt-4 inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-2 text-xs font-semibold">
+      <div className="mt-4 inline-flex items-center gap-2 border-l-2 border-primary pl-3 py-1 text-xs font-semibold text-muted-foreground">
         <Sparkles className="size-4 text-primary"/>
         {tx("Անվճար · Աշխատում է առանց ԱԲ հարցումների")}
       </div>
     </section>
     <section className="space-y-4">
-      <h2 className="text-base font-black">{tx("Խաղի ընտրություն")}</h2>
-      <div role="group" aria-label={tx("Խաղի ընտրություն")} className="grid grid-cols-2 gap-2 lg:grid-cols-5">
+      <div className="flex flex-wrap items-end justify-between gap-2"><h2 className="text-lg font-semibold">{tx("Խաղի ընտրություն")}</h2><span className="text-xs text-muted-foreground">{MODES.length} {tx("խաղային ռեժիմ")}</span></div>
+      <div role="group" aria-label={tx("Խաղի ընտրություն")} className="grid grid-cols-1 gap-0 border-y sm:grid-cols-2 lg:grid-cols-5">
         {MODES.map(({id,label,icon:Icon})=><button type="button" key={id}
           aria-pressed={game===id} onClick={()=>switchGame(id)}
-          className={"flex min-h-16 min-w-0 items-center justify-center gap-2 rounded-2xl border p-3 text-center text-xs font-bold transition-colors sm:min-h-20 sm:text-sm "+
+          className={"flex min-h-14 min-w-0 items-center justify-start gap-3 border-b px-3 py-3 text-left text-sm font-semibold transition-colors last:border-b-0 sm:min-h-16 sm:border-b-0 sm:border-r sm:last:border-r-0 "+
           (game===id?"border-primary bg-primary text-primary-foreground shadow-sm":
             "bg-card hover:border-primary/50 hover:bg-muted/50")}>
-          <Icon className="size-5 shrink-0"/><span className="min-w-0">{tx(label)}</span>
+          <Icon className="size-5 shrink-0"/><span className="min-w-0 flex-1">{tx(label)}</span>{game===id&&<CheckCircle2 className="size-4 shrink-0 text-primary"/>}
         </button>)}
       </div>
-      <h2 className="pt-1 text-base font-black">{tx("Առարկայի ընտրություն")}</h2>
+      <h2 className="pt-2 text-base font-semibold">{tx("Առարկայի ընտրություն")}</h2>
       <div role="group" aria-label={tx("Առարկայի ընտրություն")}
         className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
         {SUBJECTS.map(({id,label})=><button type="button" key={id}
           aria-pressed={subject===id} onClick={()=>switchSubject(id)}
           className={"min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors "+
-            (subject===id?"border-primary bg-primary text-primary-foreground":"bg-card hover:border-primary/50")}>
+            (subject===id?"border-primary bg-muted text-foreground":"border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground")}>
           {tx(label)}
         </button>)}
       </div>
     </section>
-    {best && <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-2 text-sm"
+    {best && <div className="flex items-center gap-2 border-y py-3 text-sm"
       role="status">
       <Trophy className="size-4 text-primary"/><span className="font-bold">{tx("Լավագույն արդյունք")}</span>
       <strong className="ml-auto tabular-nums">{best.correct}/{best.total} · {resultPercent(best.correct,best.total)}%</strong>
@@ -132,7 +132,7 @@ function MiniGamesPage(){
       game==="flashcards" ? <FlashcardsGame key={"cards-"+subject} subject={subject}
         onComplete={(c,t)=>complete("flashcards",c,t)}/> :
       <section aria-label={tx("Արագ վիկտորինա")}
-        className="mx-auto max-w-3xl space-y-5 rounded-3xl border bg-card p-4 shadow-sm sm:p-8">
+        className="mx-auto max-w-3xl space-y-5 border-y bg-card p-4 sm:p-8">
         {done ? <div className="space-y-5 text-center">
           <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-primary/10 text-primary">
             <CheckCircle2 className="size-9"/>
