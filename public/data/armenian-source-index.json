@@ -72,9 +72,9 @@
         "questionCount": 1394,
         "multipleChoice": 883,
         "shortAnswer": 511,
-        "playableCandidateCount": 1385,
+        "playableCandidateCount": 1394,
         "reviewRequiredMultipleChoice": 9,
-        "answerKeyStatus": "1682 keyed original tasks linked to printed answer tables; nine diagrammatic options still require layout verification and illustration support",
+        "answerKeyStatus": "1682 original tasks/statements are linked to printed answer tables; all nine syntax diagram questions have a source-page and answer-key checked correction asset used by the Book I loader.",
         "supplementStatus": "Imported 48 bundles and matched 288 statement keys against the printed answer grid on page 253",
         "sections": [
           {
@@ -142,7 +142,10 @@
           ]
         },
         "totalSourceExercisesIncludingAppendix": 1682,
-        "playableExercisesIncludingAppendix": 1673
+        "playableExercisesIncludingAppendix": 1682,
+        "playableMultipleChoice": 883,
+        "resolvedDiagramCorrections": 9,
+        "diagramCorrectionStatus": "All nine diagram alternatives are represented in armenian-official-1-diagrams.json; the loader rejects corrections whose printed page or answer differs from the raw transcription."
       }
     },
     {
