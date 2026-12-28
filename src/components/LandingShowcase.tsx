@@ -316,7 +316,7 @@ export function LandingShowcase({ lang }: { lang: Lang }) {
           </div>
           <div className="ref-story-visual">
             <div className="ref-progress-panel">
-              <div className="ref-progress-header"><span><Star size={18} fill="currentColor" /> {w.demoProgress}</span><span>✨</span></div>
+              <div className="ref-progress-header"><span><Star size={18} fill="currentColor" /> {w.demoProgress}</span></div>
               <div className="ref-progress-rank"><span>1</span><div><strong>{w.level} 3</strong><small>{w.sampleLabel}</small></div><Trophy size={38} /></div>
               <div className="ref-progress-stat"><span>{w.target}</span><strong>7 / 10</strong></div>
               <div className="ref-progress-line"><span /></div>

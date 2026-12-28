@@ -345,7 +345,7 @@ function ChangelogPage() {
                 <ul className="mt-5 space-y-3">
                   {update.items.map((item) => (
                     <li key={item.en} className="flex gap-3 text-sm leading-relaxed sm:text-[15px]">
-                      <span className="mt-0.5 shrink-0 text-base" aria-hidden="true">{item.emoji}</span>
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden="true" />
                       <span>{en ? item.en : ru ? ("ru" in item ? item.ru : item.en) : item.hy}</span>
                     </li>
                   ))}
