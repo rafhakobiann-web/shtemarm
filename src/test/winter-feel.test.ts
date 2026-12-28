@@ -4,10 +4,11 @@ import { describe, expect, it } from "vitest";
 const read = (path: string) => readFileSync(path, "utf8");
 
 describe("winter feel and loading", () => {
-  it("keeps the snow cap static, so it never moves under text", () => {
-    const css = read("src/premium-light.css");
-    const cap = css.slice(css.indexOf(".sht-subject-icon::after"), css.indexOf("html.dark:not(.user-high-contrast) .sht-subject-icon::after"));
-    expect(cap).not.toMatch(/animation/);
+  it("has no static snow caps on subject icons or cards", () => {
+    const css = read("src/premium-light.css") + read("src/winter-premium.css");
+    expect(css).not.toContain(".sht-subject-icon::after");
+    expect(css).not.toContain("explore-subject-snowy");
+    expect(read("src/routes/explore.tsx")).not.toContain("explore-subject-snowy");
   });
 
   it("animates menu lines only for pointer users and respects reduced motion", () => {
