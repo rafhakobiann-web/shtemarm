@@ -19,7 +19,7 @@ describe("App routing", () => {
     "/history", "/history-book", "/level-test/a1", "/math", "/math/books",
     "/math/play", "/math-handbook", "/math-review", "/math-videos", "/mini-games",
     "/mistakes", "/onboarding", "/physics/books", "/physics/original",
-    "/physics/scan-practice", "/practice-history", "/solutions", "/science-formulas",
+    "/physics/scan-practice", "/practice-history", "/solutions",
     "/study/33/1", "/study-plan", "/subject/math", "/support", "/test/33",
     "/vocabulary", "/mcp", "/sitemap.xml", "/.well-known/oauth-protected-resource",
     "/api/public-auth-config", "/.lovable/oauth/consent",

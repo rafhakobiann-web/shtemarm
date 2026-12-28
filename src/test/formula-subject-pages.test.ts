@@ -19,13 +19,15 @@ describe("subject-separated formula library",()=>{
     }
   });
 
-  it("provides a subject index and keeps science entries off the mathematics page",()=>{
+  it("serves every subject from one formulas page",()=>{
     const index=readFileSync("src/routes/formulas.tsx","utf8");
-    const science=readFileSync("src/routes/science-formulas.tsx","utf8");
+    const tree=readFileSync("src/routeTree.gen.ts","utf8");
     const math=readFileSync("src/routes/math-handbook.tsx","utf8");
-    expect(index).toContain('to="/math-handbook"');
-    expect(index).toContain('to="/science-formulas"');
-    expect(science).toContain("scienceFormulasFor(subject,query)");
+    expect(index).toContain("const SUBJECTS = [\"math\", \"physics\", \"chemistry\", \"biology\"] as const");
+    expect(index).toContain("scienceFormulasFor(subject, query)");
+    expect(index).toContain("MATH_HANDBOOK_TOPICS");
+    expect(index).not.toContain('to="/science-formulas"');
+    expect(tree).not.toContain("'/science-formulas'");
     expect(math).not.toContain("SCIENCE_FORMULAS");
     expect(math).not.toContain('id="science-formulas"');
     expect(math).toContain("useState(true)");

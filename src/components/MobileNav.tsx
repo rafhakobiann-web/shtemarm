@@ -21,7 +21,7 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
     "/study-tools", "/flashcards", "/mini-games", "/assessment-builder", "/calc",
     "/chat", "/vocabulary", "/mistakes", "/english-grammar", "/english-tests",
     "/math-handbook", "/math-review", "/study-plan", "/study-preferences",
-    "/study-library", "/solutions", "/science-formulas", "/formulas", "/math-videos",
+    "/study-library", "/solutions", "/formulas", "/math-videos",
     "/search", "/learn", "/math/play", "/achievements",
   ].includes(path)) return 3;
   if (

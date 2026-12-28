@@ -35,7 +35,6 @@ import { Route as MathHandbookRouteImport } from './routes/math-handbook'
 import { Route as MathReviewRouteImport } from './routes/math-review'
 import { Route as MathVideosRouteImport } from './routes/math-videos'
 import { Route as FormulasRouteImport } from './routes/formulas'
-import { Route as ScienceFormulasRouteImport } from './routes/science-formulas'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MiniGamesRouteImport } from './routes/mini-games'
 import { Route as MistakesRouteImport } from './routes/mistakes'
@@ -198,11 +197,6 @@ const MathVideosRoute = MathVideosRouteImport.update({
 const FormulasRoute = FormulasRouteImport.update({
   id: '/formulas',
   path: '/formulas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScienceFormulasRoute = ScienceFormulasRouteImport.update({
-  id: '/science-formulas',
-  path: '/science-formulas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -399,7 +393,6 @@ export interface FileRoutesByFullPath {
   '/math-review': typeof MathReviewRoute
   '/math-videos': typeof MathVideosRoute
   '/formulas': typeof FormulasRoute
-  '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
   '/mini-games': typeof MiniGamesRoute
   '/mistakes': typeof MistakesRoute
@@ -461,7 +454,6 @@ export interface FileRoutesByTo {
   '/math-review': typeof MathReviewRoute
   '/math-videos': typeof MathVideosRoute
   '/formulas': typeof FormulasRoute
-  '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
   '/mini-games': typeof MiniGamesRoute
   '/mistakes': typeof MistakesRoute
@@ -524,7 +516,6 @@ export interface FileRoutesById {
   '/math-review': typeof MathReviewRoute
   '/math-videos': typeof MathVideosRoute
   '/formulas': typeof FormulasRoute
-  '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
   '/mini-games': typeof MiniGamesRoute
   '/mistakes': typeof MistakesRoute
@@ -588,7 +579,6 @@ export interface FileRouteTypes {
     | '/math-review'
     | '/math-videos'
     | '/formulas'
-    | '/science-formulas'
     | '/mcp'
     | '/mini-games'
     | '/mistakes'
@@ -650,7 +640,6 @@ export interface FileRouteTypes {
     | '/math-review'
     | '/math-videos'
     | '/formulas'
-    | '/science-formulas'
     | '/mcp'
     | '/mini-games'
     | '/mistakes'
@@ -712,7 +701,6 @@ export interface FileRouteTypes {
     | '/math-review'
     | '/math-videos'
     | '/formulas'
-    | '/science-formulas'
     | '/mcp'
     | '/mini-games'
     | '/mistakes'
@@ -775,7 +763,6 @@ export interface RootRouteChildren {
   MathReviewRoute: typeof MathReviewRoute
   MathVideosRoute: typeof MathVideosRoute
   FormulasRoute: typeof FormulasRoute
-  ScienceFormulasRoute: typeof ScienceFormulasRoute
   McpRoute: typeof McpRoute
   MiniGamesRoute: typeof MiniGamesRoute
   MistakesRoute: typeof MistakesRoute
@@ -993,13 +980,6 @@ declare module '@tanstack/react-router' {
       path: '/formulas'
       fullPath: '/formulas'
       preLoaderRoute: typeof FormulasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/science-formulas': {
-      id: '/science-formulas'
-      path: '/science-formulas'
-      fullPath: '/science-formulas'
-      preLoaderRoute: typeof ScienceFormulasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -1263,7 +1243,6 @@ const rootRouteChildren: RootRouteChildren = {
   MathReviewRoute: MathReviewRoute,
   MathVideosRoute: MathVideosRoute,
   FormulasRoute: FormulasRoute,
-  ScienceFormulasRoute: ScienceFormulasRoute,
   McpRoute: McpRoute,
   MiniGamesRoute: MiniGamesRoute,
   MistakesRoute: MistakesRoute,
