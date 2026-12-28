@@ -12,6 +12,7 @@ import { getMistakes, markMistakeMastered, removeMistake, type Mistake } from "@
 import { getMathMistakes, markMathMistakeMastered, removeMathMistake, MATH_MISTAKES_CHANGED, type MathMistake } from "@/lib/mathMistakes";
 import { getUnitMistakes, isUnitRetryCorrect, markUnitMistakeMastered, removeUnitMistake, UNIT_MISTAKES_CHANGED, type UnitMistake } from "@/lib/unitMistakes";
 import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
+import { HoldToConfirmButton } from "@/components/HoldToConfirmButton";
 
 export const Route = createFileRoute("/mistakes")({
   staticData: { sitemap: false },
@@ -350,10 +351,13 @@ function MistakesPage() {
               onClick={() => { setPosition(pending.findIndex(p => p.key === entry.key)); setReviewing(true); setSolvedMessage(false); }}>
               {t.retry}<ChevronRight className="size-4"/>
             </button>}
-            <button type="button" className="ml-auto inline-flex min-h-10 items-center gap-1.5 text-xs text-muted-foreground hover:text-destructive"
-              onClick={() => { if (window.confirm(t.removeConfirm)) removeEntry(entry); }}>
-              <Trash2 className="size-4"/>{t.remove}
-            </button>
+            <div className="ml-auto flex flex-col items-end gap-0.5">
+              <HoldToConfirmButton hint={t.removeConfirm} onConfirm={() => removeEntry(entry)}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-xs text-muted-foreground hover:text-destructive">
+                <Trash2 className="size-4"/>{t.remove}
+              </HoldToConfirmButton>
+              <span className="text-[11px] text-muted-foreground" aria-hidden="true">{lang==="hy"?"Պահիր՝ հեռացնելու համար":lang==="ru"?"Удерживайте, чтобы удалить":"Hold to remove"}</span>
+            </div>
           </div>
         </article>)}
       </div>

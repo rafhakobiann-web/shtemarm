@@ -366,6 +366,8 @@ function AuthPage() {
       conceal: "Թաքցնել գաղտնաբառը",
       back: "Դեպի գլխավոր էջ",
       minimum: "Առնվազն 6 նիշ",
+      pwNumber: "Թիվ",
+      pwSymbol: "Հատուկ նշան",
       privacy: "Քո արդեն լուծած հարցերի պատմությունը չի ջնջվում։",
       benefitsTitle: "Հաշիվը բացում է ուսման ավելի շատ հնարավորություններ",
       benefitsNote: "Կարող ես շարունակել նաև առանց գրանցվելու․ հյուրի հասանելիությունը սահմանափակ է։",
@@ -391,6 +393,8 @@ function AuthPage() {
       conceal: "Hide password",
       back: "Back to home",
       minimum: "At least 6 characters",
+      pwNumber: "A number",
+      pwSymbol: "A symbol",
       privacy: "Your previous answers are not deleted.",
       benefitsTitle: "An account unlocks more ways to learn",
       benefitsNote: "You can still continue without signing up; guest access is limited.",
@@ -416,6 +420,8 @@ function AuthPage() {
       conceal: "Скрыть пароль",
       back: "На главную",
       minimum: "Не менее 6 символов",
+      pwNumber: "Цифра",
+      pwSymbol: "Специальный символ",
       privacy: "История твоих ответов не удаляется.",
       benefitsTitle: "Аккаунт открывает больше возможностей для учёбы",
       benefitsNote: "Можно продолжить и без регистрации; гостевой доступ ограничен.",
@@ -533,6 +539,19 @@ function AuthPage() {
                     {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
                   </button>
                 </div>
+                {mode === "up" && password.length > 0 && (
+                  <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-live="polite">
+                    {[
+                      { ok: password.length >= 6, label: ui.minimum },
+                      { ok: /\d/.test(password), label: ui.pwNumber },
+                      { ok: /[^A-Za-z0-9]/.test(password), label: ui.pwSymbol },
+                    ].map(check => (
+                      <li key={check.label} className={check.ok ? "font-semibold text-success" : "text-muted-foreground"}>
+                        {check.ok ? "✓ " : "· "}{check.label}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )}
 
