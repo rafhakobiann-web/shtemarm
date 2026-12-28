@@ -116,7 +116,7 @@ export function AppHeader() {
                 <SheetDescription className="text-sm">{t.browse}</SheetDescription>
               </SheetHeader>
 
-              <nav aria-label={t.nav} className="grid gap-1">
+              <nav aria-label={t.nav} className="grid gap-1" data-snow-ledge>
                 <Link to="/dashboard" onClick={close} className={menuClass}><House className="size-5 text-primary"/>{t.home}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/explore" onClick={close} className={menuClass}><Compass className="size-5 text-primary"/>{t.explore}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/explore" hash="exams" onClick={close} className={menuClass}><GraduationCap className="size-5 text-primary"/>{t.exams}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
@@ -124,7 +124,7 @@ export function AppHeader() {
                 {email && <Link to="/profile" onClick={close} className={menuClass}><UserRound className="size-5 text-primary"/>{t.profile}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>}
               </nav>
 
-              <div className="space-y-1 border-t pt-4">
+              <div className="space-y-1 border-t pt-4" data-snow-ledge>
                 <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.resources}</p>
                 <Link to="/math-videos" onClick={() => { markFeatureSeen(); close(); }} className={menuClass}>
                   <Clapperboard className="size-4"/><span className="min-w-0 flex-1">{t.videos}</span>
