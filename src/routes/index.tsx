@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LandingHeroLab, LandingExperiences } from "@/components/LandingLabV3";
+import { ScrollStory } from "@/components/ScrollStory";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, Download, ChevronDown, ChevronLeft, ChevronRight, BookOpen, CheckCircle2, GraduationCap, Languages, ListChecks, Menu, Moon, Palette, ShieldCheck, Sparkles, Sun, Target, Trophy } from "@/components/icons";
 import { initLang, setLang, useLang } from "@/lib/lang";
@@ -385,6 +386,8 @@ function LandingPage() {
           </details>
         </div>
       </section>
+
+      <ScrollStory lang={lang} entryTo={entryTo} />
 
       <LandingExperiences lang={lang} entryTo={entryTo} />
 
