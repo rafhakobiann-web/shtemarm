@@ -185,7 +185,7 @@ export function HistorySession({
                   className={`h-11 min-w-11 shrink-0 rounded-xl border-2 px-2 text-sm font-bold transition-[border-color,background-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 motion-reduce:transition-none ${
                     index === i ? "border-primary bg-primary text-primary-foreground shadow-sm"
                     : complete ? "border-success/40 bg-success/10 text-foreground"
-                    : partial ? "border-warning/40 bg-warning/10 text-foreground"
+                    : partial ? "border-amber-500/40 bg-amber-500/10 text-foreground"
                     : "border-border bg-background text-muted-foreground hover:border-primary/40"
                   }`}
                 >
