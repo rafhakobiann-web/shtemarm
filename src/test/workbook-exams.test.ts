@@ -3,11 +3,18 @@ import { describe, expect, it } from "vitest";
 import { unitPoints, type Book } from "@/lib/books";
 import { workbookEntries, makeWorkbookExam } from "@/lib/workbook-exams";
 
-const getBook = (id: number) => JSON.parse(
-  readFileSync(id === 41 ? "public/data/armenian-book1.json" : "public/data/book" + id + ".json", "utf8"),
-) as Book;
+const getBook = (id: number) =>
+  JSON.parse(
+    readFileSync(
+      id >= 41 && id <= 44
+        ? "public/data/armenian-book" + (id - 40) + ".json"
+        : "public/data/book" + id + ".json",
+      "utf8",
+    ),
+  ) as Book;
 const english = [1, 2, 3].map(getBook);
-const armenian = [getBook(41)];
+// loadWorkbookSources normalises the numeric id for every Armenian volume.
+const armenian = [41, 42, 43, 44].map((id) => ({ ...getBook(id), id }));
 
 describe("unified exam builder: content and answer integrity", () => {
   it("keeps all English source IDs unique across three books", () => {
@@ -28,14 +35,25 @@ describe("unified exam builder: content and answer integrity", () => {
     }
   });
 
-  it("retains all 102 currently indexed Armenian tasks as independent selectable items", () => {
+  it("offers all four Armenian volumes as selectable exam sources", () => {
     const entries = workbookEntries(armenian);
-    expect(entries).toHaveLength(102);
-    expect(entries.every((entry) => entry.unit.kind === "mc" && entry.unit.questions.length === 1)).toBe(true);
-    expect(makeWorkbookExam(armenian, "armenian", "all", "custom", entries, 20, false).units).toHaveLength(20);
+    expect(new Set(entries.map((entry) => entry.source))).toEqual(
+      new Set(["book-41", "book-42", "book-43", "book-44"]),
+    );
+    expect(new Set(entries.map((entry) => entry.unit.id)).size).toBe(entries.length);
+    expect(entries.length).toBeGreaterThan(2300);
+    expect(
+      makeWorkbookExam(armenian, "armenian", "all", "custom", entries, 20, false).units,
+    ).toHaveLength(20);
     const full = makeWorkbookExam(armenian, "armenian", "all", "full", entries, 0, true);
-    expect(full.bookId).toBe(41);
-    expect(full.units.reduce((n, u) => n + unitPoints(u), 0)).toBe(70); // 70 practice items; official GTC maximum is 80 points with special bundles
+    expect([41, 42, 43, 44]).toContain(full.bookId);
+    expect(full.units.reduce((n, u) => n + unitPoints(u), 0)).toBeGreaterThanOrEqual(70); // 70 practice items; official GTC maximum is 80 points with special bundles
+    for (const id of [41, 42, 43, 44]) {
+      const single = makeWorkbookExam(armenian, "armenian", String(id), "full", [], 0, false);
+      expect(single.bookId).toBe(id);
+      expect(single.units).toHaveLength(70);
+      expect(single.units.every((unit) => unit.id.startsWith(`book-${id}:`))).toBe(true);
+    }
   });
 
   it("rejects impossible custom counts rather than silently padding with repeats", () => {
