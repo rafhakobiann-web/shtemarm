@@ -6,7 +6,6 @@ import {
   Search, UserRound, X,
 } from "@/components/icons";
 import { useLang } from "@/lib/lang";
-import { isWinterSeason } from "@/lib/seasonal";
 import { EXPLORE_PRIMARY_TOOL_PATHS, STUDY_TOOL_LINKS } from "@/lib/study-tool-links";
 
 export const Route = createFileRoute("/explore")({
@@ -108,7 +107,7 @@ function SubjectLink({ item, lang, label }: {item:SubjectEntry;lang:Language;lab
       <span className="sr-only">{label}</span>
     </>
   );
-  const cls = `explore-subject-card ${isWinterSeason() ? "explore-subject-snowy " : ""}group flex min-h-[116px] min-w-0 items-start gap-3 rounded-[1.15rem] border bg-card p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`;
+  const cls = `explore-subject-card group flex min-h-[116px] min-w-0 items-start gap-3 rounded-[1.15rem] border bg-card p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`;
   if (item.kind === "dashboard") return (
     <Link to="/dashboard" search={{subject:item.id}} className={cls}>
       {body}
