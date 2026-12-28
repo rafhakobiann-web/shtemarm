@@ -17,6 +17,8 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BiologyRouteImport } from './routes/biology'
 import { Route as CalcRouteImport } from './routes/calc'
 import { Route as ChangelogRouteImport } from './routes/changelog'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DownloadRouteImport } from './routes/download'
@@ -106,6 +108,16 @@ const CalcRoute = CalcRouteImport.update({
 const ChangelogRoute = ChangelogRouteImport.update({
   id: '/changelog',
   path: '/changelog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatRoute = ChatRouteImport.update({
@@ -369,6 +381,8 @@ export interface FileRoutesByFullPath {
   '/biology': typeof BiologyRoute
   '/calc': typeof CalcRoute
   '/changelog': typeof ChangelogRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
@@ -429,6 +443,8 @@ export interface FileRoutesByTo {
   '/biology': typeof BiologyRoute
   '/calc': typeof CalcRoute
   '/changelog': typeof ChangelogRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
@@ -490,6 +506,8 @@ export interface FileRoutesById {
   '/biology': typeof BiologyRoute
   '/calc': typeof CalcRoute
   '/changelog': typeof ChangelogRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
@@ -552,6 +570,8 @@ export interface FileRouteTypes {
     | '/biology'
     | '/calc'
     | '/changelog'
+    | '/privacy'
+    | '/terms'
     | '/chat'
     | '/dashboard'
     | '/download'
@@ -612,6 +632,8 @@ export interface FileRouteTypes {
     | '/biology'
     | '/calc'
     | '/changelog'
+    | '/privacy'
+    | '/terms'
     | '/chat'
     | '/dashboard'
     | '/download'
@@ -672,6 +694,8 @@ export interface FileRouteTypes {
     | '/biology'
     | '/calc'
     | '/changelog'
+    | '/privacy'
+    | '/terms'
     | '/chat'
     | '/dashboard'
     | '/download'
@@ -733,6 +757,8 @@ export interface RootRouteChildren {
   BiologyRoute: typeof BiologyRoute
   CalcRoute: typeof CalcRoute
   ChangelogRoute: typeof ChangelogRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   ChatRoute: typeof ChatRoute
   DashboardRoute: typeof DashboardRoute
   DownloadRoute: typeof DownloadRoute
@@ -841,6 +867,20 @@ declare module '@tanstack/react-router' {
       path: '/changelog'
       fullPath: '/changelog'
       preLoaderRoute: typeof ChangelogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat': {
@@ -1205,6 +1245,8 @@ const rootRouteChildren: RootRouteChildren = {
   BiologyRoute: BiologyRoute,
   CalcRoute: CalcRoute,
   ChangelogRoute: ChangelogRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   ChatRoute: ChatRoute,
   DashboardRoute: DashboardRoute,
   DownloadRoute: DownloadRoute,
