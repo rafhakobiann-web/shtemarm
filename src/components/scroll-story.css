@@ -135,7 +135,7 @@
 }
 
 .ss-cta:focus-visible {
-  outline: 3px solid var(--ring);
+  outline: 3px solid var(--foreground);
   outline-offset: 3px;
 }
 
@@ -193,4 +193,18 @@
   .ss-scene {
     transform: none !important;
   }
+}
+
+/* Visually hidden, but still read by screen readers: the full list of beats in motion mode. */
+.ss-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  list-style: none;
 }

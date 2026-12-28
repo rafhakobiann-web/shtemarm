@@ -16,17 +16,17 @@ const BEATS: Beat[] = [
       ru: "Каждый вопрос с официальным ответом",
     },
     body: {
-      hy: "Հարցերի ամբողջական շտեմարաններ՝ պաշտոնական պատասխանների բանալիներով, ոչ թե համառոտ տարբերակներ։",
-      en: "Full question banks with the official answer keys, not summaries.",
-      ru: "Полные банки вопросов с официальными ключами ответов, а не краткие пересказы.",
+      hy: "Հարցերի շտեմարաններ՝ բոլոր հասանելի առարկաների համար, պաշտոնական պատասխանների բանալիներով։",
+      en: "Question banks for every available subject, with official answer keys.",
+      ru: "Банки вопросов по всем доступным предметам с официальными ключами ответов.",
     },
   },
   {
     word: { hy: "ԻՆՉՈՒ", en: "WHY", ru: "ПОЧЕМУ" },
     title: {
-      hy: "AI ուսուցիչը բացատրում է յուրաքանչյուր պատասխան",
-      en: "An AI teacher explains every answer",
-      ru: "ИИ-учитель объясняет каждый ответ",
+      hy: "AI ուսուցիչը բացատրում է քո պատասխանները",
+      en: "An AI teacher explains your answers",
+      ru: "ИИ-учитель объясняет ваши ответы",
     },
     body: {
       hy: "Հարցրու, թե ինչու է պատասխանդ սխալ, և ստացիր պարզ, քայլ առ քայլ բացատրություն։",
@@ -37,9 +37,9 @@ const BEATS: Beat[] = [
   {
     word: { hy: "ԲԱՌ", en: "WORD", ru: "СЛОВО" },
     title: {
-      hy: "Թարգմանիր ցանկացած բառ՝ առանց պատասխանները փոխելու",
-      en: "Translate any word without changing your answers",
-      ru: "Переводите любое слово, не меняя ответов",
+      hy: "Թարգմանիր անգլերեն բառերը՝ առանց պատասխանները փոխելու",
+      en: "Translate English words without changing your answers",
+      ru: "Переводите английские слова, не меняя ответов",
     },
     body: {
       hy: "Թարգմանությունը երբեք չի փոխում թեստի պատասխանները և բնագրի անգլերենը։",
@@ -107,18 +107,24 @@ export function ScrollStory({ lang, entryTo = "/auth" }: { lang: Lang; entryTo?:
     };
   }, [reduced]);
 
+  // The full list is always in the DOM for screen readers. Visually, the static list
+  // (reduced motion) or the pinned card (motion) is shown.
+  const list = (
+    <ol className={reduced ? "ss-static-list" : "ss-sr-only"}>
+      {BEATS.map((beat) => (
+        <li key={beat.word.en} className={reduced ? "ss-static-item" : undefined}>
+          <span className="ss-word">{beat.word[lang]}</span>
+          <h2>{beat.title[lang]}</h2>
+          <p>{beat.body[lang]}</p>
+        </li>
+      ))}
+    </ol>
+  );
+
   if (reduced) {
     return (
       <section className="ss-static" aria-label={copy.label}>
-        <ol className="ss-static-list">
-          {BEATS.map((beat) => (
-            <li key={beat.word.en} className="ss-static-item">
-              <span className="ss-word">{beat.word[lang]}</span>
-              <h2>{beat.title[lang]}</h2>
-              <p>{beat.body[lang]}</p>
-            </li>
-          ))}
-        </ol>
+        {list}
         <Link to={entryTo} className="ss-cta">
           {copy.cta}
           <ArrowRight className="size-5" aria-hidden="true" />
@@ -136,19 +142,20 @@ export function ScrollStory({ lang, entryTo = "/auth" }: { lang: Lang; entryTo?:
 
   return (
     <section ref={sectionRef} className="ss-root" aria-label={copy.label}>
+      {list}
       <div className="ss-stage">
         <div className="ss-layer ss-layer-a" aria-hidden="true" style={{ transform: `translate3d(0, ${progress * -160}px, -120px)` }} />
         <div className="ss-layer ss-layer-b" aria-hidden="true" style={{ transform: `translate3d(0, ${progress * 120}px, -60px)` }} />
 
-        <div className="ss-scene" style={{ transform: `perspective(1400px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)` }}>
+        <div className="ss-scene" aria-hidden="true" style={{ transform: `perspective(1400px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)` }}>
           <article className="ss-card">
             <span key={activeIndex} className="ss-word ss-word-animated">
               {beat.word[lang]}
             </span>
-            <h2 key={`t${activeIndex}`} className="ss-title">
+            <span key={`t${activeIndex}`} className="ss-title">
               {beat.title[lang]}
-            </h2>
-            <p className="ss-body">{beat.body[lang]}</p>
+            </span>
+            <span className="ss-body">{beat.body[lang]}</span>
             <div className="ss-progress" aria-hidden="true">
               {BEATS.map((item, index) => (
                 <span key={item.word.en} className={index === activeIndex ? "ss-dot ss-dot-active" : "ss-dot"} />
