@@ -1,0 +1,196 @@
+/* Scroll story: a pinned stage whose card turns in 3D as the reader scrolls.
+   Motion is driven from ScrollStory.tsx; reduced-motion readers get a static list instead. */
+
+.ss-root {
+  position: relative;
+  height: 380vh;
+}
+
+.ss-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.ss-scene {
+  width: min(92vw, 880px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ss-card {
+  display: grid;
+  gap: 1rem;
+  min-height: min(62svh, 460px);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 40px 90px -50px rgb(23 43 67 / 45%);
+  align-content: center;
+}
+
+.ss-word {
+  display: block;
+  font-size: clamp(3rem, 15vw, 10rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.ss-word-animated {
+  animation: ss-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ss-title {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  animation: ss-rise 520ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ss-body {
+  max-width: 56ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.ss-progress {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.ss-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--border);
+  transition: width 240ms ease, background 240ms ease;
+}
+
+.ss-dot-active {
+  width: 2rem;
+  background: var(--primary);
+}
+
+.ss-layer {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ss-layer-a {
+  width: 46vmin;
+  height: 46vmin;
+  top: 8%;
+  right: 6%;
+  background: radial-gradient(circle, rgb(145 188 224 / 38%), transparent 70%);
+}
+
+.ss-layer-b {
+  width: 34vmin;
+  height: 34vmin;
+  bottom: 6%;
+  left: 4%;
+  background: radial-gradient(circle, rgb(107 155 197 / 30%), transparent 70%);
+}
+
+.ss-footer {
+  position: absolute;
+  bottom: clamp(1.25rem, 5vh, 3rem);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ss-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 16px 36px -22px rgb(23 43 67 / 60%);
+  transition: transform 180ms ease;
+}
+
+.ss-cta:hover {
+  transform: translateY(-2px);
+}
+
+.ss-cta:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Reduced motion: the same content as a plain, readable list. */
+.ss-static {
+  padding: 3rem 1rem;
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+}
+
+.ss-static-list {
+  display: grid;
+  gap: 1.5rem;
+  width: min(92vw, 880px);
+  padding: 0;
+  list-style: none;
+}
+
+.ss-static-item {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--card);
+}
+
+.ss-static-item h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.ss-static-item p {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+@keyframes ss-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-word-animated,
+  .ss-title {
+    animation: none;
+  }
+  .ss-scene {
+    transform: none !important;
+  }
+}
