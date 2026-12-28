@@ -21,7 +21,6 @@
 @import "./site-premium-2026.css";
 @import "./exam-print.css";
 
-
 /* Editorial dashboard index — replace the subject-card wall with a calm, readable index. */
 :root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -80,5 +79,47 @@
 @media (prefers-reduced-motion: reduce) {
   :root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-card > svg {
     transition: none;
+  }
+}
+
+/* Atlas Editorial controls: quiet geometry, clear hierarchy, and consistent icon weight. */
+:root:not([data-surface="liquid"]) :is(button, [role="button"], a.button-like) {
+  -webkit-tap-highlight-color: transparent;
+}
+:root:not([data-surface="liquid"]) :is(button, [role="button"]) :is(svg.lucide, svg[class*="lucide-"]) {
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root:not([data-surface="liquid"]) :is(button, [role="button"]):not(:disabled):active {
+  transform: translateY(1px);
+}
+:root:not([data-surface="liquid"]) :is(button, [role="button"]):disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+:root:not([data-surface="liquid"]) :is(button, [role="button"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+:root:not([data-surface="liquid"]) :is(button, [role="button"]).icon-button,
+:root:not([data-surface="liquid"]) :is(button, [role="button"])[aria-label]:has(> svg:only-child) {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+:root:not([data-surface="liquid"]) :is(button, [role="button"]) > svg.lucide,
+:root:not([data-surface="liquid"]) :is(button, [role="button"]) > svg[class*="lucide-"] {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+@media (max-width: 640px) {
+  :root:not([data-surface="liquid"]) :is(button, [role="button"]).icon-button,
+  :root:not([data-surface="liquid"]) :is(button, [role="button"])[aria-label]:has(> svg:only-child) {
+    min-width: 44px;
+    min-height: 44px;
   }
 }
