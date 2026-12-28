@@ -293,7 +293,7 @@ function ChangelogPage() {
             {en ? "A simple record of new features, fixes and work still underway. Each update explains what changed and how it helps students." : ru ? "Простая история новых возможностей, исправлений и незавершённой работы. В каждом обновлении объясняется, что изменилось и чем это полезно ученикам." : "Նոր հնարավորությունների, շտկումների և դեռ շարունակվող աշխատանքների պարզ պատմություն։ Յուրաքանչյուր թարմացում բացատրում է՝ ինչ է փոխվել և ինչ օգուտ ունի սովորողի համար։"}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <span className="rounded-xl border bg-background/75 px-3 py-2 text-sm font-bold">✨ {en ? "Feature updates" : ru ? "Новые возможности" : "Նոր հնարավորություններ"}</span>
+            <span className="rounded-xl border bg-background/75 px-3 py-2 text-sm font-bold">{en ? "Feature updates" : ru ? "Новые возможности" : "Նոր հնարավորություններ"}</span>
             <span className="rounded-xl border bg-background/75 px-3 py-2 text-sm font-bold">🛠️ {en ? "Fixes" : ru ? "Исправления" : "Շտկումներ"}</span>
             <span className="rounded-xl border bg-background/75 px-3 py-2 text-sm font-bold">📈 {en ? "Progress tracking" : ru ? "Отслеживание прогресса" : "Առաջընթացի հետևում"}</span>
           </div>

@@ -659,7 +659,7 @@ export const UnitCard = memo(function UnitCard(props: {
       }} />}
       {u.kind !== "mc" && u.kind !== "num" && show && (
         <div role="status" className={cn("rounded-xl p-4", res.got ? "bg-success/10" : "bg-destructive/10")}>
-          <p className="font-bold">{res.got ? tx("Ճիշտ է 🎉") : tx("Սխալ է")}</p>
+          <p className="font-bold">{res.got ? tx("Ճիշտ է") : tx("Սխալ է")}</p>
           <p className="text-sm">
             {tx("Ճիշտ պատասխանը՝")} <b>{correctText}</b>
             {!res.got && chosenText && <> · {tx("Ձեր պատասխանը՝")} {chosenText}</>}
