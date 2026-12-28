@@ -1,6 +1,6 @@
-/* Academy refinement. Last in the cascade; existing opt-in Atlas stays untouched.
+/* Academy refinement. Last in the cascade;
    Only presentation: no changes to question state, progress, or theme selection. */
-@scope (html:not([data-surface="atlas"])) {
+@scope (html) {
   body { background-image: none; }
 
   :is(h1, h2, h3) { color: var(--foreground); }
