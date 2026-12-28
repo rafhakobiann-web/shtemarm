@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Brain, CheckCircle2, Gamepad2, Layers3, RotateCcw, Sparkles, Trophy, Users } from "@/components/icons";
+import { ArrowLeft, Brain, CheckCircle2, Clock, Gamepad2, Layers3, Play, RotateCcw, Sparkles, Trophy, Users } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { SUBJECTS, makeRound, resultPercent,
@@ -33,6 +33,8 @@ function MiniGamesPage(){
   const [game,setGame]=useState<MiniGameMode | "coop">("quiz");
   const [subject,setSubject]=useState<GameSubjectId>("mixed");
   const [attempt,setAttempt]=useState(0);
+  const [started,setStarted]=useState(false);
+  const [elapsed,setElapsed]=useState(0);
   const { questions: bank, loading: loadingBooks, count: bankCount } = useMiniGameQuestionBank(subject);
   const questions=useMemo(()=>makeRound(bank,subject,Math.min(50,bank.length)),
     [subject,attempt,bank]);
@@ -44,17 +46,23 @@ function MiniGamesPage(){
   const [best,setBest]=useState<MiniGameResult|null>(null);
   useEffect(()=>{setBest(game==="coop"?null:bestResult(game,subject));},[game,subject]);
   const current=questions[index];
+  useEffect(()=>{
+    if(!started||finished)return;
+    const timer=window.setInterval(()=>setElapsed(seconds=>seconds+1),1000);
+    return ()=>window.clearInterval(timer);
+  },[started,finished]);
+  const formatTime=(seconds:number)=>String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
   const reset=()=>{
     setAttempt(n=>n+1);setIndex(0);setPicked(null);setScore(0);
-    setFinished(false);setAnswers([]);
+    setFinished(false);setAnswers([]);setElapsed(0);setStarted(true);
   };
   const switchSubject=(id:GameSubjectId)=>{
     if(id===subject)return;
-    setSubject(id);setIndex(0);setPicked(null);setScore(0);setFinished(false);setAnswers([]);
+    setSubject(id);setIndex(0);setPicked(null);setScore(0);setFinished(false);setAnswers([]);setElapsed(0);setStarted(false);
   };
   const switchGame=(id:MiniGameMode | "coop")=>{
     if(id===game)return;
-    setGame(id);setIndex(0);setPicked(null);setScore(0);setFinished(false);setAnswers([]);
+    setGame(id);setIndex(0);setPicked(null);setScore(0);setFinished(false);setAnswers([]);setElapsed(0);setStarted(false);
   };
   const complete=(mode:MiniGameMode,correct:number,total:number)=>{
     setBest(recordResult(mode,subject,correct,total));
@@ -118,6 +126,28 @@ function MiniGamesPage(){
         </button>)}
       </div>
     </section>
+    {!started ? <section className="mx-auto max-w-3xl space-y-5 border-y py-6 sm:py-8">
+      <div className="space-y-2">
+        <p className="text-xs font-bold uppercase tracking-wider text-primary">{tx("Պատրաստվիր խաղին")}</p>
+        <h2 className="text-2xl font-semibold">{tx(MODES.find(mode=>mode.id===game)?.label ?? "Մինի խաղեր")}</h2>
+        <p className="text-sm text-muted-foreground">{tx("Ընտրիր խաղի ռեժիմն ու առարկան, ապա սեղմիր «Սկսել խաղը»։ Ժամանակաչափը կմեկնարկի խաղի հետ միասին։")}</p>
+      </div>
+      <div className="grid gap-3 border-y py-4 sm:grid-cols-3">
+        <div><p className="text-xs text-muted-foreground">{tx("Առարկա")}</p><p className="mt-1 font-semibold">{tx(SUBJECTS.find(item=>item.id===subject)?.label ?? subject)}</p></div>
+        <div><p className="text-xs text-muted-foreground">{tx("Հարցերի քանակ")}</p><p className="mt-1 font-semibold">{game==="quiz"?questions.length:bankCount}</p></div>
+        <div><p className="text-xs text-muted-foreground">{tx("Ժամանակ")}</p><p className="mt-1 font-semibold">{tx("Ժամանակաչափը կսկսվի խաղի հետ")}</p></div>
+      </div>
+      <p className="text-sm text-muted-foreground" role="status">{loadingBooks ? tx("Շտեմարանների հարցերը բեռնվում են…") : tx("Հասանելի հարցեր") + "՝ " + bankCount}</p>
+      <Button type="button" size="lg" className="min-h-12 w-full sm:w-auto" disabled={loadingBooks||bankCount===0} onClick={()=>{setElapsed(0);setStarted(true);}}>
+        <Play className="mr-2 size-4"/>{tx("Սկսել խաղը")}
+      </Button>
+    </section> : <>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-y py-3">
+      <div className="flex items-center gap-2 text-sm font-semibold"><Clock className="size-4 text-primary"/>{tx("Անցած ժամանակ")} <span className="font-mono tabular-nums">{formatTime(elapsed)}</span></div>
+      <Button type="button" variant="outline" size="sm" onClick={()=>{setStarted(false);setElapsed(0);setIndex(0);setPicked(null);setScore(0);setFinished(false);setAnswers([]);}}>
+        <RotateCcw className="mr-2 size-4"/>{tx("Դադարեցնել և վերադառնալ")}
+      </Button>
+    </div>
     {best && <div className="flex items-center gap-2 border-y py-3 text-sm"
       role="status">
       <Trophy className="size-4 text-primary"/><span className="font-bold">{tx("Լավագույն արդյունք")}</span>
@@ -199,6 +229,7 @@ function MiniGamesPage(){
           </div>}
         </>:<p className="text-sm text-muted-foreground">{tx("Այս առարկայի համար առայժմ համապատասխան հարցեր չկան։")}</p>}
       </section>}
+    </>}
     <p className="text-center text-xs leading-relaxed text-muted-foreground">
       {tx("Խաղերի հարցերը հեղինակային ուսումնական վարժություններ են և չեն փոխարինում պաշտոնական քննությանը։")}
     </p>
