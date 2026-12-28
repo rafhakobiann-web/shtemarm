@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, RotateCcw } from "lucide-react";
+import { BookOpen, RotateCcw } from "@/components/icons";
 import { useTx } from "@/lib/lang";
 import { useProgress } from "@/lib/progress";
 

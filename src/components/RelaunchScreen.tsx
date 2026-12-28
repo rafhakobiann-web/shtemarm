@@ -1,4 +1,4 @@
-import { GraduationCap, BookOpen, Sparkles } from "lucide-react";
+import { GraduationCap, BookOpen, Sparkles } from "@/components/icons";
 
 /** Enabled only when VITE_MAINTENANCE_MODE=true at build time.
  * Keep this unset on Vercel Preview deployments.

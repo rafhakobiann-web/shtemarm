@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Printer } from "lucide-react";
+import { Printer } from "@/components/icons";
 import { UnitCard, scoreUnit, isAnswered, type UnitAnswer } from "@/components/UnitCard";
 import { KIND_HY, type Unit } from "@/lib/books";
 import { useHistoryProgress } from "@/lib/history-progress";

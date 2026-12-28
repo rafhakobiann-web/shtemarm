@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Bot, X, Send, Loader2 } from "lucide-react";
+import { Bot, X, Send, Loader2 } from "@/components/icons";
 import { chatReply } from "@/lib/chat.functions";
 import { useLang } from "@/lib/lang";
 import { RichText, useKatex } from "@/components/MathText";

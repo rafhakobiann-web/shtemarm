@@ -5,7 +5,7 @@ import {
   ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ClipboardCheck,
   ExternalLink, FileUp, Loader2, RotateCcw, ShieldCheck, Trophy,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { getLocalPhysicsPdf, putLocalPhysicsPdf, validatePhysicsSourceFile,

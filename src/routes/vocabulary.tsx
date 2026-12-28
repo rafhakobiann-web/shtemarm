@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Bookmark } from "lucide-react";
+import { ArrowLeft, Bookmark } from "@/components/icons";
 import { Vocabulary } from "@/components/Vocabulary";
 import { useTx } from "@/lib/lang";
 

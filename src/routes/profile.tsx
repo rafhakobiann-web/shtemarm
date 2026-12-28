@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, UserRound } from "lucide-react";
+import { ArrowLeft, UserRound } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { DashboardFocus } from "@/components/DashboardFocus";
 import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";

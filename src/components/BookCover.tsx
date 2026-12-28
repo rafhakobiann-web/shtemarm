@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BookOpen } from "lucide-react";
+import { BookOpen } from "@/components/icons";
 
 type Props = {
   src?: string;

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { learningStorage } from "@/lib/guest-mode";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, ListChecks, Sparkles, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, ListChecks, Sparkles, Target } from "@/components/icons";
 import { useProgress } from "@/lib/progress";
 import { getMistakes } from "@/lib/mistakeNotebook";
 import { getMathMistakes } from "@/lib/mathMistakes";

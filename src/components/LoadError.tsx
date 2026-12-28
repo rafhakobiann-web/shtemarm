@@ -1,4 +1,4 @@
-import { RefreshCw } from "lucide-react";
+import { RefreshCw } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 

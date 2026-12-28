@@ -5,7 +5,7 @@ import { useMathBookIndex, type MathBookTask, type MathTranscriptionRef } from "
 import { MathQuestionText } from "@/components/MathQuestionText";
 import { MathDemandReference } from "@/components/MathDemandReference";
 import { MathContent } from "@/components/MathText";
-import { ArrowLeft, Loader2, Timer, RefreshCw, Trophy, ListChecks, Printer } from "lucide-react";
+import { ArrowLeft, Loader2, Timer, RefreshCw, Trophy, ListChecks, Printer } from "@/components/icons";
 import { useMathProgress, isRight, isOpenTask } from "@/lib/math-progress";
 import { Button } from "@/components/ui/button";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";

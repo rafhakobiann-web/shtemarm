@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Atom, Calculator, Dna, FlaskConical } from "lucide-react";
+import { ArrowLeft, ArrowRight, Atom, Calculator, Dna, FlaskConical } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { SCIENCE_SUBJECT_LABELS, scienceFormulaCountBySubject } from "@/lib/scienceFormulaHandbook";
 

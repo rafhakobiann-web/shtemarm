@@ -5,7 +5,7 @@ import { useLang } from "@/lib/lang";
 import { MathQuestionText } from "@/components/MathQuestionText";
 import { MathDemandReference } from "@/components/MathDemandReference";
 import { MathExplain, taskPages } from "@/components/MathExplain";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "@/components/icons";
 import { SOURCE_TASK_PAGE_SIZE as PAGE_SIZE, findSourceTaskIndex, sourceTaskPage } from "@/lib/source-solutions-navigation";
 const COPY={
   hy:{title:"Շտեմարանային առաջադրանքների լուծումներ",book:"Գիրք",chapter:"Գլուխ",section:"Բաժին",

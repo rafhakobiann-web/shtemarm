@@ -1,7 +1,7 @@
 import { memo, useId, useState } from "react";
 import { ArmenianSentenceDiagram } from "@/components/ArmenianSentenceDiagram";
 import { Link } from "@tanstack/react-router";
-import { Check, X, Sparkles, Loader2 } from "lucide-react";
+import { Check, X, Sparkles, Loader2 } from "@/components/icons";
 import { useServerFn } from "@tanstack/react-start";
 import { cn } from "@/lib/utils";
 import { questionAnswerKey, type Unit, type MCQuestion } from "@/lib/books";

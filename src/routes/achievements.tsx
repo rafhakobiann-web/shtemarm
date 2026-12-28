@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, CheckCircle2, Flame, ListChecks, Medal, Sparkles, Star, Target, Trophy } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, Flame, ListChecks, Medal, Sparkles, Star, Target, Trophy } from "@/components/icons";
 import { useProgress, level, levelFloor } from "@/lib/progress";
 import { achievements, dailyQuests, getQuestHistory, QUESTS_CHANGED, type QuestHistory } from "@/lib/gamification";
 import { useLang } from "@/lib/lang";

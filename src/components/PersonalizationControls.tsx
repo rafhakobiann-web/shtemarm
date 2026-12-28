@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Accessibility, Check, Laptop, MonitorCog, Moon, Settings2, Sun, Type } from "lucide-react";
+import { Accessibility, Check, Laptop, MonitorCog, Moon, Settings2, Sun, Type } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";

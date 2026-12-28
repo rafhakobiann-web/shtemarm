@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { BookOpen, ClipboardCheck, House, Wrench } from "lucide-react";
+import { BookOpen, ClipboardCheck, House, Wrench } from "@/components/icons";
 import { useLang, useTx } from "@/lib/lang";
 
 /** Four stable destinations: Home → Subjects → Exams → Tools. */
@@ -113,7 +113,7 @@ export function MobileNav() {
               (selected === index ? "text-primary" : "text-muted-foreground hover:text-foreground")
             }
           >
-            <Icon aria-hidden="true" className="size-5" strokeWidth={selected === index ? 2.2 : 1.8} />
+            <Icon aria-hidden="true" className="size-5" stroke={selected === index ? 2.2 : 1.8} />
             <span className="block max-w-full truncate">{label}</span>
           </Link>
         ))}

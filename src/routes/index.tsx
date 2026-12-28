@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LandingHeroLab, LandingExperiences } from "@/components/LandingLabV3";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowDown, ArrowRight, Download, ChevronDown, ChevronLeft, ChevronRight, BookOpen, CheckCircle2, GraduationCap, Languages, ListChecks, Menu, Moon, Palette, ShieldCheck, Sparkles, Sun, Target, Trophy } from "lucide-react";
+import { ArrowDown, ArrowRight, Download, ChevronDown, ChevronLeft, ChevronRight, BookOpen, CheckCircle2, GraduationCap, Languages, ListChecks, Menu, Moon, Palette, ShieldCheck, Sparkles, Sun, Target, Trophy } from "@/components/icons";
 import { initLang, setLang, useLang } from "@/lib/lang";
 import { setAppearance } from "@/lib/theme";
 import { previewIndex, previewSwipeDirection, type PreviewDirection } from "@/lib/preview-interaction";

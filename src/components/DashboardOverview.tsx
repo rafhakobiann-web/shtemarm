@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, RotateCcw } from "lucide-react";
+import { ArrowRight, BookOpen, RotateCcw } from "@/components/icons";
 import type { Progress } from "@/lib/progress";
 import { progressSummary } from "@/lib/dashboard-summary";
 import { useLang } from "@/lib/lang";

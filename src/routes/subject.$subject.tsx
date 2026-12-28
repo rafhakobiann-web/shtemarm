@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Atom } from "lucide-react";
+import { BookOpen, Atom } from "@/components/icons";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";
 import { GtcGuidePanel } from "@/components/GtcGuidePanel";
 import { HistorySession } from "@/components/HistorySession";

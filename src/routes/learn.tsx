@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Brain, Layers3, RotateCcw, Sparkles, GraduationCap, Target, CheckCircle2 } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Layers3, RotateCcw, Sparkles, GraduationCap, Target, CheckCircle2 } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 
 export const Route = createFileRoute("/learn")({

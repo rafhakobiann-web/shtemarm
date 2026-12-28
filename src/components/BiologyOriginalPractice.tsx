@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, FileUp, RefreshCcw, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, FileUp, RefreshCcw, ShieldCheck } from "@/components/icons";
 import { BiologyQuestionFromPdf } from "@/components/BiologyQuestionFromPdf";
 import { recordAnswer } from "@/lib/progress";
 import {

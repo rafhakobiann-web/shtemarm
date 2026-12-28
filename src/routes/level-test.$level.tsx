@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, RotateCcw, Trophy } from "lucide-react";
+import { ArrowLeft, CheckCircle2, RotateCcw, Trophy } from "@/components/icons";
 import { ENGLISH_LEVELS, getLevel, selectLevelQuestions, selectPlacementQuestions, LEVEL_TEST_LENGTH, PLACEMENT_TEST_LENGTH, type LevelQuestion } from "@/lib/levelTests";
 import { OFFICIAL_ENGLISH_PREPARATION } from "@/lib/officialEnglishPreparation";
 import { Button } from "@/components/ui/button";

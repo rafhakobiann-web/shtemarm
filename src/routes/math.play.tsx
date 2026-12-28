@@ -4,7 +4,7 @@ import { useMathBookIndex, type MathBookTask, type MathTranscriptionRef } from "
 import { MathQuestionText } from "@/components/MathQuestionText";
 import { MathDemandReference } from "@/components/MathDemandReference";
 import { MathContent } from "@/components/MathText";
-import { ArrowLeft, Heart, Loader2, Zap } from "lucide-react";
+import { ArrowLeft, Heart, Loader2, Zap } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { MathExplain, taskPages } from "@/components/MathExplain";
 import { MathTools } from "@/components/MathTools";

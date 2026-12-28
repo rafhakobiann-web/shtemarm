@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ClipboardCheck, Layers3, SlidersHorizontal, Timer } from "lucide-react";
+import { ClipboardCheck, Layers3, SlidersHorizontal, Timer } from "@/components/icons";
 import { useTx } from "@/lib/lang";
 
 /** Shared, restrained exam setup header used by every subject workspace. */

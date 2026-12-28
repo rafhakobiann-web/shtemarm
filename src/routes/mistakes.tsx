@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpenText, CheckCircle2, ChevronRight, ListChecks, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, BookOpenText, CheckCircle2, ChevronRight, ListChecks, RotateCcw, Trash2 } from "@/components/icons";
 import { MathContent } from "@/components/MathText";
 import { UnitCard, isAnswered, type UnitAnswer } from "@/components/UnitCard";
 import { matchGrammarTopic } from "@/lib/grammarHandbook";

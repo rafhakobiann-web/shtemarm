@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ExternalLink, FileUp,
-  FileX2, HardDriveDownload, Loader2, ShieldCheck, AlertTriangle } from "lucide-react";
+  FileX2, HardDriveDownload, Loader2, ShieldCheck, AlertTriangle } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { PhysicsSourceNotes } from "@/components/PhysicsSourceNotes";

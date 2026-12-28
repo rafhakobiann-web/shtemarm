@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpenCheck, ChevronDown } from "lucide-react";
+import { BookOpenCheck, ChevronDown } from "@/components/icons";
 import type { MathSegment } from "@/lib/math-bank";
 import { useTx } from "@/lib/lang";
 

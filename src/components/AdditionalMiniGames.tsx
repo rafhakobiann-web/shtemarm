@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BookOpenCheck, CheckCircle2, RefreshCw, RotateCcw, Sparkles } from "lucide-react";
+import { BookOpenCheck, CheckCircle2, RefreshCw, RotateCcw, Sparkles } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { makeRound, shuffle, type GameSubjectId } from "@/lib/mini-game-data";

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpenCheck, Expand, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenCheck, Expand, Sparkles } from "@/components/icons";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { buildExplanationSteps, type ExplanationStep } from "@/lib/explanation-steps";
 import { useLang } from "@/lib/lang";

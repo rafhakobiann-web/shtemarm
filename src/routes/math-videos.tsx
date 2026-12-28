@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpenText, CheckCircle2, Clapperboard, Play, Search, Video } from "lucide-react";
+import { ArrowLeft, BookOpenText, CheckCircle2, Clapperboard, Play, Search, Video } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { MATH_VIDEO_LESSONS, getMathVideoUrl } from "@/lib/math-videos";
 

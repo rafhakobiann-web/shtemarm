@@ -2,8 +2,10 @@ import {
   BookOpen, Brain, Calculator, CalendarCheck, ClipboardCheck, FileText,
   FlaskConical, Gamepad2, GraduationCap, Languages, Layers, LibraryBig,
   RotateCcw, Search, Settings, Sparkles, Trophy, Video, Wrench,
-  type LucideIcon,
-} from "lucide-react";
+} from "@/components/icons";
+import type { ComponentType } from "react";
+
+type LucideIcon = ComponentType<{ className?: string }>;
 
 type Lang = "hy" | "en" | "ru";
 type LocalizedCopy = Record<Lang, string>;

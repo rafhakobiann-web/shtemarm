@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpenCheck, Search, Calculator, LibraryBig, Languages, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenCheck, Search, Calculator, LibraryBig, Languages, ChevronRight } from "@/components/icons";
 import { MathSourceSolutions } from "@/components/MathSourceSolutions";
 import { useLang } from "@/lib/lang";
 import { MATH_HANDBOOK_TOPICS } from "@/lib/mathHandbook";

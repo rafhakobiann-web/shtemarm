@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { ArrowLeft, BookOpenText, CheckCircle2, Search, XCircle, GraduationCap } from "lucide-react";
+import { ArrowLeft, BookOpenText, CheckCircle2, Search, XCircle, GraduationCap } from "@/components/icons";
 import { GRAMMAR_TOPICS, GRAMMAR_SECTION_GUIDES, getGrammarTopic, getSectionGuide, getSectionTopics } from "@/lib/grammarHandbook";
 import type { GrammarLanguage, GrammarTopic } from "@/lib/grammarHandbookTypes";
 import { useLang } from "@/lib/lang";

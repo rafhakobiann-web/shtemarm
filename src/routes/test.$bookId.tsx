@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Loader2, Timer, Trophy, Shuffle, ListChecks } from "lucide-react";
+import { ArrowLeft, Loader2, Timer, Trophy, Shuffle, ListChecks } from "@/components/icons";
 import { z } from "zod";
 import { useBook } from "@/lib/useBook";
 import { WorkbookExamWorkspace } from "@/components/WorkbookExamWorkspace";

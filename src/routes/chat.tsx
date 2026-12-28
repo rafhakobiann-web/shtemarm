@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { learningStorage } from "@/lib/guest-mode";
-import { Loader2, Send, Bot, User, ThumbsDown, RotateCcw, BookOpen } from "lucide-react";
+import { Loader2, Send, Bot, User, ThumbsDown, RotateCcw, BookOpen } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { chatReply } from "@/lib/chat.functions";
 import { cn } from "@/lib/utils";

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { ArrowLeft, BookOpen } from "@/components/icons";
 import { useLang, useTx } from "@/lib/lang";
 import { STUDY_TOOL_GROUPS } from "@/lib/study-tool-links";
 

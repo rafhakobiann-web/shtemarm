@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, RefreshCw } from "lucide-react";
+import { ExternalLink, RefreshCw } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { loadHistoryOfficialCatalog } from "@/lib/history-official";
 import { useTx } from "@/lib/lang";

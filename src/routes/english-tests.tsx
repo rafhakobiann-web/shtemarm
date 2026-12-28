@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, ClipboardCheck, GraduationCap, Sparkles, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, ClipboardCheck, GraduationCap, Sparkles, Trophy } from "@/components/icons";
 import { BOOKS } from "@/lib/books";
 import { ENGLISH_LEVELS } from "@/lib/levelTests";
 

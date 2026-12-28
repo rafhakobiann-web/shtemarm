@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Calculator, Eraser, Pencil, Undo2, X, Sigma, Copy, Check } from "lucide-react";
+import { Calculator, Eraser, Pencil, Undo2, X, Sigma, Copy, Check } from "@/components/icons";
 import { RichText, useKatex } from "@/components/MathText";
 import { useTx } from "@/lib/lang";
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpenText, CheckCircle2, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, BookOpenText, CheckCircle2, RotateCcw, Trash2 } from "@/components/icons";
 import { MathContent } from "@/components/MathText";
 import { useLang } from "@/lib/lang";
 import {

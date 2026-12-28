@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Bookmark, Search, Trash2, Volume2, BookOpen } from "lucide-react";
+import { Bookmark, Search, Trash2, Volume2, BookOpen } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { readVocabulary, removeVocabularyEntry, subscribeVocabulary, type VocabularyEntry } from "@/lib/vocabulary";

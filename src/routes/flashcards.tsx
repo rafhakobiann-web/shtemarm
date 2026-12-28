@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Layers, RefreshCw, RotateCcw, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Layers, RefreshCw, RotateCcw, CheckCircle2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { loadBook, type Unit } from "@/lib/books";
 import { historyBookEntries } from "@/lib/history";

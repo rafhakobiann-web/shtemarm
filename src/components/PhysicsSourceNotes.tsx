@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { learningStorage } from "@/lib/guest-mode";
-import { BookOpen, CheckCircle2, ListChecks, Save, Trash2 } from "lucide-react";
+import { BookOpen, CheckCircle2, ListChecks, Save, Trash2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { PHYSICS_SOURCES, clampPhysicsPage, type PhysicsVolume } from "@/lib/physics-source";

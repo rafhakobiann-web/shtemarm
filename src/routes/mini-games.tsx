@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Brain, CheckCircle2, Gamepad2, Layers3, RotateCcw, Sparkles, Trophy, Users } from "lucide-react";
+import { ArrowLeft, Brain, CheckCircle2, Gamepad2, Layers3, RotateCcw, Sparkles, Trophy, Users } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { SUBJECTS, makeRound, resultPercent,

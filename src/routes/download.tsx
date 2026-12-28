@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Download, ExternalLink, MonitorDown, Smartphone } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Download, ExternalLink, MonitorDown, Smartphone } from "@/components/icons";
 import { PRIVATE_BETA_URL, LATEST_ANDROID_VERSION, PUBLIC_ANDROID_VERSION, safePublicApkUrl } from "@/lib/app-download";
 import { useLang } from "@/lib/lang";
 

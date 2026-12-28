@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Atom, BookOpen, ClipboardCheck, ExternalLink, FileText, RefreshCw, Sigma } from "lucide-react";
+import { Atom, BookOpen, ClipboardCheck, ExternalLink, FileText, RefreshCw, Sigma } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";
 import { GtcGuidePanel } from "@/components/GtcGuidePanel";

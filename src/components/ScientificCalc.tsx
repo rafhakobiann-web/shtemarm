@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Delete } from "lucide-react";
+import { Delete } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { evaluate } from "@/lib/sci";
 import { useTx } from "@/lib/lang";

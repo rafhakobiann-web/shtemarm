@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Check, Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, LockKeyhole } from "@/components/icons";
 import { toast } from "sonner";
 import { supabase, hasSupabaseConfig, ensureBrowserSupabaseConfig } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";

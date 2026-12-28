@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, Atom, BookOpen, BookText, Calculator, Compass, Dna, LibraryBig,
   Search, UserRound, X,
-} from "lucide-react";
+} from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { isWinterSeason } from "@/lib/seasonal";
 import { EXPLORE_PRIMARY_TOOL_PATHS, STUDY_TOOL_LINKS } from "@/lib/study-tool-links";

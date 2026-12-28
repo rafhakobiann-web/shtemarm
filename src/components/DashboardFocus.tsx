@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getUnitMistakes, UNIT_MISTAKES_CHANGED } from "@/lib/unitMistakes";
 import { achievements, dailyQuests, getQuestHistory, getWeeklySelections, localDay, QUESTS_CHANGED, setWeeklySelections, weeklyChallenges } from "@/lib/gamification";
 import { summarizeRevision } from "@/lib/revisionSchedule";
-import { ArrowRight, BookOpen, CheckCircle2, ClipboardCheck, Home, RotateCcw, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, ClipboardCheck, Home, RotateCcw, Sparkles, Target, Trophy } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { level, type Progress } from "@/lib/progress";
 import { progressSummary } from "@/lib/dashboard-summary";

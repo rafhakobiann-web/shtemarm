@@ -1,4 +1,4 @@
-import { Bot } from "lucide-react";
+import { Bot } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import {
   QUESTION_TUTOR_EVENT,

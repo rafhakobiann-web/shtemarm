@@ -4,7 +4,7 @@ import {
   ArrowRight, BookOpen, BookMarked, Bookmark, Check, ChevronLeft, ChevronRight,
   CircleHelp, Clock3, Download, GraduationCap, Layers3, RotateCcw,
   Send, Sparkles, Star, Target, Trophy, Volume2, WandSparkles, Zap,
-} from "lucide-react";
+} from "@/components/icons";
 
 type Lang = "hy" | "en" | "ru";
 const WORDS = {

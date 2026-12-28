@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { ArrowLeft, Search } from "lucide-react";
+import { ArrowLeft, Search } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { formulaLines } from "@/lib/formulaDisplay";
 import { MathContent } from "@/components/MathText";

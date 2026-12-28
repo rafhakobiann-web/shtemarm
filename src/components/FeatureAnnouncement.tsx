@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Clapperboard, Sparkles } from "lucide-react";
+import { ArrowRight, Clapperboard, Sparkles } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { dismissFeatureAnnouncement, isAnnouncementDismissed, markFeatureSeen } from "@/lib/feature-discovery";
 import {

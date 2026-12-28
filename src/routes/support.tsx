@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, HeartHandshake, ShieldCheck, MessageCircle } from "lucide-react";
+import { ArrowLeft, HeartHandshake, ShieldCheck, MessageCircle } from "@/components/icons";
 import { useState } from "react";
 import { useLang, useTx } from "@/lib/lang";
 import { toast } from "sonner";

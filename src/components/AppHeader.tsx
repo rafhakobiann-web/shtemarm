@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight, BookOpen, Clapperboard, Compass, Download, GraduationCap, HeartHandshake,
   History, House, Languages, Menu, MessageCircle, Moon, Search, Sun, UserRound, Wrench,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, BookMarked, ClipboardList, Printer, RefreshCw } from "lucide-react";
+import { ArrowLeft, BookMarked, ClipboardList, Printer, RefreshCw } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { HistorySession } from "@/components/HistorySession";
 import { loadBook } from "@/lib/books";

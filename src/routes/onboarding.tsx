@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, Check, GraduationCap, ListChecks, Target } from "lucide-react";
+import { ArrowRight, BookOpen, Check, GraduationCap, ListChecks, Target } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { supabase, ensureBrowserSupabaseConfig } from "@/integrations/supabase/client";
 import { ONBOARDING_SUBJECTS, saveOnboarding, type OnboardingSubject, type OnboardingProfile } from "@/lib/onboarding";

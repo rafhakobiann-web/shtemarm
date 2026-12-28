@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, Sparkles, RefreshCw } from "lucide-react";
+import { Loader2, Sparkles, RefreshCw } from "@/components/icons";
 import { useServerFn } from "@tanstack/react-start";
 import { explainMathAnswer } from "@/lib/math-explain.functions";
 import { RichExplanation } from "@/components/RichExplanation";

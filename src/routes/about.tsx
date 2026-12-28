@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, HeartHandshake, MessageCircle, Target } from "lucide-react";
+import { ArrowLeft, BookOpen, HeartHandshake, MessageCircle, Target } from "@/components/icons";
 import { useTx } from "@/lib/lang";
 
 export const Route = createFileRoute("/about")({

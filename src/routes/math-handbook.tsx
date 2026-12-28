@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { ArrowLeft, BookOpenText, Search, CheckCircle2, AlertTriangle, GraduationCap, Calculator, ExternalLink } from "lucide-react";
+import { ArrowLeft, BookOpenText, Search, CheckCircle2, AlertTriangle, GraduationCap, Calculator, ExternalLink } from "@/components/icons";
 import {
   MATH_HANDBOOK_SECTIONS, MATH_HANDBOOK_TOPICS, findMathSection,
   findMathTopic, mathTopicsForSection, mathBookUrl, mathGameUrl, categoriesForMathSection,

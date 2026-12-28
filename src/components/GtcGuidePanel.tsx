@@ -1,4 +1,4 @@
-import { BookMarked, ExternalLink } from "lucide-react";
+import { BookMarked, ExternalLink } from "@/components/icons";
 import { GTC_BLUEPRINTS, type GuideSubject } from "@/lib/gtc-blueprints";
 import { useTx } from "@/lib/lang";
 

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { loadBook } from "@/lib/books";
 import { drawEnglishDemoQuestions, englishDemoQuestions, type EnglishDemoQuestion } from "@/lib/english-landing-demo";
-import { ArrowRight, ArrowUpRight, BookOpen, BookMarked, Check, CheckCircle2, ChevronLeft, ChevronRight, Download, GraduationCap, Lightbulb, RotateCcw, Sparkles, Target, WandSparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, BookMarked, Check, CheckCircle2, ChevronLeft, ChevronRight, Download, GraduationCap, Lightbulb, RotateCcw, Sparkles, Target, WandSparkles, X } from "@/components/icons";
 
 type Lang = "hy" | "en" | "ru";
 type Subject = "math" | "english" | "armenian";

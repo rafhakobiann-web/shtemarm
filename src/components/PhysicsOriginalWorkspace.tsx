@@ -2,7 +2,7 @@ import { learningStorage } from "@/lib/guest-mode";
 import {useMemo,useState} from "react";
 import {Link} from "@tanstack/react-router";
 import {useQuery} from "@tanstack/react-query";
-import {BookOpenCheck,ClipboardCheck,RefreshCw,ShieldCheck,Shuffle,Trophy} from "lucide-react";
+import {BookOpenCheck,ClipboardCheck,RefreshCw,ShieldCheck,Shuffle,Trophy} from "@/components/icons";
 import {Button} from "@/components/ui/button";
 import {UnitCard,scoreUnit,type UnitAnswer} from "@/components/UnitCard";
 import {useTx} from "@/lib/lang";

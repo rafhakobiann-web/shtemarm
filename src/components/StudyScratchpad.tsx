@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { ChevronDown, NotebookPen, Trash2, CheckCircle2, AlertCircle } from "lucide-react";
+import { ChevronDown, NotebookPen, Trash2, CheckCircle2, AlertCircle } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import {
   readScratchpad, sanitizeScratchpad, scratchpadKey,

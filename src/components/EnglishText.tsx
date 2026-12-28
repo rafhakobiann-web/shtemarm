@@ -1,6 +1,6 @@
 import { createContext, memo, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Languages, Loader2, X, BookmarkPlus, Check } from "lucide-react";
+import { Languages, Loader2, X, BookmarkPlus, Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useTx } from "@/lib/lang";
 import { translateEnglish } from "@/lib/translate.functions";

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ClipboardCheck, Trophy, Brain, BookOpen, Sparkles, Dna } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Trophy, Brain, BookOpen, Sparkles, Dna } from "@/components/icons";
 import { z } from "zod";
 import { useEffect, useState } from "react";
 import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";

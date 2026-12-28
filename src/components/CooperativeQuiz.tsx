@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Users, RotateCcw, CheckCircle2 } from "lucide-react";
+import { Users, RotateCcw, CheckCircle2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { makeRound, type GameSubjectId, type QuizItem } from "@/lib/mini-game-data";
 import { useTx } from "@/lib/lang";

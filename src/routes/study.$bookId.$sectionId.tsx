@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Heart, Zap, RotateCcw, Trophy } from "lucide-react";
+import { ArrowLeft, Heart, Zap, RotateCcw, Trophy } from "@/components/icons";
 import { z } from "zod";
 import { useBook } from "@/lib/useBook";
 import { ALL_BOOKS, questionAnswerKey, questionForAnswerKey, secTitle, type Unit } from "@/lib/books";

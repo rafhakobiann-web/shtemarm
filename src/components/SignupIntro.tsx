@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "@/components/icons";
 import type { Lang } from "@/lib/lang";
 import { INTRO_COPY, INTRO_GOALS, INTRO_MINUTES, INTRO_SUBJECTS, type IntroPrefs, saveIntro } from "@/lib/signup-intro";
 

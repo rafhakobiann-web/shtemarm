@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { Camera, ImagePlus, Loader2, Send, X, Calculator } from "lucide-react";
+import { Camera, ImagePlus, Loader2, Send, X, Calculator } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { solveProblem } from "@/lib/calc.functions";
