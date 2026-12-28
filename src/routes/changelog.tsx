@@ -23,7 +23,7 @@ const updates = [
     titleHy: "Սովորիր մաթեմատիկան տեսադասերով",
     titleRu: "Изучай математику с помощью видеоуроков",
     icon: Sparkles,
-    tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    tone: "bg-primary/10 text-primary",
     items: [
       { emoji: "🎬", en: "A dedicated page brings math video lessons together in one place.", hy: "Մաթեմատիկայի տեսադասերն այժմ հավաքված են մեկ առանձին էջում։", ru: "Видеоуроки по математике собраны на отдельной странице." },
       { emoji: "🇦🇲", en: "The first lesson is designed with Armenian explanations and narration.", hy: "Առաջին տեսադասը պատրաստված է հայերեն բացատրություններով և ձայնով։", ru: "Первый урок подготовлен с армянскими объяснениями и озвучкой." },
@@ -47,7 +47,7 @@ const updates = [
   {
     date: "December 9, 2026", label: "A clearer, more reliable AI tutor",
     title: "Better answers in three languages", titleHy: "Ավելի լավ պատասխաններ՝ երեք լեզվով", titleRu: "Более понятные ответы на трёх языках",
-    icon: Sparkles, tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    icon: Sparkles, tone: "bg-primary/10 text-primary",
     items: [
       { emoji: "🧩", en: "The tutor handles matching exercises more carefully and checks both sides before answering.", hy: "Ուսուցիչն ավելի ուշադիր է լուծում համապատասխանեցման առաջադրանքները և պատասխանից առաջ ստուգում է երկու կողմերն էլ։", ru: "Репетитор внимательнее решает задания на соответствие и проверяет обе части перед ответом." },
       { emoji: "📝", en: "Long explanations are less likely to stop before the solution is complete.", hy: "Երկար բացատրություններն ավելի հազվադեպ են ընդհատվում մինչև լուծման ավարտը։", ru: "Длинные объяснения реже обрываются до завершения решения." },
@@ -88,7 +88,7 @@ const updates = [
   {
     date: "November 16, 2026", label: "More helpful AI tutor",
     title: "The tutor understands your study topic better", titleHy: "Ուսուցիչն ավելի լավ է հասկանում քո թեման", titleRu: "Репетитор лучше понимает тему занятия",
-    icon: Sparkles, tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    icon: Sparkles, tone: "bg-primary/10 text-primary",
     items: [
       { emoji: "📘", en: "The tutor can use the subject, book and section you are studying to make its help more relevant.", hy: "Ուսուցիչը կարող է հաշվի առնել առարկան, գիրքն ու բաժինը, որով սովորում ես, որպեսզի ավելի համապատասխան օգնի։", ru: "Репетитор может учитывать предмет, сборник и раздел, который ты изучаешь, чтобы давать более подходящие объяснения." },
       { emoji: "🔒", en: "The full exercise text and your selected answer are shared only when you choose to include them.", hy: "Առաջադրանքի ամբողջ տեքստը և քո ընտրած պատասխանը փոխանցվում են միայն այն դեպքում, երբ ինքդ ընտրում ես դրանք ներառել։", ru: "Полный текст задания и выбранный ответ отправляются только тогда, когда ты сам разрешаешь их добавить." },
@@ -120,7 +120,7 @@ const updates = [
     titleHy: "Ավելի պարզ որոնում և քայլային ուսուցում",
     titleRu: "Удобный поиск и пошаговое обучение",
     icon: Sparkles,
-    tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    tone: "bg-primary/10 text-primary",
     items: [
       { emoji: "🧭", en: "Simpler Explore navigation and a calmer, focused dashboard.", hy: "Պարզեցվել են «Բացահայտիր» բաժինը, նավարկությունն ու գլխավոր վահանակը։", ru: "Упрощены раздел поиска, навигация и главная панель." },
       { emoji: "🧠", en: "Near-full-screen guided explanations with steps and less empty space.", hy: "Ավելացվել են գրեթե ամբողջ էկրանով քայլային բացատրություններ՝ առանց ավելորդ դատարկ տարածքի։", ru: "Добавлены пошаговые объяснения почти на весь экран, без лишних пустых областей." },
@@ -227,7 +227,7 @@ const updates = [
     title: "More words to learn",
     titleHy: "Ավելի շատ բառեր սովորելու համար",
     icon: Languages,
-    tone: "bg-violet-500/10 text-violet-600 dark:text-violet-300",
+    tone: "bg-primary/10 text-primary",
     items: [
       { emoji: "📖", en: "Added over 1,100 English–Armenian dictionary entries.", hy: "Անգլերեն–հայերեն բառարանին ավելացվել է ավելի քան 1100 գրառում։" },
       { emoji: "🛠️", en: "Fixed some issues with practice tests and saving progress.", hy: "Ուղղվել են վարժանքների և առաջընթացի պահպանման որոշ խնդիրներ։" },
@@ -282,7 +282,7 @@ function ChangelogPage() {
         <ArrowLeft className="size-4" />{en ? "Back to home" : ru ? "На главную" : "Վերադառնալ գլխավոր էջ"}
       </Link>
 
-      <section className="relative overflow-hidden rounded-[2rem] border bg-gradient-to-br from-primary/10 via-card to-violet-500/10 p-6 sm:p-10">
+      <section className="relative overflow-hidden rounded-[2rem] border bg-gradient-to-br from-primary/10 via-card to-primary/10 p-6 sm:p-10">
         <div className="pointer-events-none absolute -right-8 -top-12 size-48 rounded-full bg-primary/10 blur-3xl" />
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-primary">

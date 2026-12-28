@@ -78,7 +78,7 @@ function MiniGamesPage(){
     <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
       <ArrowLeft className="size-4"/>{tx("Գլխավոր էջ")}
     </Link>
-    <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/15 via-card to-violet-500/10 p-5 sm:p-8">
+    <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/15 via-card to-primary/10 p-5 sm:p-8">
       <div className="flex items-start gap-3">
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/15 text-primary">
           <Gamepad2 className="size-6"/>

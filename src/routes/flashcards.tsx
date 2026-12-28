@@ -141,7 +141,7 @@ function FlashcardsPage(){
   const restart=()=>{if(animationTimer.current)clearTimeout(animationTimer.current);animationTimer.current=null;setAnimating(false);setDragX(0);start.current=null;suppressFlipClick.current=false;setRetry(n=>n+1);setIndex(0);setRevealed(false);};
   return <main className="mx-auto max-w-5xl space-y-6 px-4 pb-20">
     <Link to="/study-tools" className="inline-flex items-center gap-2 pt-5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4"/>{tx("Ուսումնական գործիքներ")}</Link>
-    <header className="space-y-3 rounded-3xl border bg-gradient-to-br from-primary/10 via-card to-violet-500/10 p-6 sm:p-8">
+    <header className="space-y-3 rounded-3xl border bg-gradient-to-br from-primary/10 via-card to-primary/10 p-6 sm:p-8">
       <span className="flex items-center gap-2 text-sm font-bold text-primary"><Layers className="size-5"/>{tx("Կրկնության գործիք")}</span>
       <h1 className="text-3xl font-black">{tx("Հիշողության քարտեր")}</h1>
       <p className="text-sm leading-relaxed text-muted-foreground">{tx("Տես հարցը, հիշիր պատասխանը, բացիր քարտը և նշիր՝ գիտեի՞ր, թե՞ դեռ պետք է կրկնել։ Քարտերը վերցվում են կայքի առկա շտեմարաններից։")}</p>

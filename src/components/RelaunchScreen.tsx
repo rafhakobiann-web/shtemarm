@@ -7,7 +7,7 @@ export function RelaunchScreen() {
   return (
     <main lang="hy" className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-[#0b1825] px-5 py-12 text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-[-8rem] size-[32rem] rounded-full bg-cyan-500/15 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 left-[-8rem] size-[32rem] rounded-full bg-violet-500/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 left-[-8rem] size-[32rem] rounded-full bg-primary/15 blur-3xl" />
       <div className="relative w-full max-w-2xl rounded-[2rem] border border-white/15 bg-white/[.055] p-7 text-center shadow-2xl backdrop-blur-md sm:p-12">
         <div className="mx-auto mb-7 flex size-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
           <GraduationCap aria-hidden="true" className="size-9 text-cyan-200" />
