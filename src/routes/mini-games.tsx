@@ -102,8 +102,8 @@ function MiniGamesPage(){
         {MODES.map(({id,label,icon:Icon})=><button type="button" key={id}
           aria-pressed={game===id} onClick={()=>switchGame(id)}
           className={"flex min-h-14 min-w-0 items-center justify-start gap-3 border-b px-3 py-3 text-left text-sm font-semibold transition-colors last:border-b-0 sm:min-h-16 sm:border-b-0 sm:border-r sm:last:border-r-0 "+
-          (game===id?"border-primary bg-primary text-primary-foreground shadow-sm":
-            "bg-card hover:border-primary/50 hover:bg-muted/50")}>
+          (game===id?"border-l-2 border-l-primary bg-muted/60 text-foreground sm:border-l-0 sm:border-t-2 sm:border-t-primary":
+            "bg-background text-muted-foreground hover:bg-muted/40 hover:text-foreground")}>
           <Icon className="size-5 shrink-0"/><span className="min-w-0 flex-1">{tx(label)}</span>{game===id&&<CheckCircle2 className="size-4 shrink-0 text-primary"/>}
         </button>)}
       </div>
@@ -112,7 +112,7 @@ function MiniGamesPage(){
         className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
         {SUBJECTS.map(({id,label})=><button type="button" key={id}
           aria-pressed={subject===id} onClick={()=>switchSubject(id)}
-          className={"min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors "+
+          className={"min-h-11 shrink-0 whitespace-nowrap border px-4 py-2 text-sm font-semibold transition-colors "+
             (subject===id?"border-primary bg-muted text-foreground":"border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground")}>
           {tx(label)}
         </button>)}
