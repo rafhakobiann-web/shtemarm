@@ -217,8 +217,8 @@ export function CalculatorPanel() {
 
   return (
     <div className="space-y-3">
-      <div className="min-h-16 break-all rounded-2xl bg-white px-4 py-3 text-right font-mono">
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
+      <div className="min-h-16 break-all rounded-2xl bg-white px-4 py-3 text-right font-mono text-stone-900">
+        <div className="flex items-center justify-between text-xs text-stone-500">
           <button type="button" onClick={() => setMode((m) => (m === "DEG" ? "RAD" : "DEG"))} className="rounded-md bg-stone-100 px-2 py-0.5 font-bold text-stone-700">{mode}</button>
           <span className="text-sm">{expr || "\u00a0"}</span>
         </div>
@@ -230,14 +230,14 @@ export function CalculatorPanel() {
             key={k.label}
             type="button"
             onClick={() => press(k.insert)}
-            className={`h-11 rounded-xl border text-sm font-bold hover:bg-stone-50 ${k.tone === "fn" ? "bg-stone-50" : k.tone === "num" ? "bg-card" : "bg-blue-50 text-blue-800"}`}
+            className={`h-11 rounded-xl border text-sm font-bold hover:bg-stone-50 ${k.tone === "fn" ? "bg-stone-50 text-stone-900" : k.tone === "num" ? "bg-card" : "bg-blue-50 text-blue-800"}`}
           >
             {k.label}
           </button>
         ))}
         <button type="button" onClick={() => { setExpr(""); setResult(""); setError(false); }} className="h-11 rounded-xl bg-red-50 text-sm font-bold text-red-700">C</button>
-        <button type="button" onClick={() => { setExpr((e) => e.slice(0, -1)); setResult(""); }} className="h-11 rounded-xl bg-stone-100 text-sm font-bold">⌫</button>
-        <button type="button" onClick={() => setExpr((e) => e + ")".repeat(Math.max(0, openParens)))} className="h-11 rounded-xl bg-stone-100 text-xs font-bold">)×{Math.max(0, openParens)}</button>
+        <button type="button" onClick={() => { setExpr((e) => e.slice(0, -1)); setResult(""); }} className="h-11 rounded-xl bg-stone-100 text-sm font-bold text-stone-900">⌫</button>
+        <button type="button" onClick={() => setExpr((e) => e + ")".repeat(Math.max(0, openParens)))} className="h-11 rounded-xl bg-stone-100 text-xs font-bold text-stone-900">)×{Math.max(0, openParens)}</button>
         <button type="button" onClick={equals} className="col-span-2 h-11 rounded-xl bg-blue-700 text-sm font-bold text-white">=</button>
       </div>
     </div>
@@ -329,10 +329,10 @@ export function DrawingPad() {
             style={{ background: c }}
           />
         ))}
-        <button type="button" onClick={() => setEraser((v) => !v)} className={`inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm ${eraser ? "bg-stone-800 text-white" : "bg-stone-100"}`}>
+        <button type="button" onClick={() => setEraser((v) => !v)} className={`inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm ${eraser ? "bg-stone-800 text-white" : "bg-stone-100 text-stone-900"}`}>
           <Eraser className="size-4" /> {tx("Ջնջել")}
         </button>
-        <button type="button" onClick={undo} className="inline-flex h-8 items-center gap-1 rounded-lg bg-stone-100 px-2 text-sm"><Undo2 className="size-4" /> {tx("Հետ")}</button>
+        <button type="button" onClick={undo} className="inline-flex h-8 items-center gap-1 rounded-lg bg-stone-100 px-2 text-sm text-stone-900"><Undo2 className="size-4" /> {tx("Հետ")}</button>
         <button type="button" onClick={clear} className="inline-flex h-8 items-center gap-1 rounded-lg bg-red-50 px-2 text-sm text-red-700"><X className="size-4" /> {tx("Մաքրել")}</button>
       </div>
       <canvas
