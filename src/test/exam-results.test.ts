@@ -24,6 +24,19 @@ const set: Unit = {
   answer: [1, 3],
 };
 
+const claims: Unit = {
+  id: "bio3-s1-q1",
+  kind: "mc",
+  label: "Claims bundle",
+  passage: "Վեց պնդում",
+  questions: Array.from({ length: 6 }, (_, index) => ({
+    n: String(index + 1),
+    stem: `Claim ${index + 1}`,
+    options: { "1": "Ճիշտ է", "2": "Սխալ է", "3": "Չգիտեմ" },
+    answer: index % 2 === 0 ? "1" : "2",
+  })),
+};
+
 describe("summarizeExamAnswers", () => {
   it("counts individual questions inside grouped reading tasks", () => {
     const answers: Record<string, UnitAnswer> = {
@@ -34,6 +47,7 @@ describe("summarizeExamAnswers", () => {
       answered: 2,
       correct: 1,
       incorrect: 1,
+      notSure: 0,
       unanswered: 1,
     });
   });
@@ -44,6 +58,7 @@ describe("summarizeExamAnswers", () => {
       answered: 0,
       correct: 0,
       incorrect: 0,
+      notSure: 0,
       unanswered: 1,
     });
     expect(summarizeExamAnswers([set], {
@@ -53,7 +68,21 @@ describe("summarizeExamAnswers", () => {
       answered: 1,
       correct: 1,
       incorrect: 0,
+      notSure: 0,
       unanswered: 0,
+    });
+  });
+
+  it("does not classify the official GTC 'don't know' option as incorrect", () => {
+    expect(summarizeExamAnswers([claims], {
+      "bio3-s1-q1": { mc: { "1": "1", "2": "3", "3": "2" } },
+    })).toEqual({
+      total: 6,
+      answered: 3,
+      correct: 1,
+      incorrect: 1,
+      notSure: 1,
+      unanswered: 3,
     });
   });
 });
