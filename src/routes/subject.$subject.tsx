@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Atom } from "@/components/icons";
@@ -20,7 +20,16 @@ type SubjectId = keyof typeof SUBJECTS;
 const field = "h-12 w-full rounded-xl border bg-background px-3 text-sm";
 export const Route = createFileRoute("/subject/$subject")({
   staticData: { sitemap: true },
-  beforeLoad: ({ params }) => { if (!(params.subject in SUBJECTS)) throw notFound(); },
+  beforeLoad: ({ params }) => {
+    if (params.subject === "russian") {
+      throw redirect({
+        to: "/test/$bookId",
+        params: { bookId: "55" },
+        search: { mode: "custom", style: "classic" },
+      });
+    }
+    if (!(params.subject in SUBJECTS)) throw notFound();
+  },
   validateSearch: z.object({ section: z.coerce.number().int().positive().optional().catch(undefined) }),
   head: ({ params }) => ({ meta: [
     { title: (GTC_BLUEPRINTS[params.subject as SubjectId]?.name ?? "Առարկա") + " · Shtemarm" },
