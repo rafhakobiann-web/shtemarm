@@ -93,7 +93,7 @@ export {
   IconFunction as Sigma,
   IconAdjustmentsHorizontal as SlidersHorizontal,
   IconDeviceMobile as Smartphone,
-  IconSparkles as Sparkles,
+  IconBulb as Sparkles,
   IconSquare as Square,
   IconStar as Star,
   IconSun as Sun,
