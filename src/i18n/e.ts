@@ -219,4 +219,13 @@ export const dict_e: Record<string, string> = {
   "Ծովի ալիքներ": "Ocean waves",
   "Օդափոխիչ": "Fan hum",
   "Առաջին գրքի աղբյուրային հարցաշար · մասնակի ստուգված": "Book I source bank · partially checked",
+  "խաղային ռեժիմ": "game mode",
+  "Պատրաստվիր խաղին": "Get ready to play",
+  "Ընտրիր խաղի ռեժիմն ու առարկան, ապա սեղմիր «Սկսել խաղը»։ Ժամանակաչափը կմեկնարկի խաղի հետ միասին։": "Choose a game mode and subject, then select “Start game”. The timer will begin when the game starts.",
+  "Հարցերի քանակ": "Number of questions",
+  "Ժամանակ": "Time",
+  "Ժամանակաչափը կսկսվի խաղի հետ": "The timer starts with the game",
+  "Սկսել խաղը": "Start game",
+  "Անցած ժամանակ": "Time elapsed",
+  "Դադարեցնել և վերադառնալ": "Stop and return",
 }
