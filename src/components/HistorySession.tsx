@@ -128,7 +128,7 @@ export function HistorySession({
           <p>
             {tx("Ճշտություն")}: {total ? Math.round((score / total) * 100) : 0}%
           </p>
-          <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
             <div className="rounded-xl border bg-card p-3">
               <strong className="block text-xl text-success">{summary.correct}</strong>
               <span className="text-xs text-muted-foreground">{tx("Ճիշտ")}</span>
@@ -136,6 +136,10 @@ export function HistorySession({
             <div className="rounded-xl border bg-card p-3">
               <strong className="block text-xl text-destructive">{summary.incorrect}</strong>
               <span className="text-xs text-muted-foreground">{tx("Սխալ")}</span>
+            </div>
+            <div className="rounded-xl border bg-card p-3">
+              <strong className="block text-xl">{summary.notSure}</strong>
+              <span className="text-xs text-muted-foreground">{tx("Չգիտեմ")}</span>
             </div>
             <div className="rounded-xl border bg-card p-3">
               <strong className="block text-xl">{summary.unanswered}</strong>
