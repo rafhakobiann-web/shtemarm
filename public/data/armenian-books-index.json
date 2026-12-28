@@ -4,7 +4,7 @@
   "sourceArchive": "https://test.am/pdf.php?page=78",
   "note": "Կայքում առկա 96 հարցանոց ներքին ուսումնական հավաքածուն չի փոխարինում ԳԹԿ-ի պաշտոնական շտեմարաններին։",
   "currentPracticeFile": "public/data/armenian-book1.json",
-  "officialDigitizedBooks": 0,
+  "officialDigitizedBooks": 1,
   "officialExam2027": {
     "tasks": 70,
     "points": 80,
@@ -16,5 +16,17 @@
       "tasks": 25,
       "points": 30
     }
+  },
+  "officialDigitizedVolumes": [
+    1
+  ],
+  "officialVolume1": {
+    "multipleChoice": 883,
+    "shortAnswer": 511,
+    "assertionStatements": 288,
+    "totalTasks": 1682,
+    "sections": 8,
+    "diagrams": 9,
+    "status": "source-digitized"
   }
 }
