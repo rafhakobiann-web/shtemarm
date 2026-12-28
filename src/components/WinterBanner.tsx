@@ -9,11 +9,11 @@ const COPY = {
   },
   en: {
     label: "About Shtemarm",
-    message: "Shtemarm — your study space. Learn, practise and make progress.",
+    message: "Shtemarm. your study space. Learn, practise and make progress.",
   },
   ru: {
     label: "О Shtemarm",
-    message: "Shtemarm — твоё учебное пространство. Учись, практикуйся и развивайся.",
+    message: "Shtemarm. твоё учебное пространство. Учись, практикуйся и развивайся.",
   },
 } as const;
 

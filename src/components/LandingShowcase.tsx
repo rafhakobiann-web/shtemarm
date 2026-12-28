@@ -88,7 +88,7 @@ const WORDS = {
     incorrect: "Пока нет. Вычти 6 из обеих частей, затем раздели на 2.",
     again: "Попробовать снова", seeMore: "Открыть сборники",
     teacherTag: "Индивидуальное обучение · пример", teacherTitle: "Не понял? Спроси учителя",
-    teacherDesc: "Пошаговые объяснения помогают разобраться в теме. Этот чат — пример; настоящий ИИ-учитель доступен после входа.",
+    teacherDesc: "Пошаговые объяснения помогают разобраться в теме. Этот чат. пример; настоящий ИИ-учитель доступен после входа.",
     teacherPrompt: "Как решить 2x + 6 = 14?",
     teacherAnswer: "Сначала вычтем 6 из обеих частей: 2x = 8. Затем разделим на 2 и получим x = 4.",
     teacherAlt: "Зачем вычитать 6?", teacherAltAnswer: "Нужно оставить член с x отдельно. Обратное действие сохраняет равенство.",
@@ -97,12 +97,12 @@ const WORDS = {
     readerDesc: "Читай тексты на английском, изучай слова и отвечай на вопросы в удобном формате.",
     wordTip: "нажми на подчёркнутое слово", saved: "Сохранено", save: "Сохранить", increase: "Увеличить текст",
     toolsTag: "Твой способ обучения", toolsTitle: "Всё в одном месте",
-    toolsDesc: "Сборники, карточки, объяснения и прогресс — всё для удобного обучения.",
+    toolsDesc: "Сборники, карточки, объяснения и прогресс. всё для удобного обучения.",
     flashcards: "Карточки", flashDesc: "Тренируй и повторяй незнакомые слова.",
     mistakes: "Повтор ошибок", mistakesDesc: "Разбирай сложные вопросы.",
     progress: "Твой прогресс", progressCardDesc: "Смотри, что уже изучено.",
     games: "Учебные игры", gamesDesc: "Повторяй материал в игре.",
-    progressTag: "Мотивация · пример", progressTitle: "Каждый день — шаг вперёд",
+    progressTag: "Мотивация · пример", progressTitle: "Каждый день. шаг вперёд",
     progressDesc: "Цели и достижения без лишнего давления.",
     demoProgress: "Пример прогресса", target: "Цель на день", level: "Уровень", streak: "Дней подряд",
     downloadTag: "Приложение Android", downloadTitle: "Учись и с телефона",
@@ -223,7 +223,7 @@ function ReadingPhone({ lang }: { lang: Lang }) {
       <div className={"ref-reading-text" + (large ? " is-large" : "")}>
         <h3>Text 1</h3>
         <p>Every small step can lead to a big discovery. Learning something new takes time, curiosity and practice. Students who stay <button type="button" onClick={() => setDefinition(v => !v)} aria-expanded={definition}>curious</button> ask better questions and find new ways to solve problems.</p>
-        {definition && <div className="ref-word-definition" role="status"><Volume2 size={16} /> <strong>curious</strong> — eager to learn or know more.</div>}
+        {definition && <div className="ref-word-definition" role="status"><Volume2 size={16} /> <strong>curious</strong>: eager to learn or know more.</div>}
         <p>Some answers are easy to find. Others appear only after a little patience.</p>
       </div>
       <div className="ref-reader-task"><span>01 / 02</span><h4>What helps students discover new things?</h4><div>{w.wordTip}</div></div>
