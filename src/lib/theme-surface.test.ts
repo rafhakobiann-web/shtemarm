@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_APPEARANCE, normalizeAppearance } from "./theme";
 
-describe("Atlas surface selection", () => {
+describe("surface selection", () => {
   it("preserves the current default for new users", () => {
     expect(DEFAULT_APPEARANCE.surface).toBe("soft");
     expect(normalizeAppearance(null).surface).toBe("soft");
   });
-  it("accepts an explicitly selected Atlas surface", () => {
+  it("moves a saved choice of the removed Atlas theme to the default", () => {
     expect(normalizeAppearance({ surface: "atlas", mode: "dark" })).toMatchObject({
-      surface: "atlas", mode: "dark",
+      surface: "soft", mode: "dark",
     });
   });
   it("rejects unknown surface names", () => {
