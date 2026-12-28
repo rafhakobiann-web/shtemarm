@@ -12,7 +12,7 @@ type LocalizedCopy = Record<Lang, string>;
 type StudyToolRoute =
   | "/study-plan" | "/mistakes" | "/flashcards" | "/mini-games" | "/vocabulary"
   | "/achievements" | "/study-preferences" | "/study-library" | "/solutions"
-  | "/formulas" | "/science-formulas" | "/math-handbook" | "/math-review"
+  | "/formulas" | "/math-handbook" | "/math-review"
   | "/english-grammar" | "/english-tests" | "/math-videos" | "/chat"
   | "/assessment-builder" | "/calc" | "/search" | "/learn" | "/math/play";
 
