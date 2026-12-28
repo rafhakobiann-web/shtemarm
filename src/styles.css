@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: "Noto Sans Armenian", "Noto Sans", system-ui, sans-serif;
-  --font-display: "Noto Sans Armenian", "Noto Sans", sans-serif;
+  --font-display: "Noto Serif Armenian", "Noto Sans Armenian", serif;
   --font-reading: "Literata", "Noto Serif Armenian", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
@@ -157,9 +157,15 @@
     font-synthesis: none;
   }
   :lang(hy) h1, :lang(hy) h2, :lang(hy) h3, :lang(hy) h4, :lang(hy) .font-display {
-    font-family: "Noto Sans Armenian", "DejaVu Sans", system-ui, sans-serif;
+    font-family: "Noto Serif Armenian", "Noto Sans Armenian", Georgia, serif;
+    font-weight: 600;
     letter-spacing: 0;
-    line-height: 1.35;
+    line-height: 1.42;
+    font-synthesis: none;
+  }
+  :lang(hy) body, :lang(hy) button, :lang(hy) input, :lang(hy) textarea, :lang(hy) select {
+    font-family: "Noto Sans Armenian", "DejaVu Sans", system-ui, sans-serif;
+    font-synthesis: none;
   }
   :lang(hy) .passage {
     font-family: "Noto Serif Armenian", "Noto Sans Armenian", serif;
