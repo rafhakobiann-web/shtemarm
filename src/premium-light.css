@@ -106,27 +106,6 @@
 @keyframes premium-fade-in { from { opacity: 0; } }
 
 /* ---------- Winter feel ---------- */
-/* A soft snow cap on the subject icons: static, so it never competes with reading. */
-html:not(.user-high-contrast) .sht-subject-icon {
-  position: relative;
-  overflow: visible;
-}
-html:not(.user-high-contrast) .sht-subject-icon::after {
-  content: "";
-  position: absolute;
-  top: -.2rem;
-  left: 50%;
-  width: 70%;
-  height: .42rem;
-  translate: -50% 0;
-  border-radius: 50% 50% 40% 40% / 100% 100% 35% 35%;
-  background: linear-gradient(180deg, #ffffff 0%, #e6f1fb 100%);
-  box-shadow: 0 1px 1px rgb(16 39 62 / 18%);
-  pointer-events: none;
-}
-html.dark:not(.user-high-contrast) .sht-subject-icon::after {
-  background: linear-gradient(180deg, #f2f8ff 0%, #bcd6ec 100%);
-}
 
 /* Menu button: its three lines respond to hover and press, like a frost-touched bar. */
 html:not(.user-high-contrast) .sht-menu-trigger svg line {
@@ -168,13 +147,6 @@ html:not(.user-high-contrast) .sht-skeleton .animate-pulse {
 }
 
 /* ---------- Winter, made visible ---------- */
-/* Larger snow caps: at 48px icons the first cap was too thin to read. */
-html:not(.user-high-contrast) .sht-subject-icon::after {
-  width: 84%;
-  height: .62rem;
-  top: -.36rem;
-  border-radius: 50% 50% 42% 42% / 100% 100% 30% 30%;
-}
 
 /* Falling snow in the landing hero. Decorative only; off for reduced motion. */
 .sht-hero-snow {
