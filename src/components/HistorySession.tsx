@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Printer } from "@/components/icons";
 import { UnitCard, scoreUnit, isAnswered, type UnitAnswer } from "@/components/UnitCard";
-import { KIND_HY, type Unit } from "@/lib/books";
+import { KIND_HY, questionAnswerKey, type Unit } from "@/lib/books";
+import { summarizeExamAnswers } from "@/lib/exam-results";
 import { useHistoryProgress } from "@/lib/history-progress";
 import { useTx } from "@/lib/lang";
 import { recordUnitMistakes } from "@/lib/unitMistakes";
@@ -37,6 +38,15 @@ export function HistorySession({
   const saved = useRef(false);
   const score = units.reduce((s, u) => s + scoreUnit(u, answers[u.id]).got, 0);
   const total = units.reduce((s, u) => s + scoreUnit(u, undefined).total, 0);
+  const summary = useMemo(() => summarizeExamAnswers(units, answers), [units, answers]);
+  const firstIncompleteIndex = units.findIndex((u) => {
+    if (u.kind === "mc" || u.kind === "num") {
+      return u.questions.some((_, questionIndex) =>
+        !isAnswered(u, answers[u.id], questionAnswerKey(u, questionIndex)),
+      );
+    }
+    return !isAnswered(u, answers[u.id]);
+  });
   const finish = useCallback(() => {
     if (saved.current) return;
     saved.current = true;
@@ -66,7 +76,6 @@ export function HistorySession({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [finished]);
-  const answered = units.filter((u) => isAnswered(u, answers[u.id])).length;
   const unit = units[index];
   const unitId = unit?.id ?? "";
   const changeAnswer = useCallback((value: UnitAnswer) => {
@@ -88,10 +97,11 @@ export function HistorySession({
         </p>
         <h1 className="text-2xl font-black leading-tight sm:text-3xl">{title}</h1>
         <div className="flex flex-wrap justify-between gap-2 text-sm">
-          <span>{tx("Պատասխանած՝ {n} / {total}", { n: answered, total: units.length })}</span>
+          <span>{tx("Պատասխանած՝ {n} / {total}", { n: summary.answered, total: summary.total })}</span>
           {deadline && (
             <span
               role="timer"
+              aria-label={tx("Մնացած ժամանակ")}
               className={remaining < 60 ? "font-bold text-destructive" : "font-mono"}
             >
               {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}
@@ -100,8 +110,8 @@ export function HistorySession({
         </div>
         <progress
           className="h-2 w-full overflow-hidden rounded-full accent-primary"
-          max={units.length}
-          value={answered}
+          max={summary.total}
+          value={summary.answered}
           aria-label={tx("Առաջընթաց")}
         />
         <div className="no-print flex justify-end">
@@ -116,8 +126,28 @@ export function HistorySession({
             {tx("Արդյունք՝ {score} / {total}", { score, total })}
           </h2>
           <p>
-            {tx("Չավարտված՝ {n}", { n: units.length - answered })} ·{" "}
-            {total ? Math.round((score / total) * 100) : 0}%
+            {tx("Ճշտություն")}: {total ? Math.round((score / total) * 100) : 0}%
+          </p>
+          <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+            <div className="rounded-xl border bg-card p-3">
+              <strong className="block text-xl text-success">{summary.correct}</strong>
+              <span className="text-xs text-muted-foreground">{tx("Ճիշտ")}</span>
+            </div>
+            <div className="rounded-xl border bg-card p-3">
+              <strong className="block text-xl text-destructive">{summary.incorrect}</strong>
+              <span className="text-xs text-muted-foreground">{tx("Սխալ")}</span>
+            </div>
+            <div className="rounded-xl border bg-card p-3">
+              <strong className="block text-xl">{summary.notSure}</strong>
+              <span className="text-xs text-muted-foreground">{tx("Չգիտեմ")}</span>
+            </div>
+            <div className="rounded-xl border bg-card p-3">
+              <strong className="block text-xl">{summary.unanswered}</strong>
+              <span className="text-xs text-muted-foreground">{tx("Չպատասխանված")}</span>
+            </div>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {tx("Պատասխանված՝ {n} / {total}", { n: summary.answered, total: summary.total })}
           </p>
           <div className="no-print flex flex-wrap gap-2">
             <Button onClick={() => setReview(!review)}>
@@ -137,17 +167,25 @@ export function HistorySession({
           >
             {units.map((u, i) => {
               const complete = isAnswered(u, answers[u.id]);
+              const partial = !complete && (u.kind === "mc" || u.kind === "num")
+                ? u.questions.some((_, questionIndex) =>
+                    isAnswered(u, answers[u.id], questionAnswerKey(u, questionIndex)),
+                  )
+                : false;
+              const status = complete ? tx("Պատասխանած") : partial ? tx("Մասամբ պատասխանած") : tx("Չպատասխանած");
               return (
                 <button
                   key={u.id}
                   type="button"
-                  aria-label={tx("Առաջադրանք {n}", { n: i + 1 })}
+                  aria-label={tx("Առաջադրանք {n} · {status}", { n: i + 1, status })}
                   aria-current={index === i ? "step" : undefined}
-                  title={tx(complete ? "Պատասխանած" : "Չպատասխանած")}
+                  aria-pressed={index === i}
+                  title={status}
                   onClick={() => setIndex(i)}
                   className={`h-11 min-w-11 shrink-0 rounded-xl border-2 px-2 text-sm font-bold transition-[border-color,background-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 motion-reduce:transition-none ${
                     index === i ? "border-primary bg-primary text-primary-foreground shadow-sm"
                     : complete ? "border-success/40 bg-success/10 text-foreground"
+                    : partial ? "border-amber-500/40 bg-amber-500/10 text-foreground"
                     : "border-border bg-background text-muted-foreground hover:border-primary/40"
                   }`}
                 >
@@ -220,8 +258,15 @@ export function HistorySession({
         <div className="no-print rounded-2xl border bg-card p-4 space-y-3">
           {confirm ? (
             <>
-              <p>{tx("Ավարտե՞լ թեստը։ Չպատասխանած առաջադրանքները կստանան 0 միավոր։")}</p>
-              <div className="flex gap-2">
+              <p>
+                {tx("Ավարտե՞լ թեստը։ Չպատասխանած հարցեր՝ {n}։ Դրանք կստանան 0 միավոր։", { n: summary.unanswered })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {firstIncompleteIndex >= 0 && (
+                  <Button variant="outline" onClick={() => { setIndex(firstIncompleteIndex); setConfirm(false); }}>
+                    {tx("Անցնել չպատասխանվածին")}
+                  </Button>
+                )}
                 <Button onClick={finish}>{tx("Այո, ավարտել")}</Button>
                 <Button variant="outline" onClick={() => setConfirm(false)}>
                   {tx("Շարունակել")}

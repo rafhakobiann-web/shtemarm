@@ -13,10 +13,23 @@ describe("Four Armenian language study volumes", () => {
       expect(bank.sections.length).toBeGreaterThan(0);
       let count = 0;
       for (const section of bank.sections) for (const unit of section.units) {
-        for (const question of unit.questions) {
-          expect(question.stem.length).toBeGreaterThan(8);
-          expect(Object.keys(question.options).length).toBeGreaterThanOrEqual(4);
-          expect(question.options[question.answer]).toBeTruthy();
+        if (unit.kind === "mc") {
+          for (const question of unit.questions) {
+            expect(question.stem.length).toBeGreaterThan(8);
+            expect(Object.keys(question.options).length).toBeGreaterThanOrEqual(4);
+            expect(question.options[question.answer]).toBeTruthy();
+            count++;
+          }
+        } else if (unit.kind === "num") {
+          for (const question of unit.questions) {
+            expect(question.stem.length).toBeGreaterThan(8);
+            expect(question.answer).toMatch(/^\d+$/);
+            count++;
+          }
+        } else {
+          // set / seq: a passage with a numeric answer list
+          expect(unit.passage.length).toBeGreaterThan(8);
+          expect(unit.answer.length).toBeGreaterThan(0);
           count++;
         }
       }
