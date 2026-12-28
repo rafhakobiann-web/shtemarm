@@ -90,7 +90,7 @@ export {
   IconAdjustments as Settings2,
   IconShieldCheck as ShieldCheck,
   IconArrowsShuffle as Shuffle,
-  IconSigma as Sigma,
+  IconFunction as Sigma,
   IconAdjustmentsHorizontal as SlidersHorizontal,
   IconDeviceMobile as Smartphone,
   IconSparkles as Sparkles,
