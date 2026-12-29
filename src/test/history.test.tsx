@@ -13,6 +13,7 @@ vi.mock("@/lib/lang", () => ({
       s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? k)),
 }));
 vi.mock("@/components/UnitCard", () => ({
+  isGtcClaimsBundle: () => false,
   isAnswered: (_u: any, a: any) => !!a?.mc?.["1"],
   scoreUnit: (u: any, a: any) => ({
     got: a?.mc?.["1"] === u.questions[0].answer ? 1 : 0,

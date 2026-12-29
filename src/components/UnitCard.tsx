@@ -78,12 +78,17 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
   }
   if (kind === "set") {
     // numbered statements: join wrapped continuation lines
+    // Lines before the first numbered item are the question itself: show them as a heading.
     const items: string[] = [];
+    const heading: string[] = [];
     for (const l of lines) {
-      if (/^\s*\d+\s*\.\s+/.test(l) || items.length === 0) items.push(l.trim());
+      if (/^\s*\d+\s*\.\s+\S/.test(l)) items.push(l.trim());
+      else if (items.length === 0) { if (l.trim()) heading.push(l.trim()); }
       else if (l.trim()) items[items.length - 1] += "\n" + l.trim();
     }
     return (
+      <>
+      {heading.length > 0 && <p className="whitespace-pre-line font-medium leading-relaxed"><EnglishText text={heading.join("\n")} context={text} /></p>}
       <ol className="space-y-3">
         {items.map((it, i) => {
           const m = it.match(/^(\d+)\s*\.\s*([\s\S]*)$/);
@@ -95,6 +100,7 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
           );
         })}
       </ol>
+      </>
     );
   }
   // prose: reflow hard-wrapped PDF lines into paragraphs
@@ -514,12 +520,12 @@ export const UnitCard = memo(function UnitCard(props: {
                       disabled={show}
                       onClick={() => {
                         const arr = [...(a?.nums ?? Array(u.answer.length).fill(null))];
-                        arr[i] = n;
+                        arr[i] = v === n ? null : n;
                         onChange({ ...a, nums: arr });
                       }}
                       aria-pressed={v === n}
                       aria-label={`${tx("Բաց {n}", { n: i + 1 })}: ${n}`}
-                      className={numCls(v === n, show, n === ans)}
+                      className={cn("sht-print-choice", numCls(v === n, show, n === ans))}
                     >
                       {n}
                     </button>
@@ -551,7 +557,7 @@ export const UnitCard = memo(function UnitCard(props: {
           <span style={{width:`${(checkedCount / keys.length) * 100}%`}} />
         </div>
       </div>}
-      <div className="space-y-1">
+      <div className="sht-unit-instruction space-y-1">
         <p className="text-sm font-semibold text-primary">{props.instruction}</p>
         {props.instructionEn && <p className="text-xs italic text-muted-foreground"><EnglishText text={props.instructionEn} /></p>}
       </div>
@@ -621,7 +627,7 @@ export const UnitCard = memo(function UnitCard(props: {
       {u.kind === "match" && (
         <div className="grid gap-2">
           {Object.keys(u.answer).map((L) => {
-            const max = Math.max(5, ...Object.values(u.answer), /1\.|1\)/.test(u.passage) && /6[.)]/.test(u.passage) ? 6 : 5);
+            const max = u.count ?? Math.max(5, ...Object.values(u.answer), /1\.|1\)/.test(u.passage) && /6[.)]/.test(u.passage) ? 6 : 5);
             return (
               <div key={L} className="flex flex-wrap items-center gap-1.5">
                 <span className="w-8 shrink-0 font-display font-bold">{L}</span>
@@ -630,10 +636,15 @@ export const UnitCard = memo(function UnitCard(props: {
                     key={n}
                     type="button"
                     disabled={show}
-                    onClick={() => onChange({ ...a, match: { ...a?.match, [L]: n } })}
+                    onClick={() => {
+                      const next = { ...a?.match };
+                      if (next[L] === n) delete next[L];
+                      else next[L] = n;
+                      onChange({ ...a, match: next });
+                    }}
                     aria-pressed={a?.match?.[L] === n}
                     aria-label={`${L}: ${n}`}
-                    className={numCls(a?.match?.[L] === n, show, u.answer[L] === n)}
+                    className={cn("sht-print-choice", numCls(a?.match?.[L] === n, show, u.answer[L] === n))}
                   >
                     {n}
                   </button>
@@ -695,7 +706,7 @@ function NumPicker(p: { label: string; count: number; selected: number[]; noneSe
       <p className="mb-2 text-sm font-semibold">{p.label}</p>
       <div className="flex flex-wrap gap-2">
         {Array.from({ length: p.count }, (_, i) => i + 1).map((n) => (
-          <button key={n} type="button" aria-pressed={p.selected.includes(n)} disabled={p.disabled} onClick={() => p.onToggle(n)} className={numCls(p.selected.includes(n), !!p.correct, !!p.correct?.includes(n))}>
+          <button key={n} type="button" aria-pressed={p.selected.includes(n)} disabled={p.disabled} onClick={() => p.onToggle(n)} className={cn("sht-print-choice", numCls(p.selected.includes(n), !!p.correct, !!p.correct?.includes(n)))}>
             {n}
           </button>
         ))}
@@ -705,7 +716,7 @@ function NumPicker(p: { label: string; count: number; selected: number[]; noneSe
           aria-pressed={p.noneSelected}
           onClick={p.onNone}
           className={cn(
-            "min-h-11 rounded-lg border-2 px-3 text-sm font-bold transition-colors",
+            "sht-print-choice sht-print-choice-wide min-h-11 rounded-lg border-2 px-3 text-sm font-bold transition-colors",
             p.noneSelected ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/50",
           )}
         >
@@ -736,7 +747,7 @@ function splitColumns(lines: string[]) {
     else { const last = arr[arr.length - 1]; if (last) last.text += " " + s; }
   };
   for (const l of lines) {
-    push(left, l.slice(0, col), /^([A-E])\s?[.)]\s*/);
+    push(left, l.slice(0, col), /^([A-EА-Г1-9])\s?[.)]\s*/);
     push(right, l.slice(col), /^(\d)\s?[.)]\s*/);
   }
   if (left.length < 3 || right.length < 3) return null;

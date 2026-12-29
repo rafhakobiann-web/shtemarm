@@ -266,7 +266,7 @@ function LandingPage() {
     <div className="sht-landing sht-v3">
       <header className="sht-landing-nav" aria-label={lang === "hy" ? "Կայքի նավարկում" : lang === "ru" ? "Навигация сайта" : "Site navigation"}>
         <Link to="/" className="sht-brand" aria-label="Shtemarm">
-          <span className="sht-brand-icon"><img src="/shtemarm-logo.svg" alt="" width="34" height="34" /></span>
+          <span className="sht-brand-icon"><img src="/shtemtheme-logo.svg" alt="" width="34" height="34" /></span>
           <span>Shtemarm</span>
         </Link>
         <nav className="sht-nav-links" aria-label={lang === "hy" ? "Հիմնական բաժիններ" : lang === "ru" ? "Основные разделы" : "Main sections"}>
@@ -277,7 +277,7 @@ function LandingPage() {
         </nav>
         <div className="sht-nav-actions">
           <details className="sht-mobile-links">
-            <summary aria-label={lang === "hy" ? "Բացել բաժինները" : lang === "ru" ? "Открыть разделы" : "Open sections"}><Menu className="size-5" aria-hidden="true" /></summary>
+            <summary className="sht-menu-trigger" aria-label={lang === "hy" ? "Բացել բաժինները" : lang === "ru" ? "Открыть разделы" : "Open sections"}><Menu className="size-5" aria-hidden="true" /></summary>
             <nav aria-label={lang === "hy" ? "Բջջային բաժիններ" : lang === "ru" ? "Мобильное меню" : "Mobile menu"}>
               {[["#try-it", lang === "hy" ? "Փորձել հարց" : lang === "ru" ? "Решить вопрос" : "Try a question"], ["#benefits", ui.navBenefits], ["#subjects", t.subjects], ["#how-it-works", ui.navSteps], ["#faq", t.faq], ["/download", lang === "hy" ? "Ներբեռնել հավելվածը" : lang === "ru" ? "Скачать приложение" : "Download app"]].map(([hash, label]) => (
                 <a key={hash} href={hash} onClick={(e) => e.currentTarget.closest("details")?.removeAttribute("open")}>{label}<ArrowRight className="size-4" aria-hidden="true" /></a>
@@ -475,7 +475,7 @@ function LandingPage() {
       </section>
 
       <footer className="sht-landing-footer">
-        <Link to="/" className="sht-brand"><span className="sht-brand-icon"><img src="/shtemarm-logo.svg" alt="" width="28" height="28" /></span><span>Shtemarm</span></Link>
+        <Link to="/" className="sht-brand"><span className="sht-brand-icon"><img src="/shtemtheme-logo.svg" alt="" width="28" height="28" /></span><span>Shtemarm</span></Link>
         <p>{ui.footer}</p>
         <Link to="/about">{t.learn}<ArrowRight className="size-4" aria-hidden="true" /></Link>
       </footer>

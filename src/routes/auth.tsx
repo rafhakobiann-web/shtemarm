@@ -442,7 +442,7 @@ function AuthPage() {
       <aside className="sht-auth-story" aria-label={ui.eyebrow}>
         <div className="sht-auth-story-brand">
           <Link to="/" className="sht-auth-brand">
-            <img src="/shtemarm-logo.svg" alt="" width={36} height={36} />
+            <img src="/shtemtheme-logo.svg" alt="" width={36} height={36} />
             <span>Shtemarm<span className="sht-auth-brand-period">.</span></span>
           </Link>
           <span className="sht-auth-story-counter">01 / 03</span>

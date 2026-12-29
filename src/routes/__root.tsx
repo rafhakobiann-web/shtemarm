@@ -12,7 +12,6 @@ import {
 } from "@tanstack/react-router";
 import { Fragment, useEffect, type ReactNode } from "react";
 import "../site-styles.css";
-import { WinterBanner } from "@/components/WinterBanner";
 import { ChristmasTree } from "@/components/ChristmasTree";
 import { GlobalSnow } from "@/components/GlobalSnow";
 import { SnowPlayground } from "@/components/SnowPlayground";
@@ -127,7 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "icon", href: "/shtemarm-logo.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/shtemtheme-logo.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -265,7 +264,6 @@ function ActiveApp() {
       <SnowPlayground />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <WinterBanner />
       {!publicView && <AppHeader />}
       {!publicView && location.pathname !== "/math-videos" && location.pathname !== "/auth" && <FeatureAnnouncement />}
       {!publicView && <PersonalizationControls inline />}

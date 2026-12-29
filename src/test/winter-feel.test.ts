@@ -51,7 +51,7 @@ describe("winter feel and loading", () => {
     const component = read("src/components/GlobalSnow.tsx");
     const css = read("src/winter-premium.css");
     expect(root).toContain("<GlobalSnow />");
-    expect(component).toContain("MAX_FLAKES = 70");
+    expect(component).toContain("MAX_FLAKES = 120");
     expect(component).toContain('<canvas ref={canvasRef} className="global-snow" aria-hidden="true" />');
     expect(component).not.toMatch(/pointermove|pointerdown/);
     expect(component).toContain("prefers-reduced-motion: reduce");
@@ -74,6 +74,9 @@ describe("winter feel and loading", () => {
     expect(logo).toContain("Santa hat");
     expect(logo).toContain("santa-red");
     expect(logo).toContain('fill="#fff"');
+    const usedLogo = read("public/shtemtheme-logo.svg");
+    expect(usedLogo).toContain("santa-red");
+    expect(usedLogo).toContain('fill="#fff"');
   });
 
   it("mounts the snow play controls separately from passive falling flakes", () => {

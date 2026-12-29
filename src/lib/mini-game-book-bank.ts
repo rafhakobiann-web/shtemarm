@@ -9,7 +9,7 @@ const SOURCES: Partial<Record<GameSubject, string[]>> = {
   history: ["history-book1.json", "history-book2.json", "history-book3.json"],
   physics: ["physics-book1.json", "physics-book2.json", "physics-original-book1.json", "physics-original-book2.json"],
   chemistry: ["original-chemistry.json"],
-  russian: ["original-russian.json"],
+  russian: ["original-russian.json", "russian-book1.json", "russian-book2.json", "russian-book3.json"],
   math: [],
 };
 const files = [...new Set(Object.values(SOURCES).flat())];

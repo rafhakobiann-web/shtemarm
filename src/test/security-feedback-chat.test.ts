@@ -96,4 +96,15 @@ describe("Shtemarm private feedback and non-forgeable AI context",()=>{
     expect(api).toContain('crypto.subtle.digest("SHA-256"');
     expect(api).toContain('if (reserved !== true) throw new Error("rate_limited")');
   });
+
+  it("adds a server-observed per-IP quota alongside the browser clientId quota",()=>{
+    const sql=read("supabase/migrations/20261201000000_feedback_ip_quota.sql");
+    const api=read("src/lib/feedback.functions.ts");
+    expect(sql).toContain("if v_used >= 20 then");
+    expect(sql).toContain("revoke all on function public.reserve_feedback_ip_submission(text)");
+    expect(api).toContain('rpc(\n        "reserve_feedback_ip_submission"');
+    expect(api).toContain("x-real-ip");
+    expect(api).not.toContain("x-forwarded-for");
+    expect(api.indexOf("reserve_feedback_ip_submission")).toBeGreaterThan(api.indexOf("reserve_feedback_submission"));
+  });
 });

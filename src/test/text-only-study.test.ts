@@ -16,7 +16,7 @@ describe("Shtemarm text-only books and question UX", () => {
     const study = read("src/components/BiologyOriginalPractice.tsx");
     const question = read("src/components/BiologyQuestionFromPdf.tsx");
     expect(question).toContain("Պատասխանների տարբերակներ");
-    expect(question).toContain('onTextReady(extract.sourceVerified && extract.hasFourChoices');
+    expect(question).toContain("onTextReady(extract.sourceVerified && extract.hasFourChoices");
     expect(study).toContain("onTextReady={setCanGrade}");
     expect(study).toContain("recordAnswer(key, selected === answer)");
     expect(study).toContain("Հաջորդ հարցը");
@@ -31,10 +31,12 @@ describe("Shtemarm text-only books and question UX", () => {
   it("does not permit scoring a guessed stem or missing options", () => {
     const question = read("src/components/BiologyQuestionFromPdf.tsx");
     const study = read("src/components/BiologyOriginalPractice.tsx");
-    expect(question).toContain('onTextReady(false)');
-    expect(question).toContain('extract.sourceVerified && extract.hasFourChoices');
-    expect(study).toContain('if (!answer || !selected || !canGrade || !localFile || revealed) return');
-    expect(study).toContain('disabled={!selected || !localFile || !canGrade || revealed}');
+    expect(question).toContain("onTextReady(false)");
+    expect(question).toContain("extract.sourceVerified && extract.hasFourChoices");
+    expect(study).toContain(
+      "if (!answer || !selected || !canGrade || !localFile || revealed) return",
+    );
+    expect(study).toContain("disabled={!selected || !localFile || !canGrade || revealed}");
   });
 
   it("removes only retired music and placeholder features, not study progress or mini-games", () => {
@@ -44,9 +46,11 @@ describe("Shtemarm text-only books and question UX", () => {
       "src/lib/study-ambience.ts",
       "src/test/study-music.test.tsx",
       ".github/workflows/verify-study-music.yml",
-    ]) expect(existsSync(file)).toBe(false);
+    ])
+      expect(existsSync(file)).toBe(false);
     expect(read("src/routes/dashboard.tsx")).not.toContain("function ComingSoon(");
-    expect(read("src/routes/explore.tsx")).toContain('to:"/mini-games"');
+    expect(read("src/lib/study-tool-links.ts")).toContain('to: "/mini-games"');
+    expect(read("src/components/ExplorePage.tsx")).toContain("STUDY_TOOL_LINKS");
     expect(read("src/components/BiologyOriginalPractice.tsx")).toContain("recordAnswer");
   });
 });

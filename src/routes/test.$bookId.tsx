@@ -40,13 +40,14 @@ type Style = "game" | "classic";
 const isHistoryId = (id: string) => Number(id) >= 21 && Number(id) <= 23;
 const isBiologyId = (id: string) => Number(id) >= 31 && Number(id) <= 34;
 const isArmenianId = (id: string) => Number(id) === 41;
+const isRussianId = (id: string) => Number(id) >= 54 && Number(id) <= 57;
 const bookName = (id: string) =>
-  id === "all" ? "Բոլոր շտեմարանները" : isArmenianId(id) ? "Հայոց լեզու · Փորձնական հարցաշար" : isHistoryId(id) ? `Հայոց պատմություն · Գիրք ${Number(id) - 20}` : isBiologyId(id) ? `Կենսաբանություն · Մաս ${Number(id) - 30}` : `Շտեմարան ${id}`;
+  id === "all" ? "Բոլոր շտեմարանները" : isArmenianId(id) ? "Հայոց լեզու · Փորձնական հարցաշար" : Number(id) === 55 ? "Ռուսաց լեզու · Բնօրինակ շտեմարան" : Number(id) === 56 || Number(id) === 57 ? "Ռուսաց լեզու · Բնօրինակ շտեմարան" : Number(id) === 54 ? "Ռուսաց լեզու · Ինքնաստուգում" : isHistoryId(id) ? `Հայոց պատմություն · Գիրք ${Number(id) - 20}` : isBiologyId(id) ? `Կենսաբանություն · Մաս ${Number(id) - 30}` : `Շտեմարան ${id}`;
 
 type Tx = ReturnType<typeof useTx>;
 /** On-screen workbook name (bookName above is only for head(), which cannot use hooks). */
 const bookLabel = (tx: Tx, id: string) =>
-  id === "all" ? tx("Բոլոր շտեմարանները") : isArmenianId(id) ? tx("Հայոց լեզու · Փորձնական հարցաշար") : isHistoryId(id) ? tx("Հայոց պատմություն · Գիրք {n}", { n: Number(id) - 20 }) : isBiologyId(id) ? tx("Կենսաբանություն · Մաս {n}", { n: Number(id) - 30 }) : tx("Շտեմարան {n}", { n: id });
+  id === "all" ? tx("Բոլոր շտեմարանները") : isArmenianId(id) ? tx("Հայոց լեզու · Փորձնական հարցաշար") : Number(id) === 55 ? tx("Ռուսաց լեզու · Բնօրինակ շտեմարան") : Number(id) === 56 || Number(id) === 57 ? tx("Ռուսաց լեզու · Բնօրինակ շտեմարան") : Number(id) === 54 ? tx("Ռուսաց լեզու · Ինքնաստուգում") : isHistoryId(id) ? tx("Հայոց պատմություն · Գիրք {n}", { n: Number(id) - 20 }) : isBiologyId(id) ? tx("Կենսաբանություն · Մաս {n}", { n: Number(id) - 30 }) : tx("Շտեմարան {n}", { n: id });
 /** Section name, built the same way as secTitle in lib/books, but translated. */
 const sectionName = (tx: Tx, s: { n: number; title?: string; label?: string }) =>
   s.label ?? (s.title ? tx("Բաժին {n}", { n: s.title }) : tx("Բաժին {n}", { n: s.n }));
@@ -109,7 +110,7 @@ function Setup(p: {
   const lang = useLang();
   const isHistory = isHistoryId(p.bookId);
   const [tab, setTab] = useState<"exam" | "custom" | "random">(isHistory && p.initial === "exam" ? "custom" : p.initial);
-  const [secs, setSecs] = useState<number[]>(p.section ? [p.section] : [1, 2, 3]);
+  const [secs, setSecs] = useState<number[]>(p.section ? [p.section] : isRussianId(p.bookId) ? p.sections.map((section) => section.n) : [1, 2, 3]);
   const [count, setCount] = useState(p.section ? 10 : 20);
   const [randomN, setRandomN] = useState(3);
   return (
