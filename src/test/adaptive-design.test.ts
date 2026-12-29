@@ -15,8 +15,8 @@ describe("matte responsive study design", () => {
   });
 
   it("defaults to a matte surface and maps legacy glass values to the safe default", () => {
-    expect(DEFAULT_APPEARANCE.surface).toBe("soft");
-    expect(normalizeAppearance({ surface: "liquid" }).surface).toBe("soft");
+    expect(DEFAULT_APPEARANCE.surface).toBe("shtemtheme");
+    expect(normalizeAppearance({ surface: "liquid" }).surface).toBe("shtemtheme");
     expect(normalizeAppearance({ surface: "soft" }).surface).toBe("soft");
   });
 

@@ -9,7 +9,7 @@ export type StudyPlanTask = {
 export type PlanMistake = { id: string; subject: string; section: string; mastered: boolean };
 const SUBJECT_BOOKS: Record<StudyPlanSubject, number[]> = {
   english: [1,2,3], math: [], armenian: [41,42,43,44], history: [21,22,23],
-  biology: [31,32,33,34], physics: [51,61,62,63,64], chemistry: [52], geography: [53], russian: [54, 55],
+  biology: [31,32,33,34], physics: [51,61,62,63,64], chemistry: [52], geography: [53], russian: [54, 55, 56, 57],
 };
 const BOOK_PREFIXES = new Map<number, StudyPlanSubject>(
   Object.entries(SUBJECT_BOOKS).flatMap(([subject, ids]) => ids.map(id => [id, subject as StudyPlanSubject] as const)),

@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
 import { applyAccent, readSavedAccent, DISPLAY_PREFERENCES_KEY } from "@/lib/accent";
+import { initShtemthemeTouch } from "@/lib/shtemtheme-touch";
 
 export type Theme = "light" | "dark";
 export type ColorMode = Theme | "system";
-export type SurfaceTheme = "classic" | "soft";
+export type SurfaceTheme = "classic" | "soft" | "shtemtheme";
 export type GlassIntensity = "adaptive" | "subtle" | "balanced" | "vivid";
 export type GlassQuality = "lite" | "balanced" | "rich";
 export type Appearance = {
@@ -17,12 +18,12 @@ export const APPEARANCE_KEY = "shtemarm-appearance-v2";
 const LEGACY_KEY = "shtemarm-theme";
 export const DEFAULT_APPEARANCE: Readonly<Appearance> = Object.freeze({
   mode: "system",
-  surface: "soft",
+  surface: "shtemtheme",
   glass: "adaptive",
   blur: true,
 });
 const modes: readonly ColorMode[] = ["system", "light", "dark"];
-const surfaces: readonly SurfaceTheme[] = ["classic", "soft"];
+const surfaces: readonly SurfaceTheme[] = ["classic", "soft", "shtemtheme"];
 const glasses: readonly GlassIntensity[] = ["adaptive", "subtle", "balanced", "vivid"];
 
 function valid<T extends string>(value: unknown, options: readonly T[], fallback: T): T {
@@ -151,7 +152,9 @@ export function initAppearance() {
   transparency?.addEventListener?.("change", onDeviceChange);
   window.addEventListener("resize", onDeviceChange, { passive: true });
   window.addEventListener("storage", onStorage);
+  const stopTouch = initShtemthemeTouch();
   return () => {
+    stopTouch();
     media?.removeEventListener?.("change", onMediaChange);
     transparency?.removeEventListener?.("change", onDeviceChange);
     window.removeEventListener("resize", onDeviceChange);
@@ -167,7 +170,7 @@ function startupAppearance() {
     const legacy = localStorage.getItem("shtemarm-theme") ?? "";
     const mode = ["light", "dark", "system"].includes(v.mode)
       ? v.mode : (["light", "dark"].includes(legacy) ? legacy : "system");
-    const surface = ["classic", "soft"].includes(v.surface) ? v.surface : "soft";
+    const surface = ["classic", "soft", "shtemtheme"].includes(v.surface) ? v.surface : "shtemtheme";
     const glass = ["adaptive", "subtle", "balanced", "vivid"].includes(v.glass) ? v.glass : "adaptive";
     const dark = mode === "dark" ||
       (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
