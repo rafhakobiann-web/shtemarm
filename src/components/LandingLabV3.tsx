@@ -1,3 +1,4 @@
+import shtemthemeLogo from "@/assets/shtemtheme-logo.svg";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { loadBook } from "@/lib/books";
@@ -172,7 +173,7 @@ export function LandingHeroLab({ lang, entryTo = "/auth" }: { lang: Lang; entryT
   return (
     <div className="sl-lab" aria-label={t.demo}>
       <div className="sl-lab-header">
-        <span className="sl-lab-brand"><img src="/shtemtheme-logo.svg" alt="" width="27" height="27" /><span><strong>Shtemarm</strong><small>{t.demo}</small></span></span>
+        <span className="sl-lab-brand"><img src={shtemthemeLogo} alt="" width="27" height="27" /><span><strong>Shtemarm</strong><small>{t.demo}</small></span></span>
         <span className="sl-lab-live"><span aria-hidden="true" />{t.anonymous}</span>
       </div>
       <div className="sl-lab-body">
