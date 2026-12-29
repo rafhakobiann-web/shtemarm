@@ -29,6 +29,18 @@ export const submitFeedback = createServerFn({ method: "POST" })
       throw new Error("service_unavailable");
     }
     if (reserved !== true) throw new Error("rate_limited");
+    // Server-observed IP quota: a browser clientId can be rotated, the IP cannot.
+    const ip = await requestIpHash();
+    if (ip) {
+      const { data: ipReserved, error: ipError } = await supabaseAdmin.rpc(
+        "reserve_feedback_ip_submission" as never, {p_ip_hash:ip} as never,
+      );
+      if (ipError) {
+        console.error("[feedback] ip quota unavailable", ipError.code);
+        throw new Error("service_unavailable");
+      }
+      if (ipReserved !== true) throw new Error("rate_limited");
+    }
 
     const cutoff = new Date(Date.now() - 60_000).toISOString();
     const { data: recent, error: lookupError } = await supabaseAdmin.from("feedback")
@@ -50,6 +62,19 @@ export const submitFeedback = createServerFn({ method: "POST" })
  * Guest feedback remains write-only. A browser clientId never authorizes
  * reading another visitor's message or reply.
  */
+async function requestIpHash(): Promise<string | null> {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  let headers: Headers;
+  try { headers = getRequest().headers; } catch { return null; }
+  // Only platform-set headers: x-forwarded-for is client-controlled and can be rotated per request.
+  const raw = headers.get("x-real-ip") ?? headers.get("cf-connecting-ip") ?? "";
+  const ip = raw.trim();
+  if (!ip || ip.length > 64) return null;
+  const salt = process.env["FEEDBACK_QUOTA_SALT"] || "shtemarm-feedback-v1";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ip:" + ip + ":" + salt));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function getVerifiedFeedbackUserId():Promise<string|null> {
   const { getRequest } = await import("@tanstack/react-start/server");
   let token:string;

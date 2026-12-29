@@ -199,7 +199,8 @@ async function pushRemote() {
   const { data } = await supabase.auth.getSession();
   const uid = data.session?.user.id;
   if (!uid || uid !== activeUserId) return;
-  const { error } = await supabase.from("user_progress").upsert({ user_id: uid, data: state as never, updated_at: new Date().toISOString() });
+  // XP, streaks and achievements are computed in the browser, so they are stored as client-reported.
+  const { error } = await supabase.from("user_progress").upsert({ user_id: uid, data: { ...state, reported_by: "client" } as never, updated_at: new Date().toISOString() });
   if (error) throw error;
 }
 

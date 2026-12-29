@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Atom } from "@/components/icons";
@@ -20,7 +20,16 @@ type SubjectId = keyof typeof SUBJECTS;
 const field = "h-12 w-full rounded-xl border bg-background px-3 text-sm";
 export const Route = createFileRoute("/subject/$subject")({
   staticData: { sitemap: true },
-  beforeLoad: ({ params }) => { if (!(params.subject in SUBJECTS)) throw notFound(); },
+  beforeLoad: ({ params }) => {
+    if (params.subject === "russian") {
+      throw redirect({
+        to: "/test/$bookId",
+        params: { bookId: "55" },
+        search: { mode: "custom", style: "classic" },
+      });
+    }
+    if (!(params.subject in SUBJECTS)) throw notFound();
+  },
   validateSearch: z.object({ section: z.coerce.number().int().positive().optional().catch(undefined) }),
   head: ({ params }) => ({ meta: [
     { title: (GTC_BLUEPRINTS[params.subject as SubjectId]?.name ?? "Առարկա") + " · Shtemarm" },
@@ -48,8 +57,8 @@ function StarterSubjectPage() {
   const { section } = Route.useSearch();
   const s = subject as SubjectId;
   const baseBookId = SUBJECTS[s];
-  const [russianPart, setRussianPart] = useState<55 | 56 | 57>(55);
-  const bookId = s === "russian" ? russianPart : baseBookId;
+  const [russianPart, setRussianPart] = useState<55 | 56 | 57 | null>(null);
+  const bookId = s === "russian" ? (russianPart ?? 55) : baseBookId;
   const guide = GTC_BLUEPRINTS[s];
   const book = useQuery({ queryKey: ["starter", bookId], queryFn: () => loadBook(bookId), staleTime: Infinity });
   const entries = useMemo(() => book.data ? historyBookEntries(book.data, bookId) : [], [book.data, bookId]);
@@ -70,6 +79,31 @@ function StarterSubjectPage() {
     onExit={() => setActive(null)} recordResult={(score, total) =>
       update(p => ({ ...p, exams: [...p.exams,
         { book: bookId, score, total, date: new Date().toISOString() }].slice(-50) }))}/>;
+  if (s === "russian" && russianPart === null) return (
+    <div className="mx-auto max-w-6xl space-y-6 pb-12">
+      <ExamHero subject={guide.name} title={tx("{name} · Քննությունների պատրաստություն", { name: guide.name })}
+        description={tx("Ընտրեք շտեմարանի մասը, ապա կկազմեք թեստ նրա առաջադրանքներից։")}
+        sources={tx("ԳԹԿ-ի շտեմարան · Մաս I–III")} icon={<Atom className="size-5" />} />
+      <ul role="list" aria-label={tx("Շտեմարանի մասեր")} className="divide-y rounded-2xl border bg-card">
+        {([55, 56, 57] as const).map(id => (
+          <li key={id}>
+            <button type="button" onClick={() => { setRussianPart(id); setSelected(null); setActive(null); }}
+              className="flex w-full items-baseline justify-between gap-4 px-5 py-4 text-left hover:bg-muted/60">
+              <span className="min-w-0">
+                <span className="block text-base font-semibold">{tx("Ռուսաց լեզու · Մաս")} {id === 55 ? "I" : id === 56 ? "II" : "III"}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {tx("ԳԹԿ-ի բնօրինակ շտեմարան")}
+                </span>
+              </span>
+              <span className="shrink-0 text-sm tabular-nums text-muted-foreground">
+                {id === 55 ? "2 465" : id === 56 ? "2 623" : "1 402"}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-12">
       <ExamHero subject={guide.name} title={tx("{name} · Քննությունների պատրաստություն", { name: guide.name })}
@@ -79,16 +113,11 @@ function StarterSubjectPage() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section className="space-y-5 rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
           <ExamBuilderTitle />
-          <p className="rounded-xl border bg-muted/40 p-4 text-sm">{s === "russian" ? tx("Սա ԳԹԿ-ի ռուսաց լեզվի շտեմարանի I–III մասերի առաջադրանքների թվայնացված տարբերակն է։") : tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
+          <p className="rounded-xl border bg-muted/40 p-4 text-sm">{s === "russian" ? tx("Սա ԳԹԿ-ի ռուսաց լեզվի շտեմարանի I, II և III մասերի առաջադրանքների թվայնացված տարբերակն է։") : tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
           {s === "russian" && (
-            <div className="flex flex-wrap gap-2" role="group" aria-label={tx("Շտեմարանի մասեր")}>
-              {([55, 56, 57] as const).map(id => (
-                <Button key={id} size="sm" variant={bookId === id ? "default" : "outline"}
-                  onClick={() => { setRussianPart(id); setSelected(null); setActive(null); }}>
-                  {id === 55 ? tx("Մաս I · 2 465 առաջադրանք") : id === 56 ? tx("Մաս II · 2 623 առաջադրանք") : tx("Մաս III · 1 402 առաջադրանք")}
-                </Button>
-              ))}
-            </div>
+            <Button size="sm" variant="ghost" onClick={() => { setRussianPart(null); setSelected(null); setActive(null); }}>
+              {tx("← Շտեմարանների ցանկ")}
+            </Button>
           )}
           {book.isPending ? <QuestionSkeleton label={tx("Բեռնվում է…")} count={2} /> :
           book.isError ? <Button onClick={() => void book.refetch()}>{tx("Կրկին փորձել")}</Button> : (
