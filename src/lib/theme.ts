@@ -17,7 +17,7 @@ export const APPEARANCE_KEY = "shtemarm-appearance-v2";
 const LEGACY_KEY = "shtemarm-theme";
 export const DEFAULT_APPEARANCE: Readonly<Appearance> = Object.freeze({
   mode: "system",
-  surface: "soft",
+  surface: "shtemtheme",
   glass: "adaptive",
   blur: true,
 });
@@ -167,7 +167,7 @@ function startupAppearance() {
     const legacy = localStorage.getItem("shtemarm-theme") ?? "";
     const mode = ["light", "dark", "system"].includes(v.mode)
       ? v.mode : (["light", "dark"].includes(legacy) ? legacy : "system");
-    const surface = ["classic", "soft", "shtemtheme"].includes(v.surface) ? v.surface : "soft";
+    const surface = ["classic", "soft", "shtemtheme"].includes(v.surface) ? v.surface : "shtemtheme";
     const glass = ["adaptive", "subtle", "balanced", "vivid"].includes(v.glass) ? v.glass : "adaptive";
     const dark = mode === "dark" ||
       (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);

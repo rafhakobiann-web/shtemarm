@@ -19,7 +19,7 @@ describe("Shtemarm Academy final design tokens",()=>{
     expect(readFileSync("public/shtemarm-logo.svg","utf8")).toContain("#0B766B");
   });
   it("defaults to the calm solid theme and keeps accessibility options",()=>{
-    expect(DEFAULT_APPEARANCE.surface).toBe("soft");
+    expect(DEFAULT_APPEARANCE.surface).toBe("shtemtheme");
     expect(normalizeAppearance({surface:"soft"}).surface).toBe("soft");
     expect(preferences).toContain('["classic", "soft", "shtemtheme"]');
     expect(css).toContain("prefers-reduced-motion");
