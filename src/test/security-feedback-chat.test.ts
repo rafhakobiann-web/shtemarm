@@ -104,7 +104,7 @@ describe("Shtemarm private feedback and non-forgeable AI context",()=>{
     expect(sql).toContain("revoke all on function public.reserve_feedback_ip_submission(text)");
     expect(api).toContain('rpc(\n        "reserve_feedback_ip_submission"');
     expect(api).toContain("x-real-ip");
-    expect(api).not.toMatch(/headers\\.get\\(["']x-forwarded-for["']\\)/);
+    expect(api).not.toContain('headers.get("x-forwarded-for")');
     expect(api).toContain('headers.get("x-real-ip")');
     expect(api.indexOf("reserve_feedback_ip_submission")).toBeGreaterThan(api.indexOf("reserve_feedback_submission"));
   });
