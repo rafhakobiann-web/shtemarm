@@ -39,7 +39,7 @@ describe("Quiet mobile navigation", () => {
       const routeFile = routes[tab.to];
       expect(readFileSync(routeFile, "utf8")).toContain('createFileRoute("' + tab.to + '")');
     }
-    expect(readFileSync("src/routes/explore.tsx", "utf8")).toContain('id="exams"');
+    expect(readFileSync("src/components/ExplorePage.tsx", "utf8")).toContain('id="exams"');
     expect(readFileSync("src/routes/dashboard.tsx", "utf8")).toContain('id="subjects"');
   });
 
