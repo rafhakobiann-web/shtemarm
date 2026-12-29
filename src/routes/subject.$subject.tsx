@@ -48,7 +48,7 @@ function StarterSubjectPage() {
   const { section } = Route.useSearch();
   const s = subject as SubjectId;
   const baseBookId = SUBJECTS[s];
-  const [russianPart, setRussianPart] = useState<55 | 56>(55);
+  const [russianPart, setRussianPart] = useState<55 | 56 | 57>(55);
   const bookId = s === "russian" ? russianPart : baseBookId;
   const guide = GTC_BLUEPRINTS[s];
   const book = useQuery({ queryKey: ["starter", bookId], queryFn: () => loadBook(bookId), staleTime: Infinity });
@@ -82,10 +82,10 @@ function StarterSubjectPage() {
           <p className="rounded-xl border bg-muted/40 p-4 text-sm">{s === "russian" ? tx("Սա ԳԹԿ-ի ռուսաց լեզվի շտեմարանի I և II մասերի առաջադրանքների թվայնացված տարբերակն է։") : tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
           {s === "russian" && (
             <div className="flex flex-wrap gap-2" role="group" aria-label={tx("Շտեմարանի մասեր")}>
-              {([55, 56] as const).map(id => (
+              {([55, 56, 57] as const).map(id => (
                 <Button key={id} size="sm" variant={bookId === id ? "default" : "outline"}
                   onClick={() => { setRussianPart(id); setSelected(null); setActive(null); }}>
-                  {id === 55 ? tx("Մաս I · 2 465 առաջադրանք") : tx("Մաս II · 2 623 առաջադրանք")}
+                  {id === 55 ? tx("Մաս I · 2 465 առաջադրանք") : id === 56 ? tx("Մաս II · 2 623 առաջադրանք") : tx("Մաս III · 1 359 առաջադրանք · շարունակվում է")}
                 </Button>
               ))}
             </div>
