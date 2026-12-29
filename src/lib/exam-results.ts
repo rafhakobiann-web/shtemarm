@@ -34,7 +34,7 @@ export function summarizeExamAnswers(
         ? isAnswered(unit, answer, questionAnswerKey(unit, index))
         : isAnswered(unit, answer);
       if (complete) answered += 1;
-      if (result.per[index] === true) {
+      if (result.per?.[index] === true) {
         correct += 1;
       } else if (claimsBundle && unit.kind === "mc" &&
         answer?.mc?.[questionAnswerKey(unit, index)] === "3") {

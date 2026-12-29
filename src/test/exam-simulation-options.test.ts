@@ -59,5 +59,7 @@ describe("exam simulation setup", () => {
     expect(printStyles).toContain("background: #ffffff !important");
     expect(printStyles).toContain("background: #f1f5f9 !important");
     expect(printStyles).toContain("-webkit-print-color-adjust: exact");
+    expect(printStyles).toContain('[role="button"]:not([data-english-word])');
+    expect(printStyles).toContain(".sht-exam-print-sheet [data-english-word]");
   });
 });

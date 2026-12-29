@@ -10,29 +10,29 @@ import { setLang, useLang, type Lang } from "@/lib/lang";
 import { learningStorage } from "@/lib/guest-mode";
 
 type Dock = "left" | "right";
-type Preferences = { username: string; textScale: number; highContrast: boolean; reduceMotion: boolean; dock: Dock; accent: Accent };
+type Preferences = { username: string; textScale: number; highContrast: boolean; reduceMotion: boolean; soundEffects: boolean; dock: Dock; accent: Accent };
 const KEY = DISPLAY_PREFERENCES_KEY;
 const USERNAME_KEY = "shtemarm:display-username:v1";
-const defaults: Preferences = { username: "", textScale: 100, highContrast: false, reduceMotion: false, dock: "right", accent: DEFAULT_ACCENT };
+const defaults: Preferences = { username: "", textScale: 100, highContrast: false, reduceMotion: false, soundEffects: true, dock: "right", accent: DEFAULT_ACCENT };
 const accents = ACCENT_SWATCHES;
 const copy = {
   hy: {
     accessibility: "Մատչելիություն", settings: "Կարգավորումներ", textSize: "Տեքստի չափ", contrast: "Բարձր հակադրություն",
-    motion: "Նվազեցնել անիմացիաները", dock: "Կոճակների դիրքը", left: "Ձախ", right: "Աջ", appearance: "Արտաքին տեսք",
+    motion: "Նվազեցնել անիմացիաները", sound: "Ձայնային էֆեկտներ", dock: "Կոճակների դիրքը", left: "Ձախ", right: "Աջ", appearance: "Արտաքին տեսք",
     language: "Լեզու", accent: "Շեշտադրման գույն", theme: "Գունային ռեժիմ", light: "Բաց", dark: "Մութ", system: "Համակարգային", themes: "Կայքի ոճը", liquid: "Liquid Glass", classic: "Դասական", soft: "Ակադեմիական", shtemtheme: "Shtemtheme", glassStrength: "Ապակու էֆեկտ", adaptive: "Ավտոմատ", subtle: "Մեղմ", balanced: "Հավասարակշռված", vivid: "Արտահայտիչ", blur: "Թափանցիկության մշուշում", glassHelp: "Liquid Glass-ը ստեղծում է լուսավորված, կիսաթափանցիկ մակերեսներ։ Էֆեկտը կարող ես նվազեցնել թույլ սարքերի կամ ընթերցման հարմարավետության համար։",
     username: "Իմ օգտանունը", usernameHelp: "Պահպանվում է այս սարքում։ Հանրային վարկանիշում դեռ չի հրապարակվում։", reset: "Վերականգնել լռելյայնը", close: "Փակել", subtitle: "Անհատականացրու քո ուսումնական միջավայրը",
     small: "Փոքր", normal: "Սովորական", large: "Մեծ", extraLarge: "Շատ մեծ", on: "Միացված", off: "Անջատված",
   },
   en: {
     accessibility: "Accessibility", settings: "Settings", textSize: "Text size", contrast: "High contrast",
-    motion: "Reduce animations", dock: "Floating buttons position", left: "Left", right: "Right", appearance: "Appearance",
+    motion: "Reduce animations", sound: "Sound effects", dock: "Floating buttons position", left: "Left", right: "Right", appearance: "Appearance",
     language: "Language", accent: "Accent color", theme: "Color mode", light: "Light", dark: "Dark", system: "System", themes: "Website style", liquid: "Liquid Glass", classic: "Classic", soft: "Academy", shtemtheme: "Shtemtheme", glassStrength: "Glass strength", adaptive: "Adaptive", subtle: "Subtle", balanced: "Balanced", vivid: "Vivid", blur: "Backdrop blur", glassHelp: "Liquid Glass uses luminous translucent surfaces. Reduce the effect for lower-powered devices or easier reading.",
     username: "My username", usernameHelp: "Saved on this device only. Not published to a public leaderboard yet.", reset: "Reset to defaults", close: "Close", subtitle: "Make your study space feel like yours",
     small: "Small", normal: "Default", large: "Large", extraLarge: "Extra large", on: "On", off: "Off",
   },
   ru: {
     accessibility: "Специальные возможности", settings: "Настройки", textSize: "Размер текста", contrast: "Высокая контрастность",
-    motion: "Меньше анимаций", dock: "Положение кнопок", left: "Слева", right: "Справа", appearance: "Внешний вид",
+    motion: "Меньше анимаций", sound: "Звуковые эффекты", dock: "Положение кнопок", left: "Слева", right: "Справа", appearance: "Внешний вид",
     language: "Язык", accent: "Цветовой акцент", theme: "Цветовая тема", light: "Светлая", dark: "Тёмная",
     system: "Системная", themes: "Стиль сайта", liquid: "Liquid Glass", classic: "Классика", soft: "Учебный", shtemtheme: "Shtemtheme",
     glassStrength: "Интенсивность стекла", adaptive: "Авто", subtle: "Низкая", balanced: "Средняя", vivid: "Высокая",
@@ -43,7 +43,7 @@ const copy = {
 } as const;
 
 function savePreferences(value: Preferences) {
-  const devicePreferences = { textScale: value.textScale, highContrast: value.highContrast, reduceMotion: value.reduceMotion, dock: value.dock, accent: value.accent };
+  const devicePreferences = { textScale: value.textScale, highContrast: value.highContrast, reduceMotion: value.reduceMotion, soundEffects: value.soundEffects, dock: value.dock, accent: value.accent };
   try { localStorage.setItem(KEY, JSON.stringify(devicePreferences)); } catch { /* keep current-session preferences */ }
 }
 function applyPreferences(value: Preferences) {
@@ -125,6 +125,7 @@ export function PersonalizationControls({ inline = false }: { inline?: boolean }
             </div>
             <div className="flex items-center justify-between gap-3"><label htmlFor="a11y-contrast" className="text-sm font-medium">{t.contrast}</label><Switch id="a11y-contrast" checked={prefs.highContrast} onCheckedChange={(v) => update({ highContrast: v })} /></div>
             <div className="flex items-center justify-between gap-3"><label htmlFor="a11y-motion" className="text-sm font-medium">{t.motion}</label><Switch id="a11y-motion" checked={prefs.reduceMotion} onCheckedChange={(v) => update({ reduceMotion: v })} /></div>
+            <div className="flex items-center justify-between gap-3"><label htmlFor="a11y-sound" className="text-sm font-medium">{t.sound}</label><Switch id="a11y-sound" checked={prefs.soundEffects} onCheckedChange={(v) => update({ soundEffects: v })} /></div>
             <div>
               <p className="mb-2 text-sm font-semibold">{t.dock}</p>
               <div className="grid grid-cols-2 gap-2">

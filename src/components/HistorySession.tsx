@@ -7,6 +7,7 @@ import { summarizeExamAnswers } from "@/lib/exam-results";
 import { useHistoryProgress } from "@/lib/history-progress";
 import { useTx } from "@/lib/lang";
 import { recordUnitMistakes } from "@/lib/unitMistakes";
+import { playFeedbackSound } from "@/lib/feedback-sound";
 
 export function HistorySession({
   units,
@@ -52,6 +53,7 @@ export function HistorySession({
     saved.current = true;
     setFinished(true);
     setConfirm(false);
+    playFeedbackSound("complete");
     recordUnitMistakes(subjectId ?? title, units, answers);
     if (recordResult) recordResult(score, total);
     else addExam(score, total);
@@ -223,7 +225,11 @@ export function HistorySession({
             {practice && !finished && (
               <Button
                 disabled={!answers[unit.id] || checked[unit.id]}
-                onClick={() => setChecked((c) => ({ ...c, [unit.id]: true }))}
+                onClick={() => {
+                  const result = scoreUnit(unit, answers[unit.id]);
+                  playFeedbackSound(result.got === result.total ? "correct" : "wrong");
+                  setChecked((c) => ({ ...c, [unit.id]: true }));
+                }}
               >
                 {tx("Ստուգել պատասխանը")}
               </Button>
