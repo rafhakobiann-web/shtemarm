@@ -74,6 +74,9 @@ describe("winter feel and loading", () => {
     expect(logo).toContain("Santa hat");
     expect(logo).toContain("santa-red");
     expect(logo).toContain('fill="#fff"');
+    const usedLogo = read("public/shtemtheme-logo.svg");
+    expect(usedLogo).toContain("santa-red");
+    expect(usedLogo).toContain('fill="#fff"');
   });
 
   it("mounts the snow play controls separately from passive falling flakes", () => {

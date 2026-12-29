@@ -13,7 +13,17 @@
     <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
       <feGaussianBlur stdDeviation="3"/>
     </filter>
+    <linearGradient id="santa-red" x1="44" y1="2" x2="92" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff7777"/>
+      <stop offset="1" stop-color="#c91f35"/>
+    </linearGradient>
   </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M39 27 57 5c4-5 11-4 15 2l22 23c-18-5-37-4-55 6Z" fill="url(#santa-red)" stroke="#a91f31" stroke-width="1.5"/>
+    <path d="M36 27c17-9 37-10 59-5l-2 10c-19-5-39-3-56 3l-1-8Z" fill="#fff" stroke="#dce7f0" stroke-width="2"/>
+    <circle cx="94" cy="32" r="6.5" fill="#fff" stroke="#dce7f0" stroke-width="2"/>
+    <path d="M52 8c4-4 9-5 14-3" fill="none" stroke="#ffb0b0" stroke-width="2"/>
+  </g>
   <ellipse cx="64" cy="114" rx="34" ry="7" fill="#0b5f57" opacity=".18" filter="url(#soft)"/>
   <path d="M64 10c10-7 26-4 32 7 8-3 19 2 19 12 7 4 10 14 6 22 6 8 4 19-4 24 1 10-7 18-17 17-4 8-15 11-23 6-8 6-20 4-25-4-10 2-19-5-19-15-9-4-12-15-7-23-6-8-3-19 6-24-1-10 6-18 16-18 4-6 12-9 20-7Z" fill="url(#puff)"/>
   <path d="M64 10c10-7 26-4 32 7 8-3 19 2 19 12 7 4 10 14 6 22 6 8 4 19-4 24 1 10-7 18-17 17-4 8-15 11-23 6-8 6-20 4-25-4-10 2-19-5-19-15-9-4-12-15-7-23-6-8-3-19 6-24-1-10 6-18 16-18 4-6 12-9 20-7Z" fill="none" stroke="#e8fff9" stroke-opacity=".5" stroke-width="2"/>
