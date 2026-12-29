@@ -17,8 +17,6 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BiologyRouteImport } from './routes/biology'
 import { Route as CalcRouteImport } from './routes/calc'
 import { Route as ChangelogRouteImport } from './routes/changelog'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DownloadRouteImport } from './routes/download'
@@ -27,6 +25,7 @@ import { Route as EnglishTestsRouteImport } from './routes/english-tests'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as FlashcardsRouteImport } from './routes/flashcards'
+import { Route as FormulasRouteImport } from './routes/formulas'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as HistoryBookRouteImport } from './routes/history-book'
 import { Route as LearnRouteImport } from './routes/learn'
@@ -34,13 +33,12 @@ import { Route as LearningInsightsRouteImport } from './routes/learning-insights
 import { Route as MathHandbookRouteImport } from './routes/math-handbook'
 import { Route as MathReviewRouteImport } from './routes/math-review'
 import { Route as MathVideosRouteImport } from './routes/math-videos'
-import { Route as FormulasRouteImport } from './routes/formulas'
-import { Route as ScienceFormulasRouteImport } from './routes/science-formulas'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MiniGamesRouteImport } from './routes/mini-games'
 import { Route as MistakesRouteImport } from './routes/mistakes'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PracticeHistoryRouteImport } from './routes/practice-history'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -50,6 +48,7 @@ import { Route as StudyPlanRouteImport } from './routes/study-plan'
 import { Route as StudyPreferencesRouteImport } from './routes/study-preferences'
 import { Route as StudyToolsRouteImport } from './routes/study-tools'
 import { Route as SupportRouteImport } from './routes/support'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VocabularyRouteImport } from './routes/vocabulary'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AdminExplanationsRouteImport } from './routes/admin.explanations'
@@ -110,16 +109,6 @@ const ChangelogRoute = ChangelogRouteImport.update({
   path: '/changelog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
@@ -160,6 +149,11 @@ const FlashcardsRoute = FlashcardsRouteImport.update({
   path: '/flashcards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FormulasRoute = FormulasRouteImport.update({
+  id: '/formulas',
+  path: '/formulas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
@@ -195,16 +189,6 @@ const MathVideosRoute = MathVideosRouteImport.update({
   path: '/math-videos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FormulasRoute = FormulasRouteImport.update({
-  id: '/formulas',
-  path: '/formulas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScienceFormulasRoute = ScienceFormulasRouteImport.update({
-  id: '/science-formulas',
-  path: '/science-formulas',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
@@ -228,6 +212,11 @@ const OnboardingRoute = OnboardingRouteImport.update({
 const PracticeHistoryRoute = PracticeHistoryRouteImport.update({
   id: '/practice-history',
   path: '/practice-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -273,6 +262,11 @@ const StudyToolsRoute = StudyToolsRouteImport.update({
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VocabularyRoute = VocabularyRouteImport.update({
@@ -381,8 +375,6 @@ export interface FileRoutesByFullPath {
   '/biology': typeof BiologyRoute
   '/calc': typeof CalcRoute
   '/changelog': typeof ChangelogRoute
-  '/privacy': typeof PrivacyRoute
-  '/terms': typeof TermsRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
@@ -391,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRoute
   '/feedback': typeof FeedbackRoute
   '/flashcards': typeof FlashcardsRoute
+  '/formulas': typeof FormulasRoute
   '/history': typeof HistoryRoute
   '/history-book': typeof HistoryBookRoute
   '/learn': typeof LearnRoute
@@ -398,13 +391,12 @@ export interface FileRoutesByFullPath {
   '/math-handbook': typeof MathHandbookRoute
   '/math-review': typeof MathReviewRoute
   '/math-videos': typeof MathVideosRoute
-  '/formulas': typeof FormulasRoute
-  '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
   '/mini-games': typeof MiniGamesRoute
   '/mistakes': typeof MistakesRoute
   '/onboarding': typeof OnboardingRoute
   '/practice-history': typeof PracticeHistoryRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -414,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/study-preferences': typeof StudyPreferencesRoute
   '/study-tools': typeof StudyToolsRoute
   '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
   '/vocabulary': typeof VocabularyRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/explanations': typeof AdminExplanationsRoute
@@ -443,8 +436,6 @@ export interface FileRoutesByTo {
   '/biology': typeof BiologyRoute
   '/calc': typeof CalcRoute
   '/changelog': typeof ChangelogRoute
-  '/privacy': typeof PrivacyRoute
-  '/terms': typeof TermsRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
@@ -453,6 +444,7 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreRoute
   '/feedback': typeof FeedbackRoute
   '/flashcards': typeof FlashcardsRoute
+  '/formulas': typeof FormulasRoute
   '/history': typeof HistoryRoute
   '/history-book': typeof HistoryBookRoute
   '/learn': typeof LearnRoute
@@ -460,13 +452,12 @@ export interface FileRoutesByTo {
   '/math-handbook': typeof MathHandbookRoute
   '/math-review': typeof MathReviewRoute
   '/math-videos': typeof MathVideosRoute
-  '/formulas': typeof FormulasRoute
-  '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
   '/mini-games': typeof MiniGamesRoute
   '/mistakes': typeof MistakesRoute
   '/onboarding': typeof OnboardingRoute
   '/practice-history': typeof PracticeHistoryRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -476,6 +467,7 @@ export interface FileRoutesByTo {
   '/study-preferences': typeof StudyPreferencesRoute
   '/study-tools': typeof StudyToolsRoute
   '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
   '/vocabulary': typeof VocabularyRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/explanations': typeof AdminExplanationsRoute
@@ -506,8 +498,6 @@ export interface FileRoutesById {
   '/biology': typeof BiologyRoute
   '/calc': typeof CalcRoute
   '/changelog': typeof ChangelogRoute
-  '/privacy': typeof PrivacyRoute
-  '/terms': typeof TermsRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
@@ -516,6 +506,7 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRoute
   '/feedback': typeof FeedbackRoute
   '/flashcards': typeof FlashcardsRoute
+  '/formulas': typeof FormulasRoute
   '/history': typeof HistoryRoute
   '/history-book': typeof HistoryBookRoute
   '/learn': typeof LearnRoute
@@ -523,13 +514,12 @@ export interface FileRoutesById {
   '/math-handbook': typeof MathHandbookRoute
   '/math-review': typeof MathReviewRoute
   '/math-videos': typeof MathVideosRoute
-  '/formulas': typeof FormulasRoute
-  '/science-formulas': typeof ScienceFormulasRoute
   '/mcp': typeof McpRoute
   '/mini-games': typeof MiniGamesRoute
   '/mistakes': typeof MistakesRoute
   '/onboarding': typeof OnboardingRoute
   '/practice-history': typeof PracticeHistoryRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -539,6 +529,7 @@ export interface FileRoutesById {
   '/study-preferences': typeof StudyPreferencesRoute
   '/study-tools': typeof StudyToolsRoute
   '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
   '/vocabulary': typeof VocabularyRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/explanations': typeof AdminExplanationsRoute
@@ -570,8 +561,6 @@ export interface FileRouteTypes {
     | '/biology'
     | '/calc'
     | '/changelog'
-    | '/privacy'
-    | '/terms'
     | '/chat'
     | '/dashboard'
     | '/download'
@@ -580,6 +569,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/feedback'
     | '/flashcards'
+    | '/formulas'
     | '/history'
     | '/history-book'
     | '/learn'
@@ -587,13 +577,12 @@ export interface FileRouteTypes {
     | '/math-handbook'
     | '/math-review'
     | '/math-videos'
-    | '/formulas'
-    | '/science-formulas'
     | '/mcp'
     | '/mini-games'
     | '/mistakes'
     | '/onboarding'
     | '/practice-history'
+    | '/privacy'
     | '/profile'
     | '/search'
     | '/sitemap.xml'
@@ -603,6 +592,7 @@ export interface FileRouteTypes {
     | '/study-preferences'
     | '/study-tools'
     | '/support'
+    | '/terms'
     | '/vocabulary'
     | '/.well-known/oauth-protected-resource'
     | '/admin/explanations'
@@ -632,8 +622,6 @@ export interface FileRouteTypes {
     | '/biology'
     | '/calc'
     | '/changelog'
-    | '/privacy'
-    | '/terms'
     | '/chat'
     | '/dashboard'
     | '/download'
@@ -642,6 +630,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/feedback'
     | '/flashcards'
+    | '/formulas'
     | '/history'
     | '/history-book'
     | '/learn'
@@ -649,13 +638,12 @@ export interface FileRouteTypes {
     | '/math-handbook'
     | '/math-review'
     | '/math-videos'
-    | '/formulas'
-    | '/science-formulas'
     | '/mcp'
     | '/mini-games'
     | '/mistakes'
     | '/onboarding'
     | '/practice-history'
+    | '/privacy'
     | '/profile'
     | '/search'
     | '/sitemap.xml'
@@ -665,6 +653,7 @@ export interface FileRouteTypes {
     | '/study-preferences'
     | '/study-tools'
     | '/support'
+    | '/terms'
     | '/vocabulary'
     | '/.well-known/oauth-protected-resource'
     | '/admin/explanations'
@@ -694,8 +683,6 @@ export interface FileRouteTypes {
     | '/biology'
     | '/calc'
     | '/changelog'
-    | '/privacy'
-    | '/terms'
     | '/chat'
     | '/dashboard'
     | '/download'
@@ -704,6 +691,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/feedback'
     | '/flashcards'
+    | '/formulas'
     | '/history'
     | '/history-book'
     | '/learn'
@@ -711,13 +699,12 @@ export interface FileRouteTypes {
     | '/math-handbook'
     | '/math-review'
     | '/math-videos'
-    | '/formulas'
-    | '/science-formulas'
     | '/mcp'
     | '/mini-games'
     | '/mistakes'
     | '/onboarding'
     | '/practice-history'
+    | '/privacy'
     | '/profile'
     | '/search'
     | '/sitemap.xml'
@@ -727,6 +714,7 @@ export interface FileRouteTypes {
     | '/study-preferences'
     | '/study-tools'
     | '/support'
+    | '/terms'
     | '/vocabulary'
     | '/.well-known/oauth-protected-resource'
     | '/admin/explanations'
@@ -757,8 +745,6 @@ export interface RootRouteChildren {
   BiologyRoute: typeof BiologyRoute
   CalcRoute: typeof CalcRoute
   ChangelogRoute: typeof ChangelogRoute
-  PrivacyRoute: typeof PrivacyRoute
-  TermsRoute: typeof TermsRoute
   ChatRoute: typeof ChatRoute
   DashboardRoute: typeof DashboardRoute
   DownloadRoute: typeof DownloadRoute
@@ -767,6 +753,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRoute
   FeedbackRoute: typeof FeedbackRoute
   FlashcardsRoute: typeof FlashcardsRoute
+  FormulasRoute: typeof FormulasRoute
   HistoryRoute: typeof HistoryRoute
   HistoryBookRoute: typeof HistoryBookRoute
   LearnRoute: typeof LearnRoute
@@ -774,13 +761,12 @@ export interface RootRouteChildren {
   MathHandbookRoute: typeof MathHandbookRoute
   MathReviewRoute: typeof MathReviewRoute
   MathVideosRoute: typeof MathVideosRoute
-  FormulasRoute: typeof FormulasRoute
-  ScienceFormulasRoute: typeof ScienceFormulasRoute
   McpRoute: typeof McpRoute
   MiniGamesRoute: typeof MiniGamesRoute
   MistakesRoute: typeof MistakesRoute
   OnboardingRoute: typeof OnboardingRoute
   PracticeHistoryRoute: typeof PracticeHistoryRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -790,6 +776,7 @@ export interface RootRouteChildren {
   StudyPreferencesRoute: typeof StudyPreferencesRoute
   StudyToolsRoute: typeof StudyToolsRoute
   SupportRoute: typeof SupportRoute
+  TermsRoute: typeof TermsRoute
   VocabularyRoute: typeof VocabularyRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AdminExplanationsRoute: typeof AdminExplanationsRoute
@@ -869,20 +856,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChangelogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/chat': {
       id: '/chat'
       path: '/chat'
@@ -939,6 +912,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlashcardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formulas': {
+      id: '/formulas'
+      path: '/formulas'
+      fullPath: '/formulas'
+      preLoaderRoute: typeof FormulasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/history': {
       id: '/history'
       path: '/history'
@@ -988,20 +968,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MathVideosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/formulas': {
-      id: '/formulas'
-      path: '/formulas'
-      fullPath: '/formulas'
-      preLoaderRoute: typeof FormulasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/science-formulas': {
-      id: '/science-formulas'
-      path: '/science-formulas'
-      fullPath: '/science-formulas'
-      preLoaderRoute: typeof ScienceFormulasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/mcp': {
       id: '/mcp'
       path: '/mcp'
@@ -1035,6 +1001,13 @@ declare module '@tanstack/react-router' {
       path: '/practice-history'
       fullPath: '/practice-history'
       preLoaderRoute: typeof PracticeHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -1098,6 +1071,13 @@ declare module '@tanstack/react-router' {
       path: '/support'
       fullPath: '/support'
       preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vocabulary': {
@@ -1245,8 +1225,6 @@ const rootRouteChildren: RootRouteChildren = {
   BiologyRoute: BiologyRoute,
   CalcRoute: CalcRoute,
   ChangelogRoute: ChangelogRoute,
-  PrivacyRoute: PrivacyRoute,
-  TermsRoute: TermsRoute,
   ChatRoute: ChatRoute,
   DashboardRoute: DashboardRoute,
   DownloadRoute: DownloadRoute,
@@ -1255,6 +1233,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRoute,
   FeedbackRoute: FeedbackRoute,
   FlashcardsRoute: FlashcardsRoute,
+  FormulasRoute: FormulasRoute,
   HistoryRoute: HistoryRoute,
   HistoryBookRoute: HistoryBookRoute,
   LearnRoute: LearnRoute,
@@ -1262,13 +1241,12 @@ const rootRouteChildren: RootRouteChildren = {
   MathHandbookRoute: MathHandbookRoute,
   MathReviewRoute: MathReviewRoute,
   MathVideosRoute: MathVideosRoute,
-  FormulasRoute: FormulasRoute,
-  ScienceFormulasRoute: ScienceFormulasRoute,
   McpRoute: McpRoute,
   MiniGamesRoute: MiniGamesRoute,
   MistakesRoute: MistakesRoute,
   OnboardingRoute: OnboardingRoute,
   PracticeHistoryRoute: PracticeHistoryRoute,
+  PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -1278,6 +1256,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudyPreferencesRoute: StudyPreferencesRoute,
   StudyToolsRoute: StudyToolsRoute,
   SupportRoute: SupportRoute,
+  TermsRoute: TermsRoute,
   VocabularyRoute: VocabularyRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,

@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: "Noto Sans Armenian", "Noto Sans", system-ui, sans-serif;
-  --font-display: "Noto Sans Armenian", "Noto Sans", sans-serif;
+  --font-display: "Noto Serif Armenian", "Noto Sans Armenian", serif;
   --font-reading: "Literata", "Noto Serif Armenian", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
@@ -47,36 +47,37 @@
  * Color values are semantic so all subjects, exams and tools inherit them.
  */
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.982 0.004 240);
-  --foreground: oklch(0.255 0.048 258);
-  --card: oklch(0.998 0.002 110);
-  --card-foreground: oklch(0.255 0.048 258);
-  --popover: oklch(0.998 0.002 110);
-  --popover-foreground: oklch(0.255 0.048 258);
-  --primary: oklch(0.465 0.079 183);
-  --primary-foreground: oklch(0.995 0.002 180);
-  --secondary: oklch(0.918 0.026 173);
-  --secondary-foreground: oklch(0.29 0.055 180);
-  --muted: oklch(0.95 0.008 240);
-  --muted-foreground: oklch(0.48 0.025 250);
-  --accent: oklch(0.922 0.07 84);
-  --accent-foreground: oklch(0.3 0.047 65);
-  --destructive: oklch(0.55 0.19 25);
+  --radius: 0.55rem;
+  /* Warm paper, graphite ink, and restrained pomegranate red. */
+  --background: oklch(0.975 0.009 82);
+  --foreground: oklch(0.235 0.018 48);
+  --card: oklch(0.992 0.006 82);
+  --card-foreground: oklch(0.235 0.018 48);
+  --popover: oklch(0.992 0.006 82);
+  --popover-foreground: oklch(0.235 0.018 48);
+  --primary: oklch(0.43 0.105 20);
+  --primary-foreground: oklch(0.99 0.004 82);
+  --secondary: oklch(0.93 0.014 72);
+  --secondary-foreground: oklch(0.31 0.035 30);
+  --muted: oklch(0.945 0.009 78);
+  --muted-foreground: oklch(0.47 0.018 52);
+  --accent: oklch(0.91 0.035 55);
+  --accent-foreground: oklch(0.32 0.045 32);
+  --destructive: oklch(0.52 0.17 25);
   --destructive-foreground: #fff;
-  --success: oklch(0.48 0.12 165);
+  --success: oklch(0.48 0.09 150);
   --success-foreground: #fff;
-  --sun: oklch(0.75 0.15 82);
-  --sky: oklch(0.69 0.1 204);
-  --ink: oklch(0.255 0.048 258);
-  --border: oklch(0.88 0.012 248);
-  --input: oklch(0.84 0.015 248);
-  --ring: oklch(0.465 0.079 183);
-  --shadow-card: 0 2px 6px oklch(0.255 0.048 258 / 4%);
-  --academy-navy: oklch(0.255 0.048 258);
-  --academy-on-navy: oklch(0.975 0.005 240);
-  --academy-mint: oklch(0.82 0.075 179);
-  --academy-gold: oklch(0.77 0.09 83);
+  --sun: oklch(0.76 0.105 76);
+  --sky: oklch(0.64 0.055 230);
+  --ink: oklch(0.235 0.018 48);
+  --border: oklch(0.86 0.012 70);
+  --input: oklch(0.82 0.014 70);
+  --ring: oklch(0.43 0.105 20);
+  --shadow-card: 0 1px 2px oklch(0.24 0.02 45 / 5%);
+  --academy-navy: oklch(0.235 0.018 48);
+  --academy-on-navy: oklch(0.975 0.009 82);
+  --academy-mint: oklch(0.78 0.035 155);
+  --academy-gold: oklch(0.76 0.105 76);
   --academy-space-1: 0.25rem;
   --academy-space-2: 0.5rem;
   --academy-space-3: 0.75rem;
@@ -84,52 +85,52 @@
   --academy-space-6: 1.5rem;
   --academy-space-8: 2rem;
   --academy-space-12: 3rem;
-  --shadow-pop: 0 4px 0 oklch(0.28 0.075 178);
-  --gloss: linear-gradient(180deg, rgb(255 255 255 / 0.19), transparent 48%);
+  --shadow-pop: 0 2px 0 oklch(0.32 0.06 25);
+  --gloss: none;
   --glass-fill: var(--card);
   --glass-border: var(--border);
-  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.55);
-  --blob-a: oklch(0.92 0.023 172 / 0.3);
-  --blob-b: oklch(0.94 0.026 86 / 0.24);
-  --blob-c: oklch(0.94 0.014 210 / 0.16);
-  --gradient-hero: linear-gradient(127deg, #103d44 0%, #0e5a58 55%, #147c70 100%);
+  --glass-highlight: none;
+  --blob-a: transparent;
+  --blob-b: transparent;
+  --blob-c: transparent;
+  --gradient-hero: linear-gradient(0deg, #6f2935, #6f2935);
 }
 
 .dark {
-  --background: oklch(0.16 0.014 255);
-  --foreground: oklch(0.955 0.012 85);
-  --card: oklch(0.205 0.016 255);
-  --card-foreground: oklch(0.955 0.012 85);
-  --popover: oklch(0.24 0.018 255);
-  --popover-foreground: oklch(0.955 0.012 85);
-  --primary: oklch(0.8 0.12 84);
-  --primary-foreground: oklch(0.2 0.02 255);
-  --secondary: oklch(0.29 0.04 181);
-  --secondary-foreground: oklch(0.93 0.021 160);
-  --muted: oklch(0.28 0.026 258);
-  --muted-foreground: oklch(0.755 0.018 245);
-  --accent: oklch(0.36 0.06 84);
-  --accent-foreground: oklch(0.96 0.03 88);
-  --destructive: oklch(0.68 0.16 25);
+  --background: oklch(0.185 0.009 48);
+  --foreground: oklch(0.93 0.012 78);
+  --card: oklch(0.225 0.01 48);
+  --card-foreground: oklch(0.93 0.012 78);
+  --popover: oklch(0.25 0.012 48);
+  --popover-foreground: oklch(0.93 0.012 78);
+  --primary: oklch(0.72 0.09 24);
+  --primary-foreground: oklch(0.17 0.012 48);
+  --secondary: oklch(0.29 0.014 48);
+  --secondary-foreground: oklch(0.9 0.012 78);
+  --muted: oklch(0.27 0.01 48);
+  --muted-foreground: oklch(0.72 0.012 75);
+  --accent: oklch(0.34 0.035 25);
+  --accent-foreground: oklch(0.94 0.012 78);
+  --destructive: oklch(0.68 0.15 25);
   --destructive-foreground: #fff;
-  --success: oklch(0.71 0.11 163);
-  --success-foreground: #052a22;
-  --sun: oklch(0.84 0.13 86);
-  --sky: oklch(0.72 0.09 211);
-  --ink: oklch(0.96 0.009 155);
-  --border: oklch(0.33 0.02 255);
-  --input: oklch(0.43 0.028 258);
-  --ring: oklch(0.8 0.12 84);
-  --shadow-card: 0 2px 6px oklch(0 0 0 / 12%);
-  --shadow-pop: 0 4px 0 oklch(0.1 0.012 255);
-  --gloss: linear-gradient(180deg, rgb(255 255 255 / 0.065), transparent 53%);
+  --success: oklch(0.7 0.09 150);
+  --success-foreground: #10251b;
+  --sun: oklch(0.78 0.1 76);
+  --sky: oklch(0.72 0.05 230);
+  --ink: oklch(0.93 0.012 78);
+  --border: oklch(0.34 0.01 48);
+  --input: oklch(0.42 0.012 48);
+  --ring: oklch(0.72 0.09 24);
+  --shadow-card: 0 1px 3px oklch(0 0 0 / 18%);
+  --shadow-pop: 0 2px 0 oklch(0.1 0.008 48);
+  --gloss: none;
   --glass-fill: var(--card);
   --glass-border: var(--border);
-  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
-  --blob-a: oklch(0.34 0.055 181 / 0.18);
-  --blob-b: oklch(0.36 0.04 80 / 0.08);
-  --blob-c: oklch(0.32 0.03 210 / 0.15);
-  --gradient-hero: linear-gradient(127deg, #102f39 0%, #104e4d 58%, #11665a 100%);
+  --glass-highlight: none;
+  --blob-a: transparent;
+  --blob-b: transparent;
+  --blob-c: transparent;
+  --gradient-hero: linear-gradient(0deg, #542b32, #542b32);
   color-scheme: dark;
 }
 
@@ -156,9 +157,15 @@
     font-synthesis: none;
   }
   :lang(hy) h1, :lang(hy) h2, :lang(hy) h3, :lang(hy) h4, :lang(hy) .font-display {
-    font-family: "Noto Sans Armenian", "DejaVu Sans", system-ui, sans-serif;
+    font-family: "Noto Serif Armenian", "Noto Sans Armenian", Georgia, serif;
+    font-weight: 600;
     letter-spacing: 0;
-    line-height: 1.35;
+    line-height: 1.42;
+    font-synthesis: none;
+  }
+  :lang(hy) body, :lang(hy) button, :lang(hy) input, :lang(hy) textarea, :lang(hy) select {
+    font-family: "Noto Sans Armenian", "DejaVu Sans", system-ui, sans-serif;
+    font-synthesis: none;
   }
   :lang(hy) .passage {
     font-family: "Noto Serif Armenian", "Noto Sans Armenian", serif;

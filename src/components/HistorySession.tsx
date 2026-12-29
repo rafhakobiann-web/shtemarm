@@ -88,6 +88,18 @@ export function HistorySession({
       {index + 1} / {units.length} · {unit?.label}
     </p>
   ), [index, units.length, unit?.label]);
+  const printUnits = useMemo(() => {
+    // A reading text is shared by several questions. Print it once instead of
+    // repeating the same passage on every question page.
+    const seen = new Set<string>();
+    return units.map((printUnit, i) => {
+      const passage = printUnit.passage.trim();
+      if (!passage) return { unit: printUnit, index: i };
+      if (seen.has(passage)) return { unit: { ...printUnit, passage: "" }, index: i };
+      seen.add(passage);
+      return { unit: printUnit, index: i };
+    });
+  }, [units]);
   if (!unit) return null;
   return (
     <div className="sht-history-session mx-auto max-w-4xl space-y-5 pb-12">
@@ -236,10 +248,10 @@ export function HistorySession({
             <span className="ml-6">{tx("Ամսաթիվ")}: ______________</span>
           </p>
         </header>
-        <ol className="space-y-7">
-          {units.map((printUnit, i) => (
-            <li key={printUnit.id} className="sht-exam-print-question break-inside-avoid">
-              <p className="mb-2 text-sm font-bold">{i + 1}. {printUnit.label}</p>
+        <ol className="sht-exam-print-list">
+          {printUnits.map(({ unit: printUnit, index: i }) => (
+            <li key={printUnit.id} className="sht-exam-print-question">
+              <p className="sht-exam-print-label">{i + 1}. {printUnit.label}</p>
               <UnitCard
                 unit={printUnit}
                 instruction={tx(KIND_HY[printUnit.kind])}
@@ -247,7 +259,7 @@ export function HistorySession({
                 onChange={() => undefined}
                 revealed={() => false}
               />
-              <p className="mt-4 border-b border-dotted border-black pb-3 text-xs">
+              <p className="sht-exam-print-answer">
                 {tx("Պատասխան")}: ______________________________________________________
               </p>
             </li>

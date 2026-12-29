@@ -15,6 +15,18 @@
   body:has(.sht-exam-print-sheet) .sht-exam-print-sheet * {
     visibility: visible !important;
   }
+  /* A hidden interactive screen still takes print space. Remove it from the
+     page layout so the sheet starts on page 1 and does not add blank pages. */
+  body:has(.sht-exam-print-sheet) .sht-history-session > :not(.sht-exam-print-sheet),
+  body:has(.sht-exam-print-sheet) .sht-reference-tests > :not(.sht-exam-print-sheet),
+  body:has(.sht-exam-print-sheet) > .winter-banner,
+  body:has(.sht-exam-print-sheet) > .site-inline-controls,
+  body:has(.sht-exam-print-sheet) > svg { display: none !important; }
+  body:has(.sht-exam-print-sheet) #main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
 
   .sht-exam-print-sheet {
     display: block !important;
@@ -22,14 +34,15 @@
     inset: auto !important;
     width: auto !important;
     margin: 0 !important;
-    padding: 7mm !important;
-    border: 1px solid #334155 !important;
+    padding: 0 !important;
+    border: 0 !important;
     border-radius: 0 !important;
     color: #f1f5f9 !important;
     background: #111827 !important;
     color-scheme: dark;
     font-family: Arial, "Noto Sans Armenian", sans-serif;
-    font-size: 10pt;
+    font-size: 8.5pt;
+    line-height: 1.28;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -68,17 +81,203 @@
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+
+  /* Compact exam sheet: let long tasks flow across pages and print four to six
+     questions per A4 page instead of one question per page. */
+  .sht-exam-print-sheet header {
+    margin-bottom: 4mm !important;
+    padding-bottom: 3mm !important;
+  }
+  .sht-exam-print-sheet header h1 { margin-top: 1mm !important; font-size: 15pt !important; }
+  .sht-exam-print-sheet header p { margin-top: 1mm !important; }
+  .sht-exam-print-sheet .sht-exam-print-list { margin: 0 !important; padding: 0 !important; list-style: none !important; }
   .sht-exam-print-sheet .sht-exam-print-question {
+    margin: 0 0 2mm !important;
+    padding: 0 0 1.5mm !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    border-bottom: 1px solid #475569 !important;
+  }
+  .sht-exam-print-sheet .sht-exam-print-label {
+    margin: 0 0 1mm !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    color: #94a3b8 !important;
+  }
+  .sht-exam-print-sheet .sht-exam-print-answer {
+    margin: 1mm 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 7.5pt !important;
+    color: #94a3b8 !important;
+  }
+  /* Multiple choice is answered by marking an option; only choice-button
+     tasks need a written answer line. */
+  .sht-exam-print-sheet .sht-exam-print-question:not(:has(.sht-print-choice)) .sht-exam-print-answer {
+    display: none !important;
+  }
+
+  /* Strip the on-screen card chrome from the printed task. */
+  .sht-exam-print-sheet .study-unit {
+    display: block !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .sht-exam-print-sheet .study-unit > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  .sht-exam-print-sheet .study-unit > * + * { margin-top: 1mm !important; }
+  .sht-exam-print-sheet .sht-unit-instruction,
+  .sht-exam-print-sheet .sht-study-unit-eyebrow,
+  .sht-exam-print-sheet .sht-study-unit-meter,
+  .sht-exam-print-sheet .study-unit-status,
+  .sht-exam-print-sheet .study-passage-toolbar,
+  .sht-exam-print-sheet .study-context-link,
+  .sht-exam-print-sheet .sht-answer-keyboard-tip { display: none !important; }
+  .sht-exam-print-sheet .study-unit > div:has(> .study-passage) {
+    display: block !important;
+  }
+  .sht-exam-print-sheet .study-unit > div:has(> .study-passage) > * + * { margin-top: 1mm !important; }
+  .sht-exam-print-sheet .study-passage {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .sht-exam-print-sheet .study-passage-body {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .sht-exam-print-sheet .passage {
+    margin: 0 !important;
+    padding: 0 0 0 2.5mm !important;
+    border: 0 !important;
+    border-left: 2px solid #475569 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    font-size: 8.8pt !important;
+    line-height: 1.35 !important;
+  }
+  .sht-exam-print-sheet .passage > * + * { margin-top: 1mm !important; }
+  .sht-exam-print-sheet .study-question-list {
+    margin-top: 0 !important;
+  }
+  .sht-exam-print-sheet .study-question-list > div {
+    margin: 0 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  .sht-exam-print-sheet .study-question-list > div > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .sht-exam-print-sheet .study-question-list > div > * + * { margin-top: 1.5mm !important; }
+  .sht-exam-print-sheet .study-unit section.question-card {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
-    border-bottom: 1px solid #475569 !important;
-    padding-bottom: 7mm;
   }
-  .sht-exam-print-sheet button,
+  .sht-exam-print-sheet .question-card > div:first-child { margin-bottom: 0.6mm !important; }
+  .sht-exam-print-sheet .question-card h3 {
+    padding-top: 0 !important;
+    font-size: 8.6pt !important;
+    line-height: 1.26 !important;
+  }
+  .sht-exam-print-sheet .question-card > div:first-child > span:first-child {
+    height: 5mm !important;
+    min-width: 5mm !important;
+    font-size: 7.5pt !important;
+  }
+  .sht-exam-print-sheet .study-answer-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0.4mm !important;
+    margin-top: 0.8mm !important;
+  }
+  .sht-exam-print-sheet .answer-option {
+    min-height: 0 !important;
+    padding: 0.15mm 0 !important;
+    gap: 1.2mm !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-size: 8.4pt !important;
+    line-height: 1.24 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .sht-exam-print-sheet .answer-option > span[aria-hidden="true"] {
+    width: 4.5mm !important;
+    height: 4.5mm !important;
+    border-radius: 1mm !important;
+    font-size: 7.5pt !important;
+  }
+  .sht-exam-print-sheet .study-unit a { display: none !important; }
+  .sht-exam-print-sheet button:not(.sht-print-choice),
   .sht-exam-print-sheet [role="button"],
   .sht-exam-print-sheet .sht-prestudy-explanation,
   .sht-exam-print-sheet .translation-control,
   .sht-exam-print-sheet [data-radix-collection-item] { display: none !important; }
+
+  /* Seq, set and match choices are buttons on screen. Keep their number
+     choices visible on paper so the task can be answered. */
+  .sht-exam-print-sheet button.sht-print-choice {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 4.8mm !important;
+    height: 4.8mm !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    font-size: 7.5pt !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+  }
+  .sht-exam-print-sheet button.sht-print-choice-wide {
+    display: inline-flex !important;
+    width: auto !important;
+    height: 4.8mm !important;
+    padding: 0 2mm !important;
+    border-radius: 1mm !important;
+    font-size: 7.5pt !important;
+  }
+  .sht-exam-print-sheet .study-unit > div:has(> p + div > button.sht-print-choice) {
+    margin-top: 1mm !important;
+  }
+  .sht-exam-print-sheet .study-unit > div:has(> p + div > button.sht-print-choice) > p {
+    margin: 0 0 0.6mm !important;
+    font-size: 8.5pt !important;
+  }
+  .sht-exam-print-sheet .study-unit > div:has(> p + div > button.sht-print-choice) > div {
+    gap: 1mm !important;
+  }
+  .sht-exam-print-sheet .study-question-list .space-y-2 > div.grid,
+  .sht-exam-print-sheet .study-unit > div.grid {
+    gap: 1mm !important;
+  }
+  .sht-exam-print-sheet .study-unit > div.grid > div {
+    gap: 0.8mm !important;
+  }
+  .sht-exam-print-sheet .study-question-list .space-y-2 > div.flex {
+    gap: 0.8mm !important;
+  }
 
   .sht-exam-print-sheet .question-card,
   .sht-exam-print-sheet .passage,
@@ -89,14 +288,21 @@
     border-color: #cbd5e1 !important;
     color: #111827 !important;
   }
+  /* On the dark exam sheet the cards stay transparent; only the paper
+     assessment uses the light fill above. */
+  .sht-exam-print-sheet .question-card,
+  .sht-exam-print-sheet .passage {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+  }
   .sht-exam-print-sheet input[type="radio"],
   .sht-exam-print-sheet input[type="checkbox"] {
     appearance: none;
-    width: 3.5mm;
-    height: 3.5mm;
+    width: 3mm;
+    height: 3mm;
     border: 1px solid #cbd5e1 !important;
     border-radius: 50%;
-    margin-right: 2mm;
+    margin-right: 1mm;
     vertical-align: middle;
     background: transparent !important;
   }

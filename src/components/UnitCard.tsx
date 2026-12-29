@@ -519,7 +519,7 @@ export const UnitCard = memo(function UnitCard(props: {
                       }}
                       aria-pressed={v === n}
                       aria-label={`${tx("Բաց {n}", { n: i + 1 })}: ${n}`}
-                      className={numCls(v === n, show, n === ans)}
+                      className={cn("sht-print-choice", numCls(v === n, show, n === ans))}
                     >
                       {n}
                     </button>
@@ -551,7 +551,7 @@ export const UnitCard = memo(function UnitCard(props: {
           <span style={{width:`${(checkedCount / keys.length) * 100}%`}} />
         </div>
       </div>}
-      <div className="space-y-1">
+      <div className="sht-unit-instruction space-y-1">
         <p className="text-sm font-semibold text-primary">{props.instruction}</p>
         {props.instructionEn && <p className="text-xs italic text-muted-foreground"><EnglishText text={props.instructionEn} /></p>}
       </div>
@@ -633,7 +633,7 @@ export const UnitCard = memo(function UnitCard(props: {
                     onClick={() => onChange({ ...a, match: { ...a?.match, [L]: n } })}
                     aria-pressed={a?.match?.[L] === n}
                     aria-label={`${L}: ${n}`}
-                    className={numCls(a?.match?.[L] === n, show, u.answer[L] === n)}
+                    className={cn("sht-print-choice", numCls(a?.match?.[L] === n, show, u.answer[L] === n))}
                   >
                     {n}
                   </button>
@@ -695,7 +695,7 @@ function NumPicker(p: { label: string; count: number; selected: number[]; noneSe
       <p className="mb-2 text-sm font-semibold">{p.label}</p>
       <div className="flex flex-wrap gap-2">
         {Array.from({ length: p.count }, (_, i) => i + 1).map((n) => (
-          <button key={n} type="button" aria-pressed={p.selected.includes(n)} disabled={p.disabled} onClick={() => p.onToggle(n)} className={numCls(p.selected.includes(n), !!p.correct, !!p.correct?.includes(n))}>
+          <button key={n} type="button" aria-pressed={p.selected.includes(n)} disabled={p.disabled} onClick={() => p.onToggle(n)} className={cn("sht-print-choice", numCls(p.selected.includes(n), !!p.correct, !!p.correct?.includes(n)))}>
             {n}
           </button>
         ))}
@@ -705,7 +705,7 @@ function NumPicker(p: { label: string; count: number; selected: number[]; noneSe
           aria-pressed={p.noneSelected}
           onClick={p.onNone}
           className={cn(
-            "min-h-11 rounded-lg border-2 px-3 text-sm font-bold transition-colors",
+            "sht-print-choice sht-print-choice-wide min-h-11 rounded-lg border-2 px-3 text-sm font-bold transition-colors",
             p.noneSelected ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/50",
           )}
         >
