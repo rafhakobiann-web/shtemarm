@@ -103,7 +103,8 @@ describe("Shtemarm private feedback and non-forgeable AI context",()=>{
     expect(sql).toContain("if v_used >= 20 then");
     expect(sql).toContain("revoke all on function public.reserve_feedback_ip_submission(text)");
     expect(api).toContain('rpc(\n        "reserve_feedback_ip_submission"');
-    expect(api).toContain("cf-connecting-ip");
+    expect(api).toContain("x-real-ip");
+    expect(api).not.toContain("x-forwarded-for");
     expect(api.indexOf("reserve_feedback_ip_submission")).toBeGreaterThan(api.indexOf("reserve_feedback_submission"));
   });
 });

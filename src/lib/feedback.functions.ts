@@ -66,7 +66,8 @@ async function requestIpHash(): Promise<string | null> {
   const { getRequest } = await import("@tanstack/react-start/server");
   let headers: Headers;
   try { headers = getRequest().headers; } catch { return null; }
-  const raw = headers.get("cf-connecting-ip") ?? headers.get("x-forwarded-for")?.split(",")[0] ?? "";
+  // Only platform-set headers: x-forwarded-for is client-controlled and can be rotated per request.
+  const raw = headers.get("x-real-ip") ?? headers.get("cf-connecting-ip") ?? "";
   const ip = raw.trim();
   if (!ip || ip.length > 64) return null;
   const salt = process.env["FEEDBACK_QUOTA_SALT"] || "shtemarm-feedback-v1";
