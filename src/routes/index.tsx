@@ -277,7 +277,7 @@ function LandingPage() {
         </nav>
         <div className="sht-nav-actions">
           <details className="sht-mobile-links">
-            <summary aria-label={lang === "hy" ? "Բացել բաժինները" : lang === "ru" ? "Открыть разделы" : "Open sections"}><Menu className="size-5" aria-hidden="true" /></summary>
+            <summary className="sht-menu-trigger" aria-label={lang === "hy" ? "Բացել բաժինները" : lang === "ru" ? "Открыть разделы" : "Open sections"}><Menu className="size-5" aria-hidden="true" /></summary>
             <nav aria-label={lang === "hy" ? "Բջջային բաժիններ" : lang === "ru" ? "Мобильное меню" : "Mobile menu"}>
               {[["#try-it", lang === "hy" ? "Փորձել հարց" : lang === "ru" ? "Решить вопрос" : "Try a question"], ["#benefits", ui.navBenefits], ["#subjects", t.subjects], ["#how-it-works", ui.navSteps], ["#faq", t.faq], ["/download", lang === "hy" ? "Ներբեռնել հավելվածը" : lang === "ru" ? "Скачать приложение" : "Download app"]].map(([hash, label]) => (
                 <a key={hash} href={hash} onClick={(e) => e.currentTarget.closest("details")?.removeAttribute("open")}>{label}<ArrowRight className="size-4" aria-hidden="true" /></a>

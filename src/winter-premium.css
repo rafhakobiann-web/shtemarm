@@ -470,6 +470,83 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
   .snow-playground *::after { transition: none !important; animation: none !important; }
 }
 
-/* Christmas season decoration: a tree at the end of the page, on the left, pointer-transparent. */
-.christmas-tree { display: block; width: 92px; height: auto; margin: 10px 0 28px max(16px, env(safe-area-inset-left)); pointer-events: none; filter: drop-shadow(0 8px 12px rgb(21 51 78 / 28%)); }
+/* Christmas season decoration: a decorated tree at the end of the page. */
+.christmas-tree {
+  display: block;
+  width: 148px;
+  max-width: 46vw;
+  height: auto;
+  margin: 16px auto 34px max(18px, env(safe-area-inset-left));
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 16px rgb(21 51 78 / 28%));
+}
+.christmas-light {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: christmas-light 2.4s ease-in-out infinite alternate;
+}
+.christmas-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: christmas-star 3.4s ease-in-out infinite;
+}
+@keyframes christmas-light {
+  from { opacity: .55; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+@keyframes christmas-star {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* A string of warm lights along the shared header during the Christmas season. */
+.christmas-season .site-header::after,
+.christmas-season .sht-landing-nav::after {
+  content: "";
+  position: absolute;
+  left: .8rem;
+  right: .8rem;
+  bottom: -1px;
+  height: 8px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 5px 4px, #ff7b7b 0 2px, transparent 2.6px),
+    radial-gradient(circle at 18px 4px, #ffd166 0 2px, transparent 2.6px),
+    radial-gradient(circle at 31px 4px, #8fd3ff 0 2px, transparent 2.6px),
+    radial-gradient(circle at 44px 4px, #9be29b 0 2px, transparent 2.6px);
+  background-size: 52px 8px;
+  background-repeat: repeat-x;
+  opacity: .9;
+  animation: christmas-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: .62; }
+  50% { opacity: 1; }
+}
+
+/* One consistent menu button for the shared app header and the landing header. */
+html:not(.user-high-contrast) :is(.site-header .sht-menu-trigger, .sht-landing-nav .sht-mobile-links > summary.sht-menu-trigger) {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgb(15 35 55 / 8%);
+  cursor: pointer;
+}
+.sht-landing-nav .sht-mobile-links > summary.sht-menu-trigger { list-style: none; }
+.sht-landing-nav .sht-mobile-links > summary.sht-menu-trigger::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .christmas-tree *,
+  .christmas-season .site-header::after,
+  .christmas-season .sht-landing-nav::after { animation: none !important; }
+}
+
 
