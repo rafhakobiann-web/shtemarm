@@ -1,3 +1,4 @@
+import shtemthemeLogo from "@/assets/shtemtheme-logo.svg";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LandingHeroLab, LandingExperiences } from "@/components/LandingLabV3";
 import { ScrollStory } from "@/components/ScrollStory";
@@ -266,7 +267,7 @@ function LandingPage() {
     <div className="sht-landing sht-v3">
       <header className="sht-landing-nav" aria-label={lang === "hy" ? "Կայքի նավարկում" : lang === "ru" ? "Навигация сайта" : "Site navigation"}>
         <Link to="/" className="sht-brand" aria-label="Shtemarm">
-          <span className="sht-brand-icon"><img src="/shtemtheme-logo.svg" alt="" width="34" height="34" /></span>
+          <span className="sht-brand-icon"><img src={shtemthemeLogo} alt="" width="34" height="34" /></span>
           <span>Shtemarm</span>
         </Link>
         <nav className="sht-nav-links" aria-label={lang === "hy" ? "Հիմնական բաժիններ" : lang === "ru" ? "Основные разделы" : "Main sections"}>
@@ -475,7 +476,7 @@ function LandingPage() {
       </section>
 
       <footer className="sht-landing-footer">
-        <Link to="/" className="sht-brand"><span className="sht-brand-icon"><img src="/shtemtheme-logo.svg" alt="" width="28" height="28" /></span><span>Shtemarm</span></Link>
+        <Link to="/" className="sht-brand"><span className="sht-brand-icon"><img src={shtemthemeLogo} alt="" width="28" height="28" /></span><span>Shtemarm</span></Link>
         <p>{ui.footer}</p>
         <Link to="/about">{t.learn}<ArrowRight className="size-4" aria-hidden="true" /></Link>
       </footer>

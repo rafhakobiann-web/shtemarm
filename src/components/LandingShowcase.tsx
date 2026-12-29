@@ -1,3 +1,4 @@
+import shtemthemeLogo from "@/assets/shtemtheme-logo.svg";
 import { Link } from "@tanstack/react-router";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import {
@@ -131,7 +132,7 @@ export function LandingHeroPhone({ lang }: { lang: Lang }) {
   return (
     <PhoneShell className="ref-hero-phone">
       <div className="ref-phone-top">
-        <div className="ref-phone-logo"><img src="/shtemtheme-logo.svg" width="29" height="29" alt="" /><strong>Shtemarm</strong></div>
+        <div className="ref-phone-logo"><img src={shtemthemeLogo} width="29" height="29" alt="" /><strong>Shtemarm</strong></div>
         <CircleHelp size={20} aria-hidden="true" />
       </div>
       <div className="ref-phone-tabs" role="group" aria-label={w.books}>
