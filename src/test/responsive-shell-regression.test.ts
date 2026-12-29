@@ -29,7 +29,7 @@ describe("Responsive Shtemarm layout and navigation regressions", () => {
 
   it("keeps appearance and accessibility controls without a glass option", () => {
     const quiet = source("src/quiet-learning-2026.css");
-    expect(settings).toContain('["classic", "soft"]');
+    expect(settings).toContain('["classic", "soft", "shtemtheme"]');
     expect(settings).not.toContain('["adaptive", "subtle", "balanced", "vivid"]');
     expect(settings).toContain("Text size");
     expect(settings).toContain("High contrast");

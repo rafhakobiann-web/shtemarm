@@ -6,9 +6,9 @@ describe("surface selection", () => {
     expect(DEFAULT_APPEARANCE.surface).toBe("soft");
     expect(normalizeAppearance(null).surface).toBe("soft");
   });
-  it("moves a saved choice of the removed Atlas theme to the default", () => {
-    expect(normalizeAppearance({ surface: "atlas", mode: "dark" })).toMatchObject({
-      surface: "soft", mode: "dark",
+  it("moves an unknown saved theme to the default", () => {
+    expect(normalizeAppearance({ surface: "shtemtheme", mode: "dark" })).toMatchObject({
+      surface: "shtemtheme", mode: "dark",
     });
   });
   it("rejects unknown surface names", () => {

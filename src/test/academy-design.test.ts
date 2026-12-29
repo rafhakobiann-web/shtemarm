@@ -21,7 +21,7 @@ describe("Shtemarm Academy final design tokens",()=>{
   it("defaults to the calm solid theme and keeps accessibility options",()=>{
     expect(DEFAULT_APPEARANCE.surface).toBe("soft");
     expect(normalizeAppearance({surface:"soft"}).surface).toBe("soft");
-    expect(preferences).toContain('["classic", "soft"]');
+    expect(preferences).toContain('["classic", "soft", "shtemtheme"]');
     expect(css).toContain("prefers-reduced-motion");
     expect(css).toContain("user-high-contrast");
   });

@@ -1,0 +1,51 @@
+/* Shtemtheme: an opt-in visual identity. Applies only when html[data-surface="shtemtheme"].
+   Colour tokens only, so existing components pick it up without per-page changes. */
+html[data-surface="shtemtheme"] {
+  --background: #f6f4ef;
+  --foreground: #14202b;
+  --card: #ffffff;
+  --card-foreground: #14202b;
+  --popover: #ffffff;
+  --popover-foreground: #14202b;
+  --primary: #0f5e5a;
+  --primary-foreground: #ffffff;
+  --secondary: #ecebe5;
+  --secondary-foreground: #14202b;
+  --muted: #ecebe5;
+  --muted-foreground: #4f5d66;
+  --accent: #e7efe9;
+  --accent-foreground: #14202b;
+  --border: #d9d6cc;
+  --input: #d9d6cc;
+  --ring: #0f5e5a;
+  --radius: 0.875rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html.dark[data-surface="shtemtheme"] {
+  --background: #0e161d;
+  --foreground: #eef2f4;
+  --card: #17232c;
+  --card-foreground: #eef2f4;
+  --popover: #17232c;
+  --popover-foreground: #eef2f4;
+  --primary: #6fd1c8;
+  --primary-foreground: #0e161d;
+  --secondary: #1d2b35;
+  --secondary-foreground: #eef2f4;
+  --muted: #1d2b35;
+  --muted-foreground: #a9b7c0;
+  --accent: #1f3a3a;
+  --accent-foreground: #eef2f4;
+  --border: #2a3a45;
+  --input: #2a3a45;
+  --ring: #6fd1c8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-surface="shtemtheme"] * {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
