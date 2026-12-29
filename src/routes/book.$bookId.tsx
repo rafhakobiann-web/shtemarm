@@ -41,7 +41,7 @@ function BookPage() {
   const biologyTitle = biologyBookTitle(id, lang);
   const displayTitle = biologyTitle ?? meta.title;
   const displaySubtitle = biologyBookSubtitle(id, lang) ?? meta.sub;
-  const sourceReviewPending = [1, 2, 3, 21, 22, 23, 31, 32, 33, 34, 55, 56, 63, 64].includes(id);
+  const sourceReviewPending = [1, 2, 3, 21, 22, 23, 31, 32, 33, 34, 55, 56, 57, 63, 64].includes(id);
   const { data: book, isLoading, isFetching, error, refetch } = useBook(id);
   const reload = () => { invalidateBookCache(id); void refetch(); };
   const p = useProgress();
@@ -105,8 +105,8 @@ function BookPage() {
                 <Link to="/biology" search={{ book: id }}><Trophy /> {tx("Քննություն")}</Link>
               ) : id === 61 || id === 62 ? (
                 <Link to="/subject/$subject" params={{ subject: "physics" }}><Trophy /> {tx("Քննություն")}</Link>
-              ) : id >= 51 && id <= 56 ? (
-                <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography",54:"russian",55:"russian",56:"russian"} as Record<number,string>)[id]! }}><Trophy /> {tx("Ինքնաստուգում")}</Link>
+              ) : id >= 51 && id <= 57 ? (
+                <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography",54:"russian",55:"russian",56:"russian",57:"russian"} as Record<number,string>)[id]! }}><Trophy /> {tx("Ինքնաստուգում")}</Link>
               ) : (id >= 41 && id <= 44) || (id >= 1 && id <= 3) ? (
                 <Link to="/exam/$subject" params={{ subject: id >= 41 && id <= 44 ? "armenian" : "english" }}><Trophy /> {tx("Քննություն")}</Link>
               ) : id === 63 || id === 64 ? (
@@ -124,8 +124,8 @@ function BookPage() {
                 <Link to="/biology" search={{ book: id }}><ClipboardCheck /> {tx("Կազմել թեստ")}</Link>
               ) : id === 61 || id === 62 ? (
                 <Link to="/subject/$subject" params={{ subject: "physics" }}><ClipboardCheck /> {tx("Կազմել թեստ")}</Link>
-              ) : id >= 51 && id <= 56 ? (
-                <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography",54:"russian",55:"russian",56:"russian"} as Record<number,string>)[id]! }}><ClipboardCheck /> {tx("Կազմել թեստ")}</Link>
+              ) : id >= 51 && id <= 57 ? (
+                <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography",54:"russian",55:"russian",56:"russian",57:"russian"} as Record<number,string>)[id]! }}><ClipboardCheck /> {tx("Կազմել թեստ")}</Link>
               ) : (id >= 41 && id <= 44) || (id >= 1 && id <= 3) ? (
                 <Link to="/exam/$subject" params={{ subject: id >= 41 && id <= 44 ? "armenian" : "english" }}><ClipboardCheck /> {tx("Կազմել թեստ")}</Link>
               ) : id === 63 || id === 64 ? (
@@ -223,8 +223,8 @@ function BookPage() {
                     </Link>
                   </Button>
                   <Button variant="sun" className="px-2 text-xs sm:text-sm" asChild>
-                    {id >= 51 && id <= 56 ? (
-                      <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography",54:"russian",55:"russian",56:"russian"} as Record<number,string>)[id]! }} search={{ section: s.n }}>
+                    {id >= 51 && id <= 57 ? (
+                      <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography",54:"russian",55:"russian",56:"russian",57:"russian"} as Record<number,string>)[id]! }} search={{ section: s.n }}>
                         <ClipboardCheck /> {tx("Թեստ")}
                       </Link>
                     ) : (id >= 41 && id <= 44) || (id >= 1 && id <= 3) ? (

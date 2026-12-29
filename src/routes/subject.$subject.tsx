@@ -48,7 +48,7 @@ function StarterSubjectPage() {
   const { section } = Route.useSearch();
   const s = subject as SubjectId;
   const baseBookId = SUBJECTS[s];
-  const [russianPart, setRussianPart] = useState<55 | 56>(55);
+  const [russianPart, setRussianPart] = useState<55 | 56 | 57>(55);
   const bookId = s === "russian" ? russianPart : baseBookId;
   const guide = GTC_BLUEPRINTS[s];
   const book = useQuery({ queryKey: ["starter", bookId], queryFn: () => loadBook(bookId), staleTime: Infinity });
@@ -73,19 +73,19 @@ function StarterSubjectPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-12">
       <ExamHero subject={guide.name} title={tx("{name} · Քննությունների պատրաստություն", { name: guide.name })}
-        description={s === "russian" ? tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և շտեմարանի I–II մասերի բնօրինակ առաջադրանքները։") : tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և Shtemarm-ի հեղինակային ուսումնական հարցերը։ Պաշտոնական ամբողջական շտեմարանն առայժմ ներմուծված չէ։")}
-        sources={s === "russian" ? tx("ԳԹԿ-ի շտեմարան · Մաս I–II") : tx("Ուսումնական հարցաշար")} available={entries.length || undefined}
+        description={s === "russian" ? tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և շտեմարանի I–III մասերի բնօրինակ առաջադրանքները։") : tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և Shtemarm-ի հեղինակային ուսումնական հարցերը։ Պաշտոնական ամբողջական շտեմարանն առայժմ ներմուծված չէ։")}
+        sources={s === "russian" ? tx("ԳԹԿ-ի շտեմարան · Մաս I–III") : tx("Ուսումնական հարցաշար")} available={entries.length || undefined}
         icon={<Atom className="size-5" />} />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section className="space-y-5 rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
           <ExamBuilderTitle />
-          <p className="rounded-xl border bg-muted/40 p-4 text-sm">{s === "russian" ? tx("Սա ԳԹԿ-ի ռուսաց լեզվի շտեմարանի I և II մասերի առաջադրանքների թվայնացված տարբերակն է։") : tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
+          <p className="rounded-xl border bg-muted/40 p-4 text-sm">{s === "russian" ? tx("Սա ԳԹԿ-ի ռուսաց լեզվի շտեմարանի I–III մասերի առաջադրանքների թվայնացված տարբերակն է։") : tx("Սա հեղինակային ուսումնական հավաքածու է, ոչ ԳԹԿ-ի պաշտոնական քննության ամբողջական տարբերակ։")}</p>
           {s === "russian" && (
             <div className="flex flex-wrap gap-2" role="group" aria-label={tx("Շտեմարանի մասեր")}>
-              {([55, 56] as const).map(id => (
+              {([55, 56, 57] as const).map(id => (
                 <Button key={id} size="sm" variant={bookId === id ? "default" : "outline"}
                   onClick={() => { setRussianPart(id); setSelected(null); setActive(null); }}>
-                  {id === 55 ? tx("Մաս I · 2 465 առաջադրանք") : tx("Մաս II · 2 623 առաջադրանք")}
+                  {id === 55 ? tx("Մաս I · 2 465 առաջադրանք") : id === 56 ? tx("Մաս II · 2 623 առաջադրանք") : tx("Մաս III · 1 402 առաջադրանք")}
                 </Button>
               ))}
             </div>
