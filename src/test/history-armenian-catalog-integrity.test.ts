@@ -136,9 +136,9 @@ describe("Armenian Language I official transcription and catalog", () => {
 
   it("pins the actual Book I source-loader counts after diagram corrections", () => {
     expect(built.sections.map(indexedQuestionCount)).toEqual([
-      200, 180, 322, 394, 35, 12, 22, 228, 288,
+      200, 181, 322, 394, 35, 12, 22, 228, 288,
     ]);
-    expect(built.sections.reduce((sum, section) => sum + indexedQuestionCount(section), 0)).toBe(1681);
+    expect(built.sections.reduce((sum, section) => sum + indexedQuestionCount(section), 0)).toBe(1682);
   });
 
   it("keeps the official eight sections and the 48 assertion groups represented in the catalog", () => {

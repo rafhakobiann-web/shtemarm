@@ -165,7 +165,7 @@ function RootComponent() {
   return <ActiveApp />;
 }
 
-const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos", "/changelog", "/feedback", "/support"]);
+const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos", "/changelog", "/feedback", "/support", "/english-tests", "/english-grammar"]);
 // Signed-out visitors may open the dashboard, book and section pages for a short
 // answer trial (see src/lib/guest-trial.ts). Every other page still needs sign-in.
 const GUEST_TRIAL_PATH = /^\/(dashboard|book\/\d+|study\/\d+\/\d+)$/;
