@@ -120,11 +120,13 @@ export const PHYSICS_SOURCE_BOOKS = [
 ] as const;
 
 /** Russian language official GTC question bank, parts I–II (2016), transcribed
- * from the published PDFs. Ids 55–56 map to public/data/russian-book{1,2}.json.
+ * from the published PDFs. Ids 55–57 map to public/data/russian-book{1,2,3}.json.
+ * Volume III: sections I–X and XI.1 (ordering). Reading tasks XI.2 are not yet imported.
  */
 export const RUSSIAN_SOURCE_BOOKS = [
   { id: 55, title: "Ռուսաց լեզու · Բնօրինակ շտեմարան", sub: "Մաս I · 2 465 առաջադրանք", cover: "/covers/russian-practice.svg" },
   { id: 56, title: "Ռուսաց լեզու · Բնօրինակ շտեմարան", sub: "Մաս II · 2 623 առաջադրանք", cover: "/covers/russian-practice.svg" },
+  { id: 57, title: "Ռուսաց լեզու · Բնօրինակ շտեմարան", sub: "Մաս III · 1 359 առաջադրանք · շարունակվում է", cover: "/covers/russian-practice.svg" },
 ] as const;
 
 /** Original Shtemarm starter practice banks; NOT transcriptions of GTC books. */
@@ -181,7 +183,7 @@ export function loadBook(id: number): Promise<Book> {
     // Keep the request identity: an older failed request must not evict a
     // successful newer request started by the user's manual refresh.
     let request: Promise<Book>;
-    request = (id === 41 ? loadArmenianOriginalBook() : fetchBookResponse(id === 55 || id === 56 ? `/data/russian-book${id - 54}.json` : id === 63 || id === 64 ? `/data/physics-original-book${id - 62}.json` : id === 61 || id === 62 ? `/data/physics-book${id - 60}.json` : id >= 51 && id <= 54 ? `/data/original-${({51:"physics",52:"chemistry",53:"geography",54:"russian"} as Record<number,string>)[id]}.json` : id >= 41 && id <= 44 ? `/data/armenian-book${id - 40}.json` : id > 30 && id < 40 ? `/data/bio-book${id - 30}.json` : id > 20 && id < 30 ? `/data/history-book${id - 20}.json` : `/data/book${id}.json`, async (r) => {
+    request = (id === 41 ? loadArmenianOriginalBook() : fetchBookResponse(id >= 55 && id <= 57 ? `/data/russian-book${id - 54}.json` : id === 63 || id === 64 ? `/data/physics-original-book${id - 62}.json` : id === 61 || id === 62 ? `/data/physics-book${id - 60}.json` : id >= 51 && id <= 54 ? `/data/original-${({51:"physics",52:"chemistry",53:"geography",54:"russian"} as Record<number,string>)[id]}.json` : id >= 41 && id <= 44 ? `/data/armenian-book${id - 40}.json` : id > 30 && id < 40 ? `/data/bio-book${id - 30}.json` : id > 20 && id < 30 ? `/data/history-book${id - 20}.json` : `/data/book${id}.json`, async (r) => {
           if (!r.ok) throw new Error(`Book ${id} HTTP ${r.status}`);
           const type = r.headers.get("content-type") ?? "";
           // Some hosting platforms return a successful HTML fallback for

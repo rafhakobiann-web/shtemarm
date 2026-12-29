@@ -78,12 +78,17 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
   }
   if (kind === "set") {
     // numbered statements: join wrapped continuation lines
+    // Lines before the first numbered item are the question itself: show them as a heading.
     const items: string[] = [];
+    const heading: string[] = [];
     for (const l of lines) {
-      if (/^\s*\d+\s*\.\s+/.test(l) || items.length === 0) items.push(l.trim());
+      if (/^\s*\d+\s*\.\s+\S/.test(l)) items.push(l.trim());
+      else if (items.length === 0) { if (l.trim()) heading.push(l.trim()); }
       else if (l.trim()) items[items.length - 1] += "\n" + l.trim();
     }
     return (
+      <>
+      {heading.length > 0 && <p className="whitespace-pre-line font-medium leading-relaxed"><EnglishText text={heading.join("\n")} context={text} /></p>}
       <ol className="space-y-3">
         {items.map((it, i) => {
           const m = it.match(/^(\d+)\s*\.\s*([\s\S]*)$/);
@@ -95,6 +100,7 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
           );
         })}
       </ol>
+      </>
     );
   }
   // prose: reflow hard-wrapped PDF lines into paragraphs
