@@ -8,7 +8,9 @@ describe("website textbook navigation regressions", () => {
     const book = read("src/routes/book.$bookId.tsx");
     const physicsRoute = read("src/routes/physics.original.tsx");
     const subjectRoute = read("src/routes/subject.$subject.tsx");
-    expect(book).not.toContain('to="/test/$bookId"');
+    expect(book).toContain('to="/test/$bookId"');
+    const testRoute = read("src/routes/test.$bookId.tsx");
+    expect(testRoute).toContain('createFileRoute("/test/$bookId")');
     expect(book).toContain('to="/physics/original"');
     expect(book).toContain('to="/subject/$subject"');
     expect(existsSync("src/routes/physics.original.tsx")).toBe(true);
