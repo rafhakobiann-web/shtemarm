@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { applyAccent, readSavedAccent, DISPLAY_PREFERENCES_KEY } from "@/lib/accent";
+import { initShtemthemeTouch } from "@/lib/shtemtheme-touch";
 
 export type Theme = "light" | "dark";
 export type ColorMode = Theme | "system";
@@ -151,7 +152,9 @@ export function initAppearance() {
   transparency?.addEventListener?.("change", onDeviceChange);
   window.addEventListener("resize", onDeviceChange, { passive: true });
   window.addEventListener("storage", onStorage);
+  const stopTouch = initShtemthemeTouch();
   return () => {
+    stopTouch();
     media?.removeEventListener?.("change", onMediaChange);
     transparency?.removeEventListener?.("change", onDeviceChange);
     window.removeEventListener("resize", onDeviceChange);
