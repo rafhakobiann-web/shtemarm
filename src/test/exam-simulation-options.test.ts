@@ -52,8 +52,8 @@ describe("exam simulation setup", () => {
     expect(printStyles).toContain("background: #ffffff !important");
     expect(printStyles).toContain('font-family: Sylfaen, Arial, "Noto Sans Armenian"');
     expect(printStyles).not.toContain("#0b1220");
+    expect(printStyles).toMatch(/\.sht-exam-print-sheet \{[^}]*color: #111827 !important;[^}]*background: #ffffff !important;/);
     expect(printStyles).toContain(".sht-exam-print-sheet * {");
-    expect(printStyles).toContain("color: #111827 !important");
     expect(printStyles).toContain(".assessment-paper * {");
     expect(printStyles).toContain("color: #111827 !important");
     expect(printStyles).toContain("background: #ffffff !important");
