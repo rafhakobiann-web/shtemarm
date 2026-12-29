@@ -75,17 +75,24 @@ function StarterSubjectPage() {
       <ExamHero subject={guide.name} title={tx("{name} · Քննությունների պատրաստություն", { name: guide.name })}
         description={tx("Ընտրեք շտեմարանի մասը, ապա կկազմեք թեստ նրա առաջադրանքներից։")}
         sources={tx("ԳԹԿ-ի շտեմարան · Մաս I–III")} icon={<Atom className="size-5" />} />
-      <div className="grid gap-3 sm:grid-cols-3" role="group" aria-label={tx("Շտեմարանի մասեր")}>
+      <ul role="list" aria-label={tx("Շտեմարանի մասեր")} className="divide-y rounded-2xl border bg-card">
         {([55, 56, 57] as const).map(id => (
-          <button key={id} type="button" onClick={() => { setRussianPart(id); setSelected(null); setActive(null); }}
-            className="rounded-2xl border bg-card p-5 text-left shadow-sm hover:bg-muted">
-            <span className="block font-black">{tx("Շտեմարան")} {id === 55 ? "I" : id === 56 ? "II" : "III"}</span>
-            <span className="mt-1 block text-sm text-muted-foreground">
-              {id === 55 ? tx("2 465 առաջադրանք") : id === 56 ? tx("2 623 առաջադրանք") : tx("1 359 առաջադրանք · շարունակվում է")}
-            </span>
-          </button>
+          <li key={id}>
+            <button type="button" onClick={() => { setRussianPart(id); setSelected(null); setActive(null); }}
+              className="flex w-full items-baseline justify-between gap-4 px-5 py-4 text-left hover:bg-muted/60">
+              <span className="min-w-0">
+                <span className="block text-base font-semibold">{tx("Ռուսաց լեզու · Մաս")} {id === 55 ? "I" : id === 56 ? "II" : "III"}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {id === 57 ? tx("XI.2 ընթերցանության առաջադրանքները դեռ չկան") : tx("ԳԹԿ-ի բնօրինակ շտեմարան")}
+                </span>
+              </span>
+              <span className="shrink-0 text-sm tabular-nums text-muted-foreground">
+                {id === 55 ? "2 465" : id === 56 ? "2 623" : "1 359"}
+              </span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
   return (
