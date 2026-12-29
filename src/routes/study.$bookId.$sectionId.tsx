@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useLang, useTx } from "@/lib/lang";
 import { biologyBookTitle, biologySectionPageTitle } from "@/lib/biology-headings";
 import { recordUnitMistakes, subjectForBookId } from "@/lib/unitMistakes";
+import { playFeedbackSound } from "@/lib/feedback-sound";
 import { publicLearningUnits } from "@/lib/guest-preview";
 import { QuestionSkeleton } from "@/components/LoadingSkeleton";
 
@@ -161,6 +162,7 @@ function useRevealer(subject: string, onResult?: (correct: boolean) => void) {
     if (u.kind === "mc") ok = a?.mc?.[key] === questionForAnswerKey(u, key)?.answer;
     else if (u.kind === "num") ok = normNum(a?.mc?.[key]) === normNum(questionForAnswerKey(u, key)?.answer);
     else ok = scoreUnit(u, a).got === 1;
+    playFeedbackSound(ok ? "correct" : "wrong");
     recordAnswer(id, ok);
     if (a) {
       const attempted: UnitAnswer = perQuestion(u) ? {mc: {[key]: a.mc?.[key] ?? ""}} : a;

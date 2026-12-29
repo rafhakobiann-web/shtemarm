@@ -520,7 +520,7 @@ export const UnitCard = memo(function UnitCard(props: {
                       disabled={show}
                       onClick={() => {
                         const arr = [...(a?.nums ?? Array(u.answer.length).fill(null))];
-                        arr[i] = n;
+                        arr[i] = v === n ? null : n;
                         onChange({ ...a, nums: arr });
                       }}
                       aria-pressed={v === n}
@@ -636,7 +636,12 @@ export const UnitCard = memo(function UnitCard(props: {
                     key={n}
                     type="button"
                     disabled={show}
-                    onClick={() => onChange({ ...a, match: { ...a?.match, [L]: n } })}
+                    onClick={() => {
+                      const next = { ...a?.match };
+                      if (next[L] === n) delete next[L];
+                      else next[L] = n;
+                      onChange({ ...a, match: next });
+                    }}
                     aria-pressed={a?.match?.[L] === n}
                     aria-label={`${L}: ${n}`}
                     className={cn("sht-print-choice", numCls(a?.match?.[L] === n, show, u.answer[L] === n))}

@@ -227,10 +227,16 @@
   }
   .sht-exam-print-sheet .study-unit a { display: none !important; }
   .sht-exam-print-sheet button:not(.sht-print-choice),
-  .sht-exam-print-sheet [role="button"],
+  .sht-exam-print-sheet [role="button"]:not([data-english-word]):not(.sht-print-choice),
   .sht-exam-print-sheet .sht-prestudy-explanation,
   .sht-exam-print-sheet .translation-control,
   .sht-exam-print-sheet [data-radix-collection-item] { display: none !important; }
+  /* English word tokens are spans with role="button" on screen. Keep them
+     visible on paper; otherwise all passage and question text disappears. */
+  .sht-exam-print-sheet [data-english-word] {
+    display: inline !important;
+    color: #111827 !important;
+  }
 
   /* Seq, set and match choices are buttons on screen. Keep their number
      choices visible on paper so the task can be answered. */

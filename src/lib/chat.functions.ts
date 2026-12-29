@@ -111,7 +111,7 @@ export const chatReply = createServerFn({ method: "POST" })
       ? `The student opted in to share a local progress summary: ${summary.reviewed} reviewed answers, ${summary.incorrect} currently incorrect. Treat these counts as unverified context, not official scores. Do not infer subject-level weaknesses from counts alone.`
       : "";
     const focusContext = data.focusTopic ? `The student explicitly selected this optional topic to revisit: ${data.focusTopic}. This is user-provided context, not a verified weakness.` : "";
-    const optionalContext = [summaryContext, focusContext].filter(Boolean).join("\\n");
+    const optionalContext = [summaryContext, focusContext].filter(Boolean).join("\n");
     // This is trusted only after HMAC verification. Unsigned role claims are
     // never accepted from the browser.
     const previous = await readChatContext(data.contextToken);
