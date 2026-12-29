@@ -56,6 +56,16 @@ describe("SEO and accessible page headings", () => {
     }
   });
 
+  it("keeps public English discovery pages reachable without signing in", () => {
+    const root = source("src/routes/__root.tsx");
+    const englishTests = source("src/routes/english-tests.tsx");
+    const grammar = source("src/routes/english-grammar.tsx");
+    expect(root).toContain('"/english-tests"');
+    expect(root).toContain('"/english-grammar"');
+    expect(englishTests).toContain('staticData: { sitemap: true }');
+    expect(grammar).toContain('staticData: { sitemap: true }');
+  });
+
   it("keeps the existing Search Console verification tag, without making an ownership claim", () => {
     const root = source("src/routes/__root.tsx");
     expect(root).toContain('name: "google-site-verification"');
