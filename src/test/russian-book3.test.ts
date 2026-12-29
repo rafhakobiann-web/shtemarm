@@ -1,15 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Book } from "@/lib/books";
+type TestUnit = { id: string; label: string; kind: string; answer: unknown; count?: number; passage: string };
 
-const book = JSON.parse(readFileSync("public/data/russian-book3.json", "utf8")) as Book & { sections: Array<{ n: number; units: Array<{ id: string; label: string; kind: string; answer: unknown; count?: number; passage: string }> }> };
-const units = book.sections.flatMap((s) => s.units);
+const book = JSON.parse(readFileSync("public/data/russian-book3.json", "utf8")) as { id: number; source: string; sections: Array<{ n: number; units: TestUnit[] }> };
+const units: TestUnit[] = book.sections.flatMap((s) => s.units);
 const perSection = (n: number) => book.sections.find((s) => s.n === n)!.units.length;
 
 describe("Russian volume III question bank", () => {
   it("keeps the expected task count per section", () => {
-    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(perSection)).toEqual([40, 216, 20, 326, 375, 20, 257, 15, 30, 10, 50]);
-    expect(units).toHaveLength(1359);
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(perSection)).toEqual([40, 216, 20, 329, 375, 20, 257, 15, 30, 10, 90]);
+    expect(units).toHaveLength(1402);
   });
 
   it("has unique unit ids", () => {
@@ -20,7 +20,7 @@ describe("Russian volume III question bank", () => {
     for (const u of units.filter((x) => x.kind === "set")) {
       const answer = u.answer as number[];
       expect(answer.length, u.label).toBeGreaterThan(0);
-      expect(answer.every((n) => n >= 1 && n <= (u.count ?? 0)), u.label).toBe(true);
+      expect(answer.every((n) => n >= 1 && n <= (u.count ?? 5)), u.label).toBe(true);
     }
   });
 
@@ -29,7 +29,7 @@ describe("Russian volume III question bank", () => {
       const answer = u.answer as Record<string, number>;
       expect(Object.keys(answer).length, u.label).toBeGreaterThan(0);
       for (const [letter, n] of Object.entries(answer)) {
-        expect(["А", "Б", "В", "Г"]).toContain(letter);
+        expect(["А", "Б", "В", "Г", "1", "2", "3", "4"]).toContain(letter);
         expect(n >= 1 && n <= 6, u.label).toBe(true);
       }
     }

@@ -92,11 +92,11 @@ function StarterSubjectPage() {
               <span className="min-w-0">
                 <span className="block text-base font-semibold">{tx("Ռուսաց լեզու · Մաս")} {id === 55 ? "I" : id === 56 ? "II" : "III"}</span>
                 <span className="block text-sm text-muted-foreground">
-                  {id === 57 ? tx("XI.2 ընթերցանության առաջադրանքները դեռ չկան") : tx("ԳԹԿ-ի բնօրինակ շտեմարան")}
+                  {tx("ԳԹԿ-ի բնօրինակ շտեմարան")}
                 </span>
               </span>
               <span className="shrink-0 text-sm tabular-nums text-muted-foreground">
-                {id === 55 ? "2 465" : id === 56 ? "2 623" : "1 359"}
+                {id === 55 ? "2 465" : id === 56 ? "2 623" : "1 402"}
               </span>
             </button>
           </li>

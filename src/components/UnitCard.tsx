@@ -627,7 +627,7 @@ export const UnitCard = memo(function UnitCard(props: {
       {u.kind === "match" && (
         <div className="grid gap-2">
           {Object.keys(u.answer).map((L) => {
-            const max = Math.max(5, ...Object.values(u.answer), /1\.|1\)/.test(u.passage) && /6[.)]/.test(u.passage) ? 6 : 5);
+            const max = u.count ?? Math.max(5, ...Object.values(u.answer), /1\.|1\)/.test(u.passage) && /6[.)]/.test(u.passage) ? 6 : 5);
             return (
               <div key={L} className="flex flex-wrap items-center gap-1.5">
                 <span className="w-8 shrink-0 font-display font-bold">{L}</span>
@@ -742,7 +742,7 @@ function splitColumns(lines: string[]) {
     else { const last = arr[arr.length - 1]; if (last) last.text += " " + s; }
   };
   for (const l of lines) {
-    push(left, l.slice(0, col), /^([A-E])\s?[.)]\s*/);
+    push(left, l.slice(0, col), /^([A-EА-Г1-9])\s?[.)]\s*/);
     push(right, l.slice(col), /^(\d)\s?[.)]\s*/);
   }
   if (left.length < 3 || right.length < 3) return null;
