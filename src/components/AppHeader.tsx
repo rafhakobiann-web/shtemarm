@@ -1,3 +1,4 @@
+import shtemthemeLogo from "@/assets/shtemtheme-logo.svg";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -88,7 +89,7 @@ export function AppHeader() {
     <header data-study-focus={studyFocus ? "true" : undefined} className="site-header sht-explore-header sticky top-0 z-30 border-b bg-card/95">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-3 py-2.5 sm:px-5">
         <Link to="/dashboard" aria-label="Shtemarm" className="inline-flex min-h-11 min-w-0 shrink-0 items-center gap-2 rounded-xl focus-visible:outline-2 focus-visible:outline-primary">
-          <img src="/shtemtheme-logo.svg" alt="" aria-hidden="true" className="size-10 object-contain" />
+          <img src={shtemthemeLogo} alt="" aria-hidden="true" className="size-10 object-contain" />
           <span className="truncate text-base font-black tracking-tight text-foreground sm:text-lg">Shtemarm</span>
         </Link>
 
