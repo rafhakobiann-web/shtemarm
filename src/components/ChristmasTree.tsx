@@ -1,45 +1,109 @@
+import { useEffect } from "react";
 import { isChristmasSeason } from "@/lib/seasonal";
 
-/** A decorative, realistic tree that appears at the end of the page during the Christmas season. */
+/** Decorative Christmas tree shown at the end of every page during the Christmas season. */
 export function ChristmasTree() {
+  useEffect(() => {
+    if (!isChristmasSeason()) return;
+    document.documentElement.classList.add("christmas-season");
+    return () => document.documentElement.classList.remove("christmas-season");
+  }, []);
+
   if (!isChristmasSeason()) return null;
+  const lights = [
+    [40, 48, "#ffd166"], [59, 43, "#ff7b7b"], [78, 48, "#8fd3ff"],
+    [34, 64, "#8fd3ff"], [50, 60, "#ffd166"], [68, 62, "#ffe9a8"],
+    [84, 65, "#ff7b7b"], [28, 82, "#ffd166"], [45, 78, "#ff7b7b"],
+    [62, 80, "#8fd3ff"], [79, 84, "#ffd166"], [92, 86, "#8fd3ff"],
+    [24, 102, "#ff7b7b"], [40, 98, "#ffe9a8"], [57, 101, "#ffd166"],
+    [74, 99, "#8fd3ff"], [90, 103, "#ff7b7b"], [101, 108, "#ffd166"],
+    [19, 122, "#ffd166"], [35, 118, "#8fd3ff"], [52, 121, "#ff7b7b"],
+    [69, 118, "#ffe9a8"], [86, 122, "#ffd166"], [102, 119, "#8fd3ff"],
+  ] as const;
+  const ornaments = [
+    [47, 56, "#e63946"], [72, 57, "#ffd166"], [38, 74, "#8ecae6"],
+    [60, 72, "#e63946"], [82, 76, "#ffd166"], [32, 93, "#ffd166"],
+    [50, 90, "#8ecae6"], [68, 93, "#e63946"], [88, 96, "#8ecae6"],
+    [27, 113, "#e63946"], [46, 110, "#ffd166"], [64, 113, "#8ecae6"],
+    [82, 111, "#e63946"], [98, 115, "#ffd166"], [38, 128, "#8ecae6"],
+    [58, 126, "#ffd166"], [78, 129, "#e63946"], [94, 126, "#8ecae6"],
+  ] as const;
+
   return (
     <svg
       className="christmas-tree"
-      viewBox="0 0 120 160"
+      viewBox="-6 -12 132 178"
       aria-hidden="true"
       focusable="false"
     >
       <defs>
         <linearGradient id="tree-green" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#2f8f63" />
-          <stop offset=".55" stopColor="#1f6b4a" />
+          <stop offset="0" stopColor="#3aa574" />
+          <stop offset=".5" stopColor="#237a56" />
           <stop offset="1" stopColor="#14503a" />
         </linearGradient>
         <linearGradient id="tree-trunk" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8a6849" />
+          <stop offset="0" stopColor="#9a7550" />
           <stop offset="1" stopColor="#5a3f28" />
         </linearGradient>
+        <radialGradient id="tree-star-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#fff6c7" stopOpacity=".95" />
+          <stop offset=".55" stopColor="#ffd166" stopOpacity=".45" />
+          <stop offset="1" stopColor="#ffd166" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="tree-snow" cx="50%" cy="30%" r="70%">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#d7e6f2" />
+        </radialGradient>
       </defs>
-      <rect x="54" y="138" width="12" height="18" rx="2" fill="url(#tree-trunk)" />
-      <polygon points="60.0,-1.5 61.6,2.7 66.2,3.0 62.7,5.9 63.8,10.3 60.0,7.8 56.2,10.3 57.3,5.9 53.8,3.0 58.4,2.7" fill="#ffd166" stroke="#f4a261" strokeWidth="0.6" />
-      <path d="M60.0 10.0 L54.6 16.9 L52.8 23.7 L48.1 30.6 L44.5 37.4 L38.8 44.3 L34.8 51.1 L30.0 58.0 L40.0 60.6 L50.0 58.4 L60.0 60.6 L70.0 58.4 L80.0 60.6 L90.0 58.0 L85.2 51.1 L81.2 44.3 L75.5 37.4 L71.9 30.6 L67.2 23.7 L65.4 16.9 Z" fill="url(#tree-green)" />
-      <path d="M60.0 32.0 L51.5 40.0 L48.5 48.0 L39.9 56.0 L37.4 64.0 L28.7 72.0 L27.3 80.0 L20.0 88.0 L33.3 90.6 L46.7 88.4 L60.0 90.6 L73.3 88.4 L86.7 90.6 L100.0 88.0 L92.7 80.0 L91.3 72.0 L82.6 64.0 L80.1 56.0 L71.5 48.0 L68.5 40.0 Z" fill="url(#tree-green)" />
-      <path d="M60.0 60.0 L52.7 68.3 L45.0 76.6 L37.0 84.9 L33.6 93.1 L26.5 101.4 L17.1 109.7 L12.0 118.0 L28.0 120.6 L44.0 118.4 L60.0 120.6 L76.0 118.4 L92.0 120.6 L108.0 118.0 L102.9 109.7 L93.5 101.4 L86.4 93.1 L83.0 84.9 L75.0 76.6 L67.3 68.3 Z" fill="url(#tree-green)" />
-      <path d="M60.0 88.0 L52.8 95.4 L45.0 102.9 L39.9 110.3 L30.9 117.7 L23.7 125.1 L14.5 132.6 L6.0 140.0 L24.0 142.6 L42.0 140.4 L60.0 142.6 L78.0 140.4 L96.0 142.6 L114.0 140.0 L105.5 132.6 L96.3 125.1 L89.1 117.7 L80.1 110.3 L75.0 102.9 L67.2 95.4 Z" fill="url(#tree-green)" />
-      <path d="M34.5 54.4 L39.6 56.8 L44.7 54.4 L49.8 56.8 L54.9 54.4 L60.0 56.8 L65.1 54.4 L70.2 56.8 L75.3 54.4 L80.4 56.8 L85.5 54.4" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" opacity=".92" />
-      <path d="M26.0 84.4 L32.8 86.8 L39.6 84.4 L46.4 86.8 L53.2 84.4 L60.0 86.8 L66.8 84.4 L73.6 86.8 L80.4 84.4 L87.2 86.8 L94.0 84.4" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" opacity=".92" />
-      <path d="M19.2 114.4 L27.4 116.8 L35.5 114.4 L43.7 116.8 L51.8 114.4 L60.0 116.8 L68.2 114.4 L76.3 116.8 L84.5 114.4 L92.6 116.8 L100.8 114.4" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" opacity=".92" />
-      <path d="M14.1 136.4 L23.3 138.8 L32.5 136.4 L41.6 138.8 L50.8 136.4 L60.0 138.8 L69.2 136.4 L78.4 138.8 L87.5 136.4 L96.7 138.8 L105.9 136.4" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" opacity=".92" />
-      <circle cx="45" cy="46" r="2.9" fill="#e63946" /><circle cx="44.1" cy="45.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="74" cy="52" r="2.9" fill="#ffd166" /><circle cx="73.1" cy="51.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="52" cy="74" r="2.9" fill="#8ecae6" /><circle cx="51.1" cy="73.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="80" cy="84" r="2.9" fill="#e63946" /><circle cx="79.1" cy="83.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="40" cy="98" r="2.9" fill="#ffd166" /><circle cx="39.1" cy="97.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="63" cy="104" r="2.9" fill="#8ecae6" /><circle cx="62.1" cy="103.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="90" cy="120" r="2.9" fill="#ffd166" /><circle cx="89.1" cy="119.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="30" cy="122" r="2.9" fill="#e63946" /><circle cx="29.1" cy="121.0" r="0.9" fill="#fff" opacity=".8" />
-      <circle cx="58" cy="132" r="2.9" fill="#8ecae6" /><circle cx="57.1" cy="131.0" r="0.9" fill="#fff" opacity=".8" />
+
+      <ellipse cx="60" cy="148" rx="46" ry="10" fill="url(#tree-snow)" opacity=".92" />
+      <ellipse cx="60" cy="150" rx="38" ry="6" fill="#b9d2e6" opacity=".45" />
+
+      <rect x="53" y="134" width="14" height="20" rx="2.5" fill="url(#tree-trunk)" />
+
+      <circle cx="60" cy="2" r="17" fill="url(#tree-star-glow)" />
+      <polygon
+        className="christmas-star"
+        points="60,-9 62.2,-3.4 68.2,-3 63.5,0.9 64.9,6.8 60,3.6 55.1,6.8 56.5,0.9 51.8,-3 57.8,-3.4"
+        fill="#ffe27a"
+        stroke="#f4a261"
+        strokeWidth="0.7"
+      />
+
+      <path d="M60 10 L53.4 18.4 L51.2 26.8 L45.6 35.2 L41.3 43.6 L34.8 52 L30.1 60.4 L24.5 68.8 L37.5 69.4 L50.5 67.2 L60 69.4 L69.5 67.2 L82.5 69.4 L95.5 68.8 L89.9 60.4 L85.2 52 L78.7 43.6 L74.4 35.2 L68.8 26.8 L66.6 18.4 Z" fill="url(#tree-green)" />
+      <path d="M60 34 L50.4 43 L47 52 L37.5 61 L34.6 70 L24.8 79 L22.8 88 L14.5 97 L30.5 99.2 L45.2 96.8 L60 99.2 L74.8 96.8 L89.5 99.2 L105.5 97 L97.2 88 L95.2 79 L85.4 70 L82.5 61 L73 52 L69.6 43 Z" fill="url(#tree-green)" />
+      <path d="M60 66 L51.2 75.4 L42.4 84.8 L33.6 94.2 L29 103.6 L20.2 113 L10.4 122.4 L4 132 L23 134.6 L41.5 132.2 L60 134.6 L78.5 132.2 L97 134.6 L116 132 L109.6 122.4 L99.8 113 L91 103.6 L86.4 94.2 L77.6 84.8 L68.8 75.4 Z" fill="url(#tree-green)" />
+
+      {/* Snow resting on each bough edge. */}
+      <path d="M35 52.5 L41 55.2 L47 52.5 L53 55.2 L60 52.8 L67 55.2 L73 52.5 L79 55.2 L85 52.5" fill="none" stroke="#ffffff" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" opacity=".95" />
+      <path d="M25 81 L32.5 83.7 L40 81 L47.5 83.7 L55 81 L62.5 83.7 L70 81 L77.5 83.7 L85 81 L92.5 83.7 L100 81" fill="none" stroke="#ffffff" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" opacity=".95" />
+      <path d="M17 114 L26 116.8 L35 114 L44 116.8 L53 114 L62 116.8 L71 114 L80 116.8 L89 114 L98 116.8 L107 114" fill="none" stroke="#ffffff" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" opacity=".95" />
+
+      {/* Warm fairy lights strung along the branches. */}
+      {lights.map(([x, y, color], index) => (
+        <g key={`light-${x}-${y}`} className="christmas-light" style={{ animationDelay: `${(index % 7) * 0.32}s` }}>
+          <circle cx={x} cy={y} r="4.2" fill={color} opacity=".2" />
+          <circle cx={x} cy={y} r="2.1" fill={color} />
+          <circle cx={x - 0.7} cy={y - 0.7} r="0.7" fill="#ffffff" opacity=".85" />
+        </g>
+      ))}
+
+      {/* Glossy baubles. */}
+      {ornaments.map(([x, y, color]) => (
+        <g key={`ornament-${x}-${y}`}>
+          <circle cx={x} cy={y} r="3.6" fill={color} stroke="#7f1d1d" strokeOpacity=".18" strokeWidth=".5" />
+          <circle cx={x - 1.1} cy={y - 1.2} r="1" fill="#ffffff" opacity=".8" />
+        </g>
+      ))}
+
+      {/* A gift box under the tree. */}
+      <g>
+        <rect x="64" y="142" width="25" height="15" rx="2.5" fill="#2f6f9f" />
+        <rect x="64" y="142" width="25" height="5" rx="1.5" fill="#4a8fbd" />
+        <rect x="74" y="142" width="5" height="15" fill="#ffd166" />
+        <path d="M76.5 140.5 C71 137 68 139.5 71.5 141.5 C74 142.6 76.5 142 76.5 142 C76.5 142 79 142.6 81.5 141.5 C85 139.5 82 137 76.5 140.5 Z" fill="#ffd166" />
+      </g>
     </svg>
   );
 }
