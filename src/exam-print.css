@@ -1,9 +1,9 @@
 @media print {
   @page { size: A4 portrait; margin: 14mm 13mm 16mm; }
   html, body {
-    background: #0b1220 !important;
-    color: #f1f5f9 !important;
-    color-scheme: dark;
+    background: #ffffff !important;
+    color: #111827 !important;
+    color-scheme: light;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -37,10 +37,10 @@
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    color: #f1f5f9 !important;
-    background: #111827 !important;
-    color-scheme: dark;
-    font-family: Arial, "Noto Sans Armenian", sans-serif;
+    color: #111827 !important;
+    background: #ffffff !important;
+    color-scheme: light;
+    font-family: Sylfaen, Arial, "Noto Sans Armenian", sans-serif;
     font-size: 8.5pt;
     line-height: 1.28;
     print-color-adjust: exact;
@@ -67,11 +67,11 @@
     -webkit-print-color-adjust: exact;
   }
 
-  /* Keep the two print surfaces independently readable: the full exam sheet
-     uses a dark palette; generated assessments use black-on-white paper. */
+  /* Both print surfaces use black-on-white paper, so the printout reads
+     cleanly and uses far less ink than a dark page. */
   .sht-exam-print-sheet * {
-    color: #f1f5f9 !important;
-    border-color: #475569 !important;
+    color: #111827 !important;
+    border-color: #cbd5e1 !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -96,20 +96,20 @@
     padding: 0 0 1.5mm !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
-    border-bottom: 1px solid #475569 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
   }
   .sht-exam-print-sheet .sht-exam-print-label {
     margin: 0 0 1mm !important;
     font-size: 8.5pt !important;
     font-weight: 700 !important;
-    color: #94a3b8 !important;
+    color: #334155 !important;
   }
   .sht-exam-print-sheet .sht-exam-print-answer {
     margin: 1mm 0 0 !important;
     padding: 0 !important;
     border: 0 !important;
     font-size: 7.5pt !important;
-    color: #94a3b8 !important;
+    color: #475569 !important;
   }
   /* Multiple choice is answered by marking an option; only choice-button
      tasks need a written answer line. */
@@ -159,10 +159,10 @@
     margin: 0 !important;
     padding: 0 0 0 2.5mm !important;
     border: 0 !important;
-    border-left: 2px solid #475569 !important;
+    border-left: 2px solid #94a3b8 !important;
     border-radius: 0 !important;
     background: transparent !important;
-    color: #f1f5f9 !important;
+    color: #111827 !important;
     font-size: 8.8pt !important;
     line-height: 1.35 !important;
   }
@@ -242,10 +242,10 @@
     min-height: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
-    border: 1px solid #94a3b8 !important;
+    border: 1px solid #334155 !important;
     border-radius: 50% !important;
     background: transparent !important;
-    color: #f1f5f9 !important;
+    color: #111827 !important;
     font-size: 7.5pt !important;
     font-weight: 700 !important;
     line-height: 1 !important;
@@ -288,12 +288,11 @@
     border-color: #cbd5e1 !important;
     color: #111827 !important;
   }
-  /* On the dark exam sheet the cards stay transparent; only the paper
-     assessment uses the light fill above. */
+  /* The exam sheet cards stay transparent on the white page. */
   .sht-exam-print-sheet .question-card,
   .sht-exam-print-sheet .passage {
     background: transparent !important;
-    color: #f1f5f9 !important;
+    color: #111827 !important;
   }
   .sht-exam-print-sheet input[type="radio"],
   .sht-exam-print-sheet input[type="checkbox"] {

@@ -48,10 +48,12 @@ describe("exam simulation setup", () => {
     expect(printStyles).toContain("position: static !important");
     expect(printStyles).toContain("size: A4 portrait");
     expect(printStyles).toContain("break-inside: avoid");
-    expect(printStyles).toContain("color-scheme: dark");
-    expect(printStyles).toContain("background: #111827 !important");
+    expect(printStyles).toContain("color-scheme: light");
+    expect(printStyles).toContain("background: #ffffff !important");
+    expect(printStyles).toContain('font-family: Sylfaen, Arial, "Noto Sans Armenian"');
+    expect(printStyles).not.toContain("#0b1220");
     expect(printStyles).toContain(".sht-exam-print-sheet * {");
-    expect(printStyles).toContain("color: #f1f5f9 !important");
+    expect(printStyles).toContain("color: #111827 !important");
     expect(printStyles).toContain(".assessment-paper * {");
     expect(printStyles).toContain("color: #111827 !important");
     expect(printStyles).toContain("background: #ffffff !important");
