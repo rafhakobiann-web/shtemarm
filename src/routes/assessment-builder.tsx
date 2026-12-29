@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, BookMarked, ClipboardList, Printer, RefreshCw } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { PrintThemeControl } from "@/components/PrintThemeControl";
 import { HistorySession } from "@/components/HistorySession";
 import { loadBook } from "@/lib/books";
 import { historyBookEntries, type HistoryEntry } from "@/lib/history";
@@ -131,7 +132,8 @@ function AssessmentBuilder() {
     </div>}
 
     {generated && mode==="print" && <div className="space-y-5">
-      <div className="no-print flex flex-wrap gap-2">
+      <div className="no-print flex flex-wrap items-center gap-2">
+        <PrintThemeControl />
         <Button type="button" variant="outline" onClick={()=>setMode("setup")}><ArrowLeft className="mr-2 size-4"/>{tx("Փոխել կարգավորումները")}</Button>
         <Button type="button" onClick={()=>setMode("test")}>{tx("Լուծել առցանց")}</Button>
         <Button type="button" variant="secondary" onClick={()=>window.print()}><Printer className="mr-2 size-4"/>{tx("Ներբեռնել PDF / Տպել")}</Button>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Printer } from "@/components/icons";
+import { PrintThemeControl } from "@/components/PrintThemeControl";
 import { UnitCard, scoreUnit, isAnswered, type UnitAnswer } from "@/components/UnitCard";
 import { KIND_HY, questionAnswerKey, type Unit } from "@/lib/books";
 import { summarizeExamAnswers } from "@/lib/exam-results";
@@ -128,7 +129,8 @@ export function HistorySession({
           value={summary.answered}
           aria-label={tx("Առաջընթաց")}
         />
-        <div className="no-print flex justify-end">
+        <div className="no-print flex flex-wrap items-center justify-end gap-2">
+          <PrintThemeControl />
           <Button type="button" variant="outline" onClick={() => window.print()}>
             <Printer className="mr-2 size-4" />{tx("Ներբեռնել PDF / Տպել")}
           </Button>
