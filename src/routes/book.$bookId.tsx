@@ -235,9 +235,7 @@ function BookPage() {
                       <Link to="/test/$bookId" params={{ bookId: String(id) }} search={{ mode: "custom", section: s.n, style: "classic" }}>
                         <ClipboardCheck /> {tx("Թեստ")}
                       </Link>
-                    ) : id >= 51 && id <= 53 ? (
-                      <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography"} as Record<number,string>)[id]! }} search={{ section: s.n }}>
-                    {id >= 51 && id <= 56 ? (
+                    ) : id >= 51 && id <= 56 ? (
                       <Link to="/subject/$subject" params={{ subject: ({51:"physics",52:"chemistry",53:"geography",54:"russian",55:"russian",56:"russian",57:"russian"} as Record<number,string>)[id]! }} search={{ section: s.n }}>
                         <ClipboardCheck /> {tx("Թեստ")}
                       </Link>
