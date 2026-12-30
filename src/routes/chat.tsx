@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { learningStorage } from "@/lib/guest-mode";
-import { Loader2, Send, Bot, User, ThumbsDown, RotateCcw, BookOpen } from "@/components/icons";
+import { Loader2, Send, Bot, User, ThumbsDown, RotateCcw, BookOpen, Search } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { chatReply } from "@/lib/chat.functions";
+import { chatReply, chatWebStatus } from "@/lib/chat.functions";
 import { cn } from "@/lib/utils";
 import { useLang, useTx } from "@/lib/lang";
 import { studyLabels, STUDY_MODE_DEFAULT, type StudyMode } from "@/lib/ai-study-modes";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/chat")({
   component: ChatPage,
 });
 
-type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offline?: boolean; needsReview?: boolean; truncated?: boolean };
+type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offline?: boolean; needsReview?: boolean; truncated?: boolean; sources?: { title: string; url: string }[]; webNote?: string };
 
 
 const MODE_KEY = "shtemarm:tutor-mode:v1";
@@ -67,6 +67,12 @@ function ChatPage() {
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<Record<number, "bad" | "clear">>({});
   const [copied, setCopied] = useState<number | null>(null);
+  // Web search is opt-in per question; the server reports whether it is configured and within its free allowance.
+  const [web, setWeb] = useState(false);
+  const [webEnabled, setWebEnabled] = useState(false);
+  useEffect(() => {
+    chatWebStatus().then((status) => setWebEnabled(status.enabled)).catch(() => setWebEnabled(false));
+  }, []);
   const endRef = useRef<HTMLDivElement>(null);
   // Opaque HMAC-signed context supplied by the server. No prior assistant
   // messages or browser-claimed roles are sent as trusted conversation history.
@@ -88,10 +94,17 @@ function ChatPage() {
         mode, locale:lang,
         ...(personalize ? { studySummary } : {}),
         ...(remember && focusTopic ? { focusTopic } : {}),
+        ...(web && webEnabled ? { web: true } : {}),
       } });
       if (!res.error && "contextToken" in res && typeof res.contextToken === "string")
         contextTokenRef.current = res.contextToken;
-      setMessages((m) => [...m, { role: "assistant", content: res.error ? tx(res.text) : res.text, failed: !!res.error, offline: !!res.offline, truncated: !res.error && !!(res as { truncated?: boolean }).truncated }]);
+      const extra = res as { truncated?: boolean; sources?: { title: string; url: string }[]; webUnavailable?: string };
+      // If the search could not run, the answer still comes without it; say so and stop offering search for now.
+      const webNote = web && webEnabled && extra.webUnavailable
+        ? (lang === "hy" ? "Վեբ որոնումն այս պահին հասանելի չէ․ պատասխանը տրված է առանց դրա։" : lang === "ru" ? "Поиск в интернете сейчас недоступен; ответ дан без него." : "Web search is unavailable right now; this answer was given without it.")
+        : undefined;
+      if (extra.webUnavailable) setWebEnabled(false);
+      setMessages((m) => [...m, { role: "assistant", content: res.error ? tx(res.text) : res.text, failed: !!res.error, offline: !!res.offline, truncated: !res.error && !!extra.truncated, sources: res.error ? undefined : extra.sources, webNote }]);
     } catch {
       setMessages((m) => [...m, { role: "assistant", content: tx("Չհաջողվեց պատասխանել։ Փորձեք կրկին։"), failed: true }]);
     } finally {
@@ -147,8 +160,18 @@ function ChatPage() {
         aria-label={tx("Հաղորդագրություն")}
         className="max-h-48 w-full resize-none border-0 bg-transparent px-3 py-2 text-[0.95rem] outline-none focus-visible:ring-0"
       />
-      <div className="flex items-center justify-between px-2 pb-1">
-        <span className="hidden text-[11px] text-muted-foreground sm:inline">{tx("Enter՝ ուղարկել · Shift + Enter՝ նոր տող")}</span>
+      <div className="flex items-center justify-between gap-2 px-2 pb-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <button type="button" aria-pressed={web && webEnabled} disabled={!webEnabled || loading}
+            onClick={() => setWeb((on) => !on)}
+            title={webEnabled ? undefined : (lang === "hy" ? "Վեբ որոնումը հասանելի չէ" : lang === "ru" ? "Поиск недоступен" : "Web search unavailable")}
+            className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary",
+              web && webEnabled ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted")}>
+            <Search className="size-3.5" aria-hidden="true" />
+            {lang === "hy" ? "Համացանց" : lang === "ru" ? "Интернет" : "Web"}
+          </button>
+          <span className="hidden text-[11px] text-muted-foreground sm:inline">{tx("Enter՝ ուղարկել · Shift + Enter՝ նոր տող")}</span>
+        </div>
         <Button type="submit" disabled={loading || !input.trim()} aria-label={tx("Ուղարկել")} className="ml-auto size-10 rounded-full p-0">
           <Send className="size-4" />
         </Button>
@@ -270,6 +293,18 @@ function ChatPage() {
                     <span className="mb-1 block text-xs font-semibold text-muted-foreground" role="status">{tx("Տեղային պատասխան (առանց AI-ի)")}</span>
                   )}
                   <RichText text={m.content} katex={katex} />
+                  {m.role === "assistant" && m.sources && m.sources.length > 0 && (
+                    <ol className="mt-3 space-y-1 border-t border-border pt-2 text-xs" aria-label={lang === "hy" ? "Աղբյուրներ" : lang === "ru" ? "Источники" : "Sources"}>
+                      {m.sources.map((source, n) => (
+                        <li key={source.url} className="truncate">
+                          <a href={source.url} target="_blank" rel="noopener noreferrer nofollow" className="text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary">
+                            [{n + 1}] {source.title || source.url}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {m.webNote && <p role="status" className="mt-2 text-xs text-muted-foreground">{m.webNote}</p>}
                   {m.role === "assistant" && m.truncated && !m.failed && (
                     <button type="button" onClick={() => void send(lang === "hy" ? "Շարունակիր նախորդ պատասխանդ հենց այնտեղից, որտեղ կտրվեց, առանց կրկնելու։" : lang === "ru" ? "Продолжи предыдущий ответ ровно с того места, где он оборвался, ничего не повторяя." : "Continue your previous answer exactly where it stopped, without repeating anything.")} disabled={loading}
                       className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-xs font-semibold hover:bg-muted disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
