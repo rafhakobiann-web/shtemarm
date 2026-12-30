@@ -17,6 +17,26 @@ export const Route = createFileRoute("/changelog")({
 
 const updates = [
   {
+    date: "December 30, 2026",
+    label: "Clearer navigation, search and settings",
+    title: "Easier places to find things",
+    titleHy: "Ավելի հեշտ գտնել այն, ինչ պետք է",
+    titleRu: "Проще найти нужное",
+    icon: Wrench,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "🧭", en: "The bottom bar has five clear places: Home, Subjects, Tests, AI teacher and Tools. Settings moved to the header.", hy: "Ներքևի նավիգացիան ունի հինգ հստակ բաժին՝ Գլխավոր, Առարկաներ, Թեստեր, AI ուսուցիչ և Գործիքներ։ Կարգավորումները տեղափոխվել են վերևի գոտի։", ru: "Нижняя панель содержит пять разделов: Главная, Предметы, Тесты, AI-учитель и Инструменты. Настройки перенесены в верхнюю панель." },
+      { emoji: "🛑", en: "Leaving a test that is still in progress now asks for confirmation first.", hy: "Եթե թեստը դեռ ընթացքի մեջ է, դուրս գալուց առաջ այժմ հաստատում են հարցնում։", ru: "Если тест ещё не завершён, перед выходом появляется запрос подтверждения." },
+      { emoji: "🎯", en: "The home screen shows 20 answer-sheet bubbles that reflect your real progress.", hy: "Գլխավոր էջում 20 պատասխանի թերթիկի շրջանակներ են, որոնք արտացոլում են ձեր իրական առաջընթացը։", ru: "На главной странице 20 кружков-ответов, которые отражают ваш реальный прогресс." },
+      { emoji: "🔍", en: "Search opens in a window over a blurred page and suggests the right spelling with “Did you mean?” (draft, not released).", hy: "Որոնումը բացվում է մշուշված էջի վրա գտնվող պատուհանում և սխալ գրված բառի դեպքում առաջարկում է «Միգուցե նկատի ունեիք՞» (նախագիծ, դեռ չի թողարկվել)։", ru: "Поиск открывается в окне поверх размытой страницы и предлагает исправление «Вы имели в виду?» (черновик, ещё не выпущено)." },
+      { emoji: "👤", en: "The My account page shows your progress, XP, day streak and unlocked achievements (draft, not released).", hy: "«Իմ հաշիվը» էջում երևում են առաջընթացը, միավորները, անընդմեջ օրերը և բացված նվաճումները (նախագիծ, դեռ չի թողարկվել)։", ru: "Страница «Мой аккаунт» показывает прогресс, XP, серию дней и открытые достижения (черновик, ещё не выпущено)." },
+      { emoji: "⚙️", en: "Settings are split into clear sections, and the AI teacher settings are easier to read (draft, not released).", hy: "Կարգավորումները բաժանվել են հստակ խմբերի, իսկ AI ուսուցչի կարգավորումները դարձել են ավելի ընթեռնելի (նախագիծ, դեռ չի թողարկվել)։", ru: "Настройки разделены на понятные группы, а настройки AI-учителя стали удобнее (черновик, ещё не выпущено)." },
+      { emoji: "🤖", en: "The empty AI teacher screen is simpler: a short introduction and the message box (draft, not released).", hy: "AI ուսուցչի դատարկ էկրանն ավելի պարզ է՝ կարճ ներկայացում և հաղորդագրության դաշտ (նախագիծ, դեռ չի թողարկվել)։", ru: "Пустой экран AI-учителя упрощён: короткое описание и поле ввода (черновик, ещё не выпущено)." },
+      { emoji: "🎬", en: "Two new math video lessons are being prepared: linear equations and the Pythagorean theorem. Armenian text still needs teacher review.", hy: "Պատրաստվում են մաթեմատիկայի երկու նոր տեսադաս՝ գծային հավասարումներ և Պյութագորասի թեորեմ։ Հայերեն տեքստը դեռ պետք է ուսուցչի ստուգմանը։", ru: "Готовятся два новых видеоурока по математике: линейные уравнения и теорема Пифагора. Армянский текст ещё нужно проверить учителю." },
+      { emoji: "📱", en: "On the Subjects page the filter tabs line up evenly on phones, and the menu dividers are subtler in dark mode (draft, not released).", hy: "«Առարկաներ» էջում ֆիլտրերը հեռախոսում հավասարաչափ են դասավորված, իսկ մենյուի բաժանարար գծերն ավելի նուրբ են մուգ ռեժիմում (նախագիծ, դեռ չի թողարկվել)։", ru: "На странице «Предметы» фильтры на телефоне выровнены, а разделители меню в тёмной теме стали мягче (черновик, ещё не выпущено)." },
+    ],
+  },
+  {
     date: "December 27, 2026",
     label: "Math video lessons",
     title: "Learn math with visual explanations",

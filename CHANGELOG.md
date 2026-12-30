@@ -1,5 +1,16 @@
 # 🗞️ Shtemarm — Changelog
 
+## 🟣 December 30, 2026 — Clearer navigation, search and settings
+- 🧭 The bottom bar has five clear places: Home, Subjects, Tests, AI teacher and Tools. Settings moved to the header. (Merged)
+- 🛑 Leaving a test that is still in progress now asks for confirmation first. (Merged)
+- 🎯 The home screen shows 20 answer-sheet bubbles that reflect real progress. (Merged)
+- 🔍 Search opens in a window over a blurred page and suggests the right spelling with "Did you mean?". (Draft, not released)
+- 👤 The My account page shows progress, XP, day streak and unlocked achievements. (Draft, not released)
+- ⚙️ Settings are split into clear sections, and AI teacher settings are easier to read. (Draft, not released)
+- 🤖 The empty AI teacher screen is simpler. (Draft, not released)
+- 📱 Subject filter tabs line up evenly on phones, and menu dividers are subtler in dark mode. (Draft, not released)
+- 🎬 Two math video lessons are being prepared: linear equations and the Pythagorean theorem. Armenian text still needs teacher review.
+- A merged PR does not prove that a change is live. Draft items are not released yet.
 ## 🟣 December 25, 2026 — Premium dark look and Android 0.4.0
 - 🎨 Refined the dark theme with a deeper background, warmer text and gold accents.
 - 📱 Android app official release 0.4.0 (build 14).
