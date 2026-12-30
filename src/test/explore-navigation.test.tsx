@@ -97,9 +97,9 @@ describe("exploration-first information architecture", () => {
 
   it("finds tools without forcing students to browse every category", () => {
     render(<ExplorePage />);
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Study plan" } });
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "AI tutor" } });
     expect(screen.getByRole("heading", { name: "Essential study tools" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Study plan/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /AI tutor/ })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Choose a subject" })).not.toBeInTheDocument();
   });
 
@@ -128,7 +128,7 @@ describe("exploration-first information architecture", () => {
   });
 
   it("has a consistent four-tab navigation and keeps personal routes off the main tabs", () => {
-    expect(MOBILE_TAB_TARGETS.map((tab) => tab.id)).toEqual(["home", "subjects", "tests", "review", "tools"]);
+    expect(MOBILE_TAB_TARGETS.map((tab) => tab.id)).toEqual(["home", "subjects", "tests", "ai", "tools"]);
     expect(MOBILE_TAB_TARGETS[1].to).toBe("/explore");
     expect(MOBILE_TAB_TARGETS[2].hash).toBe("exams");
     expect(getMobileNavIndex("/explore")).toBe(1);

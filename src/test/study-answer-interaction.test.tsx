@@ -58,8 +58,15 @@ describe("study answer interaction through the real parent state", () => {
       expect(screen.queryByRole("region", { name: "First question" })).not.toBeInTheDocument();
     }
     const question = screen.getByRole("region", { name: mountain });
-    // The AI helper is removed from question views; no tutor trigger is rendered.
-    expect(within(question).queryByRole("button", { name: "Can you help me with this question?" })).not.toBeInTheDocument();
+    const tutorAction = within(question).getByRole("button", { name: "Can you help me with this question?" });
+    let tutorDetail: { question?: string; options?: string[]; answer?: string } | undefined;
+    const captureTutor = (event: Event) => { tutorDetail = (event as CustomEvent<typeof tutorDetail>).detail; };
+    window.addEventListener("shtemarm:tutor-question", captureTutor);
+    fireEvent.click(tutorAction);
+    window.removeEventListener("shtemarm:tutor-question", captureTutor);
+    expect(tutorDetail?.question).toBe(mountain);
+    expect(tutorDetail?.options).toContain("d) where");
+    expect(tutorDetail?.answer).toBeUndefined();
     const where = within(question).getByRole("radio", { name: /d տարբերակը/ });
     fireEvent.click(within(question).getByText("where", { exact: true }));
     expect(where).toBeChecked();

@@ -25,7 +25,7 @@ const WORDS = {
     teacherPrompt: "Ինչպե՞ս լուծել 2x + 6 = 14 հավասարումը։",
     teacherAnswer: "Սկզբում երկու կողմերից հանում ենք 6. ստացվում է 2x = 8։ Հետո բաժանում ենք 2-ի և գտնում x = 4։",
     teacherAlt: "Ինչո՞ւ ենք հանում 6-ը։", teacherAltAnswer: "Մեր նպատակն է x-ով անդամը թողնել առանձին։ Հակադարձ գործողությունը պահպանում է հավասարությունը։",
-    askTeacher: "Փորձել AI ուսուցչին",
+    aiName: "AI ուսուցիչ", askTeacher: "Փորձել AI ուսուցչին",
     readerTag: "Անգլերեն · ընթերցում",
     readerTitle: "Անծանոթ բառ՞։ Սեղմիր վրան",
     readerDesc: "Ընթերցիր անգլերեն տեքստը, ուսումնասիրիր բառերը և փորձիր հարցերը՝ հարմար ձևաչափով։",
@@ -60,7 +60,7 @@ const WORDS = {
     teacherPrompt: "How do I solve 2x + 6 = 14?",
     teacherAnswer: "First subtract 6 from both sides: 2x = 8. Now divide by 2 to get x = 4.",
     teacherAlt: "Why do we subtract 6?", teacherAltAnswer: "We want to isolate the term containing x. The inverse operation keeps the equation balanced.",
-    askTeacher: "Try the AI teacher",
+    aiName: "AI teacher", askTeacher: "Try the AI teacher",
     readerTag: "English · reading", readerTitle: "A word you don't know? Tap it",
     readerDesc: "Read English passages, explore vocabulary and practice questions in a comfortable layout.",
     wordTip: "tap the underlined word", saved: "Saved", save: "Save", increase: "Increase text size",
@@ -93,7 +93,7 @@ const WORDS = {
     teacherPrompt: "Как решить 2x + 6 = 14?",
     teacherAnswer: "Сначала вычтем 6 из обеих частей: 2x = 8. Затем разделим на 2 и получим x = 4.",
     teacherAlt: "Зачем вычитать 6?", teacherAltAnswer: "Нужно оставить член с x отдельно. Обратное действие сохраняет равенство.",
-    askTeacher: "Попробовать ИИ-учителя",
+    aiName: "ИИ-учитель", askTeacher: "Попробовать ИИ-учителя",
     readerTag: "Английский · чтение", readerTitle: "Незнакомое слово? Нажми",
     readerDesc: "Читай тексты на английском, изучай слова и отвечай на вопросы в удобном формате.",
     wordTip: "нажми на подчёркнутое слово", saved: "Сохранено", save: "Сохранить", increase: "Увеличить текст",
@@ -194,15 +194,15 @@ function TeacherPhone({ lang }: { lang: Lang }) {
   const [question, setQuestion] = useState(0);
   return (
     <PhoneShell className="ref-teacher-phone">
-      <div className="ref-teacher-head"><ChevronLeft size={20} /><span><Sparkles size={16} /> Shtemarm AI</span><span className="ref-online-dot" /></div>
+      <div className="ref-teacher-head"><ChevronLeft size={20} /><span>{w.aiName}</span><span className="ref-online-dot" /></div>
       <div className="ref-chat-date">{w.preview}</div>
       <div className="ref-chat-bubble ref-chat-user" key={"user-" + question}>{question === 0 ? w.teacherPrompt : w.teacherAlt}</div>
       <div className="ref-chat-bubble ref-chat-assistant" key={"answer-" + question}>
-        <span className="ref-chat-avatar"><Sparkles size={15} /></span>
-        <div><strong>Shtemarm AI</strong><p>{question === 0 ? w.teacherAnswer : w.teacherAltAnswer}</p></div>
+        <span className="ref-chat-avatar" aria-hidden="true">AI</span>
+        <div><strong>{w.aiName}</strong><p>{question === 0 ? w.teacherAnswer : w.teacherAltAnswer}</p></div>
       </div>
       <div className="ref-teacher-suggestions">
-        <button type="button" onClick={() => setQuestion(current => (current + 1) % 2)}><WandSparkles size={14} />{question === 0 ? w.teacherAlt : w.teacherPrompt}</button>
+        <button type="button" onClick={() => setQuestion(current => (current + 1) % 2)}>{question === 0 ? w.teacherAlt : w.teacherPrompt}</button>
       </div>
       <div className="ref-chat-input"><span>{w.preview}</span><Send size={17} /></div>
     </PhoneShell>
