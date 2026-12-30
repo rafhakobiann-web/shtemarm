@@ -51,7 +51,10 @@ assert.ok(workflow.includes("gh release upload"));
 assert.ok(workflow.includes("contents: write"));
 assert.ok(workflow.includes("python -m unittest discover"));
 assert.ok(workflow.includes("python scripts/math_videos/render.py --list"));
+assert.ok(workflow.includes("for lesson in ${{ matrix.lessons }}"));
+assert.ok(workflow.includes("pattern: shtemarm-math-videos-*"));
 assert.ok(workflow.includes("public/math-videos/*.mp4"));
+assert.ok(workflow.includes("fail-fast: false"));
 assert.ok(!/SUPABASE/i.test(workflow));
 assert.ok(!/service_role|SERVICE_ROLE_KEY|SUPABASE/i.test(catalog));
 
