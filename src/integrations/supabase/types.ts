@@ -105,6 +105,171 @@ export type Database = {
         }
         Relationships: []
       }
+      subscription_plans: {
+        Row: {
+          amount_amd: number
+          billing_interval: string
+          code: string
+          created_at: string
+          currency: string
+          id: string
+          included_features: Json
+          is_active: boolean
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          amount_amd: number
+          billing_interval: string
+          code: string
+          created_at?: string
+          currency?: string
+          id?: string
+          included_features?: Json
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          amount_amd?: number
+          billing_interval?: string
+          code?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          included_features?: Json
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          canceled_at: string | null
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          id: string
+          plan_id: string
+          provider: string
+          provider_customer_id: string | null
+          provider_subscription_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          id?: string
+          plan_id: string
+          provider: string
+          provider_customer_id?: string | null
+          provider_subscription_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          id?: string
+          plan_id?: string
+          provider?: string
+          provider_customer_id?: string | null
+          provider_subscription_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      payment_transactions: {
+        Row: {
+          amount_amd: number
+          created_at: string
+          currency: string
+          id: string
+          processed_at: string | null
+          provider: string
+          provider_payment_id: string | null
+          status: string
+          subscription_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_amd: number
+          created_at?: string
+          currency?: string
+          id?: string
+          processed_at?: string | null
+          provider: string
+          provider_payment_id?: string | null
+          status?: string
+          subscription_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_amd?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          processed_at?: string | null
+          provider?: string
+          provider_payment_id?: string | null
+          status?: string
+          subscription_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      subscription_webhook_events: {
+        Row: {
+          error_code: string | null
+          event_type: string
+          id: string
+          payload_sha256: string
+          processed_at: string | null
+          processing_status: string
+          provider: string
+          provider_event_id: string
+          received_at: string
+        }
+        Insert: {
+          error_code?: string | null
+          event_type: string
+          id?: string
+          payload_sha256: string
+          processed_at?: string | null
+          processing_status?: string
+          provider: string
+          provider_event_id: string
+          received_at?: string
+        }
+        Update: {
+          error_code?: string | null
+          event_type?: string
+          id?: string
+          payload_sha256?: string
+          processed_at?: string | null
+          processing_status?: string
+          provider?: string
+          provider_event_id?: string
+          received_at?: string
+        }
+        Relationships: []
+      }
       question_explanations: {
         Row: {
           bank: string
@@ -160,6 +325,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      current_user_has_plus: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       reserve_ai_request: {
         Args: {
           p_global_daily_limit: number
