@@ -217,9 +217,9 @@ export function CalculatorPanel() {
 
   return (
     <div className="space-y-3">
-      <div className="min-h-16 break-all rounded-2xl bg-white px-4 py-3 text-right font-mono text-stone-900">
+      <div className="min-h-16 break-all rounded-2xl bg-card px-4 py-3 text-right font-mono text-foreground">
         <div className="flex items-center justify-between text-xs text-stone-500">
-          <button type="button" onClick={() => setMode((m) => (m === "DEG" ? "RAD" : "DEG"))} className="rounded-md bg-stone-100 px-2 py-0.5 font-bold text-stone-700">{mode}</button>
+          <button type="button" onClick={() => setMode((m) => (m === "DEG" ? "RAD" : "DEG"))} className="rounded-md bg-muted px-2 py-0.5 font-bold text-foreground">{mode}</button>
           <span className="text-sm">{expr || "\u00a0"}</span>
         </div>
         <div className={`text-2xl font-black ${error ? "text-red-600" : ""}`}>{error ? "Սխալ" : result || "0"}</div>
@@ -230,14 +230,14 @@ export function CalculatorPanel() {
             key={k.label}
             type="button"
             onClick={() => press(k.insert)}
-            className={`h-11 rounded-xl border text-sm font-bold hover:bg-stone-50 ${k.tone === "fn" ? "bg-stone-50 text-stone-900" : k.tone === "num" ? "bg-card" : "bg-blue-50 text-blue-800"}`}
+            className={`h-11 rounded-xl border text-sm font-bold hover:bg-muted ${k.tone === "fn" ? "bg-muted text-foreground" : k.tone === "num" ? "bg-card" : "bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-200"}`}
           >
             {k.label}
           </button>
         ))}
-        <button type="button" onClick={() => { setExpr(""); setResult(""); setError(false); }} className="h-11 rounded-xl bg-red-50 text-sm font-bold text-red-700">C</button>
-        <button type="button" onClick={() => { setExpr((e) => e.slice(0, -1)); setResult(""); }} className="h-11 rounded-xl bg-stone-100 text-sm font-bold text-stone-900">⌫</button>
-        <button type="button" onClick={() => setExpr((e) => e + ")".repeat(Math.max(0, openParens)))} className="h-11 rounded-xl bg-stone-100 text-xs font-bold text-stone-900">)×{Math.max(0, openParens)}</button>
+        <button type="button" onClick={() => { setExpr(""); setResult(""); setError(false); }} className="h-11 rounded-xl bg-red-50 text-sm font-bold text-red-700 dark:bg-red-950/50 dark:text-red-300">C</button>
+        <button type="button" onClick={() => { setExpr((e) => e.slice(0, -1)); setResult(""); }} className="h-11 rounded-xl bg-muted text-sm font-bold text-foreground">⌫</button>
+        <button type="button" onClick={() => setExpr((e) => e + ")".repeat(Math.max(0, openParens)))} className="h-11 rounded-xl bg-muted text-xs font-bold text-foreground">)×{Math.max(0, openParens)}</button>
         <button type="button" onClick={equals} className="col-span-2 h-11 rounded-xl bg-blue-700 text-sm font-bold text-white">=</button>
       </div>
     </div>
@@ -333,7 +333,7 @@ export function DrawingPad() {
           <Eraser className="size-4" /> {tx("Ջնջել")}
         </button>
         <button type="button" onClick={undo} className="inline-flex h-8 items-center gap-1 rounded-lg bg-stone-100 px-2 text-sm text-stone-900"><Undo2 className="size-4" /> {tx("Հետ")}</button>
-        <button type="button" onClick={clear} className="inline-flex h-8 items-center gap-1 rounded-lg bg-red-50 px-2 text-sm text-red-700"><X className="size-4" /> {tx("Մաքրել")}</button>
+        <button type="button" onClick={clear} className="inline-flex h-8 items-center gap-1 rounded-lg bg-red-50 px-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300"><X className="size-4" /> {tx("Մաքրել")}</button>
       </div>
       <canvas
         ref={canvasRef}
