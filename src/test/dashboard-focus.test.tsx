@@ -144,9 +144,7 @@ describe("dashboard focuses on the actual student's work", () => {
     for (const route of ['to="/math"', 'to="/history"', 'to="/biology"'])
       expect(explore).toContain(route);
     expect(dashboard).toContain("<DashboardOverview name={name} progress={progress} />");
-    expect(readFileSync("src/routes/profile.tsx", "utf8")).toContain(
-      "<DashboardFocus name={name} progress={progress} subjects={subjects} showGreeting={false} />",
-    );
+    expect(readFileSync("src/routes/profile.tsx", "utf8")).toContain('aria-labelledby="account-heading"');
     expect(readFileSync("src/components/AppHeader.tsx", "utf8")).toContain('<Link to="/"');
   });
 });
