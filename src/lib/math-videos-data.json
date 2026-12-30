@@ -1,0 +1,700 @@
+[
+  {
+    "id": "quadratic-equation",
+    "area": "equations",
+    "level": "basic",
+    "tags": [
+      "equations",
+      "functions",
+      "parabola"
+    ],
+    "topic": {
+      "hy": "Հավասարումներ",
+      "en": "Equations",
+      "ru": "Уравнения"
+    },
+    "title": {
+      "hy": "Քառակուսային հավասարման արմատները",
+      "en": "Roots of a quadratic equation",
+      "ru": "Корни квадратного уравнения"
+    },
+    "description": {
+      "hy": "Քառակուսային հավասարման արմատները գրաֆիկի և վերլուծության միջոցով։",
+      "en": "Roots of a quadratic equation through graphs and factoring.",
+      "ru": "Корни квадратного уравнения через график и разложение на множители."
+    }
+  },
+  {
+    "id": "linear-equation",
+    "area": "equations",
+    "level": "basic",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Հավասարումներ",
+      "en": "Equations",
+      "ru": "Уравнения"
+    },
+    "title": {
+      "hy": "Գծային հավասարում մեկ անհայտով",
+      "en": "Linear equation in one unknown",
+      "ru": "Линейное уравнение с одним неизвестным"
+    },
+    "description": {
+      "hy": "Քայլ առ քայլ լուծում՝ 2x + 6 = 10 հավասարման օրինակով, և պատասխանի ստուգում։",
+      "en": "A step-by-step solution of 2x + 6 = 10, followed by checking the answer.",
+      "ru": "Пошаговое решение уравнения 2x + 6 = 10 и проверка ответа."
+    }
+  },
+  {
+    "id": "systems-of-equations",
+    "area": "equations",
+    "level": "basic",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Հավասարումներ",
+      "en": "Equations",
+      "ru": "Уравнения"
+    },
+    "title": {
+      "hy": "Հավասարումների համակարգեր",
+      "en": "Systems of equations",
+      "ru": "Системы уравнений"
+    },
+    "description": {
+      "hy": "Երկու անհայտով հավասարումների համակարգի լուծումը։",
+      "en": "Solving a system of two equations with two unknowns.",
+      "ru": "Решение системы двух уравнений с двумя неизвестными."
+    }
+  },
+  {
+    "id": "inequalities",
+    "area": "inequalities",
+    "level": "basic",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Անհավասարումներ",
+      "en": "Inequalities",
+      "ru": "Неравенства"
+    },
+    "title": {
+      "hy": "Անհավասարումներ և համակարգեր",
+      "en": "Inequalities and their systems",
+      "ru": "Неравенства и их системы"
+    },
+    "description": {
+      "hy": "Գծային անհավասարման լուծումը և նշանի փոփոխությունը։",
+      "en": "Solving linear inequalities and flipping the sign.",
+      "ru": "Решение линейных неравенств и смена знака."
+    }
+  },
+  {
+    "id": "absolute-value",
+    "area": "equations",
+    "level": "basic",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Բացարձակ արժեք",
+      "en": "Absolute value",
+      "ru": "Модуль"
+    },
+    "title": {
+      "hy": "Բացարձակ արժեք. հավասարումներ և անհավասարումներ",
+      "en": "Absolute value: equations and inequalities",
+      "ru": "Модуль: уравнения и неравенства"
+    },
+    "description": {
+      "hy": "Բացարձակ արժեքով հավասարումների և անհավասարումների լուծումը։",
+      "en": "Solving equations and inequalities with absolute value.",
+      "ru": "Решение уравнений и неравенств с модулем."
+    }
+  },
+  {
+    "id": "fractions-ratios-proportions",
+    "area": "arithmetic",
+    "level": "basic",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Թվաբանություն",
+      "en": "Arithmetic",
+      "ru": "Арифметика"
+    },
+    "title": {
+      "hy": "Կոտորակներ, հարաբերություններ, համեմատություններ",
+      "en": "Fractions, ratios, and proportions",
+      "ru": "Дроби, отношения, пропорции"
+    },
+    "description": {
+      "hy": "Համեմատության հիմնական հատկությունը և կոտորակների հետ աշխատանքը։",
+      "en": "The main property of proportions and working with fractions.",
+      "ru": "Основное свойство пропорции и работа с дробями."
+    }
+  },
+  {
+    "id": "percentages",
+    "area": "arithmetic",
+    "level": "basic",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Թվաբանություն",
+      "en": "Arithmetic",
+      "ru": "Арифметика"
+    },
+    "title": {
+      "hy": "Տոկոսներ",
+      "en": "Percentages",
+      "ru": "Проценты"
+    },
+    "description": {
+      "hy": "Թվի տոկոսը և տոկոսային փոփոխությունը։",
+      "en": "Finding a percent of a number and percent change.",
+      "ru": "Нахождение процента от числа и процентное изменение."
+    }
+  },
+  {
+    "id": "divisibility-gcd-lcm",
+    "area": "arithmetic",
+    "level": "basic",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Թվաբանություն",
+      "en": "Arithmetic",
+      "ru": "Арифметика"
+    },
+    "title": {
+      "hy": "Բաժանելիություն, պարզ արտադրիչներ, ԱԸԲ և ՓԱԲ",
+      "en": "Divisibility, prime factors, GCD and LCM",
+      "ru": "Делимость, простые множители, НОД и НОК"
+    },
+    "description": {
+      "hy": "Պարզ արտադրիչների վերլուծությունը և ԱԸԲ, ՓԱԲ հասկացությունները։",
+      "en": "Prime factorization and the ideas of GCD and LCM.",
+      "ru": "Разложение на простые множители и понятия НОД и НОК."
+    }
+  },
+  {
+    "id": "algebraic-identities",
+    "area": "algebra",
+    "level": "basic",
+    "tags": [
+      "equations",
+      "functions"
+    ],
+    "topic": {
+      "hy": "Հանրահաշիվ",
+      "en": "Algebra",
+      "ru": "Алгебра"
+    },
+    "title": {
+      "hy": "Հանրահաշվական նույնություններ և վերլուծում",
+      "en": "Algebraic identities and factorization",
+      "ru": "Формулы сокращённого умножения и разложение"
+    },
+    "description": {
+      "hy": "Կրճատ բազմապատկման բանաձևերը և բազմանդամի վերլուծումը արտադրիչների։",
+      "en": "Short multiplication formulas and factoring polynomials.",
+      "ru": "Формулы сокращённого умножения и разложение многочленов."
+    }
+  },
+  {
+    "id": "rational-expressions",
+    "area": "algebra",
+    "level": "intermediate",
+    "tags": [
+      "equations",
+      "functions"
+    ],
+    "topic": {
+      "hy": "Հանրահաշիվ",
+      "en": "Algebra",
+      "ru": "Алгебра"
+    },
+    "title": {
+      "hy": "Ռացիոնալ արտահայտություններ",
+      "en": "Rational expressions",
+      "ru": "Рациональные выражения"
+    },
+    "description": {
+      "hy": "Ռացիոնալ արտահայտության թույլատրելի արժեքները և պարզեցումը։",
+      "en": "Allowed values and simplification of rational expressions.",
+      "ru": "Допустимые значения и упрощение рациональных выражений."
+    }
+  },
+  {
+    "id": "irrational-equations",
+    "area": "equations",
+    "level": "intermediate",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Հավասարումներ",
+      "en": "Equations",
+      "ru": "Уравнения"
+    },
+    "title": {
+      "hy": "Իռացիոնալ հավասարումներ",
+      "en": "Irrational equations",
+      "ru": "Иррациональные уравнения"
+    },
+    "description": {
+      "hy": "Արմատ պարունակող հավասարման լուծումը և ստուգումը։",
+      "en": "Solving equations with roots and checking for extraneous solutions.",
+      "ru": "Решение уравнений с корнем и проверка посторонних корней."
+    }
+  },
+  {
+    "id": "powers-exponents",
+    "area": "algebra",
+    "level": "basic",
+    "tags": [
+      "functions",
+      "equations"
+    ],
+    "topic": {
+      "hy": "Աստիճաններ",
+      "en": "Powers",
+      "ru": "Степени"
+    },
+    "title": {
+      "hy": "Աստիճաններ և հատկություններ",
+      "en": "Powers and exponent rules",
+      "ru": "Степени и их свойства"
+    },
+    "description": {
+      "hy": "Աստիճանների հիմնական հատկությունները և բացասական աստիճանը։",
+      "en": "Basic exponent rules and negative powers.",
+      "ru": "Основные свойства степеней и отрицательная степень."
+    }
+  },
+  {
+    "id": "radicals",
+    "area": "algebra",
+    "level": "intermediate",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Արմատներ",
+      "en": "Radicals",
+      "ru": "Корни"
+    },
+    "title": {
+      "hy": "Արմատներ և հատկություններ",
+      "en": "Radicals and their properties",
+      "ru": "Корни и их свойства"
+    },
+    "description": {
+      "hy": "Քառակուսի արմատի հատկությունները և պարզեցումը։",
+      "en": "Properties of square roots and simplifying them.",
+      "ru": "Свойства квадратного корня и упрощение."
+    }
+  },
+  {
+    "id": "power-functions",
+    "area": "functions",
+    "level": "intermediate",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Ֆունկցիաներ",
+      "en": "Functions",
+      "ru": "Функции"
+    },
+    "title": {
+      "hy": "Աստիճանային ֆունկցիաներ",
+      "en": "Power functions",
+      "ru": "Степенная функция"
+    },
+    "description": {
+      "hy": "y = xⁿ աստիճանային ֆունկցիայի հատկությունները և գրաֆիկը։",
+      "en": "Properties and graph of the power function y = xⁿ.",
+      "ru": "Свойства и график степенной функции y = xⁿ."
+    }
+  },
+  {
+    "id": "exponential-functions",
+    "area": "functions",
+    "level": "intermediate",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Ֆունկցիաներ",
+      "en": "Functions",
+      "ru": "Функции"
+    },
+    "title": {
+      "hy": "Ցուցողական ֆունկցիաներ և հավասարումներ",
+      "en": "Exponential functions and equations",
+      "ru": "Показательная функция и уравнения"
+    },
+    "description": {
+      "hy": "Ցուցողական ֆունկցիայի հատկությունները և պարզ ցուցողական հավասարման լուծումը։",
+      "en": "Properties of exponential functions and solving simple exponential equations.",
+      "ru": "Свойства показательной функции и решение простых показательных уравнений."
+    }
+  },
+  {
+    "id": "logarithmic-functions",
+    "area": "functions",
+    "level": "intermediate",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Ֆունկցիաներ",
+      "en": "Functions",
+      "ru": "Функции"
+    },
+    "title": {
+      "hy": "Լոգարիթմական ֆունկցիաներ",
+      "en": "Logarithmic functions and equations",
+      "ru": "Логарифмическая функция и уравнения"
+    },
+    "description": {
+      "hy": "Լոգարիթմի սահմանումը, հատկությունները և պարզ հավասարման լուծումը։",
+      "en": "The definition and properties of logarithms and solving a simple equation.",
+      "ru": "Определение и свойства логарифма, решение простого уравнения."
+    }
+  },
+  {
+    "id": "function-properties",
+    "area": "functions",
+    "level": "intermediate",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Ֆունկցիաներ",
+      "en": "Functions",
+      "ru": "Функции"
+    },
+    "title": {
+      "hy": "Ֆունկցիայի տիրույթը, արժեքների բազմությունը, հատկությունները",
+      "en": "Function domain, range, and properties",
+      "ru": "Область определения и значения функции"
+    },
+    "description": {
+      "hy": "Ֆունկցիայի որոշման տիրույթը, արժեքների բազմությունը և կարևոր հատկությունները։",
+      "en": "The domain, range, and key properties of a function.",
+      "ru": "Область определения, область значений и свойства функции."
+    }
+  },
+  {
+    "id": "graph-transformations",
+    "area": "functions",
+    "level": "intermediate",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Ֆունկցիաներ",
+      "en": "Functions",
+      "ru": "Функции"
+    },
+    "title": {
+      "hy": "Ֆունկցիայի գրաֆիկի ձևափոխություններ",
+      "en": "Transformations of function graphs",
+      "ru": "Преобразования графика функции"
+    },
+    "description": {
+      "hy": "Գրաֆիկի տեղաշարժը, սեղմումը և համաչափությունը։",
+      "en": "Shifting, stretching, and reflecting a graph.",
+      "ru": "Сдвиг, растяжение и отражение графика."
+    }
+  },
+  {
+    "id": "trigonometric-functions",
+    "area": "trigonometry",
+    "level": "intermediate",
+    "tags": [
+      "functions",
+      "geometry"
+    ],
+    "topic": {
+      "hy": "Եռանկյունաչափություն",
+      "en": "Trigonometry",
+      "ru": "Тригонометрия"
+    },
+    "title": {
+      "hy": "Եռանկյունաչափական ֆունկցիաներ և գրաֆիկներ",
+      "en": "Trigonometric functions and graphs",
+      "ru": "Тригонометрические функции и графики"
+    },
+    "description": {
+      "hy": "Սինուսի և կոսինուսի սահմանումը միավոր շրջանով և դրանց գրաֆիկները։",
+      "en": "Sine and cosine on the unit circle and their graphs.",
+      "ru": "Синус и косинус на единичной окружности и их графики."
+    }
+  },
+  {
+    "id": "trigonometric-equations",
+    "area": "trigonometry",
+    "level": "intermediate",
+    "tags": [
+      "equations",
+      "functions"
+    ],
+    "topic": {
+      "hy": "Եռանկյունաչափություն",
+      "en": "Trigonometry",
+      "ru": "Тригонометрия"
+    },
+    "title": {
+      "hy": "Եռանկյունաչափական նույնություններ և հավասարումներ",
+      "en": "Trigonometric identities and equations",
+      "ru": "Тригонометрические тождества и уравнения"
+    },
+    "description": {
+      "hy": "Հիմնական նույնությունը և պարզ եռանկյունաչափական հավասարման լուծումը։",
+      "en": "The main identity and solving a simple trigonometric equation.",
+      "ru": "Основное тождество и решение простого тригонометрического уравнения."
+    }
+  },
+  {
+    "id": "inverse-trigonometry",
+    "area": "trigonometry",
+    "level": "advanced",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Եռանկյունաչափություն",
+      "en": "Trigonometry",
+      "ru": "Тригонометрия"
+    },
+    "title": {
+      "hy": "Հակադարձ եռանկյունաչափական ֆունկցիաներ",
+      "en": "Inverse trigonometric functions",
+      "ru": "Обратные тригонометрические функции"
+    },
+    "description": {
+      "hy": "Արկսինուսի, արկկոսինուսի և արկտանգենսի սահմանումը և արժեքները։",
+      "en": "Definitions and values of arcsine, arccosine, and arctangent.",
+      "ru": "Определения и значения арксинуса, арккосинуса и арктангенса."
+    }
+  },
+  {
+    "id": "progressions",
+    "area": "algebra",
+    "level": "intermediate",
+    "tags": [
+      "functions",
+      "equations"
+    ],
+    "topic": {
+      "hy": "Հաջորդականություններ",
+      "en": "Progressions",
+      "ru": "Прогрессии"
+    },
+    "title": {
+      "hy": "Թվաբանական և երկրաչափական պրոգրեսիաներ",
+      "en": "Arithmetic and geometric progressions",
+      "ru": "Арифметическая и геометрическая прогрессии"
+    },
+    "description": {
+      "hy": "Պրոգրեսիաների ընդհանուր անդամը և գումարը։",
+      "en": "General terms and sums of progressions.",
+      "ru": "Общий член и сумма прогрессий."
+    }
+  },
+  {
+    "id": "combinatorics",
+    "area": "combinatorics",
+    "level": "intermediate",
+    "tags": [
+      "equations"
+    ],
+    "topic": {
+      "hy": "Կոմբինատորիկա",
+      "en": "Combinatorics",
+      "ru": "Комбинаторика"
+    },
+    "title": {
+      "hy": "Տեղադրություններ, տեղափոխություններ, զուգորդություններ",
+      "en": "Permutations, arrangements, and combinations",
+      "ru": "Перестановки, размещения, сочетания"
+    },
+    "description": {
+      "hy": "Հաշվելու կանոնները և զուգորդությունների թիվը։",
+      "en": "Counting rules and the number of combinations.",
+      "ru": "Правила счёта и число сочетаний."
+    }
+  },
+  {
+    "id": "derivatives",
+    "area": "calculus",
+    "level": "advanced",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Ածանցյալ",
+      "en": "Derivative",
+      "ru": "Производная"
+    },
+    "title": {
+      "hy": "Ածանցյալ և հիմնական կանոններ",
+      "en": "Derivatives and basic rules",
+      "ru": "Производная и основные правила"
+    },
+    "description": {
+      "hy": "Աստիճանի ածանցյալը և գծայինության կանոնները։",
+      "en": "The power rule and linearity of derivatives.",
+      "ru": "Производная степени и правила линейности."
+    }
+  },
+  {
+    "id": "derivative-applications",
+    "area": "calculus",
+    "level": "advanced",
+    "tags": [
+      "functions"
+    ],
+    "topic": {
+      "hy": "Ածանցյալ",
+      "en": "Derivative",
+      "ru": "Производная"
+    },
+    "title": {
+      "hy": "Ածանցյալի կիրառությունները",
+      "en": "Applications of derivatives",
+      "ru": "Применения производной"
+    },
+    "description": {
+      "hy": "Ածանցյալով ֆունկցիայի մեծացումը, փոքրացումը և ծայրահեղությունը։",
+      "en": "Using derivatives to find increase, decrease, and extrema.",
+      "ru": "Исследование возрастания, убывания и экстремумов с помощью производной."
+    }
+  },
+  {
+    "id": "vectors",
+    "area": "geometry",
+    "level": "intermediate",
+    "tags": [
+      "geometry"
+    ],
+    "topic": {
+      "hy": "Վեկտորներ",
+      "en": "Vectors",
+      "ru": "Векторы"
+    },
+    "title": {
+      "hy": "Վեկտորներ և կոորդինատային եղանակ",
+      "en": "Vectors and coordinate methods",
+      "ru": "Векторы и координатный метод"
+    },
+    "description": {
+      "hy": "Վեկտորի երկարությունը, սկալյար արտադրյալը և ուղղահայացությունը։",
+      "en": "Vector length, dot product, and perpendicularity.",
+      "ru": "Длина вектора, скалярное произведение и перпендикулярность."
+    }
+  },
+  {
+    "id": "pythagorean-theorem",
+    "area": "geometry",
+    "level": "basic",
+    "tags": [
+      "geometry"
+    ],
+    "topic": {
+      "hy": "Պլանաչափություն",
+      "en": "Planimetry",
+      "ru": "Планиметрия"
+    },
+    "title": {
+      "hy": "Եռանկյուններ և Պյութագորասի թեորեմ",
+      "en": "Triangles and the Pythagorean theorem",
+      "ru": "Треугольники и теорема Пифагора"
+    },
+    "description": {
+      "hy": "Ուղղանկյուն եռանկյան կողմերի կապը և օրինակը։",
+      "en": "The relation between sides of a right triangle and an example.",
+      "ru": "Связь сторон прямоугольного треугольника и пример."
+    }
+  },
+  {
+    "id": "circles-polygons",
+    "area": "geometry",
+    "level": "basic",
+    "tags": [
+      "geometry"
+    ],
+    "topic": {
+      "hy": "Պլանաչափություն",
+      "en": "Planimetry",
+      "ru": "Планиметрия"
+    },
+    "title": {
+      "hy": "Շրջանագիծ, բազմանկյուններ, անկյուններ",
+      "en": "Circles, polygons, and angle relationships",
+      "ru": "Окружность, многоугольники, углы"
+    },
+    "description": {
+      "hy": "Շրջանագծի և բազմանկյունների հիմնական անկյունային կապերը։",
+      "en": "Key angle relations for circles and polygons.",
+      "ru": "Основные соотношения углов окружности и многоугольников."
+    }
+  },
+  {
+    "id": "areas-measurements",
+    "area": "geometry",
+    "level": "basic",
+    "tags": [
+      "geometry"
+    ],
+    "topic": {
+      "hy": "Պլանաչափություն",
+      "en": "Planimetry",
+      "ru": "Планиметрия"
+    },
+    "title": {
+      "hy": "Մակերեսներ և երկրաչափական չափումներ",
+      "en": "Areas and geometric measurements",
+      "ru": "Площади и геометрические измерения"
+    },
+    "description": {
+      "hy": "Եռանկյան, սեղանի և այլ պատկերների մակերեսի բանաձևերը։",
+      "en": "Area formulas for triangles, trapezoids, and other figures.",
+      "ru": "Формулы площади треугольника, трапеции и других фигур."
+    }
+  },
+  {
+    "id": "solids-3d",
+    "area": "geometry",
+    "level": "intermediate",
+    "tags": [
+      "geometry"
+    ],
+    "topic": {
+      "hy": "Ստերեոմետրիա",
+      "en": "Stereometry",
+      "ru": "Стереометрия"
+    },
+    "title": {
+      "hy": "Մարմիններ և եռաչափ երկրաչափություն",
+      "en": "Solids and 3D geometry",
+      "ru": "Тела и трёхмерная геометрия"
+    },
+    "description": {
+      "hy": "Գլանների, կոների և գնդերի ծավալներն ու մակերեսները։",
+      "en": "Volumes and areas of cylinders, cones, and spheres.",
+      "ru": "Объёмы и площади цилиндров, конусов и сфер."
+    }
+  }
+]
