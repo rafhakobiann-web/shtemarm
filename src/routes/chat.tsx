@@ -137,13 +137,21 @@ function ChatPage() {
     </form>
   );
 
+  const groupTitle = (text: string) => <h2 className="px-1 text-xs font-bold text-muted-foreground">{text}</h2>;
+  const toggleRow = "flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-background/60 p-3 text-sm transition-colors hover:border-primary/40";
+  const toggleInput = "mt-0.5 size-5 shrink-0 accent-primary";
   const settings = (
-    <details className="w-full rounded-2xl border border-border bg-card/80 text-left">
-      <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold">{tx("Կարգավորումներ")}</summary>
-      <div className="space-y-4 border-t border-border p-4">
-        <div>
-          <h2 className="mb-1 text-sm font-bold">{labels.title}</h2>
-          <p className="mb-3 text-xs text-muted-foreground">{labels.instruction}</p>
+    <details className="group w-full text-left">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl border border-border bg-card/80 px-4 py-3 text-sm font-semibold hover:border-primary/40">
+        <span>{tx("Կարգավորումներ")}</span>
+        <span className="truncate text-xs font-medium text-muted-foreground">{labels[mode]}</span>
+      </summary>
+      <div className="mt-3 space-y-6 rounded-2xl border border-border bg-card/80 p-4 sm:p-5">
+        <section className="space-y-3" aria-labelledby="tutor-mode-title">
+          <div>
+            <h2 id="tutor-mode-title" className="text-sm font-bold">{labels.title}</h2>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">{labels.instruction}</p>
+          </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {(["hint", "explain", "quiz", "adaptive"] as const).map((key) => (
               <button
@@ -151,31 +159,43 @@ function ChatPage() {
                 key={key}
                 aria-pressed={mode === key}
                 onClick={() => selectMode(key)}
-                className={cn("min-h-12 rounded-xl border px-3 py-2 text-left", mode === key ? "border-primary bg-primary/10" : "border-border hover:border-primary/40")}
+                className={cn(
+                  "flex min-h-14 items-start gap-3 rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-primary",
+                  mode === key ? "border-primary bg-primary/10" : "border-border bg-background/60 hover:border-primary/40",
+                )}
               >
-                <span className="block text-sm font-semibold">{labels[key]}</span>
-                <span className="mt-1 block text-xs text-muted-foreground">{labels[key + "Description" as "hintDescription" | "explainDescription" | "quizDescription" | "adaptiveDescription"]}</span>
+                <span aria-hidden="true" className={cn("mt-1 size-3 shrink-0 rounded-full border-2", mode === key ? "border-primary bg-primary" : "border-muted-foreground/50")} />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold">{labels[key]}</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">{labels[key + "Description" as "hintDescription" | "explainDescription" | "quizDescription" | "adaptiveDescription"]}</span>
+                </span>
               </button>
             ))}
           </div>
-        </div>
-        <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" checked={personalize} onChange={(event) => setPersonalize(event.target.checked)} className="mt-1 size-4 accent-primary" />
-          <span>
-            <strong className="block">{lang === "hy" ? "Անհատականացնել իմ առաջընթացով" : lang === "ru" ? "Учитывать мой прогресс" : "Personalize using my progress"}</strong>
-            <span className="mt-1 block text-xs leading-5 text-muted-foreground">{lang === "hy" ? "Միայն քո համաձայնությամբ AI-ին կփոխանցվեն լուծված և սխալ նշված հարցերի ընդհանուր քանակները՝ առանց հարցերի տեքստերի։ Կարող ես ցանկացած պահին անջատել։" : lang === "ru" ? "Только с твоего согласия ИИ получит общие числа решённых и неверных ответов без текста вопросов. Можно отключить в любой момент." : "Only with your permission, share counts of answered and currently incorrect questions, never their text. Turn off anytime."}</span>
-          </span>
-        </label>
-        <div className="space-y-3 border-t border-border pt-3">
-          <label className="flex items-start gap-3 text-sm">
-            <input type="checkbox" checked={remember} onChange={(event) => changeMemory(event.target.checked)} className="mt-1 size-4 accent-primary" />
-            <span>
-              <strong className="block">{lang === "hy" ? "Հիշել իմ ուսուցման նախընտրությունները" : lang === "ru" ? "Запомнить мои учебные предпочтения" : "Remember my learning preferences"}</strong>
-              <span className="mt-1 block text-xs leading-5 text-muted-foreground">{lang === "hy" ? "Միայն այս դիտարկիչում կպահվեն ուսուցման ձևն ու քո նշած թեման։ Զրույցները չեն պահպանվի։" : lang === "ru" ? "Только в этом браузере сохраняются режим обучения и выбранная тема. Переписка не сохраняется." : "Save your learning mode and chosen topic in this browser only. Conversations are not saved."}</span>
+        </section>
+
+        <section className="space-y-3 border-t border-border pt-5" aria-label={lang === "hy" ? "Անհատականացում" : lang === "ru" ? "Персонализация" : "Personalization"}>
+          {groupTitle(lang === "hy" ? "Անհատականացում" : lang === "ru" ? "Персонализация" : "Personalization")}
+          <label className={toggleRow}>
+            <input type="checkbox" checked={personalize} onChange={(event) => setPersonalize(event.target.checked)} className={toggleInput} />
+            <span className="min-w-0">
+              <strong className="block font-semibold">{lang === "hy" ? "Անհատականացնել իմ առաջընթացով" : lang === "ru" ? "Учитывать мой прогресс" : "Personalize using my progress"}</strong>
+              <span className="mt-1 block text-xs leading-5 text-muted-foreground">{lang === "hy" ? "Միայն քո համաձայնությամբ AI-ին կփոխանցվեն լուծված և սխալ նշված հարցերի ընդհանուր քանակները՝ առանց հարցերի տեքստերի։ Կարող ես ցանկացած պահին անջատել։" : lang === "ru" ? "Только с твоего согласия ИИ получит общее число решённых и ошибочных вопросов, без их текстов. Можно отключить в любой момент." : "Only with your consent, the AI receives totals of solved and incorrect questions, never the question text. You can turn this off any time."}</span>
+            </span>
+          </label>
+        </section>
+
+        <section className="space-y-3 border-t border-border pt-5" aria-label={lang === "hy" ? "Հիշողություն" : lang === "ru" ? "Память" : "Memory"}>
+          {groupTitle(lang === "hy" ? "Հիշողություն" : lang === "ru" ? "Память" : "Memory")}
+          <label className={toggleRow}>
+            <input type="checkbox" checked={remember} onChange={(event) => changeMemory(event.target.checked)} className={toggleInput} />
+            <span className="min-w-0">
+              <strong className="block font-semibold">{lang === "hy" ? "Հիշել իմ ուսուցման նախընտրությունները" : lang === "ru" ? "Запомнить мои учебные предпочтения" : "Remember my learning preferences"}</strong>
+              <span className="mt-1 block text-xs leading-5 text-muted-foreground">{lang === "hy" ? "Միայն այս դիտարկիչում կպահվեն ուսուցման ձևն ու քո նշած թեման։ Զրույցները չեն պահպանվի։" : lang === "ru" ? "Только в этом браузере сохраняются режим обучения и выбранная тема. Переписка не сохраняется." : "Only this browser keeps your learning mode and chosen topic. Conversations are not saved."}</span>
             </span>
           </label>
           {remember && (
-            <label className="block space-y-1 text-xs font-semibold">
+            <label className="block space-y-1.5 px-1 text-xs font-semibold">
               <span>{lang === "hy" ? "Թեմա, որը ցանկանում եմ կրկնել (ըստ ցանկության)" : lang === "ru" ? "Тема для повторения (необязательно)" : "Topic to revisit (optional)"}</span>
               <input
                 maxLength={60}
@@ -185,14 +205,16 @@ function ChatPage() {
                   setFocusTopic(topic);
                   writeTutorMemory({ enabled: true, preferredMode: mode, focusTopics: topic ? [topic] : [] });
                 }}
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm font-normal focus-visible:outline-2 focus-visible:outline-primary"
               />
             </label>
           )}
-          <button type="button" onClick={forgetMemory} className="rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
-            {lang === "hy" ? "Ջնջել AI ուսուցչի հիշողությունը" : lang === "ru" ? "Удалить память ИИ-учителя" : "Clear tutor memory"}
-          </button>
-        </div>
+          <div className="flex justify-end px-1">
+            <button type="button" onClick={forgetMemory} className="min-h-11 rounded-xl px-3 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
+              {lang === "hy" ? "Ջնջել AI ուսուցչի հիշողությունը" : lang === "ru" ? "Удалить память ИИ-учителя" : "Clear tutor memory"}
+            </button>
+          </div>
+        </section>
       </div>
     </details>
   );
