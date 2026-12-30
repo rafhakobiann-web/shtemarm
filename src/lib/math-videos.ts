@@ -1,7 +1,10 @@
+import lessonData from "./math-videos-data.json";
+
 export type MathVideoLanguage = "hy" | "en" | "ru";
 
 export type MathVideoLesson = {
   id: string;
+  area: string;
   title: Record<MathVideoLanguage, string>;
   description: Record<MathVideoLanguage, string>;
   topic: Record<MathVideoLanguage, string>;
@@ -11,30 +14,33 @@ export type MathVideoLesson = {
   tags: string[];
 };
 
-export const MATH_VIDEO_LESSONS: MathVideoLesson[] = [
-  {
-    id: "quadratic-equation",
-    title: {
-      hy: "Քառակուսային հավասարման արմատները",
-      en: "Roots of a quadratic equation",
-      ru: "Корни квадратного уравнения",
-    },
-    description: {
-      hy: "Տեսողական բացատրություն՝ պարաբոլի, x առանցքի հետ հատման կետերի և x² − 4 = 0 հավասարման լուծումների մասին։",
-      en: "A visual explanation of the parabola, its x-intercepts, and the solutions of x² − 4 = 0.",
-      ru: "Наглядное объяснение параболы, точек пересечения с осью x и решений уравнения x² − 4 = 0.",
-    },
-    topic: { hy: "Հավասարումներ", en: "Equations", ru: "Уравнения" },
-    duration: { hy: "Կարճ դաս", en: "Short lesson", ru: "Краткий урок" },
-    level: "basic",
-    files: {
-      hy: "quadratic-equation-hy.mp4",
-      en: "quadratic-equation-en.mp4",
-      ru: "quadratic-equation-ru.mp4",
-    },
-    tags: ["equations", "functions", "parabola"],
+type LessonSeed = {
+  id: string;
+  area: string;
+  level: "basic" | "intermediate" | "advanced";
+  tags: string[];
+  topic: Record<MathVideoLanguage, string>;
+  title: Record<MathVideoLanguage, string>;
+  description: Record<MathVideoLanguage, string>;
+};
+
+const DURATION: Record<LessonSeed["level"], Record<MathVideoLanguage, string>> = {
+  basic: { hy: "Կարճ դաս", en: "Short lesson", ru: "Краткий урок" },
+  intermediate: { hy: "Հիմնական դաս", en: "Core lesson", ru: "Основной урок" },
+  advanced: { hy: "Խորացված դաս", en: "Advanced lesson", ru: "Углублённый урок" },
+};
+
+const SEEDS = lessonData as unknown as LessonSeed[];
+
+export const MATH_VIDEO_LESSONS: MathVideoLesson[] = SEEDS.map((seed) => ({
+  ...seed,
+  duration: DURATION[seed.level],
+  files: {
+    hy: `${seed.id}-hy.mp4`,
+    en: `${seed.id}-en.mp4`,
+    ru: `${seed.id}-ru.mp4`,
   },
-];
+}));
 
 const MATH_VIDEO_RELEASE_BASE =
   "https://github.com/rafhakobiann-web/shtemarm/releases/download/math-video-assets";

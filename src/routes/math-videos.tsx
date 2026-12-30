@@ -24,7 +24,7 @@ const COPY = {
     duration: "Տևողություն", play: "Դիտել տեսադասը", unavailable: "Տեսանյութը դեռ հասանելի չէ",
     pipeline: "Տեսադասը կհրապարակվի այստեղ, երբ GitHub Actions-ը ստեղծի MP4 ֆայլը։",
     noResults: "Այս որոնմամբ տեսադաս չգտնվեց։", handbook: "Բացել բանաձևերի ձեռնարկը",
-    featured: "Առաջին տեսադաս", available: "Տեսադասերի գրադարան", planned: "Հաջորդ թեմաները կավելացվեն փուլերով",
+    featured: "Ընտրված թեմա", available: "Տեսադասերի գրադարան", planned: "Բոլոր 30 դասերը ներառում են տեսանյութ և ձայն հայերեն, անգլերեն և ռուսերեն։",
   },
   en: {
     back: "Mathematics", eyebrow: "Visual learning", title: "See mathematics in motion",
@@ -34,7 +34,7 @@ const COPY = {
     duration: "Duration", play: "Watch lesson", unavailable: "Video not available yet",
     pipeline: "This lesson will appear here after GitHub Actions creates and publishes its MP4 video.",
     noResults: "No lessons match this search.", handbook: "Open the formula handbook",
-    featured: "First lesson", available: "Lesson library", planned: "More topics will be added in stages",
+    featured: "Featured lesson", available: "Lesson library", planned: "All 30 lessons include video and narration in Armenian, English, and Russian.",
   },
   ru: {
     back: "Математика", eyebrow: "Наглядное обучение", title: "Математика в движении",
@@ -44,7 +44,7 @@ const COPY = {
     duration: "Длительность", play: "Смотреть урок", unavailable: "Видео пока недоступно",
     pipeline: "Урок появится здесь после создания и публикации MP4 через GitHub Actions.",
     noResults: "По этому запросу уроков не найдено.", handbook: "Открыть справочник формул",
-    featured: "Первый урок", available: "Библиотека уроков", planned: "Новые темы будут добавляться поэтапно",
+    featured: "Избранный урок", available: "Библиотека уроков", planned: "Все 30 уроков включают видео и озвучку на армянском, английском и русском языках.",
   },
 } as const;
 

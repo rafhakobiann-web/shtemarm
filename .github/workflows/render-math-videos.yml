@@ -11,6 +11,7 @@ on:
       - "scripts/math_videos/**"
       - "scripts/validate-math-videos.mjs"
       - "src/lib/math-videos.ts"
+      - "src/lib/math-videos-data.json"
       - "src/routes/math-videos.tsx"
       - ".github/workflows/render-math-videos.yml"
   pull_request:
@@ -18,6 +19,7 @@ on:
       - "scripts/math_videos/**"
       - "scripts/validate-math-videos.mjs"
       - "src/lib/math-videos.ts"
+      - "src/lib/math-videos-data.json"
       - "src/routes/math-videos.tsx"
       - ".github/workflows/render-math-videos.yml"
 
@@ -27,14 +29,14 @@ concurrency:
 
 jobs:
   render:
-    name: Render and validate all language variants
+    name: Render and validate all lesson language variants
     runs-on: ubuntu-latest
     outputs:
       rendered: ${{ steps.render_videos.outputs.rendered }}
     env:
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-    timeout-minutes: 30
+    timeout-minutes: 360
     permissions:
       contents: read
     steps:
@@ -63,10 +65,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r scripts/math_videos/requirements.txt
       - name: Check Python source
-        run: python -m py_compile scripts/math_videos/render.py scripts/math_videos/scenes.py
-      - name: Test narration retry and fallback behavior
+        run: python -m py_compile scripts/math_videos/render.py scripts/math_videos/scenes.py scripts/math_videos/lessons.py scripts/math_videos/lessons_core.py scripts/math_videos/lessons_algebra.py scripts/math_videos/lessons_advanced.py scripts/math_videos/model.py
+      - name: Test lesson manifest and narration behavior
         run: python -m unittest discover -s scripts/math_videos -p "test_*.py" -v
-      - name: Render Armenian, English, and Russian videos
+      - name: Render all Armenian, English, and Russian lessons
         id: render_videos
         if: ${{ env.AZURE_SPEECH_KEY != '' && env.AZURE_SPEECH_REGION != '' }}
         run: |
@@ -75,17 +77,25 @@ jobs:
       - name: Explain skipped video rendering
         if: ${{ env.AZURE_SPEECH_KEY == '' || env.AZURE_SPEECH_REGION == '' }}
         run: echo "Video rendering skipped. Add AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in repository Actions secrets."
-      - name: Verify all localized videos contain video and audio
+      - name: Verify all 90 localized videos contain video and audio
         if: ${{ steps.render_videos.outputs.rendered == 'true' }}
         run: |
           set -euo pipefail
-          for language in hy en ru; do
-            file="public/math-videos/quadratic-equation-${language}.mp4"
-            test -s "$file"
-            test -n "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
-            test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
-            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file"
-          done
+          python scripts/math_videos/render.py --list > /tmp/lesson-ids.txt
+          test "$(wc -l < /tmp/lesson-ids.txt)" -eq 30
+          count=0
+          while read -r lesson; do
+            for language in hy en ru; do
+              file="public/math-videos/${lesson}-${language}.mp4"
+              test -s "$file"
+              test -n "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
+              test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
+              ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file" >/dev/null
+              count=$((count + 1))
+            done
+          done < /tmp/lesson-ids.txt
+          echo "Verified ${count} localized MP4 files"
+          test "$count" -eq 90
       - name: Upload render artifact
         if: ${{ steps.render_videos.outputs.rendered == 'true' }}
         uses: actions/upload-artifact@v4
