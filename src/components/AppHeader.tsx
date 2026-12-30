@@ -13,6 +13,7 @@ import { resolvedTheme, setAppearance, useAppearance } from "@/lib/theme";
 import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";
 import { markFeatureSeen, useFeatureSeen } from "@/lib/feature-discovery";
 import { getMobileNavIndex } from "@/components/MobileNav";
+import { SiteSearchDialog } from "@/components/SiteSearch";
 
 const LANG_NAMES: Record<Lang,string> = {hy:"Հայերեն",en:"English",ru:"Русский"};
 
@@ -44,6 +45,7 @@ const COPY = {
 } as const;
 
 export function AppHeader() {
+  const [searchOpen, setSearchOpen] = useState(false);
   const lang = useLang();
   const t = COPY[lang];
   const location = useLocation();
@@ -102,10 +104,11 @@ export function AppHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Link to="/explore" aria-label={lang==="hy"?"Որոնել առարկաներ":lang==="ru"?"Найти предметы":"Find subjects"}
-            className="grid size-11 place-items-center rounded-xl border bg-card text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary lg:hidden">
+          <button type="button" onClick={()=>setSearchOpen(true)} aria-label={lang==="hy"?"Որոնել":lang==="ru"?"Поиск":"Search"}
+            className="grid size-11 place-items-center rounded-xl border bg-card text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
             <Search className="size-5" aria-hidden="true"/>
-          </Link>
+          </button>
+          <SiteSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
           <Link to="/profile" hash="settings" aria-label={lang==="hy"?"Կարգավորումներ":lang==="ru"?"Настройки":"Settings"}
             className="inline-flex size-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
             <Settings className="size-5" aria-hidden="true" />
@@ -115,7 +118,7 @@ export function AppHeader() {
               <Menu className="size-5" aria-hidden="true" />
               {!featureSeen && <span aria-label={t.newLabel} className="absolute right-2 top-2 size-2 rounded-full bg-destructive" />}
             </Button>
-            <SheetContent side="right" className="flex w-[min(22rem,92vw)] flex-col gap-5 overflow-y-auto">
+            <SheetContent side="right" className="flex w-[min(22rem,92vw)] flex-col gap-5 overflow-y-auto border-foreground/15">
               <SheetHeader>
                 <SheetTitle className="text-lg font-black">{t.menu}</SheetTitle>
                 <SheetDescription className="text-sm">{t.browse}</SheetDescription>
@@ -129,7 +132,7 @@ export function AppHeader() {
                 {email && <Link to="/profile" onClick={close} className={menuClass}><UserRound className="size-5 text-primary"/>{t.profile}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>}
               </nav>
 
-              <div className="space-y-1 border-t pt-4" data-snow-ledge>
+              <div className="space-y-1 border-t border-foreground/15 pt-4" data-snow-ledge>
                 <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.resources}</p>
                 <Link to="/math-videos" onClick={() => { markFeatureSeen(); close(); }} className={menuClass}>
                   <Clapperboard className="size-4"/><span className="min-w-0 flex-1">{t.videos}</span>
@@ -142,7 +145,7 @@ export function AppHeader() {
                 <Link to="/" onClick={close} className={menuClass}><BookOpen className="size-4"/>{t.landing}</Link>
               </div>
 
-              <div className="mt-auto space-y-4 border-t pt-4">
+              <div className="mt-auto space-y-4 border-t border-foreground/15 pt-4">
                 <div className="flex min-h-11 items-center justify-between gap-3 px-3">
                   <span className="flex items-center gap-2 text-sm font-bold"><Moon className="size-4"/>{t.dark}</span>
                   <Switch checked={hydrated&&resolvedTheme(appearance)==="dark"}

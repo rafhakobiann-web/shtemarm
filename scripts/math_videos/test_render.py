@@ -71,3 +71,21 @@ class AzureNarrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LessonRegistryTests(unittest.TestCase):
+    def test_every_lesson_has_narration_in_all_languages_and_a_scene(self):
+        scenes_source = (Path(__file__).with_name("scenes.py")).read_text(encoding="utf-8")
+        self.assertEqual(set(render.LESSONS), {"quadratic-equation", "linear-equation", "pythagorean-theorem"})
+        for lesson_id, lesson in render.LESSONS.items():
+            with self.subTest(lesson=lesson_id):
+                self.assertEqual(set(lesson["narration"]), {"hy", "en", "ru"})
+                for text in lesson["narration"].values():
+                    self.assertGreater(len(text.split()), 40)
+                self.assertIn(f"class {lesson['scene']}(Scene)", scenes_source)
+
+    def test_render_rejects_unknown_lesson_before_any_network_call(self):
+        with tempfile.TemporaryDirectory() as directory, patch("render.synthesize_narration") as synth:
+            with self.assertRaisesRegex(render.RenderError, "Unknown math lesson"):
+                render.render(Path(directory), "not-a-lesson", "hy")
+            synth.assert_not_called()

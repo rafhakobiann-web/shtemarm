@@ -104,10 +104,11 @@ function ChatPage() {
   };
 
   const greeting = lang === "hy" ? "Ինչո՞վ կարող եմ օգնել այսօր?" : lang === "ru" ? "Чем я могу помочь сегодня?" : "What can I help with today?";
+  const subtitle = lang === "hy" ? "Հարցրու ցանկացած թեմա՝ բացատրություն, լուծում կամ ստուգում։" : lang === "ru" ? "Спросите о любой теме: объяснение, решение или проверку." : "Ask about any topic: an explanation, a worked solution or a quick check.";
 
   const composer = (
     <form
-      className="w-full rounded-3xl border border-border bg-card p-2 shadow-sm focus-within:border-primary/50"
+      className="w-full rounded-2xl border border-border bg-card/90 p-3 shadow-lg shadow-black/10 backdrop-blur-sm transition-colors focus-within:border-primary/50"
       onSubmit={(e) => {
         e.preventDefault();
         void send(input);
@@ -129,8 +130,8 @@ function ChatPage() {
         className="max-h-48 w-full resize-none border-0 bg-transparent px-3 py-2 text-[0.95rem] outline-none focus-visible:ring-0"
       />
       <div className="flex items-center justify-between px-2 pb-1">
-        <span className="text-[11px] text-muted-foreground">{tx("Enter՝ ուղարկել · Shift + Enter՝ նոր տող")}</span>
-        <Button type="submit" disabled={loading || !input.trim()} aria-label={tx("Ուղարկել")} className="h-9 gap-1 rounded-xl">
+        <span className="hidden text-[11px] text-muted-foreground sm:inline">{tx("Enter՝ ուղարկել · Shift + Enter՝ նոր տող")}</span>
+        <Button type="submit" disabled={loading || !input.trim()} aria-label={tx("Ուղարկել")} className="ml-auto size-10 rounded-full p-0">
           <Send className="size-4" />
         </Button>
       </div>
@@ -152,6 +153,12 @@ function ChatPage() {
             <h2 id="tutor-mode-title" className="text-sm font-bold">{labels.title}</h2>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">{labels.instruction}</p>
           </div>
+    <details className="w-full text-left">
+      <summary className="cursor-pointer list-none px-1 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground">{tx("Կարգավորումներ")}</summary>
+      <div className="mt-2 space-y-4 rounded-2xl border border-border bg-card/80 p-4">
+        <div>
+          <h2 className="mb-1 text-sm font-bold">{labels.title}</h2>
+          <p className="mb-3 text-xs text-muted-foreground">{labels.instruction}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {(["hint", "explain", "quiz", "adaptive"] as const).map((key) => (
               <button
@@ -222,8 +229,13 @@ function ChatPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100svh-10rem)] w-full max-w-3xl flex-col gap-6 px-4 py-6">
       {messages.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{greeting}</h1>
+        <div className="flex flex-1 flex-col items-center justify-center gap-8 py-10 text-center">
+          <div className="space-y-3">
+            <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary"><Bot className="size-7" aria-hidden="true" /></span>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{greeting}</h1>
+            <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
+          </div>
+          <div className="w-full max-w-2xl text-left">{composer}</div>
         </div>
       ) : (
         <div className="flex flex-1 flex-col gap-5">
@@ -279,7 +291,7 @@ function ChatPage() {
         </div>
       )}
 
-      <div className="sticky bottom-3">{composer}</div>
+      {messages.length > 0 && <div className="sticky bottom-3">{composer}</div>}
       {settings}
       <p className="text-center text-[11px] text-muted-foreground">{tx("AI-ի պատասխանները կարող են սխալ լինել․ ստուգիր կարևոր տեղեկությունը։")}</p>
     </div>

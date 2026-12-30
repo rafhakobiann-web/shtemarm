@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Bot, Moon, Settings, Sun, UserRound } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { useAppearance, setAppearance, type ColorMode } from "@/lib/theme";
@@ -62,19 +62,19 @@ export function SettingsPanel() {
   const modeLabel: Record<ColorMode, string> = { system: t.system, light: t.light, dark: t.dark };
   const modeIcon = { system: Settings, light: Sun, dark: Moon } as const;
 
+  const row = "flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 text-sm font-bold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary";
   return (
-    <section id="settings" aria-labelledby="settings-heading" className="scroll-mt-24 space-y-4">
-      <div className="space-y-1">
+    <section id="settings" aria-labelledby="settings-heading" className="scroll-mt-24">
+      <div className="mb-2 space-y-1 px-1">
         <h2 id="settings-heading" className="text-xl font-black sm:text-2xl">{t.heading}</h2>
         <p className="text-sm text-muted-foreground">{t.intro}</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="space-y-3 rounded-2xl border bg-card p-4 sm:p-5">
-          <h3 className="text-base font-black">{t.appearance}</h3>
-          <fieldset className="space-y-2">
-            <legend className="mb-2 text-sm font-semibold text-muted-foreground">{t.mode}</legend>
-            <div className="grid grid-cols-3 gap-2">
+      <div className="divide-y rounded-2xl border bg-card">
+        <SettingsSection title={t.appearance}>
+          <fieldset>
+            <legend className="sr-only">{t.mode}</legend>
+            <div role="group" aria-label={t.mode} className="inline-flex w-full rounded-xl border bg-background p-1 sm:w-auto">
               {MODES.map((mode) => {
                 const Icon = modeIcon[mode];
                 const pressed = appearance.mode === mode;
@@ -85,8 +85,8 @@ export function SettingsPanel() {
                     aria-pressed={pressed}
                     onClick={() => setAppearance({ mode })}
                     className={
-                      "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-primary " +
-                      (pressed ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted")
+                      "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg px-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-primary sm:flex-none " +
+                      (pressed ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")
                     }
                   >
                     <Icon className="size-4" aria-hidden="true" />
@@ -96,65 +96,54 @@ export function SettingsPanel() {
               })}
             </div>
           </fieldset>
-        </div>
+        </SettingsSection>
 
-        <div className="space-y-3 rounded-2xl border bg-card p-4 sm:p-5">
-          <h3 className="text-base font-black">{t.study}</h3>
-          <div className="grid grid-cols-2 gap-3">
+        <SettingsSection title={t.study} hint={t.studyHint}>
+          <div className="grid grid-cols-2 gap-3 sm:max-w-md">
             <label className="space-y-1.5 text-sm font-semibold">
               <span className="block text-muted-foreground">{t.answers}</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={200}
-                value={goal.answers}
-                onChange={(event) => changeGoal("answers", event.target.value)}
-                className={inputClass}
-              />
+              <input type="number" inputMode="numeric" min={1} max={200} value={goal.answers}
+                onChange={(event) => changeGoal("answers", event.target.value)} className={inputClass} />
             </label>
             <label className="space-y-1.5 text-sm font-semibold">
               <span className="block text-muted-foreground">{t.reviews}</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={200}
-                value={goal.reviews}
-                onChange={(event) => changeGoal("reviews", event.target.value)}
-                className={inputClass}
-              />
+              <input type="number" inputMode="numeric" min={1} max={200} value={goal.reviews}
+                onChange={(event) => changeGoal("reviews", event.target.value)} className={inputClass} />
             </label>
           </div>
-          <p className="text-xs leading-relaxed text-muted-foreground">{t.studyHint}</p>
-          <Link to="/study-preferences" className={linkClass}>
+          <Link to="/study-preferences" className={row + " mt-3 -mx-3"}>
             {t.studyPrefs}
             <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Link>
-        </div>
+        </SettingsSection>
 
-        <div className="space-y-3 rounded-2xl border bg-card p-4 sm:p-5">
-          <h3 className="flex items-center gap-2 text-base font-black">
-            <UserRound className="size-4 text-primary" aria-hidden="true" />{t.account}
-          </h3>
-          <p className="text-sm text-muted-foreground">{t.accountHint}</p>
-          <Link to="/auth" className={linkClass}>
+        <SettingsSection title={t.account} hint={t.accountHint} icon={<UserRound className="size-4 text-primary" aria-hidden="true" />}>
+          <Link to="/auth" className={row + " -mx-3"}>
             {t.accountLink}
             <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Link>
-        </div>
+        </SettingsSection>
 
-        <div className="space-y-3 rounded-2xl border bg-card p-4 sm:p-5">
-          <h3 className="flex items-center gap-2 text-base font-black">
-            <Bot className="size-4 text-primary" aria-hidden="true" />{t.ai}
-          </h3>
-          <p className="text-sm text-muted-foreground">{t.aiHint}</p>
-          <Link to="/chat" className={linkClass}>
+        <SettingsSection title={t.ai} hint={t.aiHint} icon={<Bot className="size-4 text-primary" aria-hidden="true" />}>
+          <Link to="/chat" className={row + " -mx-3"}>
             {t.aiLink}
             <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Link>
-        </div>
+        </SettingsSection>
       </div>
     </section>
+  );
+}
+
+/** One settings group: title and hint on the left, controls on the right, separated by dividers. */
+function SettingsSection({ title, hint, icon, children }: { title: string; hint?: string; icon?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="grid gap-3 p-4 sm:p-5 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-6">
+      <div className="space-y-1">
+        <h3 className="flex items-center gap-2 text-sm font-black">{icon}{title}</h3>
+        {hint && <p className="text-xs leading-relaxed text-muted-foreground">{hint}</p>}
+      </div>
+      <div className="min-w-0">{children}</div>
+    </div>
   );
 }
