@@ -28,8 +28,8 @@ export function SiteSearchDialog({ open, onOpenChange }: { open: boolean; onOpen
       }}
     >
       <DialogContent
-        overlayClassName="bg-background/55 backdrop-blur-md"
-        className="top-[16%] max-w-xl translate-y-0 gap-4 border-border/80 p-4 sm:p-5"
+        overlayClassName="z-[9500] bg-background/60 backdrop-blur-md duration-300 ease-out"
+        className="z-[9500] top-[14%] w-[calc(100%-1.5rem)] max-w-xl translate-y-0 gap-4 rounded-3xl border-border/80 p-4 shadow-2xl duration-300 ease-out data-[state=open]:slide-in-from-top-3 sm:w-full sm:rounded-3xl sm:p-5"
       >
         <DialogTitle className="sr-only">{tr("Որոնում", "Search", "Поиск")}</DialogTitle>
         <DialogDescription className="sr-only">
