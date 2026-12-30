@@ -148,12 +148,12 @@ function FeedbackPage() {
         {mine === null && <p className="text-sm text-muted-foreground">{tx("Բեռնվում է…")}</p>}
         {mine !== null && mine.length === 0 && <p className="text-sm text-muted-foreground">{tx("Այս հաշվով ուղարկված հաղորդագրություններ դեռ չկան։ Մուտք գործելուց հետո կտեսնես հենց այդ հաշվով ուղարկված նոր հաղորդագրություններն ու պատասխանները։ Հյուրերի նախկին հաղորդագրությունները պահպանված են, բայց գաղտնիության պատճառով այստեղ չեն ցուցադրվում։")}</p>}
         {mine?.map((m) => (
-          <div key={m.id} className="space-y-2 rounded-2xl border bg-white/60 p-4">
+          <div key={m.id} className="space-y-2 rounded-2xl border bg-card p-4">
             <p className="text-xs text-muted-foreground">{new Date(m.created_at).toLocaleString()}</p>
             <p className="whitespace-pre-wrap text-sm">{m.message}</p>
             {m.reply ? (
-              <div className="rounded-xl bg-emerald-50 p-3">
-                <p className="text-xs font-bold text-emerald-800">
+              <div className="rounded-xl bg-emerald-50 p-3 dark:bg-emerald-950/50">
+                <p className="text-xs font-bold text-emerald-800 dark:text-emerald-200">
                   {tx("Պատասխան")}{m.replied_at ? ` · ${new Date(m.replied_at).toLocaleString()}` : ""}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap text-sm">{m.reply}</p>
