@@ -151,9 +151,10 @@ jobs:
           pattern: shtemarm-math-videos-*
           merge-multiple: true
           path: public/math-videos
-      - name: Verify all 90 localized videos exist and contain audio and video
+      - name: Verify all 90 localized video files were downloaded
         run: |
           set -euo pipefail
+          # Each render chunk already verified video and audio streams with ffprobe.
           python3 scripts/math_videos/render.py --list > /tmp/lesson-ids.txt
           test "$(wc -l < /tmp/lesson-ids.txt)" -eq 30
           count=0
@@ -161,8 +162,6 @@ jobs:
             for language in hy en ru; do
               file="public/math-videos/${lesson}-${language}.mp4"
               test -s "$file"
-              test -n "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
-              test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
               count=$((count + 1))
             done
           done < /tmp/lesson-ids.txt
