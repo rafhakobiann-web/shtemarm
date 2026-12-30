@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, Check, GraduationCap, ListChecks, Target } from "@/components/icons";
+import { ArrowRight, BookOpen, Check, Gift, GraduationCap, ListChecks, Target } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 import { supabase, ensureBrowserSupabaseConfig } from "@/integrations/supabase/client";
 import { ONBOARDING_SUBJECTS, saveOnboarding, type OnboardingSubject, type OnboardingProfile } from "@/lib/onboarding";
+import { WELCOME_OFFER_COPY, claimWelcomeOffer } from "@/lib/welcome-offer";
 export const Route = createFileRoute("/onboarding")({
   staticData: { sitemap: false },
   head: () => ({ meta: [
@@ -26,6 +27,7 @@ const NAMES: Record<OnboardingSubject,[string,string,string]> = {
 function OnboardingPage() {
   const lang=useLang(),i=lang==="en"?1:lang==="ru"?2:0;
   const tr=(hy:string,en:string,ru:string)=>[hy,en,ru][i]!;
+  const offer=WELCOME_OFFER_COPY[lang];
   const nav=useNavigate();
   const [userId,setUserId]=useState("");
   const [subjects,setSubjects]=useState<OnboardingSubject[]>([]);
@@ -36,6 +38,7 @@ function OnboardingPage() {
     if (!userId || subjects.length===0) return;
     const ok=saveOnboarding(userId,{subjects,goal,completedAt:new Date().toISOString()});
     if (!ok) {setProblem(tr("Չհաջողվեց պահպանել ընտրությունը։ Ստուգիր դիտարկչի հիշողությունը։","Could not save your choices. Check browser storage.","Не удалось сохранить выбор. Проверь память браузера."));return;}
+    claimWelcomeOffer(userId);
     void nav({to:"/dashboard",replace:true});
   }
   const chosen = subjects.length;
@@ -60,6 +63,14 @@ function OnboardingPage() {
             <span style={{ width: complete ? "100%" : "50%" }}/>
           </div>
           <p>{tr("Նախկին առաջընթացդ չի ջնջվի։", "Your existing progress stays intact.", "Твой прежний прогресс сохранится.")}</p>
+        </div>
+        <div className="welcome-offer welcome-offer-compact welcome-offer-onboard">
+          <span className="welcome-offer-icon" aria-hidden="true"><Gift className="size-5" /></span>
+          <div className="welcome-offer-copy">
+            <p className="welcome-offer-eyebrow">{offer.eyebrow}</p>
+            <strong className="welcome-offer-title">{offer.title}</strong>
+            <p>{offer.body}</p>
+          </div>
         </div>
       </aside>
 

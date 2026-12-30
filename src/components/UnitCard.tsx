@@ -144,13 +144,13 @@ function Explain(props: { instruction: string; passage: string; question: string
   const [mode, setMode] = useState<"offline"|"cached"|"live"|null>(null);
   const [teachingStyle, setTeachingStyle] = useState<"hint"|"explain"|"practice">("explain");
   const label = mode==="offline"
-    ? lang==="ru"?"Локальное объяснение (без ИИ)":lang==="en"?"Local explanation (no AI)":"Տեղային բացատրություն (առանց AI-ի)"
+    ? lang==="ru"?"Локальное объяснение":lang==="en"?"Local explanation":"Տեղային բացատրություն"
     : mode==="cached"
-      ?lang==="ru"?"Сохранённое объяснение ИИ":lang==="en"?"Saved AI explanation":"Պահպանված AI բացատրություն"
-      :lang==="ru"?"Объяснение ИИ":lang==="en"?"AI explanation":"AI բացատրություն";
+      ? lang==="ru"?"Сохранённое объяснение":lang==="en"?"Saved explanation":"Պահպանված բացատրություն"
+      : lang==="ru"?"Пошаговое объяснение":lang==="en"?"Step-by-step explanation":"Քայլ առ քայլ բացատրություն";
   return (
     <div>
-    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={lang==="hy"?"AI ուսուցման ձևը":lang==="ru"?"Режим обучения ИИ":"AI teaching style"}>
+    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={lang==="hy"?"Բացատրության ձևը":lang==="ru"?"Формат объяснения":"Explanation style"}>
       {(["hint","explain","practice"] as const).map(style => <button key={style} type="button" aria-pressed={teachingStyle===style} onClick={() => { setTeachingStyle(style); setText(null); setFailed(false); setMode(null); }} className={cn("min-h-10 rounded-xl border px-3 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-primary", teachingStyle===style?"border-primary bg-primary/10 text-primary":"border-border bg-card text-foreground hover:border-primary/40")}>{style==="hint"?(lang==="hy"?"Հուշում":lang==="ru"?"Подсказка":"Hint"):style==="practice"?(lang==="hy"?"Նմանատիպ վարժություն":lang==="ru"?"Похожее упражнение":"Similar exercise"):(lang==="hy"?"Բացատրություն":lang==="ru"?"Объяснение":"Explanation")}</button>)}
     </div>
     {text && mode && <p role="status" className="mb-2 text-xs font-semibold text-muted-foreground">{label}</p>}

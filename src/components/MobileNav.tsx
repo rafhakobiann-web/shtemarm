@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { BookOpen, Bot, ClipboardCheck, House, Wrench } from "@/components/icons";
+import { BookOpen, ClipboardCheck, House, RotateCcw, Wrench } from "@/components/icons";
 import { useLang, useTx } from "@/lib/lang";
 import {
   AlertDialog,
@@ -13,12 +13,12 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-/** Five stable destinations: Home → Subjects → Tests → AI teacher → Tools. Settings lives in the header. */
+/** Five stable destinations: Home → Subjects → Tests → Review → Tools. Settings lives in the header. */
 export const MOBILE_TAB_TARGETS = [
   { id: "home", to: "/dashboard", hash: "" },
   { id: "subjects", to: "/explore", hash: "" },
   { id: "tests", to: "/explore", hash: "exams" },
-  { id: "ai", to: "/chat", hash: "" },
+  { id: "review", to: "/mistakes", hash: "" },
   { id: "tools", to: "/study-tools", hash: "" },
 ] as const;
 
@@ -34,11 +34,11 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
   const anchor = hash.replace(/^#/, "");
   if (path === "/" || path === "/dashboard") return 0;
   if (path === "/explore") return anchor === "exams" ? 2 : 1;
-  if (path === "/chat") return 3;
+  if (path === "/mistakes") return 3;
   if (["/profile", "/learning-insights", "/practice-history", "/onboarding", "/auth", "/about", "/download", "/changelog", "/feedback", "/support", "/admin/explanations", "/admin/feedback"].includes(path)) return -1;
   if ([
     "/study-tools", "/flashcards", "/mini-games", "/assessment-builder", "/calc",
-    "/vocabulary", "/mistakes", "/english-grammar", "/english-tests",
+    "/vocabulary", "/english-grammar", "/english-tests",
     "/math-handbook", "/math-review", "/study-plan", "/study-preferences",
     "/study-library", "/solutions", "/formulas", "/math-videos",
     "/search", "/learn", "/math/play", "/achievements",
@@ -60,19 +60,19 @@ export function getMobileNavIndex(pathname: string, hash = ""): number {
 
 const COPY = {
   hy: {
-    labels: ["Գլխավոր", "Առարկաներ", "Թեստեր", "AI ուսուցիչ", "Գործիքներ"],
+    labels: ["Գլխավոր", "Առարկաներ", "Թեստեր", "Կրկնություն", "Գործիքներ"],
     title: "Թեստը դեռ ընթացքի մեջ է",
     body: "Եթե հիմա դուրս գաս, ընթացիկ թեստը կընդհատվի։ Արդեն տրված պատասխանները կմնան պահպանված։",
     stay: "Մնալ թեստում", leave: "Դուրս գալ",
   },
   en: {
-    labels: ["Home", "Subjects", "Tests", "AI teacher", "Tools"],
+    labels: ["Home", "Subjects", "Tests", "Review", "Tools"],
     title: "A test is still in progress",
     body: "If you leave now, the current test will stop. Answers you have already given stay saved.",
     stay: "Stay in test", leave: "Leave",
   },
   ru: {
-    labels: ["Главная", "Предметы", "Тесты", "AI-учитель", "Инструменты"],
+    labels: ["Главная", "Предметы", "Тесты", "Повторение", "Инструменты"],
     title: "Тест ещё идёт",
     body: "Если вы уйдёте сейчас, текущий тест прервётся. Уже данные ответы сохранятся.",
     stay: "Остаться в тесте", leave: "Выйти",
@@ -129,7 +129,7 @@ export function MobileNav() {
     { ...MOBILE_TAB_TARGETS[0], label: t.labels[0], icon: House },
     { ...MOBILE_TAB_TARGETS[1], label: t.labels[1], icon: BookOpen },
     { ...MOBILE_TAB_TARGETS[2], label: t.labels[2], icon: ClipboardCheck },
-    { ...MOBILE_TAB_TARGETS[3], label: t.labels[3], icon: Bot },
+    { ...MOBILE_TAB_TARGETS[3], label: t.labels[3], icon: RotateCcw },
     { ...MOBILE_TAB_TARGETS[4], label: t.labels[4], icon: Wrench },
   ] as const;
 

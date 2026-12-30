@@ -6,6 +6,7 @@ import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";
 import { useLang, useTx } from "@/lib/lang";
 import { biologyBookTitle, biologyBookSubtitle } from "@/lib/biology-headings";
 import { DashboardOverview } from "@/components/DashboardOverview";
+import { WelcomeOfferCard } from "@/components/WelcomeOfferCard";
 import { ARMENIAN_BOOKS, BIO_BOOKS, BOOKS, HISTORY_BOOKS, PHYSICS_BOOKS, STARTER_SUBJECT_BOOKS } from "@/lib/books";
 import { useProgress, level } from "@/lib/progress";
 import { BookCover } from "@/components/BookCover";
@@ -318,6 +319,7 @@ function Index() {
   return (
     <main className="sht-home-2026 mx-auto w-full max-w-6xl space-y-6 pb-10 pt-2 sm:space-y-8 sm:pt-5">
       <DashboardOverview name={name} progress={progress} />
+      <WelcomeOfferCard />
 
       <section id="subjects" className="scroll-mt-24 space-y-4" aria-label={words.heading}>
         <div className="flex flex-wrap items-end justify-between gap-3">
