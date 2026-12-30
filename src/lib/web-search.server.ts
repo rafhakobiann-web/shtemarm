@@ -1,0 +1,57 @@
+// Web search for the AI teacher, backed by Tavily (free plan: 1,000 credits a month, no card).
+// A basic search costs one credit. Counters live in this server instance, so they are a
+// safety net for a free budget, not an exact billing meter: check the Tavily dashboard too.
+
+export type WebSource = { title: string; url: string };
+export type WebSearchOutcome =
+  | { ok: true; sources: WebSource[]; context: string }
+  | { ok: false; reason: "disabled" | "limit" | "failed" };
+
+const state = { day: "", today: 0, month: "", monthly: 0 };
+
+const dailyLimit = () => Number(process.env["TAVILY_DAILY_LIMIT"]) || 30;
+const monthlyLimit = () => Number(process.env["TAVILY_MONTHLY_LIMIT"]) || 900; // headroom under 1,000
+
+function rollCounters(now = new Date()) {
+  const day = now.toISOString().slice(0, 10);
+  const month = day.slice(0, 7);
+  if (state.day !== day) { state.day = day; state.today = 0; }
+  if (state.month !== month) { state.month = month; state.monthly = 0; }
+}
+
+export function webSearchStatus() {
+  rollCounters();
+  const enabled = Boolean(process.env["TAVILY_API_KEY"]);
+  const remainingToday = Math.max(0, dailyLimit() - state.today);
+  const remainingMonth = Math.max(0, monthlyLimit() - state.monthly);
+  return { enabled: enabled && remainingToday > 0 && remainingMonth > 0, remainingToday };
+}
+
+export async function searchWeb(query: string): Promise<WebSearchOutcome> {
+  const key = process.env["TAVILY_API_KEY"];
+  if (!key) return { ok: false, reason: "disabled" };
+  rollCounters();
+  if (state.today >= dailyLimit() || state.monthly >= monthlyLimit()) return { ok: false, reason: "limit" };
+  // Reserve before the call so parallel requests cannot overspend the budget.
+  state.today += 1;
+  state.monthly += 1;
+  try {
+    const res = await fetch("https://api.tavily.com/search", {
+      method: "POST",
+      signal: AbortSignal.timeout(10000),
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ query: query.slice(0, 400), search_depth: "basic", max_results: 5, include_answer: false }),
+    });
+    if (!res.ok) return { ok: false, reason: "failed" };
+    const json = (await res.json()) as { results?: { title?: string; url?: string; content?: string }[] };
+    const items = (json.results ?? []).filter(r => r.url && /^https?:\/\//.test(r.url)).slice(0, 5);
+    if (items.length === 0) return { ok: false, reason: "failed" };
+    const sources = items.map(r => ({ title: (r.title ?? r.url ?? "").slice(0, 160), url: r.url! }));
+    const context = items
+      .map((r, i) => `[${i + 1}] ${(r.title ?? "").slice(0, 160)} (${r.url})\n${(r.content ?? "").slice(0, 700)}`)
+      .join("\n\n");
+    return { ok: true, sources, context };
+  } catch {
+    return { ok: false, reason: "failed" };
+  }
+}
