@@ -121,7 +121,7 @@ export const EXPLORE_SUBJECTS: readonly SubjectEntry[] = [
     id: "russian",
     kind: "other",
     title: l("Ռուսաց լեզու", "Russian language", "Русский язык"),
-    detail: l("Ուսումնական առաջադրանքներ", "Starter practice questions", "Учебные задания"),
+    detail: l("Գրքեր և բաժիններ", "Books and sections", "Книги и разделы"),
     marker: "РУ",
   },
 ];
