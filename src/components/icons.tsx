@@ -116,6 +116,7 @@ export {
   IconCircleX as XCircle,
   IconBolt as Zap,
   IconHelpCircle as CircleHelp,
+  IconMail as Mail,
   IconCompass as Compass,
   IconFileX as FileX2,
   IconDownload as HardDriveDownload,
