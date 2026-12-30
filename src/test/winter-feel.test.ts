@@ -79,11 +79,11 @@ describe("winter feel and loading", () => {
     expect(usedLogo).toContain('fill="#fff"');
   });
 
-  it("mounts the snow play controls separately from passive falling flakes", () => {
+  it("keeps the snow playground component available without mounting a floating launcher", () => {
     const root = read("src/routes/__root.tsx");
     const playground = read("src/components/SnowPlayground.tsx");
     const css = read("src/winter-premium.css");
-    expect(root).toContain("<SnowPlayground />");
+    expect(root).not.toContain("<SnowPlayground />");
     expect(playground).toContain("useLang()");
     expect(playground).toContain("SNOWBALL_LIMIT = 3");
     expect(playground).toContain("setSnowmanBuilt(true)");
