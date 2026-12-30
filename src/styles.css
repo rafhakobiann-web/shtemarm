@@ -47,7 +47,7 @@
  * Color values are semantic so all subjects, exams and tools inherit them.
  */
 :root {
-  --radius: 0.55rem;
+  --radius: 0.8rem;
   /* Warm paper, graphite ink, and restrained pomegranate red. */
   --background: oklch(0.975 0.009 82);
   --foreground: oklch(0.235 0.018 48);
