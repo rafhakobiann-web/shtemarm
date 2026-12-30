@@ -2,13 +2,14 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("Russian source-bank test navigation", () => {
-  it("opens the Russian books in the test runner instead of the subject exam hub", () => {
+  it("opens the Russian books instead of redirecting to the test bank", () => {
     const bookPage = readFileSync("src/routes/book.$bookId.tsx", "utf8");
     const subjectPage = readFileSync("src/routes/subject.$subject.tsx", "utf8");
     expect(bookPage).toContain('to="/test/$bookId" params={{ bookId: String(id) }} search={{ mode: "custom", style: "classic" }}');
     expect(bookPage).toContain('search={{ mode: "custom", section: s.n, style: "classic" }}');
-    expect(subjectPage).toContain('params.subject === "russian"');
-    expect(subjectPage).toContain('to: "/test/$bookId"');
+    expect(subjectPage).toContain('if (s === "russian")');
+    expect(subjectPage).toContain('to="/book/$bookId" params={{ bookId: String(id) }}');
+    expect(subjectPage).not.toContain('throw redirect({\n        to: "/test/$bookId"');
   });
 
   it("labels the Russian source book clearly and preselects all its sections", () => {
