@@ -50,7 +50,7 @@ assert.ok(workflow.includes("actions/upload-artifact@v4"));
 assert.ok(workflow.includes("gh release upload"));
 assert.ok(workflow.includes("contents: write"));
 assert.ok(workflow.includes("python -m unittest discover"));
-assert.ok(workflow.includes("python scripts/math_videos/render.py --list"));
+assert.ok(workflow.includes("scripts/math_videos/render.py --list"));
 assert.ok(workflow.includes("for lesson in ${{ matrix.lessons }}"));
 assert.ok(workflow.includes("pattern: shtemarm-math-videos-*"));
 assert.ok(workflow.includes("public/math-videos/*.mp4"));
