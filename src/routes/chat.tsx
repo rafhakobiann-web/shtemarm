@@ -9,6 +9,7 @@ import { useLang, useTx } from "@/lib/lang";
 import { studyLabels, STUDY_MODE_DEFAULT, type StudyMode } from "@/lib/ai-study-modes";
 import { useProgress } from "@/lib/progress";
 import { clearTutorMemory, readTutorMemory, writeTutorMemory } from "@/lib/tutor-memory";
+import { useKatex, RichText } from "@/components/MathText";
 
 export const Route = createFileRoute("/chat")({
   staticData: { sitemap: false },
@@ -24,8 +25,6 @@ export const Route = createFileRoute("/chat")({
 });
 
 type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offline?: boolean; needsReview?: boolean };
-
-import { useKatex, RichText } from "@/components/MathText";
 
 
 const MODE_KEY = "shtemarm:tutor-mode:v1";
@@ -67,6 +66,7 @@ function ChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<Record<number, "bad" | "clear">>({});
+  const [copied, setCopied] = useState<number | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   // Opaque HMAC-signed context supplied by the server. No prior assistant
   // messages or browser-claimed roles are sent as trusted conversation history.
@@ -74,11 +74,11 @@ function ChatPage() {
   const katex = useKatex();
 
   // The conversation lives only in this page's memory: nothing is stored in the browser or the database.
-  const send = async (text: string) => {
+  const send = async (text: string, base?: Msg[]) => {
     const content = text.trim();
     if (!content || loading) return;
     // Keep error messages visible but never send them back as fake assistant context.
-    const next: Msg[] = [...messages.filter(m => !m.failed), { role: "user", content: content.slice(0, 2000) }];
+    const next: Msg[] = [...(base ?? messages).filter(m => !m.failed), { role: "user", content: content.slice(0, 2000) }];
     setMessages(next);
     setInput("");
     setLoading(true);
@@ -101,6 +101,24 @@ function ChatPage() {
         endRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       }, 50);
     }
+  };
+
+  // Starts a fresh conversation; the signed context token belongs to the old one.
+  const newChat = () => {
+    if (loading) return;
+    setMessages([]);
+    setFeedback({});
+    setCopied(null);
+    contextTokenRef.current = undefined;
+  };
+  // Re-asks the question that produced a failed reply, without duplicating it.
+  const retry = (index: number) => {
+    const question = messages[index - 1];
+    if (!question || question.role !== "user" || loading) return;
+    void send(question.content, messages.slice(0, index - 1));
+  };
+  const copyAnswer = (index: number, text: string) => {
+    void navigator.clipboard?.writeText(text).then(() => setCopied(index)).catch(() => undefined);
   };
 
   const greeting = lang === "hy" ? "Ինչո՞վ կարող եմ օգնել այսօր?" : lang === "ru" ? "Чем я могу помочь сегодня?" : "What can I help with today?";
@@ -233,6 +251,14 @@ function ChatPage() {
         </div>
       ) : (
         <div className="flex flex-1 flex-col gap-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-muted-foreground">{labels[mode]}</p>
+            <button type="button" onClick={newChat} disabled={loading}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
+              <RotateCcw className="size-4" aria-hidden="true" />{tx("Նոր զրույց")}
+            </button>
+          </div>
+          <div role="log" aria-live="polite" className="flex flex-col gap-5">
           {messages.map((m, i) => (
             <div key={i} className={cn("flex gap-2", m.role === "user" && "justify-end")}>
               {m.role === "assistant" && (
@@ -244,6 +270,12 @@ function ChatPage() {
                     <span className="mb-1 block text-xs font-semibold text-muted-foreground" role="status">{tx("Տեղային պատասխան (առանց AI-ի)")}</span>
                   )}
                   <RichText text={m.content} katex={katex} />
+                  {m.role === "assistant" && m.failed && (
+                    <button type="button" onClick={() => retry(i)} disabled={loading}
+                      className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-xs font-semibold hover:bg-muted disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
+                      <RotateCcw className="size-3.5" aria-hidden="true" />{tx("Փորձել կրկին")}
+                    </button>
+                  )}
                 </div>
                 {m.role === "assistant" && !m.failed && !m.offline && (
                   <div className="flex flex-wrap items-center gap-1 px-1" aria-label={lang === "hy" ? "Պատասխանի գործողություններ" : lang === "ru" ? "Действия с ответом" : "Answer actions"}>
@@ -269,6 +301,10 @@ function ChatPage() {
                       <BookOpen className="size-3.5" />
                       {lang === "hy" ? "Այլ օրինակ" : lang === "ru" ? "Другой пример" : "Another example"}
                     </button>
+                    <button type="button" onClick={() => copyAnswer(i, m.content)}
+                      className="inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
+                      {copied === i ? tx("Պատճենված է") : tx("Պատճենել")}
+                    </button>
                     {feedback[i] === "bad" && <span role="status" className="text-xs text-muted-foreground">{lang === "hy" ? "Նշված է որպես սխալ (միայն այս զրույցում)" : lang === "ru" ? "Отмечено в этом чате" : "Marked in this chat"}</span>}
                   </div>
                 )}
@@ -281,6 +317,7 @@ function ChatPage() {
               <Loader2 className="size-4 animate-spin" /> {tx("Պատասխանը պատրաստվում է…")}
             </div>
           )}
+          </div>
           <div ref={endRef} />
         </div>
       )}
