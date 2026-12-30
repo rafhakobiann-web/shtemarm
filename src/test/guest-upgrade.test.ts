@@ -23,6 +23,7 @@ import { isGuestMode, setGuestMode } from "@/lib/guest-mode";
 
 const PROGRESS_KEY = "shtemaran-progress-v1";
 const UPGRADE_KEY = "shtemarm:guest-progress-upgrade:v1";
+const UPGRADE_USER_KEY = "shtemarm:guest-progress-upgrade-user:v1";
 const accountKey = (id: string) => `${PROGRESS_KEY}:user:${id}`;
 
 describe("guest to account progress upgrade", () => {
@@ -70,6 +71,20 @@ describe("guest to account progress upgrade", () => {
     expect(second.answers).toEqual({ "student-2-question": 1 });
     expect(second.answers).not.toHaveProperty("student-1-question");
     expect(JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? "{}")).toEqual(legacy);
+  });
+
+  it("does not transfer a failed guest upgrade to a different account", async () => {
+    recordAnswer("guest-q", true, 20);
+    prepareGuestUpgrade();
+    mocks.maybeSingle.mockRejectedValueOnce(new Error("temporary network failure"));
+
+    await expect(completeGuestUpgrade()).rejects.toThrow("temporary network failure");
+    expect(localStorage.getItem(UPGRADE_USER_KEY)).toBe("student-1");
+
+    mocks.getSession.mockResolvedValue({ data: { session: { user: { id: "student-2" } } }, error: null });
+    await expect(completeGuestUpgrade()).rejects.toThrow("reserved for a different account");
+    expect(mocks.upsert).not.toHaveBeenCalled();
+    expect(localStorage.getItem(UPGRADE_KEY)).toContain("guest-q");
   });
 
   it("merges only the offered guest snapshot with the account progress", async () => {

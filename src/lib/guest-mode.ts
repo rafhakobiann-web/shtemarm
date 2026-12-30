@@ -53,6 +53,16 @@ export function isGuestLearningPath(path: string): boolean {
  */
 let activeLearningUserId: string | null | undefined = undefined;
 export function setLearningUserId(userId: string | null | undefined): void {
+  const previousUserId = activeLearningUserId;
+  if (previousUserId && userId === null && typeof window !== "undefined") {
+    // Do not carry an earlier anonymous session into the next signed-out visit.
+    try {
+      for (let i = window.sessionStorage.length - 1; i >= 0; i--) {
+        const key = window.sessionStorage.key(i);
+        if (key?.startsWith("shtemarm:anonymous-session:")) window.sessionStorage.removeItem(key);
+      }
+    } catch { /* Session storage may be blocked. */ }
+  }
   activeLearningUserId = userId;
   if (typeof window !== "undefined") window.dispatchEvent(new Event("shtemarm:learning-user-changed"));
 }

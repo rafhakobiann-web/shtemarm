@@ -14,6 +14,8 @@ export type Progress = {
 
 const KEY = "shtemaran-progress-v1";
 const GUEST_UPGRADE_KEY = "shtemarm:guest-progress-upgrade:v1";
+const GUEST_UPGRADE_USER_KEY = "shtemarm:guest-progress-upgrade-user:v1";
+let pendingGuestProgressUserId: string | null = null;
 const userProgressKey = (userId: string) => `${KEY}:user:${userId}`;
 const empty: Progress = { answers: {}, xp: 0, streak: 0, lastDay: "", exams: [], mode: "game" };
 let pendingGuestProgress: Progress | null = null;
@@ -101,10 +103,11 @@ export function update(fn: (p: Progress) => Progress) {
 export function resetGuestProgress() {
   activeUserId = null;
   pendingGuestProgress = null;
+  pendingGuestProgressUserId = null;
   state = normalizeProgress(null);
   loaded = true;
   if (typeof window !== "undefined") {
-    try { window.localStorage.removeItem(GUEST_UPGRADE_KEY); } catch { /* storage unavailable */ }
+    try { window.localStorage.removeItem(GUEST_UPGRADE_KEY); window.localStorage.removeItem(GUEST_UPGRADE_USER_KEY); } catch { /* storage unavailable */ }
   }
   subs.forEach((f) => f());
 }
@@ -131,8 +134,12 @@ export function activateProgressAccount(userId: string | null) {
 export function prepareGuestUpgrade() {
   load();
   pendingGuestProgress = normalizeProgress(state);
+  pendingGuestProgressUserId = null;
   if (typeof window === "undefined") return;
-  try { window.localStorage.setItem(GUEST_UPGRADE_KEY, JSON.stringify(pendingGuestProgress)); } catch { /* keep the in-memory snapshot */ }
+  try {
+    window.localStorage.setItem(GUEST_UPGRADE_KEY, JSON.stringify(pendingGuestProgress));
+    window.localStorage.removeItem(GUEST_UPGRADE_USER_KEY);
+  } catch { /* keep the in-memory snapshot */ }
 }
 
 function readPendingGuestProgress(): Progress | null {
@@ -213,6 +220,17 @@ export function completeGuestUpgrade(): Promise<void> {
     if (sessionError) throw sessionError;
     const uid = sessionData.session?.user.id;
     if (!uid) throw new Error("Sign in required");
+    const reservedUserId = pendingGuestProgressUserId ?? (() => {
+      try { return window.localStorage.getItem(GUEST_UPGRADE_USER_KEY); }
+      catch { return null; }
+    })();
+    if (reservedUserId && reservedUserId !== uid) {
+      throw new Error("Guest progress upgrade is reserved for a different account");
+    }
+    if (!reservedUserId) {
+      pendingGuestProgressUserId = uid;
+      try { window.localStorage.setItem(GUEST_UPGRADE_USER_KEY, uid); } catch { /* keep the in-memory reservation */ }
+    }
     activateProgressAccount(uid);
     const guestProgress = readPendingGuestProgress();
     const { data: row, error } = await supabase.from("user_progress").select("data").eq("user_id", uid).maybeSingle();
@@ -228,8 +246,9 @@ export function completeGuestUpgrade(): Promise<void> {
     }
     await pushRemote();
     pendingGuestProgress = null;
+    pendingGuestProgressUserId = null;
     if (typeof window !== "undefined") {
-      try { window.localStorage.removeItem(GUEST_UPGRADE_KEY); } catch { /* storage unavailable */ }
+      try { window.localStorage.removeItem(GUEST_UPGRADE_KEY); window.localStorage.removeItem(GUEST_UPGRADE_USER_KEY); } catch { /* storage unavailable */ }
     }
   })().finally(() => { upgradePromise = null; });
   return upgradePromise;
