@@ -322,3 +322,50 @@
     page-break-before: always;
   }
 }
+
+
+  /* Optional dark-paper output. Select it in the print toolbar before opening
+     the browser print dialog; the white paper palette remains the default. */
+  html[data-print-theme="dark"] body,
+  html[data-print-theme="dark"] body:has(.sht-exam-print-sheet) {
+    background: #0b1220 !important;
+    color: #f8fafc !important;
+    color-scheme: dark;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet,
+  html[data-print-theme="dark"] .assessment-paper {
+    background: #0b1220 !important;
+    color: #f8fafc !important;
+    border-color: #475569 !important;
+    color-scheme: dark;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet *,
+  html[data-print-theme="dark"] .assessment-paper * {
+    color: #e5e7eb !important;
+    border-color: #475569 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet .question-card,
+  html[data-print-theme="dark"] .sht-exam-print-sheet .passage,
+  html[data-print-theme="dark"] .assessment-paper .question-card,
+  html[data-print-theme="dark"] .assessment-paper .passage,
+  html[data-print-theme="dark"] .assessment-paper li {
+    background: #172033 !important;
+    color: #e5e7eb !important;
+    border-color: #475569 !important;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet .sht-exam-print-label,
+  html[data-print-theme="dark"] .sht-exam-print-sheet .sht-exam-print-answer {
+    color: #cbd5e1 !important;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet button.sht-print-choice {
+    background: #0b1220 !important;
+    color: #f8fafc !important;
+    border-color: #94a3b8 !important;
+  }
+  html[data-print-theme="dark"] .assessment-paper .answer-key {
+    border-color: #475569 !important;
+  }

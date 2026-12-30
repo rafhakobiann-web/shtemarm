@@ -52,10 +52,10 @@ describe("smooth scrolling is accessible and avoids expensive repaints", () => {
     expect(css).toContain("prefers-reduced-motion: reduce");
     expect(nav).toContain("pb-[env(safe-area-inset-bottom)]");
   });
-  it("keeps four stable, accessible mobile destinations", () => {
+  it("keeps five stable, accessible mobile destinations", () => {
     const nav = source("src/components/MobileNav.tsx");
     expect(nav).toContain("MOBILE_TAB_TARGETS");
-    expect(nav).toContain("grid-cols-4");
+    expect(nav).toContain("grid-cols-5");
     expect(nav).toContain("min-h-16");
     expect(nav).toContain('"/dashboard"');
     expect(nav).toContain('"/explore"');

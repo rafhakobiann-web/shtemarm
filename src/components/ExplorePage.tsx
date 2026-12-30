@@ -9,6 +9,7 @@ import {
   Compass,
   Dna,
   LibraryBig,
+  Languages,
   Search,
   UserRound,
   X,
@@ -221,35 +222,61 @@ const UI = {
   },
 } satisfies Record<Language, Record<string, string>>;
 
+/** Only the tools that belong to a subject appear under its name. */
+const SUBJECT_TOOL_PATHS: Record<string, readonly string[]> = {
+  english: ["/english-grammar", "/english-tests", "/vocabulary"],
+  math: ["/formulas", "/math-videos", "/calc"],
+  armenian: ["/solutions"],
+  history: [],
+  biology: [],
+  physics: [],
+  chemistry: [],
+  geography: [],
+  russian: [],
+};
+
 function SubjectLink({ item, lang, label }: { item: SubjectEntry; lang: Language; label: string }) {
-  const body = (
+  const tools = (SUBJECT_TOOL_PATHS[item.id] ?? [])
+    .map((path) => STUDY_TOOL_LINKS.find((tool) => tool.to === path))
+    .filter((tool): tool is (typeof STUDY_TOOL_LINKS)[number] => Boolean(tool));
+  const titleContent = (
     <>
-      <div className="explore-subject-mark" aria-hidden="true">
-        {item.marker}
-      </div>
-      <div className="min-w-0 flex-1 space-y-1.5">
-        <h3 className="break-words text-base font-black leading-tight text-foreground">
-          {item.title[lang]}
-        </h3>
-        <p className="text-xs leading-5 text-muted-foreground">{item.detail[lang]}</p>
-      </div>
+      <span className="min-w-0 flex-1 break-words text-base font-black leading-tight text-foreground">
+        {item.title[lang]}
+      </span>
       <span className="explore-subject-arrow" aria-hidden="true">
         <ArrowRight className="size-5" />
       </span>
       <span className="sr-only">{label}</span>
     </>
   );
-  const cls = `explore-subject-card group flex min-h-[116px] min-w-0 items-start gap-3 rounded-[1.15rem] border bg-card p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`;
-  if (item.kind === "dashboard")
-    return (
-      <Link to="/dashboard" search={{ subject: item.id }} className={cls}>
-        {body}
-      </Link>
-    );
+  const titleClass =
+    "flex min-h-12 min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
   return (
-    <Link to="/subject/$subject" params={{ subject: item.id }} className={cls}>
-      {body}
-    </Link>
+    <div className="explore-subject-card flex min-w-0 flex-col gap-3 rounded-[1.15rem] border bg-card p-4">
+      {item.kind === "dashboard" ? (
+        <Link to="/dashboard" search={{ subject: item.id }} className={titleClass}>
+          {titleContent}
+        </Link>
+      ) : (
+        <Link to="/subject/$subject" params={{ subject: item.id }} className={titleClass}>
+          {titleContent}
+        </Link>
+      )}
+      {tools.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {tools.map((tool) => (
+            <Link
+              key={tool.to}
+              to={tool.to}
+              className="inline-flex min-h-9 items-center rounded-lg border px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              {tool.title[lang]}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -412,7 +439,7 @@ export function ExplorePage() {
         </p>
       </div>
 
-      <nav aria-label={t.all} className="explore-filters flex flex-wrap gap-2">
+      <nav aria-label={t.all} className="explore-filters grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {filterOptions.map(({ id, label, count }) => (
           <button
             type="button"
@@ -420,7 +447,7 @@ export function ExplorePage() {
             aria-label={label}
             aria-pressed={filter === id}
             onClick={() => setFilter(id)}
-            className="explore-filter-tab inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-primary"
+            className="explore-filter-tab inline-flex min-h-11 items-center justify-center gap-2 border px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-primary"
           >
             <span>{label}</span>
             {id !== "all" && (
@@ -490,6 +517,11 @@ export function ExplorePage() {
             <p className="text-sm text-muted-foreground">{t.examHint}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <Link to="/level-test/$level" params={{ level: "placement" }} className="explore-quick-link">
+              <Languages className="size-5 text-primary" />
+              {lang === "hy" ? "Անգլերենի արագ մակարդակի թեստ" : lang === "ru" ? "Быстрый тест уровня английского" : "Quick English level test"}
+              <ArrowRight className="ml-auto size-4" />
+            </Link>
             {examSubjectMatches(0) && (
               <Link
                 to="/exam/$subject"

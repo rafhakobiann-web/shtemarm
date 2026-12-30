@@ -25,7 +25,7 @@
     }
   },
   {
-    "id": "linear-equations",
+    "id": "linear-equation",
     "area": "equations",
     "level": "basic",
     "tags": [
@@ -37,14 +37,14 @@
       "ru": "Уравнения"
     },
     "title": {
-      "hy": "Գծային հավասարումներ",
-      "en": "Linear equations",
-      "ru": "Линейные уравнения"
+      "hy": "Գծային հավասարում մեկ անհայտով",
+      "en": "Linear equation in one unknown",
+      "ru": "Линейное уравнение с одним неизвестным"
     },
     "description": {
-      "hy": "Գծային հավասարման լուծումը և կիրառությունը։",
-      "en": "Solving linear equations and using them in problems.",
-      "ru": "Решение линейных уравнений и их применение."
+      "hy": "Քայլ առ քայլ լուծում՝ 2x + 6 = 10 հավասարման օրինակով, և պատասխանի ստուգում։",
+      "en": "A step-by-step solution of 2x + 6 = 10, followed by checking the answer.",
+      "ru": "Пошаговое решение уравнения 2x + 6 = 10 и проверка ответа."
     }
   },
   {

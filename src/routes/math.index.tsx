@@ -8,6 +8,7 @@ import { MathContent } from "@/components/MathText";
 import { ArrowLeft, Loader2, Timer, RefreshCw, Trophy, ListChecks, Printer } from "@/components/icons";
 import { useMathProgress, isRight, isOpenTask } from "@/lib/math-progress";
 import { Button } from "@/components/ui/button";
+import { PrintThemeControl } from "@/components/PrintThemeControl";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";
 import { Slider } from "@/components/ui/slider";
 import { z } from "zod";
@@ -591,6 +592,7 @@ function MathPage() {
           <ArrowLeft className="size-4" /> {tx("Գլխավոր էջ")}
         </Link>
         <Link to="/math/books" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline">{tx("Գրքեր")} →</Link>
+        <Link to="/math-videos" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline">{tx("Տեսադասեր")} →</Link>
       </div>
 
       {!exam ? (
@@ -806,9 +808,9 @@ function MathPage() {
               </p>
             </div>
             <div className="flex items-center gap-3">
-              {submitted && <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+              {submitted && <><PrintThemeControl /><Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
                 <Printer className="mr-1 size-4" />{tx("Ներբեռնել PDF / Տպել")}
-              </Button>}
+              </Button></>}
               <span className="flex items-center gap-1 font-mono text-sm">
                 <Timer className="size-4" />
                 {Math.floor(displaySeconds / 60)}:{String(displaySeconds % 60).padStart(2, "0")}

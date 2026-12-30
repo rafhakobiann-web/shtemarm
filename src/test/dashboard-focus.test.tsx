@@ -116,7 +116,8 @@ describe("dashboard focuses on the actual student's work", () => {
     expect(screen.queryByRole("link", { name: /My Profile/ })).not.toBeInTheDocument();
     expect(screen.getByText("questions answered")).toBeInTheDocument();
     expect(screen.getByText("questions to review")).toBeInTheDocument();
-    expect(container.querySelectorAll(".sht-quiet-overview")).toHaveLength(1);
+    expect(container.querySelectorAll(".ans-hero")).toHaveLength(1);
+    expect(container.querySelectorAll(".ans-bubble")).toHaveLength(20);
     expect(container.querySelectorAll(".academy-bento")).toHaveLength(0);
     expect(
       container.querySelectorAll("select, [role=progressbar], [data-achievement]"),
@@ -143,9 +144,7 @@ describe("dashboard focuses on the actual student's work", () => {
     for (const route of ['to="/math"', 'to="/history"', 'to="/biology"'])
       expect(explore).toContain(route);
     expect(dashboard).toContain("<DashboardOverview name={name} progress={progress} />");
-    expect(readFileSync("src/routes/profile.tsx", "utf8")).toContain(
-      "<DashboardFocus name={name} progress={progress} subjects={subjects} showGreeting={false} />",
-    );
+    expect(readFileSync("src/routes/profile.tsx", "utf8")).toContain('aria-labelledby="account-heading"');
     expect(readFileSync("src/components/AppHeader.tsx", "utf8")).toContain('<Link to="/"');
   });
 });

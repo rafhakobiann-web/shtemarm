@@ -17,7 +17,9 @@ describe("Shtemarm Academy final design tokens", () => {
     expect(css).toContain("--primary-foreground: oklch(0.99 0.004 82)");
     expect(css).toContain("--ring: oklch(0.43 0.105 20)");
     expect(css).toContain("--primary: oklch(0.72 0.09 24)");
-    expect(readFileSync("public/shtemarm-logo.svg", "utf8")).toContain("#0B766B");
+    const logo = readFileSync("public/shtemarm-logo.svg", "utf8");
+    expect(logo).toContain("Shtemarm mascot");
+    expect(logo).toContain("#0B8881");
   });
   it("defaults to the calm solid theme and keeps accessibility options",()=>{
     expect(DEFAULT_APPEARANCE.surface).toBe("shtemtheme");
@@ -48,7 +50,7 @@ describe("Shtemarm Academy final design tokens", () => {
     expect(header).toContain('to="/study-tools"');
   });
   it("keeps four stable study destinations visible on phones", () => {
-    expect(mobile).toContain("grid-cols-4");
+    expect(mobile).toContain("grid-cols-5");
     expect(mobile).toContain("min-h-16");
     expect(mobile).toContain('to: "/dashboard"');
     expect(mobile).toContain('to: "/explore"');

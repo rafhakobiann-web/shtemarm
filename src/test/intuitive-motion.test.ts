@@ -37,7 +37,7 @@ describe("Shtemarm intuitive interactive motion", () => {
   it("keeps mobile navigation as four stable, non-drag destinations", () => {
     const dock = source("src/components/MobileNav.tsx");
     expect(dock).toContain("MOBILE_TAB_TARGETS");
-    expect(dock).toContain("grid-cols-4");
+    expect(dock).toContain("grid-cols-5");
     expect(dock).toContain("sht-quiet-mobile-nav");
     expect(dock).not.toContain("data-dragging");
     expect(dock).not.toContain("mobile-liquid-track");

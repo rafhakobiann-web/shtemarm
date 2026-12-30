@@ -1,3 +1,4 @@
+import shtemthemeLogo from "@/assets/shtemtheme-logo.svg";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -126,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "icon", href: "/shtemtheme-logo.svg", type: "image/svg+xml" },
+      { rel: "icon", href: shtemthemeLogo, type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -165,7 +166,7 @@ function RootComponent() {
   return <ActiveApp />;
 }
 
-const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos", "/changelog", "/feedback", "/support"]);
+const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/download", "/math-videos", "/changelog", "/feedback", "/support", "/english-tests", "/english-grammar"]);
 // Signed-out visitors may open the dashboard, book and section pages for a short
 // answer trial (see src/lib/guest-trial.ts). Every other page still needs sign-in.
 const GUEST_TRIAL_PATH = /^\/(dashboard|book\/\d+|study\/\d+\/\d+)$/;

@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {matchesSearch,normalizeSearch,searchBookCatalog,searchLoadedBooks} from "@/lib/smartSearch";
+import {matchesSearch,normalizeSearch,searchBookCatalog,searchLoadedBooks,suggestSpelling} from "@/lib/smartSearch";
 import type {Book} from "@/lib/books";
 
 describe("smart search",()=>{
@@ -18,5 +18,18 @@ describe("smart search",()=>{
     const hits=searchLoadedBooks(books,"կարևոր");
     expect(hits).toMatchObject([{bookId:21,kind:"question",section:1}]);
     expect(searchLoadedBooks(books,"missing")).toEqual([]);
+  });
+  it("suggests the closest known word for a misspelled query",()=>{
+    const vocabulary=["mathematics","history","armenia","շտեմարան"];
+    expect(suggestSpelling("Mathmatics",vocabulary)).toBe("mathematics");
+    expect(suggestSpelling("histroy armenia",vocabulary)).toBe("history armenia");
+    expect(suggestSpelling("շտեմբան",vocabulary)).toBe("շտեմարան");
+  });
+
+  it("returns no suggestion when every word is known or unrelated",()=>{
+    const vocabulary=["mathematics","history"];
+    expect(suggestSpelling("mathematics",vocabulary)).toBeNull();
+    expect(suggestSpelling("xyz qq",vocabulary)).toBeNull();
+    expect(suggestSpelling("   ",vocabulary)).toBeNull();
   });
 });

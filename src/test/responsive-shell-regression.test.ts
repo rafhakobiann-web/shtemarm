@@ -21,7 +21,7 @@ describe("Responsive Shtemarm layout and navigation regressions", () => {
 
   it("keeps mobile navigation simple, stable, and opaque", () => {
     expect(dock).toContain("MOBILE_TAB_TARGETS");
-    expect(dock).toContain("grid-cols-4");
+    expect(dock).toContain("grid-cols-5");
     expect(dock).toContain("sht-quiet-mobile-nav");
     expect(dock).not.toContain("mobile-liquid-dock");
     expect(dock).toContain("studyFocus");

@@ -15,7 +15,7 @@ describe("approved Shtemarm dashboard and tutor choices",()=>{
     expect(tools).toContain('to: "/study-plan"');
     expect(tools).toContain('to: "/mistakes"');
     expect(tools).toContain('to: "/chat"');
-    expect(profile).toContain("DashboardFocus");
+    expect(profile).toContain("SettingsPanel");
     expect(page).not.toContain('to="/auth" className="inline-flex shrink-0');
   });
  it("persists only tutor mode and not private chat messages or signed context",()=>{

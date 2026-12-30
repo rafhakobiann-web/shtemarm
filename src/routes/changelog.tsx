@@ -17,6 +17,26 @@ export const Route = createFileRoute("/changelog")({
 
 const updates = [
   {
+    date: "December 30, 2026",
+    label: "Simpler menus, search and settings",
+    title: "Easier to find what you need",
+    titleHy: "Ավելի հեշտ է գտնել այն, ինչ պետք է",
+    titleRu: "Проще найти нужное",
+    icon: Wrench,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "🧭", en: "The bottom menu now has five clear sections: Home, Subjects, Tests, AI teacher and Tools. Settings are at the top.", hy: "Ներքևի մենյուն հիմա ունի հինգ պարզ բաժին՝ Գլխավոր, Առարկաներ, Թեստեր, AI ուսուցիչ և Գործիքներ։ Կարգավորումները վերևում են։", ru: "Нижнее меню теперь состоит из пяти понятных разделов: Главная, Предметы, Тесты, AI-учитель и Инструменты. Настройки — наверху." },
+      { emoji: "🛑", en: "If you leave a test before finishing, we now ask you to confirm first.", hy: "Եթե թեստը չավարտած դուրս ես գալիս, հիմա նախ հարցնում ենք՝ համոզվա՞ծ ես։", ru: "Если вы уходите из теста, не закончив его, мы сначала спросим, уверены ли вы." },
+      { emoji: "🎯", en: "The home page now shows 20 small circles that follow your progress.", hy: "Գլխավոր էջում հիմա 20 փոքր շրջան կա, որոնք ցույց են տալիս քո առաջընթացը։", ru: "На главной странице теперь 20 кружков, которые показывают ваш прогресс." },
+      { emoji: "🔍", en: "Search opens in its own window. If you spell a word wrong, we suggest the right one. (Coming soon)", hy: "Որոնումը բացվում է առանձին պատուհանում։ Եթե բառը սխալ ես գրել, կառաջարկենք ճիշտը։ (Շուտով)", ru: "Поиск открывается в отдельном окне. Если вы ошиблись в слове, мы предложим правильный вариант. (Скоро)" },
+      { emoji: "👤", en: "The My account page now shows your progress, points, days in a row and the achievements you have unlocked. (Coming soon)", hy: "«Իմ հաշիվը» էջում հիմա երևում են քո առաջընթացը, միավորները, անընդմեջ օրերը և բացված նվաճումները։ (Շուտով)", ru: "На странице «Мой аккаунт» теперь видны ваш прогресс, баллы, дни подряд и открытые достижения. (Скоро)" },
+      { emoji: "⚙️", en: "Settings are split into clear parts, and the AI teacher settings are easier to read. (Coming soon)", hy: "Կարգավորումները բաժանված են պարզ մասերի, իսկ AI ուսուցչի կարգավորումները ավելի հեշտ են կարդալ։ (Շուտով)", ru: "Настройки разделены на понятные части, а настройки AI-учителя стали проще для чтения. (Скоро)" },
+      { emoji: "🤖", en: "The first screen of the AI teacher is simpler. (Coming soon)", hy: "AI ուսուցչի սկզբնական էկրանն ավելի պարզ է դարձել։ (Շուտով)", ru: "Первый экран AI-учителя стал проще. (Скоро)" },
+      { emoji: "📱", en: "On phones, the buttons on the Subjects page now line up evenly, and the menu lines are softer. (Coming soon)", hy: "Հեռախոսում «Առարկաներ» էջի կոճակները հիմա հավասար են դասավորված, իսկ մենյուի գծերը՝ ավելի թեթև։ (Շուտով)", ru: "На телефоне кнопки на странице «Предметы» теперь выровнены, а линии меню стали мягче. (Скоро)" },
+      { emoji: "🎬", en: "Two new math video lessons are being made: linear equations and the Pythagorean theorem.", hy: "Պատրաստվում են մաթեմատիկայի երկու նոր տեսադաս՝ գծային հավասարումներ և Պյութագորասի թեորեմ։", ru: "Готовятся два новых видеоурока по математике: линейные уравнения и теорема Пифагора." },
+    ],
+  },
+  {
     date: "December 27, 2026",
     label: "Math video lessons",
     title: "Learn math with visual explanations",
