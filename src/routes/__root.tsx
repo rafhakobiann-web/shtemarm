@@ -13,9 +13,7 @@ import {
 } from "@tanstack/react-router";
 import { Fragment, useEffect, type ReactNode } from "react";
 import "../site-styles.css";
-import { ChristmasTree } from "@/components/ChristmasTree";
 import { GlobalSnow } from "@/components/GlobalSnow";
-import { SnowPlayground } from "@/components/SnowPlayground";
 import { GuestModeNotice } from "@/components/GuestAccess";
 import { isGuestLearningPath, setLearningUserId, useGuestMode } from "@/lib/guest-mode";
 import { StudyTutorDrawer } from "@/components/StudyTutorDrawer";
@@ -24,7 +22,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "@/components/AppHeader";
 import { RelaunchScreen } from "@/components/RelaunchScreen";
 import { MobileNav } from "@/components/MobileNav";
-import { PersonalizationControls } from "@/components/PersonalizationControls";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase, hasSupabaseConfig, ensureBrowserSupabaseConfig } from "@/integrations/supabase/client";
 import { readOnboarding, ONBOARDING_CHANGED } from "@/lib/onboarding";
@@ -261,16 +258,13 @@ function ActiveApp() {
   return (
     <QueryClientProvider client={queryClient}>
       <GlobalSnow />
-      <SnowPlayground />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a className="skip-link" href="#main-content">Skip to content</a>
       {!publicView && <AppHeader />}
-      {!publicView && <PersonalizationControls inline />}
       <main id="main-content" data-study-focus={practiceView ? "true" : undefined} tabIndex={-1} className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10">
         <GuestModeNotice />
         <TranslationProvider><AuthBoundary><Outlet /></AuthBoundary></TranslationProvider>
       </main>
-      <ChristmasTree />
       {!publicView && <MobileNav />}
       <StudyTutorDrawer showLauncher={false} />
       <Toaster />

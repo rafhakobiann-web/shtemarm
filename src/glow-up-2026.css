@@ -266,6 +266,60 @@
   .welcome-offer-compact { grid-template-columns: auto minmax(0, 1fr); }
 }
 
+/* Motion across all features: one shared ease, short offsets, transform/opacity only. */
+.site-header nav a svg {
+  transition: transform 220ms var(--glow-ease), color 180ms ease;
+}
+.site-header nav a:hover svg { transform: translateY(-1px); }
+.site-header nav a[aria-current="page"] svg { transform: scale(1.08); }
+
+/* Sheets, dialogs, menus and popovers settle in with the same calm curve. */
+[data-state="open"].fixed,
+[role="dialog"][data-state="open"],
+[role="alertdialog"][data-state="open"],
+[role="menu"][data-state="open"],
+[role="listbox"][data-state="open"] {
+  animation-duration: 260ms !important;
+  animation-timing-function: var(--glow-ease) !important;
+}
+[data-state="closed"].fixed,
+[role="dialog"][data-state="closed"],
+[role="alertdialog"][data-state="closed"],
+[role="menu"][data-state="closed"],
+[role="listbox"][data-state="closed"] {
+  animation-duration: 170ms !important;
+  animation-timing-function: var(--glow-ease-soft) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main#main-content :is(.grid, .sl-tiles, .sht-home-subject-grid, .academy-bento) > :is(a, article, button, .sl-tile, .glass) {
+    animation: glow-enter 360ms var(--glow-ease) backwards;
+  }
+  main#main-content :is(.grid, .sl-tiles, .sht-home-subject-grid, .academy-bento) > :nth-child(2) { animation-delay: 30ms; }
+  main#main-content :is(.grid, .sl-tiles, .sht-home-subject-grid, .academy-bento) > :nth-child(3) { animation-delay: 60ms; }
+  main#main-content :is(.grid, .sl-tiles, .sht-home-subject-grid, .academy-bento) > :nth-child(4) { animation-delay: 90ms; }
+  main#main-content :is(.grid, .sl-tiles, .sht-home-subject-grid, .academy-bento) > :nth-child(5) { animation-delay: 120ms; }
+  main#main-content :is(.grid, .sl-tiles, .sht-home-subject-grid, .academy-bento) > :nth-child(n+6) { animation-delay: 150ms; }
+
+  details[open] > :not(summary),
+  [role="tabpanel"] {
+    animation: glow-enter 280ms var(--glow-ease) backwards;
+  }
+
+  details > summary { transition: color 180ms ease; }
+  details > summary:hover { color: var(--primary); }
+
+  .answer-option,
+  .study-answer-option {
+    transition: transform 160ms var(--glow-ease), border-color 180ms ease, background-color 180ms ease;
+  }
+  .answer-option:active:not(:disabled),
+  .study-answer-option:active:not(:disabled) { transform: scale(0.995); }
+
+  .mobile-liquid-icon { transition: transform 220ms var(--glow-ease), color 180ms ease; }
+  .mobile-liquid-tab:active .mobile-liquid-icon { transform: scale(0.9); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:not(.user-high-contrast) *,
   html:not(.user-high-contrast) *::before,

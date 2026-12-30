@@ -77,7 +77,7 @@ export function AppHeader() {
   }, []);
 
   const close = () => setOpen(false);
-  const navClass = "inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary";
+  const navClass = "inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary lg:px-3.5";
   const menuClass = "flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary";
   const route = location.pathname;
   const navSection = getMobileNavIndex(route, typeof location.hash === "string" ? location.hash : "");
@@ -95,12 +95,12 @@ export function AppHeader() {
           <span className="truncate text-base font-black tracking-tight text-foreground sm:text-lg">Shtemarm</span>
         </Link>
 
-        <nav aria-label={t.nav} className="hidden items-center gap-1 lg:flex">
-          <Link to="/dashboard" className={navClass+" "+current(route==="/dashboard")}><House className="size-4"/>{t.home}</Link>
-          <Link to="/explore" className={navClass+" "+current(exploreActive)}><Compass className="size-4"/>{t.explore}</Link>
-          <Link to="/explore" hash="exams" className={navClass+" "+current(examActive)}><GraduationCap className="size-4"/>{t.exams}</Link>
-          <Link to="/study-tools" className={navClass+" "+current(navSection===4)}><Wrench className="size-4"/>{t.tools}</Link>
-          <Link to="/profile" className={navClass+" "+current(profileActive)}><UserRound className="size-4"/>{t.profile}</Link>
+        <nav aria-label={t.nav} className="hidden items-center gap-0.5 lg:flex lg:gap-1">
+          <Link to="/dashboard" aria-current={route==="/dashboard"?"page":undefined} className={navClass+" "+current(route==="/dashboard")}><House className="size-4 shrink-0"/><span className="whitespace-nowrap">{t.home}</span></Link>
+          <Link to="/explore" aria-current={exploreActive?"page":undefined} className={navClass+" "+current(exploreActive)}><Compass className="size-4 shrink-0"/><span className="whitespace-nowrap">{t.explore}</span></Link>
+          <Link to="/explore" hash="exams" aria-current={examActive?"page":undefined} className={navClass+" "+current(examActive)}><GraduationCap className="size-4 shrink-0"/><span className="whitespace-nowrap">{t.exams}</span></Link>
+          <Link to="/study-tools" aria-current={navSection===4?"page":undefined} className={navClass+" "+current(navSection===4)}><Wrench className="size-4 shrink-0"/><span className="whitespace-nowrap">{t.tools}</span></Link>
+          <Link to="/profile" aria-current={profileActive?"page":undefined} className={navClass+" "+current(profileActive)}><UserRound className="size-4 shrink-0"/><span className="whitespace-nowrap">{t.profile}</span></Link>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
