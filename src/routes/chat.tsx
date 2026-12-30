@@ -153,12 +153,6 @@ function ChatPage() {
             <h2 id="tutor-mode-title" className="text-sm font-bold">{labels.title}</h2>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">{labels.instruction}</p>
           </div>
-    <details className="w-full text-left">
-      <summary className="cursor-pointer list-none px-1 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground">{tx("Կարգավորումներ")}</summary>
-      <div className="mt-2 space-y-4 rounded-2xl border border-border bg-card/80 p-4">
-        <div>
-          <h2 className="mb-1 text-sm font-bold">{labels.title}</h2>
-          <p className="mb-3 text-xs text-muted-foreground">{labels.instruction}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {(["hint", "explain", "quiz", "adaptive"] as const).map((key) => (
               <button
