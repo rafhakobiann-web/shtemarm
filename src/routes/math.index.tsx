@@ -592,6 +592,7 @@ function MathPage() {
           <ArrowLeft className="size-4" /> {tx("Գլխավոր էջ")}
         </Link>
         <Link to="/math/books" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline">{tx("Գրքեր")} →</Link>
+        <Link to="/math-videos" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline">{tx("Տեսադասեր")} →</Link>
       </div>
 
       {!exam ? (
