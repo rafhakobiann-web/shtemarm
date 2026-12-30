@@ -13,6 +13,7 @@ import { resolvedTheme, setAppearance, useAppearance } from "@/lib/theme";
 import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";
 import { markFeatureSeen, useFeatureSeen } from "@/lib/feature-discovery";
 import { getMobileNavIndex } from "@/components/MobileNav";
+import { SiteSearchDialog } from "@/components/SiteSearch";
 
 const LANG_NAMES: Record<Lang,string> = {hy:"Հայերեն",en:"English",ru:"Русский"};
 
@@ -44,6 +45,7 @@ const COPY = {
 } as const;
 
 export function AppHeader() {
+  const [searchOpen, setSearchOpen] = useState(false);
   const lang = useLang();
   const t = COPY[lang];
   const location = useLocation();
@@ -102,10 +104,11 @@ export function AppHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Link to="/explore" aria-label={lang==="hy"?"Որոնել առարկաներ":lang==="ru"?"Найти предметы":"Find subjects"}
-            className="grid size-11 place-items-center rounded-xl border bg-card text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary lg:hidden">
+          <button type="button" onClick={()=>setSearchOpen(true)} aria-label={lang==="hy"?"Որոնել":lang==="ru"?"Поиск":"Search"}
+            className="grid size-11 place-items-center rounded-xl border bg-card text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
             <Search className="size-5" aria-hidden="true"/>
-          </Link>
+          </button>
+          <SiteSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
           <Link to="/profile" hash="settings" aria-label={lang==="hy"?"Կարգավորումներ":lang==="ru"?"Настройки":"Settings"}
             className="inline-flex size-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
             <Settings className="size-5" aria-hidden="true" />
