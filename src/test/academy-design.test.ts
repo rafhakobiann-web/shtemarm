@@ -50,7 +50,7 @@ describe("Shtemarm Academy final design tokens", () => {
     expect(header).toContain('to="/study-tools"');
   });
   it("keeps four stable study destinations visible on phones", () => {
-    expect(mobile).toContain("grid-cols-4");
+    expect(mobile).toContain("grid-cols-5");
     expect(mobile).toContain("min-h-16");
     expect(mobile).toContain('to: "/dashboard"');
     expect(mobile).toContain('to: "/explore"');

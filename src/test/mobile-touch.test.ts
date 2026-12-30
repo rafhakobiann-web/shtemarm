@@ -64,7 +64,7 @@ describe("Mobile navigation: stable destinations and touch-safe behavior", () =>
     expect(dock).toContain('to: "/explore"');
     expect(dock).toContain('hash: "exams"');
     expect(dock).toContain('to: "/study-tools"');
-    expect(dock).toContain("grid-cols-4");
+    expect(dock).toContain("grid-cols-5");
   });
 
   it("does not use obsolete drag-dock or Liquid Glass interactions", () => {

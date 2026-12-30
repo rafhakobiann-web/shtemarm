@@ -128,7 +128,7 @@ describe("exploration-first information architecture", () => {
   });
 
   it("has a consistent four-tab navigation and keeps personal routes off the main tabs", () => {
-    expect(MOBILE_TAB_TARGETS.map((tab) => tab.id)).toEqual(["home", "explore", "exams", "tools"]);
+    expect(MOBILE_TAB_TARGETS.map((tab) => tab.id)).toEqual(["home", "subjects", "tests", "ai", "tools"]);
     expect(MOBILE_TAB_TARGETS[1].to).toBe("/explore");
     expect(MOBILE_TAB_TARGETS[2].hash).toBe("exams");
     expect(getMobileNavIndex("/explore")).toBe(1);

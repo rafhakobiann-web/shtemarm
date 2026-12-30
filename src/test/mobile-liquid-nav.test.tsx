@@ -27,13 +27,14 @@ afterEach(() => {
 });
 
 describe("Quiet mobile navigation", () => {
-  it("maps four primary destinations to registered routes", () => {
-    expect(MOBILE_TAB_TARGETS).toHaveLength(4);
-    expect(MOBILE_TAB_TARGETS.map(tab => tab.id)).toEqual(["home", "explore", "exams", "tools"]);
+  it("maps five primary destinations to registered routes", () => {
+    expect(MOBILE_TAB_TARGETS).toHaveLength(5);
+    expect(MOBILE_TAB_TARGETS.map(tab => tab.id)).toEqual(["home", "subjects", "tests", "ai", "tools"]);
     const routes = {
       "/dashboard": "src/routes/dashboard.tsx",
       "/explore": "src/routes/explore.tsx",
       "/study-tools": "src/routes/study-tools.tsx",
+      "/chat": "src/routes/chat.tsx",
     } as const;
     for (const tab of MOBILE_TAB_TARGETS) {
       const routeFile = routes[tab.to];
@@ -49,14 +50,14 @@ describe("Quiet mobile navigation", () => {
       ["/explore","",1],["/explore","#exams",2],["/explore","subjects",1],
       ["/book/61","",1],["/study/61/1","",1],["/math/books","",1],
       ["/subject/physics","",1],["/exam/english","",2],["/math","",2],
-      ["/biology","",2],["/study-tools","",3],["/mini-games","",3],
-      ["/flashcards","",3],["/calc","",3],["/chat","",3],["/study-plan","",3],
-      ["/profile","",-1],["/achievements","",3],["/learning-insights","",-1],
-      ["/english-grammar","",3],["/english-tests","",3],["/math-videos","",3],
-      ["/study-library","",3],["/solutions","",3],
-      ["/formulas","",3],["/search","",3],["/learn","",3],["/math/play","",3],
-      ["/assessment-builder","",3],["/vocabulary","",3],["/mistakes","",3],
-      ["/math-handbook","",3],["/math-review","",3],["/study-preferences","",3],
+      ["/biology","",2],["/study-tools","",4],["/mini-games","",4],
+      ["/flashcards","",4],["/calc","",4],["/chat","",3],["/study-plan","",4],
+      ["/profile","",-1],["/achievements","",4],["/learning-insights","",-1],
+      ["/english-grammar","",4],["/english-tests","",4],["/math-videos","",4],
+      ["/study-library","",4],["/solutions","",4],
+      ["/formulas","",4],["/search","",4],["/learn","",4],["/math/play","",4],
+      ["/assessment-builder","",4],["/vocabulary","",4],["/mistakes","",4],
+      ["/math-handbook","",4],["/math-review","",4],["/study-preferences","",4],
       ["/about","",-1],["/download","",-1],["/changelog","",-1],
       ["/practice-history","",-1],["/onboarding","",-1],["/admin/explanations","",-1],["/admin/feedback","",-1],
       ["/biology/original","",1],["/physics/original","",1],["/physics/books","",1],["/history-book","",1],
@@ -65,17 +66,17 @@ describe("Quiet mobile navigation", () => {
     for (const [path,hash,index] of scenarios)
       expect(getMobileNavIndex(path,hash), path + "#" + hash).toBe(index);
     for (const tool of STUDY_TOOL_LINKS)
-      expect(getMobileNavIndex(tool.to), tool.to).toBe(3);
+      expect(getMobileNavIndex(tool.to), tool.to).toBe(4);
   });
 
-  it("renders four accessible, keyboard-reachable links", () => {
+  it("renders five accessible, keyboard-reachable links", () => {
     mockLocation.pathname = "/study-tools";
     const view = render(<MobileNav/>);
     const nav = screen.getByRole("navigation", {name:"Արագ նավարկում"});
     const links = within(nav).getAllByRole("link");
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(5);
     expect(links.map(link => link.getAttribute("href"))).toEqual([
-      "/dashboard", "/explore", "/explore#exams", "/study-tools",
+      "/dashboard", "/explore", "/explore#exams", "/chat", "/study-tools",
     ]);
     expect(within(nav).getByRole("link", {name:"Գործիքներ"})).toHaveAttribute("aria-current", "page");
     expect(nav.className).toContain("sht-quiet-mobile-nav");
@@ -83,10 +84,10 @@ describe("Quiet mobile navigation", () => {
     view.unmount();
   });
 
-  it("hides the mobile dock during question sessions", () => {
+  it("keeps the mobile dock visible during question sessions so leaving can be confirmed", () => {
     mockLocation.pathname = "/study/61/1";
     const view = render(<MobileNav/>);
-    expect(view.container.querySelector(".sht-quiet-mobile-nav")).toHaveAttribute("hidden");
+    expect(view.container.querySelector(".sht-quiet-mobile-nav")).not.toHaveAttribute("hidden");
     view.unmount();
   });
 
