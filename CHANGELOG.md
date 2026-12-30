@@ -1,16 +1,16 @@
 # 🗞️ Shtemarm — Changelog
 
-## 🟣 December 30, 2026 — Clearer navigation, search and settings
-- 🧭 The bottom bar has five clear places: Home, Subjects, Tests, AI teacher and Tools. Settings moved to the header. (Merged)
-- 🛑 Leaving a test that is still in progress now asks for confirmation first. (Merged)
-- 🎯 The home screen shows 20 answer-sheet bubbles that reflect real progress. (Merged)
-- 🔍 Search opens in a window over a blurred page and suggests the right spelling with "Did you mean?". (Draft, not released)
-- 👤 The My account page shows progress, XP, day streak and unlocked achievements. (Draft, not released)
-- ⚙️ Settings are split into clear sections, and AI teacher settings are easier to read. (Draft, not released)
-- 🤖 The empty AI teacher screen is simpler. (Draft, not released)
-- 📱 Subject filter tabs line up evenly on phones, and menu dividers are subtler in dark mode. (Draft, not released)
-- 🎬 Two math video lessons are being prepared: linear equations and the Pythagorean theorem. Armenian text still needs teacher review.
-- A merged PR does not prove that a change is live. Draft items are not released yet.
+## 🟣 December 30, 2026 — Simpler menus, search and settings
+- 🧭 The bottom menu now has five clear sections: Home, Subjects, Tests, AI teacher and Tools. Settings are at the top.
+- 🛑 If you leave a test before finishing, we now ask you to confirm first.
+- 🎯 The home page now shows 20 small circles that follow your progress.
+- 🔍 Search opens in its own window. If you spell a word wrong, we suggest the right one. (Coming soon)
+- 👤 The My account page shows your progress, points, days in a row and unlocked achievements. (Coming soon)
+- ⚙️ Settings are split into clear parts, and AI teacher settings are easier to read. (Coming soon)
+- 🤖 The first screen of the AI teacher is simpler. (Coming soon)
+- 📱 On phones, the buttons on the Subjects page line up evenly, and the menu lines are softer. (Coming soon)
+- 🎬 Two new math video lessons are being made: linear equations and the Pythagorean theorem.
+
 ## 🟣 December 25, 2026 — Premium dark look and Android 0.4.0
 - 🎨 Refined the dark theme with a deeper background, warmer text and gold accents.
 - 📱 Android app official release 0.4.0 (build 14).
