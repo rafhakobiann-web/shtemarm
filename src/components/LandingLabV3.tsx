@@ -22,11 +22,11 @@ const L = {
     sectionTag: "Shtemarm-ի ներսում", sectionTitle: "Սովորելն սկսվում է գործողությունից", sectionText: "Սեղմիր, ընտրիր, շրջիր․ ամեն մի հնարավորությունը ստեղծված է սովորելու համար։",
     flashTitle: "Բառաքարտեր, որոնք արձագանքում են քեզ", flip: "Սեղմիր՝ շրջելու համար", know: "Գիտեմ", repeat: "Կրկնել",
     repeats: "Կրկնելու նշումներ", swipe: "Սահեցրու աջ՝ կրկնելու, ձախ՝ անցնելու համար",
-    tutorTitle: "Ոչ միայն պատասխան․ հասկանալի բացատրություն", tutorText: "Ընտրիր հարց՝ քայլ առ քայլ լուծման օրինակ տեսնելու համար։",
+    tutorTitle: "Ոչ միայն պատասխան․ հասկանալի բացատրություն", tutorText: "Ընտրիր հարց՝ բացատրության օրինակ տեսնելու համար։ Սա ուղիղ AI զրույց չէ։",
     prompt1: "Ինչո՞ւ է x = 4", prompt2: "Ի՞նչ է Present Simple-ը",
     reply1: "2x + 6 = 14 հավասարման երկու կողմերից հանում ենք 6՝ ստանալով 2x = 8։ Այնուհետև բաժանում ենք 2-ի՝ x = 4։",
     reply2: "Present Simple-ը նկարագրում է սովորություններ և կրկնվող գործողություններ։ Օրինակ՝ She reads every day։",
-    teacher: "Դիտել լուծված օրինակները", readingTitle: "Ընթերցիր, ճանաչիր, սովորիր", readingText: "Սեղմիր ընդգծված բառերին կամ փոխիր տեքստի չափը։",
+    aiName: "AI ուսուցիչ", teacher: "Բացել AI ուսուցչին", readingTitle: "Ընթերցիր, ճանաչիր, սովորիր", readingText: "Սեղմիր ընդգծված բառերին կամ փոխիր տեքստի չափը։",
     word1: "հետաքրքրասեր՝ նոր բաներ իմանալ ցանկացող", word2: "բացահայտել՝ նոր բան գտնել կամ հասկանալ",
     textSize: "Փոխել տեքստի չափը", meaning: "Բառի իմաստը", tapWord: "Սեղմիր ընդգծված բառին",
     stepsTitle: "Քո ճանապարհը դեպի վստահ պատասխան", stepsText: "Ընտրիր քայլը և տես՝ ինչպես է Shtemarm-ը կառուցում ուսուցումը։",
@@ -49,11 +49,11 @@ const L = {
     sectionTag: "Inside Shtemarm", sectionTitle: "Learning starts when you interact", sectionText: "Tap, choose and flip. Each feature is designed to help you learn.",
     flashTitle: "Flashcards that respond to you", flip: "Tap to flip", know: "I know it", repeat: "Review again",
     repeats: "Marked for review", swipe: "Swipe right to review, left to continue",
-    tutorTitle: "Not just an answer. A clear explanation.", tutorText: "Choose a question to see a worked example, step by step.",
+    tutorTitle: "Not just an answer. A clear explanation.", tutorText: "Choose a question to see an example explanation. This isn't a live AI chat.",
     prompt1: "Why is x = 4?", prompt2: "What is Present Simple?",
     reply1: "For 2x + 6 = 14, subtract 6 from both sides: 2x = 8. Divide by 2: x = 4.",
     reply2: "Present Simple describes habits and repeated actions. For example: She reads every day.",
-    teacher: "See worked examples", readingTitle: "Read, explore, understand", readingText: "Tap underlined words or adjust the reading size.",
+    aiName: "AI teacher", teacher: "Explore AI teacher", readingTitle: "Read, explore, understand", readingText: "Tap underlined words or adjust the reading size.",
     word1: "wanting to know or learn more", word2: "to find or learn something new",
     textSize: "Change text size", meaning: "Meaning", tapWord: "Tap an underlined word",
     stepsTitle: "Your way to a confident answer", stepsText: "Choose a step to see how Shtemarm supports learning.",
@@ -76,11 +76,11 @@ const L = {
     sectionTag: "Внутри Shtemarm", sectionTitle: "Обучение начинается с действия", sectionText: "Нажимай, выбирай, переворачивай. все функции помогают учиться.",
     flashTitle: "Карточки, которые отвечают на жесты", flip: "Нажми, чтобы перевернуть", know: "Знаю", repeat: "Повторить",
     repeats: "На повторение", swipe: "Вправо. повторить, влево. дальше",
-    tutorTitle: "Не только ответ, но и объяснение", tutorText: "Выбери вопрос, чтобы увидеть пример пошагового решения.",
+    tutorTitle: "Не только ответ, но и объяснение", tutorText: "Выбери вопрос, чтобы увидеть пример объяснения. Это не живой чат с ИИ.",
     prompt1: "Почему x = 4?", prompt2: "Что такое Present Simple?",
     reply1: "Из 2x + 6 = 14 вычитаем 6 из обеих частей: 2x = 8. Делим на 2: x = 4.",
     reply2: "Present Simple описывает привычки и регулярные действия. Например: She reads every day.",
-    teacher: "Смотреть разобранные примеры", readingTitle: "Читай, исследуй, понимай", readingText: "Нажимай на подчёркнутые слова и меняй размер текста.",
+    aiName: "ИИ-учитель", teacher: "Открыть ИИ-учителя", readingTitle: "Читай, исследуй, понимай", readingText: "Нажимай на подчёркнутые слова и меняй размер текста.",
     word1: "любознательный, желающий узнавать больше", word2: "найти или узнать что-то новое",
     textSize: "Изменить размер текста", meaning: "Значение", tapWord: "Нажми на подчёркнутое слово",
     stepsTitle: "Путь к уверенному ответу", stepsText: "Выбери этап и узнай, как Shtemarm помогает учиться.",
@@ -297,18 +297,17 @@ function Flashcard({ lang }: { lang: Lang }) {
   );
 }
 
-function WorkedExample({ lang }: { lang: Lang }) {
+function Tutor({ lang, entryTo }: { lang: Lang; entryTo: "/auth" | "/dashboard" }) {
   const t = L[lang], [active, setActive] = useState(0);
-  const exampleLabel = lang === "hy" ? "Օրինակ" : lang === "ru" ? "Пример" : "Example";
   return <article className="sl-tile sl-tile-tutor" aria-labelledby="sl-tutor-title">
-    <div className="sl-tile-top"><span className="sl-tile-icon"><WandSparkles size={21} /></span><span>02 / 03</span></div>
+    <div className="sl-tile-top"><span className="sl-tile-icon"><Lightbulb size={21} /></span><span>02 / 03</span></div>
     <h3 id="sl-tutor-title">{t.tutorTitle}</h3><p>{t.tutorText}</p>
-    <div className="sl-tutor-chat"><span><Sparkles size={15} /> {exampleLabel} · {t.demo}</span>
+    <div className="sl-tutor-chat"><span>{t.aiName} · {t.demo}</span>
       <div className="sl-chat-user" key={"question-" + active}>{active === 0 ? t.prompt1 : t.prompt2}</div>
       <div className="sl-chat-answer" key={"answer-" + active}><Lightbulb size={18} /><p>{active === 0 ? t.reply1 : t.reply2}</p></div>
     </div>
     <div className="sl-tutor-prompts">{[t.prompt1, t.prompt2].map((prompt, i) => <button type="button" key={prompt} aria-pressed={active === i} onClick={() => setActive(i)}>{prompt}</button>)}</div>
-    <Link to="/solutions" className="sl-text-link">{t.teacher}<ArrowUpRight size={17} /></Link>
+    <Link to={entryTo} className="sl-text-link">{t.teacher}<ArrowUpRight size={17} /></Link>
   </article>;
 }
 
@@ -337,7 +336,7 @@ export function LandingExperiences({ lang, entryTo = "/auth" }: { lang: Lang; en
   return <>
     <section id="practice-demo" className="sl-experience" aria-labelledby="sl-exp-title">
       <div className="sl-section-heading"><span className="sl-kicker"><Sparkles size={16} />{t.sectionTag}</span><h2 id="sl-exp-title">{t.sectionTitle}</h2><p>{t.sectionText}</p></div>
-      <div className="sl-tiles"><Flashcard lang={lang} /><WorkedExample lang={lang} /><Reader lang={lang} /></div>
+      <div className="sl-tiles"><Flashcard lang={lang} /><Tutor lang={lang} entryTo={entryTo} /><Reader lang={lang} /></div>
     </section>
     <section className="sl-journey" aria-labelledby="sl-journey-title">
       <div className="sl-journey-copy"><span className="sl-kicker"><GraduationCap size={17} /> Shtemarm</span><h2 id="sl-journey-title">{t.stepsTitle}</h2><p>{t.stepsText}</p>
