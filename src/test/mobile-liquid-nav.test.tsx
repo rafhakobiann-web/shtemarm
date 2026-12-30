@@ -65,7 +65,8 @@ describe("Quiet mobile navigation", () => {
     ];
     for (const [path,hash,index] of scenarios)
       expect(getMobileNavIndex(path,hash), path + "#" + hash).toBe(index);
-    for (const tool of STUDY_TOOL_LINKS)
+    // /chat has its own AI teacher tab, so it is the only tool link not in the Tools tab.
+    for (const tool of STUDY_TOOL_LINKS.filter((item) => item.to !== "/chat"))
       expect(getMobileNavIndex(tool.to), tool.to).toBe(4);
   });
 
