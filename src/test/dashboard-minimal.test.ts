@@ -44,7 +44,7 @@ describe("focused student dashboard and protected profile", () => {
     const explore = source("src/routes/explore.tsx");
     const tools = source("src/lib/study-tool-links.ts");
     for (const route of [
-      "/study-plan","/mistakes","/chat","/flashcards","/mini-games",
+      "/study-plan","/mistakes","/math-handbook","/flashcards","/mini-games",
       "/math","/history","/biology","/study-tools",
     ]) {
       expect(explore+dashboard+tools).toContain(route);

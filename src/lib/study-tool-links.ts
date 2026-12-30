@@ -1,5 +1,5 @@
 import {
-  BookOpen, Brain, Calculator, CalendarCheck, ClipboardCheck, FileText,
+  BookOpen, Calculator, CalendarCheck, ClipboardCheck, FileText,
   FlaskConical, Gamepad2, GraduationCap, Languages, Layers, LibraryBig,
   RotateCcw, Search, Settings, Sparkles, Trophy, Video, Wrench,
 } from "@/components/icons";
@@ -13,7 +13,7 @@ type StudyToolRoute =
   | "/study-plan" | "/mistakes" | "/flashcards" | "/mini-games" | "/vocabulary"
   | "/achievements" | "/study-preferences" | "/study-library" | "/solutions"
   | "/formulas" | "/math-handbook" | "/math-review"
-  | "/english-grammar" | "/english-tests" | "/math-videos" | "/chat"
+  | "/english-grammar" | "/english-tests" | "/math-videos"
   | "/assessment-builder" | "/calc" | "/search" | "/learn" | "/math/play";
 
 type StudyToolItem = {
@@ -37,9 +37,9 @@ export const STUDY_TOOL_GROUPS: readonly StudyToolGroup[] = [
     id: "utilities",
     title: copy("Ամենակարևոր գործիքները", "Most important tools", "Самое важное"),
     items: [
-      { to: "/chat", title: copy("AI ուսուցիչ", "AI tutor", "ИИ-учитель"), description: copy("Ստացիր օգնություն առաջադրանքների ըմբռնման համար", "Get help understanding a task", "Получи помощь в понимании задания"), Icon: Brain },
-      { to: "/formulas", title: copy("Բանաձևեր", "Formula library", "Справочник формул"), description: copy("Գտիր բանաձևերը՝ ըստ առարկայի և թեմայի", "Find formulas by subject and topic", "Находи формулы по предмету и теме"), Icon: Calculator },
       { to: "/mistakes", title: copy("Իմ սխալները", "Review mistakes", "Мои ошибки"), description: copy("Գտիր սխալ պատասխանները և կրկնիր դրանք", "Find and revisit incorrect answers", "Находи и повторяй ошибки"), Icon: RotateCcw },
+      { to: "/formulas", title: copy("Բանաձևեր", "Formula library", "Справочник формул"), description: copy("Գտիր բանաձևերը՝ ըստ առարկայի և թեմայի", "Find formulas by subject and topic", "Находи формулы по предмету и теме"), Icon: Calculator },
+      { to: "/math-handbook", title: copy("Մաթեմատիկայի ձեռնարկ", "Math handbook", "Справочник по математике"), description: copy("Կարդա կանոններն ու բանաձևերը՝ ըստ թեմայի", "Read rules and formulas by topic", "Читай правила и формулы по темам"), Icon: BookOpen },
       { to: "/assessment-builder", title: copy("Թեստերի կազմիչ", "Test builder", "Конструктор тестов"), description: copy("Կազմիր անհատական փորձնական թեստ", "Build a practice test", "Составляй пробный тест"), Icon: ClipboardCheck },
       { to: "/flashcards", title: copy("Հիշողության քարտեր", "Flashcards", "Карточки"), description: copy("Կրկնիր կարևոր տերմիններն ու թեմաները", "Review key terms and topics", "Повторяй важные термины и темы"), Icon: Layers },
       { to: "/vocabulary", title: copy("Իմ բառապաշարը", "My vocabulary", "Мой словарь"), description: copy("Սովորիր և կրկնիր բառերը", "Learn and revisit words", "Учи и повторяй слова"), Icon: Languages },
@@ -77,7 +77,7 @@ export const STUDY_TOOL_LINKS: StudyToolItem[] = STUDY_TOOL_GROUPS.flatMap(group
 
 /** Keep the Explore landing page focused; the full directory remains one tap away. */
 export const EXPLORE_PRIMARY_TOOL_PATHS = [
-  "/chat",
+  "/study-plan",
   "/vocabulary",
   "/flashcards",
   "/mistakes",

@@ -85,6 +85,7 @@ export {
   IconRefresh as RefreshCcw,
   IconRefresh as RefreshCw,
   IconRotate as RotateCcw,
+  IconGift as Gift,
   IconDeviceFloppy as Save,
   IconSearch as Search,
   IconSend as Send,

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Brain, Layers3, RotateCcw, Sparkles, GraduationCap, Target, CheckCircle2 } from "@/components/icons";
+import { ArrowRight, BookOpen, Clapperboard, Layers3, RotateCcw, Sparkles } from "@/components/icons";
 import { useLang } from "@/lib/lang";
 
 export const Route = createFileRoute("/learn")({
@@ -9,9 +9,9 @@ export const Route = createFileRoute("/learn")({
 });
 
 const COPY = {
-  hy: { eyebrow:"Քո ուսումնական տարածքը", title:"Սովորիր քեզ հարմար ձևով", intro:"Ընտրիր ուսուցման ձևը։ Շտեմարանի բնօրինակ հարցերն ու AI-ի ստեղծած բացատրությունները մնում են հստակ առանձնացված։", learn:"Սովորել", learnSub:"Ընտրիր առարկան և բացիր շտեմարանի բաժինը", practice:"Թեստավորվել", practiceSub:"Լուծիր բնօրինակ առաջադրանքները", review:"Կրկնել սխալները", reviewSub:"Վերադարձիր դժվարություն առաջացրած հարցերին", tutor:"AI ուսուցիչ", tutorSub:"Ստացիր հուշում, բացատրություն կամ ինքնաստուգում", note:"AI-ի բացատրությունները կարող են սխալվել․ բնօրինակ առաջադրանքի ճիշտ պատասխանը ստուգիր շտեմարանի բանալիով։", open:"Բացել" },
-  en: { eyebrow:"Your learning space",title:"Learn your way",intro:"Choose how to study. Original question-bank tasks remain distinct from AI-generated explanations.",learn:"Learn",learnSub:"Choose a subject and open a book section",practice:"Practice",practiceSub:"Work through original question-bank tasks",review:"Review mistakes",reviewSub:"Revisit questions you found difficult",tutor:"AI tutor",tutorSub:"Get a hint, explanation or quick quiz",note:"AI explanations can be mistaken. Verify original answers against the question-bank key.",open:"Open" },
-  ru: { eyebrow:"Твоё учебное пространство",title:"Учись так, как удобно",intro:"Выбери способ обучения. Оригинальные задания отделены от объяснений, созданных ИИ.",learn:"Учиться",learnSub:"Выбери предмет и раздел сборника",practice:"Практика",practiceSub:"Решай оригинальные задания",review:"Повторить ошибки",reviewSub:"Вернись к сложным вопросам",tutor:"ИИ-учитель",tutorSub:"Получай подсказки, объяснения и мини-тесты",note:"ИИ может ошибаться. Сверяй правильные ответы с ключами сборника.",open:"Открыть" },
+  hy: { eyebrow:"Քո ուսումնական տարածքը", title:"Սովորիր քեզ հարմար ձևով", intro:"Ընտրիր ուսուցման ձևը։ Շտեմարանները, կրկնությունը և տեսադասերը հավաքված են մեկ տեղում։", learn:"Սովորել", learnSub:"Ընտրիր առարկան և բացիր շտեմարանի բաժինը", practice:"Թեստավորվել", practiceSub:"Լուծիր բնօրինակ առաջադրանքները", review:"Կրկնել սխալները", reviewSub:"Վերադարձիր դժվարություն առաջացրած հարցերին", tutor:"Մաթեմատիկայի տեսադասեր", tutorSub:"Դիտիր թեմաների բացատրությունները 30 կարճ դասով", note:"Պատասխանը միշտ ստուգիր շտեմարանի պաշտոնական բանալիով։", open:"Բացել" },
+  en: { eyebrow:"Your learning space",title:"Learn your way",intro:"Choose how to study. Question books, review and video lessons live in one place.",learn:"Learn",learnSub:"Choose a subject and open a book section",practice:"Practice",practiceSub:"Work through original question-bank tasks",review:"Review mistakes",reviewSub:"Revisit questions you found difficult",tutor:"Math video lessons",tutorSub:"Watch topic explanations in 30 short lessons",note:"Always check your answer against the official question-bank key.",open:"Open" },
+  ru: { eyebrow:"Твоё учебное пространство",title:"Учись так, как удобно",intro:"Выбери способ обучения. Сборники, повторение и видеоуроки собраны в одном месте.",learn:"Учиться",learnSub:"Выбери предмет и раздел сборника",practice:"Практика",practiceSub:"Решай оригинальные задания",review:"Повторить ошибки",reviewSub:"Вернись к сложным вопросам",tutor:"Видеоуроки по математике",tutorSub:"Смотри объяснения тем в 30 коротких уроках",note:"Всегда сверяй ответ с официальным ключом сборника.",open:"Открыть" },
 } as const;
 
 function LearningHub() {
@@ -21,7 +21,7 @@ function LearningHub() {
     { label:t.learn, description:t.learnSub, to:"/dashboard" as const, icon:BookOpen },
     { label:t.practice, description:t.practiceSub, to:"/dashboard" as const, icon:Layers3 },
     { label:t.review, description:t.reviewSub, to:"/mistakes" as const, icon:RotateCcw },
-    { label:t.tutor, description:t.tutorSub, to:"/chat" as const, icon:Brain },
+    { label:t.tutor, description:t.tutorSub, to:"/math-videos" as const, icon:Clapperboard },
   ];
   return <main className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
     <header className="relative isolate overflow-hidden rounded-[2rem] border border-primary/15 bg-gradient-to-br from-primary/10 via-card to-teal-500/10 p-6 shadow-sm sm:p-10 lg:p-12">

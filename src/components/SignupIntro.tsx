@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ArrowRight, Check } from "@/components/icons";
+import { ArrowRight, Check, Gift } from "@/components/icons";
 import type { Lang } from "@/lib/lang";
 import { INTRO_COPY, INTRO_GOALS, INTRO_MINUTES, INTRO_SUBJECTS, type IntroPrefs, saveIntro } from "@/lib/signup-intro";
+import { WELCOME_OFFER_COPY } from "@/lib/welcome-offer";
 
 type Props = {
   lang: Lang;
@@ -11,6 +12,7 @@ type Props = {
 
 export function SignupIntro({ lang, onFinish }: Props) {
   const c = INTRO_COPY[lang];
+  const offer = WELCOME_OFFER_COPY[lang];
   const [step, setStep] = useState(0);
   const [subjects, setSubjects] = useState<string[]>([]);
   const [minutes, setMinutes] = useState<number>(10);
@@ -50,6 +52,14 @@ export function SignupIntro({ lang, onFinish }: Props) {
         {step === 0 && <>
           <h1 id="sht-intro-title" className="text-3xl font-black leading-tight sm:text-4xl">{c.welcomeTitle}</h1>
           <p className="text-base leading-7 text-muted-foreground">{c.welcomeText}</p>
+          <div className="welcome-offer welcome-offer-compact">
+            <span className="welcome-offer-icon" aria-hidden="true"><Gift className="size-5" /></span>
+            <div className="welcome-offer-copy">
+              <p className="welcome-offer-eyebrow">{offer.eyebrow}</p>
+              <strong className="welcome-offer-title">{offer.title}</strong>
+              <p>{offer.body}</p>
+            </div>
+          </div>
           <button type="button" onClick={() => setStep(1)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 font-bold text-primary-foreground">
             {c.start}<ArrowRight className="size-5" aria-hidden="true" />
           </button>

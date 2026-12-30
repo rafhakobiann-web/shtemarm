@@ -29,12 +29,12 @@ afterEach(() => {
 describe("Quiet mobile navigation", () => {
   it("maps five primary destinations to registered routes", () => {
     expect(MOBILE_TAB_TARGETS).toHaveLength(5);
-    expect(MOBILE_TAB_TARGETS.map(tab => tab.id)).toEqual(["home", "subjects", "tests", "ai", "tools"]);
+    expect(MOBILE_TAB_TARGETS.map(tab => tab.id)).toEqual(["home", "subjects", "tests", "review", "tools"]);
     const routes = {
       "/dashboard": "src/routes/dashboard.tsx",
       "/explore": "src/routes/explore.tsx",
       "/study-tools": "src/routes/study-tools.tsx",
-      "/chat": "src/routes/chat.tsx",
+      "/mistakes": "src/routes/mistakes.tsx",
     } as const;
     for (const tab of MOBILE_TAB_TARGETS) {
       const routeFile = routes[tab.to];
@@ -51,12 +51,12 @@ describe("Quiet mobile navigation", () => {
       ["/book/61","",1],["/study/61/1","",1],["/math/books","",1],
       ["/subject/physics","",1],["/exam/english","",2],["/math","",2],
       ["/biology","",2],["/study-tools","",4],["/mini-games","",4],
-      ["/flashcards","",4],["/calc","",4],["/chat","",3],["/study-plan","",4],
+      ["/flashcards","",4],["/calc","",4],["/chat","",-1],["/study-plan","",4],
       ["/profile","",-1],["/achievements","",4],["/learning-insights","",-1],
       ["/english-grammar","",4],["/english-tests","",4],["/math-videos","",4],
       ["/study-library","",4],["/solutions","",4],
       ["/formulas","",4],["/search","",4],["/learn","",4],["/math/play","",4],
-      ["/assessment-builder","",4],["/vocabulary","",4],["/mistakes","",4],
+      ["/assessment-builder","",4],["/vocabulary","",4],["/mistakes","",3],
       ["/math-handbook","",4],["/math-review","",4],["/study-preferences","",4],
       ["/about","",-1],["/download","",-1],["/changelog","",-1],
       ["/practice-history","",-1],["/onboarding","",-1],["/admin/explanations","",-1],["/admin/feedback","",-1],
@@ -65,8 +65,8 @@ describe("Quiet mobile navigation", () => {
     ];
     for (const [path,hash,index] of scenarios)
       expect(getMobileNavIndex(path,hash), path + "#" + hash).toBe(index);
-    // /chat has its own AI teacher tab, so it is the only tool link not in the Tools tab.
-    for (const tool of STUDY_TOOL_LINKS.filter((item) => item.to !== "/chat"))
+    // /mistakes has its own Review tab, so it is the only tool link not in the Tools tab.
+    for (const tool of STUDY_TOOL_LINKS.filter((item) => item.to !== "/mistakes"))
       expect(getMobileNavIndex(tool.to), tool.to).toBe(4);
   });
 
@@ -77,7 +77,7 @@ describe("Quiet mobile navigation", () => {
     const links = within(nav).getAllByRole("link");
     expect(links).toHaveLength(5);
     expect(links.map(link => link.getAttribute("href"))).toEqual([
-      "/dashboard", "/explore", "/explore#exams", "/chat", "/study-tools",
+      "/dashboard", "/explore", "/explore#exams", "/mistakes", "/study-tools",
     ]);
     expect(within(nav).getByRole("link", {name:"Գործիքներ"})).toHaveAttribute("aria-current", "page");
     expect(nav.className).toContain("sht-quiet-mobile-nav");
