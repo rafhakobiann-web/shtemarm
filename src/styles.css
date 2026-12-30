@@ -222,6 +222,11 @@ html.dark.user-high-contrast {
   --border: #bdbdbd;
   --input: #bdbdbd;
 }
+/* Keep the mobile menu's dividers subtle even with high contrast on. */
+html.dark.user-high-contrast .site-menu-sheet {
+  --border: oklch(0.34 0.01 48);
+  --input: oklch(0.42 0.012 48);
+}
 html.user-reduced-motion *,
 html.user-reduced-motion *::before,
 html.user-reduced-motion *::after {
