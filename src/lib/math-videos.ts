@@ -45,6 +45,16 @@ export const MATH_VIDEO_LESSONS: MathVideoLesson[] = SEEDS.map((seed) => ({
 const MATH_VIDEO_RELEASE_BASE =
   "https://github.com/rafhakobiann-web/shtemarm/releases/download/math-video-assets";
 
+// Videos are served from the site's own /math-videos folder so every browser can
+// stream them inline. The GitHub release stays as a fallback source.
 export function getMathVideoUrl(file: string): string {
+  return `/math-videos/${encodeURIComponent(file)}`;
+}
+
+export function getMathVideoFallbackUrl(file: string): string {
   return `${MATH_VIDEO_RELEASE_BASE}/${encodeURIComponent(file)}`;
+}
+
+export function getMathVideoPosterUrl(file: string): string {
+  return `/math-videos-posters/${encodeURIComponent(file.replace(/\.mp4$/, ".jpg"))}`;
 }

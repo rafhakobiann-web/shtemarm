@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 // Check cross-file product wiring here. Renderer behavior is covered by
@@ -38,12 +38,23 @@ for (const language of ["hy", "en", "ru"]) {
     `Missing ${language} video filename rule in lesson catalog`);
 }
 assert.ok(catalog.includes("/releases/download/math-video-assets"));
+assert.ok(catalog.includes("/math-videos/"));
+assert.ok(catalog.includes("/math-videos-posters/"));
+for (const lesson of catalogData) {
+  for (const language of ["hy", "en", "ru"]) {
+    const stem = `${lesson.id}-${language}`;
+    assert.ok(existsSync(`public/math-videos/${stem}.mp4`), `Missing public video ${stem}.mp4`);
+    assert.ok(existsSync(`public/math-videos-posters/${stem}.jpg`), `Missing poster ${stem}.jpg`);
+  }
+}
 assert.ok(scene.includes("class MathLessonScene"));
 assert.ok(scene.includes("MATH_VIDEO_LESSON_ID"));
 assert.ok(scene.includes("LESSONS_BY_ID"));
 assert.ok(scene.includes("MathTex"));
 assert.ok(page.includes("lesson.files[lang]"));
 assert.ok(page.includes("onLoadedMetadata"));
+assert.ok(page.includes("poster={posterUrl}"));
+assert.ok(page.includes("getMathVideoFallbackUrl"));
 assert.ok(workflow.includes("fonts-noto-core"));
 assert.ok(workflow.includes("select_streams a:0"));
 assert.ok(workflow.includes("actions/upload-artifact@v4"));
