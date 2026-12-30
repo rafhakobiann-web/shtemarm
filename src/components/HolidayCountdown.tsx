@@ -11,14 +11,17 @@ function yerevanMidnight(year: number, month: number, day: number) {
 }
 
 /**
- * Counts down to New Year until 1 January; then to Armenian Christmas (6 January)
- * for that same year; after 6 January, back to the next New Year.
+ * New Year is counted down only in December. From 1 to 5 January the countdown
+ * switches to Armenian Christmas (6 January). From 6 January until December
+ * there is no countdown, so the target is null.
  */
 export function holidayTarget(now: number) {
-  const year = new Date(now + YEREVAN_OFFSET_MS).getUTCFullYear();
+  const local = new Date(now + YEREVAN_OFFSET_MS);
+  const year = local.getUTCFullYear();
   const christmas = yerevanMidnight(year, 0, 6);
   if (now < christmas) return { kind: "christmas" as const, year, at: christmas };
-  return { kind: "newYear" as const, year: year + 1, at: yerevanMidnight(year + 1, 0, 1) };
+  if (local.getUTCMonth() === 11) return { kind: "newYear" as const, year: year + 1, at: yerevanMidnight(year + 1, 0, 1) };
+  return null;
 }
 
 const COPY = {
@@ -49,6 +52,7 @@ export function HolidayCountdown() {
   if (now === null) return null;
 
   const target = holidayTarget(now);
+  if (!target) return null;
   const remaining = Math.max(0, target.at - now);
   const parts = [
     ["days", Math.floor(remaining / DAY_MS)],
