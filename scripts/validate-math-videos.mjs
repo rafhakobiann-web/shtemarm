@@ -5,17 +5,26 @@ import assert from "node:assert/strict";
 // Python unit tests, not by matching implementation source text.
 const catalog = readFileSync("src/lib/math-videos.ts", "utf8");
 const scene = readFileSync("scripts/math_videos/scenes.py", "utf8");
+const render = readFileSync("scripts/math_videos/render.py", "utf8");
 const workflow = readFileSync(".github/workflows/render-math-videos.yml", "utf8");
 const page = readFileSync("src/routes/math-videos.tsx", "utf8");
 
-for (const language of ["hy", "en", "ru"]) {
-  assert.ok(catalog.includes(`${language}: "quadratic-equation-${language}.mp4"`),
-    `Missing ${language} video asset in lesson catalog`);
-  assert.ok(scene.includes(`"${language}":`),
-    `Missing ${language} scene localization`);
+const lessons = ["quadratic-equation", "linear-equation", "pythagorean-theorem"];
+
+for (const lesson of lessons) {
+  assert.ok(catalog.includes(`id: "${lesson}"`), `Missing ${lesson} in lesson catalog`);
+  assert.ok(render.includes(`"${lesson}":`), `Missing ${lesson} in renderer registry`);
+  for (const language of ["hy", "en", "ru"]) {
+    assert.ok(catalog.includes(`${language}: "${lesson}-${language}.mp4"`),
+      `Missing ${language} ${lesson} asset in lesson catalog`);
+    assert.ok(scene.includes(`"${language}":`),
+      `Missing ${language} scene localization`);
+  }
 }
-assert.ok(workflow.includes('quadratic-equation-${language}.mp4'),
-  "Workflow must validate every localized MP4");
+assert.ok(workflow.includes("for lesson in quadratic-equation linear-equation pythagorean-theorem"),
+  "Workflow must verify every lesson");
+assert.ok(workflow.includes('public/math-videos/${lesson}-${language}.mp4'),
+  "Workflow must verify every localized MP4");
 assert.ok(catalog.includes("Roots of a quadratic equation"));
 assert.ok(catalog.includes("/releases/download/math-video-assets"));
 assert.ok(scene.includes("class QuadraticEquationLesson"));
