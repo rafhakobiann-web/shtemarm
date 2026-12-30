@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight, BookOpen, Clapperboard, Compass, Download, GraduationCap, HeartHandshake,
-  History, House, Languages, Menu, MessageCircle, Moon, Search, Settings, Sun, UserRound, Wrench,
+  Bot, History, House, Languages, Menu, MessageCircle, Moon, Search, Settings, Sun, UserRound, Wrench,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
@@ -22,7 +22,7 @@ const COPY = {
     nav:"Հիմնական նավարկում", home:"Գլխավոր", explore:"Բացահայտել", exams:"Քննություններ",
     tools:"Գործիքներ", profile:"Իմ պրոֆիլը", more:"Ավելին", menu:"Նավարկում",
     account:"Հաշիվ", dark:"Մուգ տեսք", language:"Լեզու", browse:"Գտիր անհրաժեշտը",
-    resources:"Այլ հղումներ", videos:"Մաթեմատիկայի տեսադասեր", download:"Ներբեռնել հավելվածը", updates:"Թարմացումներ",
+    resources:"Այլ հղումներ", ai:"AI ուսուցիչ", videos:"Մաթեմատիկայի տեսադասեր", download:"Ներբեռնել հավելվածը", updates:"Թարմացումներ",
     support:"Աջակցություն", feedback:"Գրել մեզ", landing:"Ներկայացման էջ",
     examHint:"Քննություններ և վարժանքներ՝ ըստ առարկայի", newLabel:"Նոր",
   },
@@ -30,7 +30,7 @@ const COPY = {
     nav:"Main navigation", home:"Home", explore:"Explore", exams:"Exams", tools:"Tools",
     profile:"My Profile", more:"More",menu:"Navigation",account:"Account",
     dark:"Dark mode",language:"Language",browse:"Find what you need",
-    resources:"Other links",videos:"Math video lessons",download:"Download app",updates:"What's new",
+    resources:"Other links", ai:"AI teacher",videos:"Math video lessons",download:"Download app",updates:"What's new",
     support:"Support",feedback:"Contact us",landing:"About Shtemarm",
     examHint:"Exams and practice by subject", newLabel:"New",
   },
@@ -38,7 +38,7 @@ const COPY = {
     nav:"Основное меню",home:"Главная",explore:"Обзор",exams:"Экзамены",tools:"Инструменты",
     profile:"Мой профиль",more:"Ещё",menu:"Навигация",account:"Аккаунт",
     dark:"Тёмная тема",language:"Язык",browse:"Найди нужное",
-    resources:"Другие ссылки",videos:"Видеоуроки по математике",download:"Скачать приложение",updates:"Обновления",
+    resources:"Другие ссылки", ai:"AI-учитель",videos:"Видеоуроки по математике",download:"Скачать приложение",updates:"Обновления",
     support:"Поддержка",feedback:"Связаться",landing:"О Shtemarm",
     examHint:"Экзамены и задания по предметам", newLabel:"Новое",
   },
@@ -129,6 +129,7 @@ export function AppHeader() {
                 <Link to="/explore" onClick={close} className={menuClass}><Compass className="size-5 text-primary"/>{t.explore}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/explore" hash="exams" onClick={close} className={menuClass}><GraduationCap className="size-5 text-primary"/>{t.exams}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/study-tools" onClick={close} className={menuClass}><Wrench className="size-5 text-primary"/>{t.tools}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
+                <Link to="/chat" onClick={close} className={menuClass}><Bot className="size-5 text-primary"/>{t.ai}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 {email && <Link to="/profile" onClick={close} className={menuClass}><UserRound className="size-5 text-primary"/>{t.profile}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>}
               </nav>
 
