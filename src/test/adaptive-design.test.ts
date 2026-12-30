@@ -31,6 +31,16 @@ describe("matte responsive study design", () => {
     expect(document.documentElement.style.getPropertyValue("--primary")).toBe("#0b766b");
   });
 
+  it("uses a lighter accent and dark ink text in dark mode for readable contrast", () => {
+    document.documentElement.classList.add("dark");
+    applyAccent("teal");
+    expect(document.documentElement.style.getPropertyValue("--primary")).toBe("#5fd2c3");
+    expect(document.documentElement.style.getPropertyValue("--primary-foreground")).toBe("#0b151b");
+    document.documentElement.classList.remove("dark");
+    applyAccent("teal");
+    expect(document.documentElement.style.getPropertyValue("--primary")).toBe("#0b766b");
+  });
+
   it("retains the HTML and TanStack routing while styling public, dashboard and exam surfaces", () => {
     const landing = read("src/routes/index.tsx");
     const dashboard = read("src/routes/dashboard.tsx");

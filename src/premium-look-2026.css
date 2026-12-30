@@ -145,6 +145,7 @@ html.dark {
   html:not(.user-high-contrast) :is(
     .academy-bento, .sht-home-subject-card, .sl-tile, .glass, .sht-feature, .sht-subject-card,
     .sht-book-hero, .sht-book-section-card, .sht-solutions-card, .sht-faq-item, .sht-auth-card,
+    .explore-subject-card, .sht-tool-link,
     .profile-detail, main details.sht-study-scratchpad
   ) {
     border: 1px solid color-mix(in srgb, var(--border) 82%, var(--premium-brass) 18%);
@@ -156,13 +157,15 @@ html.dark {
   html.dark:not(.user-high-contrast) :is(
     .academy-bento, .sht-home-subject-card, .sl-tile, .glass, .sht-feature, .sht-subject-card,
     .sht-book-hero, .sht-book-section-card, .sht-solutions-card, .sht-faq-item, .sht-auth-card,
+    .explore-subject-card, .sht-tool-link,
     .profile-detail, main details.sht-study-scratchpad
   ) {
     background-image: linear-gradient(165deg, color-mix(in srgb, var(--card) 92%, #ffffff 8%) 0%, var(--card) 44%, color-mix(in srgb, var(--card) 94%, var(--background) 6%) 100%);
   }
   @media (hover: hover) and (pointer: fine) {
     html:not(.user-high-contrast) :is(
-      .academy-bento, .sht-home-subject-card, .sl-tile, a.glass, .sht-book-section-card
+      .academy-bento, .sht-home-subject-card, .sl-tile, a.glass, .sht-book-section-card,
+      .explore-subject-card, .sht-tool-link
     ):hover {
       transform: translateY(-3px);
       border-color: color-mix(in srgb, var(--premium-brass) 44%, var(--border));
