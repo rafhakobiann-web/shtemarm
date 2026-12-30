@@ -439,7 +439,7 @@ export function ExplorePage() {
         </p>
       </div>
 
-      <nav aria-label={t.all} className="explore-filters flex flex-wrap gap-2">
+      <nav aria-label={t.all} className="explore-filters grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {filterOptions.map(({ id, label, count }) => (
           <button
             type="button"
@@ -447,7 +447,7 @@ export function ExplorePage() {
             aria-label={label}
             aria-pressed={filter === id}
             onClick={() => setFilter(id)}
-            className="explore-filter-tab inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-primary"
+            className="explore-filter-tab inline-flex min-h-11 items-center justify-center gap-2 border px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-primary"
           >
             <span>{label}</span>
             {id !== "all" && (
