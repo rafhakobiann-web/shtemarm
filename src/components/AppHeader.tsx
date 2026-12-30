@@ -77,8 +77,8 @@ export function AppHeader() {
   }, []);
 
   const close = () => setOpen(false);
-  const navClass = "inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary lg:px-3.5";
-  const menuClass = "flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary";
+  const navClass = "sht-follow inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary lg:px-3.5";
+  const menuClass = "sht-follow flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary";
   const route = location.pathname;
   const navSection = getMobileNavIndex(route, typeof location.hash === "string" ? location.hash : "");
   const examActive = navSection === 2;
@@ -105,20 +105,20 @@ export function AppHeader() {
 
         <div className="flex shrink-0 items-center gap-2">
           <button type="button" onClick={()=>setSearchOpen(true)} aria-label={lang==="hy"?"Որոնել":lang==="ru"?"Поиск":"Search"}
-            className="grid size-11 place-items-center rounded-xl border bg-card text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
+            className="sht-follow grid size-11 place-items-center rounded-xl border bg-card text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
             <Search className="size-5" aria-hidden="true"/>
           </button>
           <SiteSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
           <Link to="/profile" hash="settings" aria-label={lang==="hy"?"Կարգավորումներ":lang==="ru"?"Настройки":"Settings"}
-            className="inline-flex size-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
+            className="sht-follow inline-flex size-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
             <Settings className="size-5" aria-hidden="true" />
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
-            <Button variant="outline" size="icon" className="sht-menu-trigger relative size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>
+            <Button variant="outline" size="icon" className="sht-menu-trigger sht-follow relative size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>
               <Menu className="size-5" aria-hidden="true" />
               {!featureSeen && <span aria-label={t.newLabel} className="absolute right-2 top-2 size-2 rounded-full bg-destructive" />}
             </Button>
-            <SheetContent side="right" className="flex w-[min(22rem,92vw)] flex-col gap-5 overflow-y-auto border-foreground/15">
+            <SheetContent side="right" className="site-menu-sheet flex w-[min(22rem,92vw)] flex-col gap-5 overflow-y-auto border-foreground/15">
               <SheetHeader>
                 <SheetTitle className="text-lg font-black">{t.menu}</SheetTitle>
                 <SheetDescription className="text-sm">{t.browse}</SheetDescription>
@@ -156,7 +156,7 @@ export function AppHeader() {
                   <p className="flex items-center gap-2 px-3 text-sm font-bold"><Languages className="size-4"/>{t.language}</p>
                   <div role="group" aria-label={t.language} className="grid grid-cols-3 gap-2">
                     {(["hy","en","ru"] as const).map(code=><button key={code} type="button" aria-pressed={lang===code}
-                      onClick={()=>setLang(code)} className={"min-h-11 rounded-xl border px-1.5 text-xs font-bold focus-visible:outline-2 focus-visible:outline-primary "+
+                      onClick={()=>setLang(code)} className={"sht-follow min-h-11 rounded-xl border px-1.5 text-xs font-bold focus-visible:outline-2 focus-visible:outline-primary "+
                       (lang===code?"border-primary bg-primary/10 text-primary":"bg-card text-foreground hover:bg-muted")}>
                       {LANG_NAMES[code]}
                     </button>)}

@@ -127,15 +127,42 @@
   html:not(.user-high-contrast) .site-mobile-nav a[aria-current="page"] > svg {
     transform: translateY(-1px) scale(1.06);
   }
-  html:not(.user-high-contrast) .site-mobile-nav a[aria-current="page"]::before {
-    content: "";
+  /* The active pill is one element that slides between tabs and follows the finger. */
+  html:not(.user-high-contrast) .site-mobile-nav-dock {
+    touch-action: pan-y;
+    --nav-pos: 0;
+  }
+  html:not(.user-high-contrast) .site-mobile-nav-indicator {
     position: absolute;
-    top: 6px;
-    width: 26px;
-    height: 26px;
-    border-radius: 9px;
+    top: 7px;
+    bottom: 7px;
+    left: calc(var(--nav-pos, 0) * 20%);
+    width: calc(20% - 12px);
+    margin-left: 6px;
+    border-radius: 15px;
     background: color-mix(in srgb, var(--primary) 12%, transparent);
-    z-index: -1;
+    opacity: 0;
+    transform: scale(0.88);
+    pointer-events: none;
+    z-index: 0;
+    transition: left 340ms var(--glow-ease), opacity 180ms ease, transform 240ms var(--glow-ease);
+    will-change: left, transform;
+  }
+  html:not(.user-high-contrast) .site-mobile-nav-dock[data-nav-active="true"] .site-mobile-nav-indicator {
+    opacity: 1;
+    transform: scale(1);
+  }
+  html:not(.user-high-contrast) .site-mobile-nav-dock[data-dragging="true"] .site-mobile-nav-indicator {
+    opacity: 1;
+    transform: scale(1.04);
+    transition: opacity 120ms ease, transform 220ms var(--glow-ease);
+  }
+  html:not(.user-high-contrast) .site-mobile-nav a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html:not(.user-high-contrast) .site-mobile-nav a[data-pressing="true"] > svg {
+    transform: translate3d(var(--press-x, 0px), -2px, 0) scale(1.12);
+    transition: transform 120ms linear;
   }
 
   /* Page entrance + view transitions: short fade with a tiny upward drift. */
@@ -264,6 +291,62 @@
   .welcome-offer-dismiss { display: none; }
   .welcome-offer-close { display: grid; }
   .welcome-offer-compact { grid-template-columns: auto minmax(0, 1fr); }
+}
+
+/* Pointer-follow feedback for menu buttons, icons and disclosure rows. */
+header :is(a, button) > svg,
+.sht-follow > svg,
+details > summary > svg {
+  transition: transform 240ms var(--glow-ease), color 180ms ease;
+}
+header :is(a, button),
+.sht-follow,
+details > summary {
+  transition: transform 180ms var(--glow-ease), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sht-follow {
+  position: relative;
+}
+@media (hover: hover) {
+  header :is(a, button):hover > svg,
+  .sht-follow:hover > svg,
+  details > summary:hover > svg {
+    transform: translate(calc(var(--follow-x, 0) * 2.2px), calc(var(--follow-y, 0) * 1.8px));
+  }
+}
+header :is(a, button):active,
+.sht-follow:active,
+details > summary:active {
+  transform: scale(0.965);
+}
+header :is(a, button):active > svg,
+.sht-follow:active > svg,
+details > summary:active > svg {
+  transform: translate(calc(var(--follow-x, 0) * 1.2px), calc(var(--follow-y, 0) * 1px)) scale(0.94);
+}
+@media (hover: none) {
+  .sht-follow:active > svg,
+  header :is(a, button):active > svg {
+    transform: translate(calc(var(--follow-x, 0) * 2px), calc(var(--follow-y, 0) * 2px)) scale(0.94);
+  }
+}
+
+/* Expandable details open and close smoothly in browsers that support animated height. */
+@supports (interpolate-size: allow-keywords) {
+  html:not(.user-high-contrast):not(.user-reduced-motion) {
+    interpolate-size: allow-keywords;
+  }
+  html:not(.user-high-contrast):not(.user-reduced-motion) details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height 300ms var(--glow-ease), opacity 220ms ease, content-visibility 300ms allow-discrete;
+  }
+  html:not(.user-high-contrast):not(.user-reduced-motion) details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
 }
 
 /* Motion across all features: one shared ease, short offsets, transform/opacity only. */

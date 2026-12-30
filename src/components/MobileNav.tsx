@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ClipboardCheck, House, RotateCcw, Wrench } from "@/components/icons";
 import { useLang, useTx } from "@/lib/lang";
@@ -79,6 +79,8 @@ const COPY = {
   },
 } as const;
 
+type DragState = { pointerId: number; startX: number; startY: number; moved: boolean };
+
 export function MobileNav() {
   const tx = useTx();
   const lang = useLang();
@@ -88,6 +90,9 @@ export function MobileNav() {
   const studyFocus = isStudyFocusPath(pathname);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [pendingTab, setPendingTab] = useState<(typeof MOBILE_TAB_TARGETS)[number] | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<DragState | null>(null);
+  const suppressClickRef = useRef(false);
   const t = COPY[lang];
 
   useEffect(() => {
@@ -125,6 +130,16 @@ export function MobileNav() {
     return () => window.cancelAnimationFrame(frame);
   }, [pathname, hash]);
 
+  const prefersReducedMotion = () =>
+    typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.dataset.navActive = selected >= 0 ? "true" : "false";
+    el.style.setProperty("--nav-pos", String(Math.max(0, selected)));
+  }, [selected, pathname, hash]);
+
   const tabs = [
     { ...MOBILE_TAB_TARGETS[0], label: t.labels[0], icon: House },
     { ...MOBILE_TAB_TARGETS[1], label: t.labels[1], icon: BookOpen },
@@ -133,7 +148,123 @@ export function MobileNav() {
     { ...MOBILE_TAB_TARGETS[4], label: t.labels[4], icon: Wrench },
   ] as const;
 
+  const tabIndexAt = (clientX: number): number | null => {
+    const el = trackRef.current;
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width) return null;
+    return Math.max(0, Math.min(tabs.length - 1, Math.floor(((clientX - rect.left) / rect.width) * tabs.length)));
+  };
+
+  const clearPressedIcons = () => {
+    trackRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-pressing]").forEach((link) => {
+      link.removeAttribute("data-pressing");
+      link.style.removeProperty("--press-x");
+    });
+  };
+
+  const followFinger = (clientX: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    if (prefersReducedMotion()) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width) return;
+    const pos = Math.max(0, Math.min(tabs.length - 1, ((clientX - rect.left) / rect.width) * tabs.length - 0.5));
+    el.style.setProperty("--nav-pos", pos.toFixed(3));
+    clearPressedIcons();
+    const index = tabIndexAt(clientX);
+    const link = index === null ? null : el.querySelectorAll<HTMLAnchorElement>("a")[index];
+    if (link) {
+      const linkRect = link.getBoundingClientRect();
+      const dx = Math.max(-6, Math.min(6, clientX - (linkRect.left + linkRect.width / 2)));
+      link.style.setProperty("--press-x", `${dx.toFixed(1)}px`);
+      link.setAttribute("data-pressing", "true");
+    }
+  };
+
+  const resetIndicator = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.dataset.dragging = "false";
+    el.style.setProperty("--nav-pos", String(Math.max(0, selected)));
+    clearPressedIcons();
+  };
+
+  const onTrackPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const link = (event.target as Element | null)?.closest?.("a");
+    if (!link) return;
+    suppressClickRef.current = false;
+    dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, moved: false };
+    trackRef.current?.setAttribute("data-dragging", "true");
+    followFinger(event.clientX);
+  };
+
+  const onTrackPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag) {
+      if (event.pointerType === "mouse" && !prefersReducedMotion()) {
+        const index = tabIndexAt(event.clientX);
+        const el = trackRef.current;
+        if (index !== null && el) {
+          el.dataset.dragging = "false";
+          el.style.setProperty("--nav-pos", String(index));
+        }
+      }
+      return;
+    }
+    if (drag.pointerId !== event.pointerId) return;
+    if (!drag.moved) {
+      const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+      if (distance > 8) drag.moved = true;
+    }
+    if (drag.moved) followFinger(event.clientX);
+  };
+
+  const onTrackPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    if (!drag.moved) {
+      resetIndicator();
+      // A plain tap uses the link's own click and route change.
+      if (event.pointerType === "mouse") {
+        const index = tabIndexAt(event.clientX);
+        const el = trackRef.current;
+        if (index !== null && el) {
+          el.dataset.dragging = "false";
+          el.style.setProperty("--nav-pos", String(index));
+        }
+      }
+      return;
+    }
+    const index = tabIndexAt(event.clientX);
+    suppressClickRef.current = true;
+    resetIndicator();
+    window.setTimeout(() => { suppressClickRef.current = false; }, 120);
+    if (index === null || index === selected) return;
+    const tab = MOBILE_TAB_TARGETS[index];
+    if (studyFocus) {
+      setPendingTab(tab);
+    } else {
+      void navigate({ to: tab.to, hash: tab.hash || undefined });
+    }
+  };
+
+  const onTrackPointerCancel = () => {
+    dragRef.current = null;
+    resetIndicator();
+  };
+
+  const onTrackPointerLeave = () => {
+    if (!dragRef.current) resetIndicator();
+  };
+
   const onTabClick = (event: MouseEvent<HTMLAnchorElement>, tab: (typeof MOBILE_TAB_TARGETS)[number], index: number) => {
+    if (suppressClickRef.current) {
+      event.preventDefault();
+      return;
+    }
     // Warn only when a test or exercise is open and the person is about to leave it.
     if (!studyFocus || index === selected) return;
     event.preventDefault();
@@ -154,7 +285,18 @@ export function MobileNav() {
         aria-label={tx("Արագ նավարկում")}
         className="site-mobile-nav sht-quiet-mobile-nav fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <div className="mx-auto grid max-w-xl grid-cols-5">
+        <div
+          ref={trackRef}
+          className="site-mobile-nav-dock relative mx-auto grid max-w-xl grid-cols-5"
+          data-nav-active={selected >= 0 ? "true" : "false"}
+          data-dragging="false"
+          onPointerDown={onTrackPointerDown}
+          onPointerMove={onTrackPointerMove}
+          onPointerUp={onTrackPointerUp}
+          onPointerCancel={onTrackPointerCancel}
+          onPointerLeave={onTrackPointerLeave}
+        >
+          <span aria-hidden="true" className="site-mobile-nav-indicator" />
           {tabs.map(({ id, to, hash: tabHash, label, icon: Icon }, index) => (
             <Link
               key={id}
@@ -164,7 +306,7 @@ export function MobileNav() {
               aria-current={selected === index ? "page" : undefined}
               aria-label={label}
               className={
-                "flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-primary " +
+                "sht-follow relative z-[1] flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-primary " +
                 (selected === index ? "text-primary" : "text-muted-foreground hover:text-foreground")
               }
             >
