@@ -78,6 +78,91 @@ NARRATION = {
     ),
 }
 
+LINEAR_NARRATION = {
+    "hy": (
+        "Բարի գալուստ։ Այս դասում կսովորենք լուծել գծային հավասարում մեկ անհայտով։ "
+        "Օրինակը՝ երկու x գումարած վեց հավասար է տասի։ "
+        "Լուծում նշանակում է գտնել այն թիվը, որը x-ի փոխարեն տեղադրելիս հավասարությունը ճշմարիտ է դառնում։ "
+        "Առաջին քայլում անհայտը պարունակող անդամները մի կողմ ենք հավաքում։ "
+        "Վեցը տեղափոխում ենք աջ՝ նշանը փոխելով, և ստանում ենք երկու x հավասար է տասը մինուս վեց։ "
+        "Տասը մինուս վեցը չորս է, ուստի երկու x հավասար է չորսի։ "
+        "Երկրորդ քայլում երկու կողմը բաժանում ենք երկուսի, և ստանում ենք x հավասար է երկուսի։ "
+        "Վերջում ստուգում ենք։ Երկու անգամ երկու չորս է, չորս գումարած վեցը՝ տասը։ "
+        "Հավասարությունը ճշմարիտ է, ուրեմն պատասխանը x հավասար է երկուսի։ "
+        "Հիշիր. հավասարման մի կողմում կատարած գործողությունը պետք է կատարես նաև մյուս կողմում։"
+    ),
+    "en": (
+        "Welcome. In this lesson, we solve a linear equation in one unknown. "
+        "Our example is two x plus six equals ten. "
+        "A solution is the number that makes the equation true when it replaces x. "
+        "The first step is to collect the terms with the unknown on one side. "
+        "We move six to the right and change its sign, which gives two x equals ten minus six. "
+        "Ten minus six is four, so two x equals four. "
+        "In the second step, we divide both sides by two, which gives x equals two. "
+        "Finally, check the answer. Two times two is four, and four plus six is ten. "
+        "The equation is true, so the answer is x equals two. "
+        "Remember: whatever operation you perform on one side, you must perform on the other side."
+    ),
+    "ru": (
+        "Добро пожаловать. На этом уроке мы решим линейное уравнение с одним неизвестным. "
+        "Пример: два икс плюс шесть равно десяти. "
+        "Решение — это число, которое при подстановке вместо икс обращает уравнение в верное равенство. "
+        "Первый шаг: соберём слагаемые с неизвестным в одной части. "
+        "Переносим шесть вправо, меняя знак, и получаем: два икс равно десять минус шесть. "
+        "Десять минус шесть равно четырём, значит, два икс равно четырём. "
+        "Второй шаг: разделим обе части на два, получаем: икс равен двум. "
+        "Наконец, проверка. Два умножить на два равно четырём, а четыре плюс шесть равно десяти. "
+        "Равенство верное, значит, ответ: икс равен двум. "
+        "Запомните: что бы вы ни делали с одной стороной уравнения, то же самое нужно сделать и с другой."
+    ),
+}
+
+PYTHAGORAS_NARRATION = {
+    "hy": (
+        "Բարի գալուստ։ Այս դասում կուսումնասիրենք Պյութագորասի թեորեմը։ "
+        "Ուղղանկյուն եռանկյան երկու կարճ կողմերը կոչվում են էջեր և նշանակվում են a և b։ "
+        "Ուղիղ անկյան դիմաց գտնվող ամենաերկար կողմը ներքնաձիգն է, և նշանակվում է c։ "
+        "Յուրաքանչյուր կողմի վրա կառուցենք քառակուսի։ "
+        "Ներքնաձիգի վրա կառուցված քառակուսու մակերեսը հավասար է էջերի վրա կառուցված քառակուսիների մակերեսների գումարին։ "
+        "Սա գրվում է այսպես՝ a քառակուսի գումարած b քառակուսի հավասար է c քառակուսու։ "
+        "Մեր օրինակում էջերը երեք և չորս են։ Երեքի քառակուսին ինն է, չորսի քառակուսին՝ տասնվեց։ "
+        "Ինն գումարած տասնվեցը քսանհինգ է։ Քսանհինգը հինգի քառակուսին է, ուստի ներքնաձիգը հինգ է։ "
+        "Հիշիր. ուղղանկյուն եռանկյունում ներքնաձիգը միշտ ամենաերկար կողմն է։ "
+        "Պատասխանը՝ c հավասար է հինգի։"
+    ),
+    "en": (
+        "Welcome. In this lesson, we study the Pythagorean theorem. "
+        "In a right triangle, the two shorter sides are called legs, labelled a and b. "
+        "The longest side, opposite the right angle, is the hypotenuse, labelled c. "
+        "Build a square on each side. "
+        "The area of the square on the hypotenuse equals the sum of the areas of the squares on the legs. "
+        "In symbols, a squared plus b squared equals c squared. "
+        "In our example, the legs are three and four. Three squared is nine, and four squared is sixteen. "
+        "Nine plus sixteen is twenty five. Twenty five is five squared, so the hypotenuse is five. "
+        "Remember: in a right triangle, the hypotenuse is always the longest side. "
+        "The answer is c equals five."
+    ),
+    "ru": (
+        "Добро пожаловать. На этом уроке мы изучим теорему Пифагора. "
+        "В прямоугольном треугольнике две меньшие стороны называются катетами и обозначаются a и b. "
+        "Самая длинная сторона, лежащая против прямого угла, называется гипотенузой и обозначается c. "
+        "Построим квадрат на каждой стороне. "
+        "Площадь квадрата на гипотенузе равна сумме площадей квадратов на катетах. "
+        "В формуле: а в квадрате плюс б в квадрате равно це в квадрате. "
+        "В нашем примере катеты равны трём и четырём. Три в квадрате равно девяти, четыре в квадрате — шестнадцати. "
+        "Девять плюс шестнадцать равно двадцати пяти. Двадцать пять — это пять в квадрате, значит, гипотенуза равна пяти. "
+        "Запомните: гипотенуза всегда самая длинная сторона. "
+        "Ответ: c равно пяти."
+    ),
+}
+
+# Each lesson maps to one Manim scene class and its localized narration.
+LESSONS = {
+    "quadratic-equation": {"scene": "QuadraticEquationLesson", "narration": NARRATION},
+    "linear-equation": {"scene": "LinearEquationLesson", "narration": LINEAR_NARRATION},
+    "pythagorean-theorem": {"scene": "PythagoreanTheoremLesson", "narration": PYTHAGORAS_NARRATION},
+}
+
 # Azure's multilingual neural voice supports Armenian (hy-AM), English, and Russian.
 # The <lang> SSML element selects the actual language for each narration.
 TTS_VOICE = {
@@ -168,15 +253,18 @@ def synthesize_narration(text: str, language: str, destination: Path) -> str:
         + " | ".join(failures)
     )
 
-def render(output_dir: Path, language: str, quality: str = "m") -> Path:
+def render(output_dir: Path, lesson_id: str, language: str, quality: str = "m") -> Path:
+    if lesson_id not in LESSONS:
+        raise RenderError(f"Unknown math lesson: {lesson_id}")
+    lesson = LESSONS[lesson_id]
     output_dir.mkdir(parents=True, exist_ok=True)
-    work_dir = output_dir / f".manim-{language}"
+    work_dir = output_dir / f".manim-{lesson_id}-{language}"
     work_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"quadratic-equation-{language}"
+    stem = f"{lesson_id}-{language}"
     narration = work_dir / f"{stem}.mp3"
     destination = output_dir / f"{stem}.mp4"
 
-    synthesize_narration(NARRATION[language], language, narration)
+    synthesize_narration(lesson["narration"][language], language, narration)
     audio_duration = probe_duration(narration)
 
     environment = os.environ.copy()
@@ -185,18 +273,18 @@ def render(output_dir: Path, language: str, quality: str = "m") -> Path:
     command = [
         sys.executable, "-m", "manim", f"-q{quality}", "-r", "1280,720",
         "--format", "mp4", "--media_dir", str(work_dir),
-        str(Path(__file__).with_name("scenes.py")), "QuadraticEquationLesson",
+        str(Path(__file__).with_name("scenes.py")), lesson["scene"],
         "-o", f"{stem}-silent",
     ]
     subprocess.run(command, check=True, env=environment)
     matches = list(work_dir.rglob(f"{stem}-silent.mp4"))
     if not matches:
-        raise RenderError(f"Manim did not produce the {language} lesson video")
+        raise RenderError(f"Manim did not produce the {language} lesson video for {lesson_id}")
     rendered_video = matches[0]
     video_duration = probe_duration(rendered_video)
     if video_duration < audio_duration * 0.94:
         raise RenderError(
-            f"{language} animation is too short ({video_duration:.1f}s) for "
+            f"{language} animation for {lesson_id} is too short ({video_duration:.1f}s) for "
             f"its narration ({audio_duration:.1f}s); refusing to freeze-frame pad it"
         )
 
@@ -218,11 +306,15 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("public/math-videos"))
     parser.add_argument("--quality", choices=("l", "m", "h"), default="m")
     parser.add_argument("--language", choices=("hy", "en", "ru"), default=None)
+    parser.add_argument("--lesson", choices=tuple(LESSONS), default=None,
+                        help="Render one lesson only; all lessons by default.")
     args = parser.parse_args()
     languages = [args.language] if args.language else ["hy", "en", "ru"]
-    for language in languages:
-        result = render(args.output_dir, language, args.quality)
-        print(f"Rendered {language} lesson: {result} ({result.stat().st_size:,} bytes)")
+    lessons = [args.lesson] if args.lesson else list(LESSONS)
+    for lesson_id in lessons:
+        for language in languages:
+            result = render(args.output_dir, lesson_id, language, args.quality)
+            print(f"Rendered {lesson_id} in {language}: {result} ({result.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

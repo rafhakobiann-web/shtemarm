@@ -34,6 +34,50 @@ export const MATH_VIDEO_LESSONS: MathVideoLesson[] = [
     },
     tags: ["equations", "functions", "parabola"],
   },
+  {
+    id: "linear-equation",
+    title: {
+      hy: "Գծային հավասարում մեկ անհայտով",
+      en: "Linear equation in one unknown",
+      ru: "Линейное уравнение с одним неизвестным",
+    },
+    description: {
+      hy: "Քայլ առ քայլ լուծում՝ 2x + 6 = 10 հավասարման օրինակով, և պատասխանի ստուգում։",
+      en: "A step-by-step solution of 2x + 6 = 10, followed by checking the answer.",
+      ru: "Пошаговое решение уравнения 2x + 6 = 10 и проверка ответа.",
+    },
+    topic: { hy: "Հավասարումներ", en: "Equations", ru: "Уравнения" },
+    duration: { hy: "Կարճ դաս", en: "Short lesson", ru: "Краткий урок" },
+    level: "basic",
+    files: {
+      hy: "linear-equation-hy.mp4",
+      en: "linear-equation-en.mp4",
+      ru: "linear-equation-ru.mp4",
+    },
+    tags: ["equations", "inverse operations", "verification"],
+  },
+  {
+    id: "pythagorean-theorem",
+    title: {
+      hy: "Պյութագորասի թեորեմ",
+      en: "Pythagorean theorem",
+      ru: "Теорема Пифагора",
+    },
+    description: {
+      hy: "Ուղղանկյուն եռանկյան կողմերի կապը՝ 3-4-5 օրինակով, քառակուսիների միջոցով։",
+      en: "The relation between the sides of a right triangle, shown with squares on a 3-4-5 example.",
+      ru: "Связь сторон прямоугольного треугольника на примере 3-4-5 с помощью квадратов.",
+    },
+    topic: { hy: "Երկրաչափություն", en: "Geometry", ru: "Геометрия" },
+    duration: { hy: "Կարճ դաս", en: "Short lesson", ru: "Краткий урок" },
+    level: "basic",
+    files: {
+      hy: "pythagorean-theorem-hy.mp4",
+      en: "pythagorean-theorem-en.mp4",
+      ru: "pythagorean-theorem-ru.mp4",
+    },
+    tags: ["geometry", "right triangle", "area"],
+  },
 ];
 
 const MATH_VIDEO_RELEASE_BASE =

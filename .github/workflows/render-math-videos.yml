@@ -79,12 +79,14 @@ jobs:
         if: ${{ steps.render_videos.outputs.rendered == 'true' }}
         run: |
           set -euo pipefail
-          for language in hy en ru; do
-            file="public/math-videos/quadratic-equation-${language}.mp4"
-            test -s "$file"
-            test -n "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
-            test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
-            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file"
+          for lesson in quadratic-equation linear-equation pythagorean-theorem; do
+            for language in hy en ru; do
+              file="public/math-videos/${lesson}-${language}.mp4"
+              test -s "$file"
+              test -n "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
+              test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
+              ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file"
+            done
           done
       - name: Upload render artifact
         if: ${{ steps.render_videos.outputs.rendered == 'true' }}
