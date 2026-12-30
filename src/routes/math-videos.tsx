@@ -2,7 +2,12 @@ import { useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpenText, CheckCircle2, Clapperboard, Play, Search, Video } from "@/components/icons";
 import { useLang } from "@/lib/lang";
-import { MATH_VIDEO_LESSONS, getMathVideoUrl } from "@/lib/math-videos";
+import {
+  MATH_VIDEO_LESSONS,
+  getMathVideoFallbackUrl,
+  getMathVideoPosterUrl,
+  getMathVideoUrl,
+} from "@/lib/math-videos";
 
 export const Route = createFileRoute("/math-videos")({
   staticData: { sitemap: true },
@@ -56,6 +61,13 @@ function MathVideosPage() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const playbackTime = useRef(0);
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const playLesson = (lessonId: string) => {
+    const video = videoRefs.current[lessonId];
+    if (!video) return;
+    video.scrollIntoView({ behavior: "smooth", block: "center" });
+    void video.play().catch(() => {});
+  };
   const lessons = useMemo(() => {
     const q = query.trim().toLocaleLowerCase();
     return MATH_VIDEO_LESSONS.filter((lesson) => {
@@ -121,24 +133,22 @@ function MathVideosPage() {
         {lessons.length ? <div className="grid gap-4 md:grid-cols-2">
           {lessons.map((lesson) => {
             const videoUrl = getMathVideoUrl(lesson.files[lang]);
+            const posterUrl = getMathVideoPosterUrl(lesson.files[lang]);
             return <article key={lesson.id} className="overflow-hidden rounded-2xl border bg-card">
-              <div className="relative grid aspect-video place-items-center overflow-hidden bg-muted/70">
-                <div className="absolute inset-0 grid place-items-center opacity-20">
-                  <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true">
-                    <path d="M15 90H305 M160 8V172" stroke="currentColor" strokeWidth="1" />
-                    <path d="M72 15 Q160 210 248 15" fill="none" stroke="currentColor" strokeWidth="3" />
-                  </svg>
-                </div>
+              <button type="button" onClick={() => playLesson(lesson.id)} aria-label={t.play}
+                className="relative grid aspect-video w-full cursor-pointer place-items-center overflow-hidden bg-muted/70">
+                <img src={posterUrl} alt={lesson.title[lang]} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
                 <span className="relative grid size-14 place-items-center rounded-full border bg-background/90 text-primary shadow-lg"><Play className="ml-1 size-6" fill="currentColor" /></span>
-                <span className="absolute left-3 top-3 rounded-full border bg-background/90 px-2.5 py-1 text-[11px] font-bold">{t[lesson.level === "basic" ? "basics" : lesson.level]}</span>
-                <span className="absolute bottom-3 right-3 rounded-md bg-background/90 px-2 py-1 text-[11px] font-semibold">{lesson.duration[lang]}</span>
-              </div>
+                <span className="pointer-events-none absolute left-3 top-3 rounded-full border bg-background/90 px-2.5 py-1 text-[11px] font-bold">{t[lesson.level === "basic" ? "basics" : lesson.level]}</span>
+                <span className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-background/90 px-2 py-1 text-[11px] font-semibold">{lesson.duration[lang]}</span>
+              </button>
               <div className="space-y-3 p-4">
                 <div><p className="text-xs font-bold text-primary">{lesson.topic[lang]}</p><h3 className="mt-1 text-lg font-black">{lesson.title[lang]}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lesson.description[lang]}</p></div>
-                <video key={videoUrl} controls preload="metadata" playsInline className="w-full rounded-xl bg-black" aria-label={lesson.title[lang]} onTimeUpdate={(event) => { playbackTime.current = event.currentTarget.currentTime; }} onLoadedMetadata={(event) => { const video = event.currentTarget; if (playbackTime.current > 0 && Number.isFinite(video.duration)) video.currentTime = Math.min(playbackTime.current, Math.max(0, video.duration - 0.25)); }}>
+                <video ref={(element) => { videoRefs.current[lesson.id] = element; }} key={videoUrl} controls preload="metadata" playsInline poster={posterUrl} className="w-full rounded-xl bg-black" aria-label={lesson.title[lang]} onTimeUpdate={(event) => { playbackTime.current = event.currentTarget.currentTime; }} onLoadedMetadata={(event) => { const video = event.currentTarget; if (playbackTime.current > 0 && Number.isFinite(video.duration)) video.currentTime = Math.min(playbackTime.current, Math.max(0, video.duration - 0.25)); }}>
                   <source src={videoUrl} type="video/mp4" />
+                  <source src={getMathVideoFallbackUrl(lesson.files[lang])} type="video/mp4" />
                 </video>
-                <a href={videoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary hover:underline"><Play className="size-4" />{t.play}</a>
+                <a href={videoUrl} onClick={(event) => { event.preventDefault(); playLesson(lesson.id); }} className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary hover:underline"><Play className="size-4" />{t.play}</a>
                 <noscript><p>{t.pipeline}</p></noscript>
               </div>
             </article>;
