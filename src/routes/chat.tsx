@@ -24,7 +24,7 @@ export const Route = createFileRoute("/chat")({
   component: ChatPage,
 });
 
-type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offline?: boolean; needsReview?: boolean };
+type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offline?: boolean; needsReview?: boolean; truncated?: boolean };
 
 
 const MODE_KEY = "shtemarm:tutor-mode:v1";
@@ -91,7 +91,7 @@ function ChatPage() {
       } });
       if (!res.error && "contextToken" in res && typeof res.contextToken === "string")
         contextTokenRef.current = res.contextToken;
-      setMessages((m) => [...m, { role: "assistant", content: res.error ? tx(res.text) : res.text, failed: !!res.error, offline: !!res.offline }]);
+      setMessages((m) => [...m, { role: "assistant", content: res.error ? tx(res.text) : res.text, failed: !!res.error, offline: !!res.offline, truncated: !res.error && !!(res as { truncated?: boolean }).truncated }]);
     } catch {
       setMessages((m) => [...m, { role: "assistant", content: tx("Չհաջողվեց պատասխանել։ Փորձեք կրկին։"), failed: true }]);
     } finally {
@@ -270,6 +270,12 @@ function ChatPage() {
                     <span className="mb-1 block text-xs font-semibold text-muted-foreground" role="status">{tx("Տեղային պատասխան (առանց AI-ի)")}</span>
                   )}
                   <RichText text={m.content} katex={katex} />
+                  {m.role === "assistant" && m.truncated && !m.failed && (
+                    <button type="button" onClick={() => void send(lang === "hy" ? "Շարունակիր նախորդ պատասխանդ հենց այնտեղից, որտեղ կտրվեց, առանց կրկնելու։" : lang === "ru" ? "Продолжи предыдущий ответ ровно с того места, где он оборвался, ничего не повторяя." : "Continue your previous answer exactly where it stopped, without repeating anything.")} disabled={loading}
+                      className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-xs font-semibold hover:bg-muted disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
+                      {tx("Շարունակել")}
+                    </button>
+                  )}
                   {m.role === "assistant" && m.failed && (
                     <button type="button" onClick={() => retry(i)} disabled={loading}
                       className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-xs font-semibold hover:bg-muted disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
