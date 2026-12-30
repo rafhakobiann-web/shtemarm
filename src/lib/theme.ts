@@ -83,6 +83,7 @@ export function applyAppearance(appearance: Appearance) {
   root.dataset.glass = appearance.glass;
   root.dataset.glassQuality = detectGlassQuality();
   root.dataset.glassBlur = appearance.blur ? "on" : "off";
+  applyAccent(readSavedAccent());
 }
 
 // Compatibility with existing theme controls.
@@ -194,14 +195,19 @@ function startupAppearance() {
       blue: "#4263eb", violet: "#7139ce", emerald: "#087f60",
       rose: "#c5274c", amber: "#96620e", teal: "#0b766b"
     };
+    const darkAccents: Record<string, string> = {
+      blue: "#93a8ff", violet: "#c0a5ff", emerald: "#57cfa9",
+      rose: "#ff8fa5", amber: "#e6b45c", teal: "#5fd2c3"
+    };
     const preferences = JSON.parse(localStorage.getItem("shtemarm-display-preferences-v1") || "null");
     const chosen = typeof preferences?.accent === "string" && Object.prototype.hasOwnProperty.call(accents, preferences.accent)
       ? preferences.accent : "teal";
+    const chosenColor = dark ? darkAccents[chosen] : accents[chosen];
     root.dataset.accent = chosen;
-    root.style.setProperty("--brand-accent", accents[chosen]);
-    root.style.setProperty("--primary", accents[chosen]);
-    root.style.setProperty("--ring", accents[chosen]);
-    root.style.setProperty("--primary-foreground", "#ffffff");
+    root.style.setProperty("--brand-accent", chosenColor);
+    root.style.setProperty("--primary", chosenColor);
+    root.style.setProperty("--ring", chosenColor);
+    root.style.setProperty("--primary-foreground", dark ? "#0b151b" : "#ffffff");
   } catch { /* No stored theme: use CSS defaults. */ }
 }
 export const THEME_INIT_SCRIPT = "(" + startupAppearance.toString() + ")();";
