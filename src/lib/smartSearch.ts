@@ -48,3 +48,45 @@ export function searchLoadedBooks(books:readonly Book[],query:string,limit=80):S
   }
   return result;
 }
+
+let vocabularyCache: string[] | null = null;
+/** Distinct words from the book catalog titles, used only for spelling suggestions. */
+export function searchVocabulary(): string[] {
+  if (vocabularyCache) return vocabularyCache;
+  const words = new Set<string>();
+  for (const book of ALL_BOOKS) {
+    for (const word of normalizeSearch(book.title + " " + book.sub).split(/[^\p{L}\p{N}]+/u)) {
+      if (word.length >= 3) words.add(word);
+    }
+  }
+  vocabularyCache = [...words];
+  return vocabularyCache;
+}
+/** Returns a corrected query when some words are close to a known word but not exact; otherwise null. */
+export function suggestSpelling(query: string, vocabulary: readonly string[]): string | null {
+  const words = normalizeSearch(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (!words.length) return null;
+  const known = new Set(vocabulary);
+  let changed = false;
+  const fixed = words.map((word) => {
+    if (word.length < 3 || known.has(word)) return word;
+    const limit = word.length <= 4 ? 1 : 2;
+    let best: string | null = null;
+    let bestDistance = Infinity;
+    for (const candidate of vocabulary) {
+      if (Math.abs(candidate.length - word.length) > limit) continue;
+      const distance = editDistance(word, candidate);
+      if (distance <= limit && distance < bestDistance) {
+        best = candidate;
+        bestDistance = distance;
+      }
+    }
+    if (best) {
+      changed = true;
+      return best;
+    }
+    return word;
+  });
+  return changed ? fixed.join(" ") : null;
+}
+

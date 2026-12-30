@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { learningStorage } from "@/lib/guest-mode";
 import { useState } from "react";
 import { ALL_BOOKS, loadBook, type Book } from "@/lib/books";
-import { searchBookCatalog, searchLoadedBooks } from "@/lib/smartSearch";
+import { searchBookCatalog, searchLoadedBooks, searchVocabulary, suggestSpelling } from "@/lib/smartSearch";
 import { useLang } from "@/lib/lang";
 import { upsertStudyItem } from "@/lib/studyLibrary";
 
@@ -30,6 +30,7 @@ function SmartSearchPage(){
   const catalog=normalized?searchBookCatalog(normalized,bookId):[];
   const found=searchLoadedBooks(loaded.filter(book=>bookId===undefined||book.id===bookId),normalized);
   const hits=[...catalog,...found];
+  const suggestion=normalized&&hits.length===0?suggestSpelling(normalized,searchVocabulary()):null;
   const saveHistory=(value:string)=>{
     const next=[value,...history.filter(item=>item!==value)].slice(0,8);
     setHistory(next);
@@ -61,6 +62,7 @@ function SmartSearchPage(){
       </select>
       <button type="submit" disabled={busy||!normalized} className="min-h-11 rounded-xl bg-primary px-5 font-bold text-primary-foreground disabled:opacity-50">{busy?tr("Բեռնվում է…","Loading…","Загрузка…"):tr("Որոնել","Search","Искать")}</button>
     </form>
+    {suggestion&&<p className="text-sm text-muted-foreground">{tr("Միգուցե նկատի ունեիք՞","Did you mean?","Вы имели в виду?")}{" "}<button type="button" className="min-h-11 font-bold text-primary underline underline-offset-4" onClick={()=>{setQuery(suggestion);setLoaded([]);}}>{suggestion}</button></p>}
     {history.length>0&&<div className="flex flex-wrap gap-2"><span className="text-xs text-muted-foreground">{tr("Վերջին որոնումներ","Recent searches","Недавние запросы")}:</span>{history.map(term=><button key={term} className="rounded-lg border px-2 py-1 text-xs" onClick={()=>{setQuery(term);setLoaded([]);}}>{term}</button>)}</div>}
     {error&&<p role="alert" className="text-sm text-destructive">{error}</p>}
     <p className="text-xs text-muted-foreground">{tr("Գտնված արդյունքներ","Results","Результаты")}: {hits.length}{loaded.length>0?" · "+tr("Հարցերի արդյունքները սահմանափակված են 80-ով մեկ բեռնումում։","Question results are limited to 80 per loaded set.","Результаты заданий ограничены 80 за загрузку."): ""}</p>
