@@ -116,7 +116,8 @@ describe("dashboard focuses on the actual student's work", () => {
     expect(screen.queryByRole("link", { name: /My Profile/ })).not.toBeInTheDocument();
     expect(screen.getByText("questions answered")).toBeInTheDocument();
     expect(screen.getByText("questions to review")).toBeInTheDocument();
-    expect(container.querySelectorAll(".sht-quiet-overview")).toHaveLength(1);
+    expect(container.querySelectorAll(".ans-hero")).toHaveLength(1);
+    expect(container.querySelectorAll(".ans-bubble")).toHaveLength(20);
     expect(container.querySelectorAll(".academy-bento")).toHaveLength(0);
     expect(
       container.querySelectorAll("select, [role=progressbar], [data-achievement]"),
