@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight, BookOpen, Clapperboard, Compass, Download, GraduationCap, HeartHandshake,
-  History, House, Languages, Menu, MessageCircle, Moon, Search, Sun, UserRound, Wrench,
+  History, House, Languages, Menu, MessageCircle, Moon, Search, Settings, Sun, UserRound, Wrench,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
@@ -97,7 +97,7 @@ export function AppHeader() {
           <Link to="/dashboard" className={navClass+" "+current(route==="/dashboard")}><House className="size-4"/>{t.home}</Link>
           <Link to="/explore" className={navClass+" "+current(exploreActive)}><Compass className="size-4"/>{t.explore}</Link>
           <Link to="/explore" hash="exams" className={navClass+" "+current(examActive)}><GraduationCap className="size-4"/>{t.exams}</Link>
-          <Link to="/study-tools" className={navClass+" "+current(navSection===3)}><Wrench className="size-4"/>{t.tools}</Link>
+          <Link to="/study-tools" className={navClass+" "+current(navSection===4)}><Wrench className="size-4"/>{t.tools}</Link>
           <Link to="/profile" className={navClass+" "+current(profileActive)}><UserRound className="size-4"/>{t.profile}</Link>
         </nav>
 
@@ -105,6 +105,10 @@ export function AppHeader() {
           <Link to="/explore" aria-label={lang==="hy"?"Որոնել առարկաներ":lang==="ru"?"Найти предметы":"Find subjects"}
             className="grid size-11 place-items-center rounded-xl border bg-card text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary lg:hidden">
             <Search className="size-5" aria-hidden="true"/>
+          </Link>
+          <Link to="/profile" hash="settings" aria-label={lang==="hy"?"Կարգավորումներ":lang==="ru"?"Настройки":"Settings"}
+            className="inline-flex size-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
+            <Settings className="size-5" aria-hidden="true" />
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
             <Button variant="outline" size="icon" className="sht-menu-trigger relative size-11 rounded-xl" aria-label={t.more} onClick={() => setOpen(true)}>

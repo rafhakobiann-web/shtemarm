@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, UserRound } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { DashboardFocus } from "@/components/DashboardFocus";
+import { SettingsPanel } from "@/components/SettingsPanel";
 import { supabase, hasSupabaseConfig } from "@/integrations/supabase/client";
 import { useLang } from "@/lib/lang";
 import { readOnboarding, type OnboardingSubject } from "@/lib/onboarding";
@@ -64,6 +65,7 @@ function MyProfile() {
         </Link>
       </header>
       <DashboardFocus name={name} progress={progress} subjects={subjects} showGreeting={false} />
+      <SettingsPanel />
     </div>
   );
 }
