@@ -6,8 +6,14 @@ import { progressSummary } from "@/lib/dashboard-summary";
 import { useLang } from "@/lib/lang";
 import { ALL_BOOKS } from "@/lib/books";
 import { readRecentStudy, RECENT_STUDY_EVENT, RECENT_STUDY_KEY, type RecentStudy } from "@/lib/recent-study";
+import "../answer-sheet-overview.css";
 
 type Props = { name?: string | null; progress: Progress };
+
+/** Number of bubbles on the answer sheet; each one stands for a fixed share of answers. */
+const SHEET_BUBBLES = 20;
+
+type BubbleState = "correct" | "wrong" | "empty";
 
 const COPY = {
   hy: {
@@ -15,20 +21,36 @@ const COPY = {
     subtitle:"Շարունակիր վերջին բաժնից կամ ընտրիր առարկան՝ պատրաստվել սկսելու համար։",
     start:"Ընտրել առարկա", review:"Կրկնել սխալները", answered:"լուծված հարց",
     pending:"հարց՝ կրկնելու", next:"Շարունակել ուսումը", last:"Վերջին բացված բաժինը",
+    sheet:"Պատասխանների թերթիկ", accuracy:"ճշտություն", noAccuracy:"—",
   },
   en: {
     greeting:"Your study space", heading:"Prepare at your pace.",
     subtitle:"Pick up where you left off, or choose a subject and get started.",
     start:"Choose a subject", review:"Review mistakes", answered:"questions answered",
     pending:"questions to review", next:"Continue studying", last:"Last opened section",
+    sheet:"Answer sheet", accuracy:"accuracy", noAccuracy:"—",
   },
   ru: {
     greeting:"Твоё учебное пространство", heading:"Готовься в своём темпе.",
     subtitle:"Продолжи с последнего раздела или выбери предмет для подготовки.",
     start:"Выбрать предмет", review:"Повторить ошибки", answered:"решено вопросов",
     pending:"вопросов для повторения", next:"Продолжить занятие", last:"Последний открытый раздел",
+    sheet:"Бланк ответов", accuracy:"точность", noAccuracy:"—",
   },
 } as const;
+
+/**
+ * Lays out the answer bubbles from real progress: filled bubbles are correct answers,
+ * ringed bubbles are mistakes, and the rest stay empty.
+ */
+function answerSheetStates(correct: number, wrong: number, answered: number): BubbleState[] {
+  if (answered === 0) return Array.from({ length: SHEET_BUBBLES }, () => "empty");
+  const correctCount = Math.round(SHEET_BUBBLES * correct / answered);
+  const wrongCount = Math.min(SHEET_BUBBLES - correctCount, Math.round(SHEET_BUBBLES * wrong / answered));
+  return Array.from({ length: SHEET_BUBBLES }, (_, index) =>
+    index < correctCount ? "correct" : index < correctCount + wrongCount ? "wrong" : "empty",
+  );
+}
 
 export function DashboardOverview({ name, progress }: Props) {
   const t = COPY[useLang()];
@@ -51,50 +73,61 @@ export function DashboardOverview({ name, progress }: Props) {
   }, []);
 
   const summary = progressSummary(progress);
+  const bubbles = answerSheetStates(summary.correct, summary.review, summary.answered);
   const destination = recent
     ? { to: "/study/$bookId/$sectionId" as const, params: { bookId: recent.bookId, sectionId: recent.sectionId }, search: { mode: recent.mode }, title: recent.title }
     : null;
 
   return (
-    <section className="sht-quiet-overview sht-student-home-hero min-w-0 rounded-3xl border bg-card p-5 sm:p-7"
-      aria-label={t.heading}>
-      <div className="sht-academy-intro max-w-2xl space-y-2">
-        <p className="sht-student-home-eyebrow text-sm font-semibold text-primary">{t.greeting}{name ? `, ${name}` : ""}</p>
-        <h1 className="sht-student-home-title text-balance text-2xl font-black leading-tight tracking-tight text-foreground sm:text-4xl">{t.heading}</h1>
-        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{t.subtitle}</p>
+    <section className="ans-hero min-w-0" aria-label={t.heading}>
+      <div className="ans-copy">
+        <p className="ans-kicker">{t.greeting}{name ? `, ${name}` : ""}</p>
+        <h1 className="ans-title">{t.heading}</h1>
+        <p className="ans-sub">{t.subtitle}</p>
+
+        <div className="ans-actions">
+          {destination ? (
+            <Link to={destination.to} params={destination.params} search={destination.search} className="ans-cta">
+              <span className="min-w-0">
+                <span className="ans-cta-label">{t.last}</span>
+                <span className="ans-cta-title">{t.next} · {destination.title}</span>
+              </span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
+          ) : summary.review > 0 ? (
+            <Link to="/mistakes" className="ans-cta">
+              <span>{t.review}</span><ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link to="/explore" className="ans-cta">
+              <span>{t.start}</span><BookOpen className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
+          )}
+          {summary.review > 0 && destination && (
+            <Link to="/mistakes" className="ans-link">
+              <RotateCcw className="size-4" aria-hidden="true" />{t.review}
+            </Link>
+          )}
+        </div>
       </div>
 
-      <div className="sht-academy-next mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-        {destination ? (
-          <Link to={destination.to} params={destination.params} search={destination.search}
-            className="inline-flex min-h-12 items-center justify-between gap-4 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-w-64">
-            <span className="min-w-0">
-              <span className="block text-xs font-medium opacity-80">{t.last}</span>
-              <span className="block truncate">{t.next} · {destination.title}</span>
-            </span>
-            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+      <div className="ans-sheet-wrap">
+        <div className="ans-sheet" role="img"
+          aria-label={`${t.sheet}: ${summary.correct} / ${summary.answered}`}>
+          {bubbles.map((state, index) => (
+            <span key={index} className="ans-bubble" data-state={state} aria-hidden="true" />
+          ))}
+        </div>
+        <p className="ans-readout">
+          <strong className="ans-readout-value">{summary.accuracy === null ? t.noAccuracy : `${summary.accuracy}%`}</strong>
+          <span>{t.accuracy}</span>
+        </p>
+        <p className="ans-meta">
+          <span><strong>{summary.answered}</strong> {t.answered}</span>
+          <Link to="/mistakes" className="ans-meta-link">
+            <RotateCcw className="size-3.5" aria-hidden="true" /><strong>{summary.review}</strong> {t.pending}
           </Link>
-        ) : summary.review > 0 ? (
-          <Link to="/mistakes" className="inline-flex min-h-12 items-center justify-between gap-4 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-w-64">
-            <span>{t.review}</span><ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-          </Link>
-        ) : (
-          <Link to="/explore" className="inline-flex min-h-12 items-center justify-between gap-4 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-w-64">
-            <span>{t.start}</span><BookOpen className="size-4 shrink-0" aria-hidden="true" />
-          </Link>
-        )}
-        {summary.review > 0 && destination && (
-          <Link to="/mistakes" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
-            <RotateCcw className="size-4" aria-hidden="true" />{t.review}
-          </Link>
-        )}
-      </div>
-
-      <div className="sht-academy-summary mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4 text-xs font-medium text-muted-foreground">
-        <span><strong className="text-foreground">{summary.answered}</strong> {t.answered}</span>
-        <Link to="/mistakes" className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
-          <RotateCcw className="size-3.5" aria-hidden="true" /><strong className="text-foreground">{summary.review}</strong> {t.pending}
-        </Link>
+        </p>
       </div>
     </section>
   );

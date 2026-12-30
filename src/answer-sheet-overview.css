@@ -1,0 +1,234 @@
+/*
+ * "Answer sheet" home hero. Styles are scoped to .ans-hero so they do not
+ * depend on the older page-wide overrides. Colours follow the app's existing
+ * `.dark` class on <html>.
+ */
+
+.ans-hero {
+  --ans-paper: #f6f0e2;
+  --ans-ink: #1c2843;
+  --ans-muted: #5b6275;
+  --ans-rule: #d6c9ac;
+  --ans-correct: #2b6a4e;
+  --ans-wrong: #b1412b;
+  --ans-accent: #1c2843;
+  --ans-accent-text: #f6f0e2;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
+  align-items: end;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--ans-rule);
+  border-radius: 1.5rem;
+  background: var(--ans-paper);
+  color: var(--ans-ink);
+  font-family: var(--font-sans);
+}
+
+.dark .ans-hero {
+  --ans-paper: #151c2d;
+  --ans-ink: #ece5d3;
+  --ans-muted: #a9b0c2;
+  --ans-rule: #2c3854;
+  --ans-correct: #8fd0ab;
+  --ans-wrong: #f0957c;
+  --ans-accent: #e8b84a;
+  --ans-accent-text: #151c2d;
+}
+
+.ans-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ans-kicker {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ans-muted);
+}
+
+.ans-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ans-sub {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ans-muted);
+}
+
+.ans-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ans-cta {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.875rem;
+  background: var(--ans-accent);
+  color: var(--ans-accent-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.ans-cta:hover {
+  opacity: 0.9;
+}
+
+.ans-cta:focus-visible,
+.ans-link:focus-visible,
+.ans-meta-link:focus-visible {
+  outline: 2px solid var(--ans-ink);
+  outline-offset: 3px;
+}
+
+.ans-cta-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.ans-cta-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ans-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ans-muted);
+  text-decoration: none;
+}
+
+.ans-link:hover,
+.ans-meta-link:hover {
+  color: var(--ans-ink);
+}
+
+/* Answer sheet */
+
+.ans-sheet-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ans-sheet {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 1px dashed var(--ans-rule);
+  border-radius: 1rem;
+}
+
+.ans-bubble {
+  display: block;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--ans-rule);
+  border-radius: 999px;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.ans-bubble[data-state="correct"] {
+  background: var(--ans-correct);
+  border-color: var(--ans-correct);
+}
+
+.ans-bubble[data-state="wrong"] {
+  border: 2px solid var(--ans-wrong);
+}
+
+.ans-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ans-muted);
+}
+
+.ans-readout-value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ans-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ans-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ans-rule);
+  font-size: 0.8rem;
+  color: var(--ans-muted);
+}
+
+.ans-meta strong {
+  color: var(--ans-ink);
+}
+
+.ans-meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ans-muted);
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .ans-hero {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 1.25rem;
+  }
+
+  .ans-sheet {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .ans-cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ans-bubble,
+  .ans-cta {
+    transition: none;
+  }
+}
