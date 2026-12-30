@@ -28,15 +28,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  render:
-    name: Render and validate all lesson language variants
+  validate:
+    name: Validate catalog and website
     runs-on: ubuntu-latest
-    outputs:
-      rendered: ${{ steps.render_videos.outputs.rendered }}
-    env:
-      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-    timeout-minutes: 360
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -52,6 +47,38 @@ jobs:
         run: bun run validate:math-videos
       - name: Build the website
         run: bun run build
+
+  render:
+    name: Render lessons ${{ matrix.chunk }}
+    needs: validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: 1
+            lessons: "quadratic-equation linear-equation systems-of-equations inequalities absolute-value"
+          - chunk: 2
+            lessons: "fractions-ratios-proportions percentages divisibility-gcd-lcm powers-exponents radicals"
+          - chunk: 3
+            lessons: "algebraic-identities rational-expressions irrational-equations power-functions exponential-functions"
+          - chunk: 4
+            lessons: "logarithmic-functions function-properties graph-transformations trigonometric-functions trigonometric-equations"
+          - chunk: 5
+            lessons: "inverse-trigonometry progressions combinatorics derivatives derivative-applications"
+          - chunk: 6
+            lessons: "vectors pythagorean-theorem circles-polygons areas-measurements solids-3d"
+    outputs:
+      rendered: ${{ steps.render_videos.outputs.rendered }}
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -68,23 +95,25 @@ jobs:
         run: python -m py_compile scripts/math_videos/render.py scripts/math_videos/scenes.py scripts/math_videos/lessons.py scripts/math_videos/lessons_core.py scripts/math_videos/lessons_algebra.py scripts/math_videos/lessons_advanced.py scripts/math_videos/model.py
       - name: Test lesson manifest and narration behavior
         run: python -m unittest discover -s scripts/math_videos -p "test_*.py" -v
-      - name: Render all Armenian, English, and Russian lessons
+      - name: Render Armenian, English, and Russian lessons for this chunk
         id: render_videos
         if: ${{ env.AZURE_SPEECH_KEY != '' && env.AZURE_SPEECH_REGION != '' }}
         run: |
-          python scripts/math_videos/render.py --output-dir public/math-videos --quality m
+          args=""
+          for lesson in ${{ matrix.lessons }}; do
+            args="$args --lesson $lesson"
+          done
+          python scripts/math_videos/render.py --output-dir public/math-videos --quality m $args
           echo "rendered=true" >> "$GITHUB_OUTPUT"
       - name: Explain skipped video rendering
         if: ${{ env.AZURE_SPEECH_KEY == '' || env.AZURE_SPEECH_REGION == '' }}
         run: echo "Video rendering skipped. Add AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in repository Actions secrets."
-      - name: Verify all 90 localized videos contain video and audio
+      - name: Verify localized videos in this chunk contain video and audio
         if: ${{ steps.render_videos.outputs.rendered == 'true' }}
         run: |
           set -euo pipefail
-          python scripts/math_videos/render.py --list > /tmp/lesson-ids.txt
-          test "$(wc -l < /tmp/lesson-ids.txt)" -eq 30
           count=0
-          while read -r lesson; do
+          for lesson in ${{ matrix.lessons }}; do
             for language in hy en ru; do
               file="public/math-videos/${lesson}-${language}.mp4"
               test -s "$file"
@@ -93,14 +122,14 @@ jobs:
               ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file" >/dev/null
               count=$((count + 1))
             done
-          done < /tmp/lesson-ids.txt
-          echo "Verified ${count} localized MP4 files"
-          test "$count" -eq 90
-      - name: Upload render artifact
+          done
+          echo "Verified ${count} localized MP4 files in chunk ${{ matrix.chunk }}"
+          test "$count" -eq 15
+      - name: Upload chunk render artifact
         if: ${{ steps.render_videos.outputs.rendered == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: shtemarm-math-videos
+          name: shtemarm-math-videos-${{ matrix.chunk }}
           path: public/math-videos/*.mp4
           if-no-files-found: error
           retention-days: 30
@@ -110,14 +139,35 @@ jobs:
     if: needs.render.outputs.rendered == 'true' && ((github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/multilingual-math-video-library')) || github.event_name == 'workflow_dispatch')
     needs: render
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
-      - name: Download rendered videos
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Download all rendered videos
         uses: actions/download-artifact@v4
         with:
-          name: shtemarm-math-videos
+          pattern: shtemarm-math-videos-*
+          merge-multiple: true
           path: public/math-videos
+      - name: Verify all 90 localized videos exist and contain audio and video
+        run: |
+          set -euo pipefail
+          python3 scripts/math_videos/render.py --list > /tmp/lesson-ids.txt
+          test "$(wc -l < /tmp/lesson-ids.txt)" -eq 30
+          count=0
+          while read -r lesson; do
+            for language in hy en ru; do
+              file="public/math-videos/${lesson}-${language}.mp4"
+              test -s "$file"
+              test -n "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
+              test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
+              count=$((count + 1))
+            done
+          done < /tmp/lesson-ids.txt
+          echo "Verified ${count} localized MP4 files"
+          test "$count" -eq 90
       - name: Create or update public video release
         env:
           GH_TOKEN: ${{ github.token }}
