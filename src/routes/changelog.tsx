@@ -18,6 +18,18 @@ export const Route = createFileRoute("/changelog")({
 const updates = [
   {
     date: "December 31, 2026",
+    label: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
+    title: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
+    titleHy: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
+    titleRu: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "✨", en: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision", hy: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision", ru: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision" },
+    ],
+  },
+  {
+    date: "December 31, 2026",
     label: "Updates page",
     title: "Updates page refreshes after each major change",
     titleHy: "«Թարմացումներ» էջը թարմանում է յուրաքանչյուր կարևոր փոփոխությունից հետո",

@@ -1,5 +1,8 @@
 # 🗞️ Shtemarm — Updates
 
+## 🟣 December 31, 2026 — Merge pull request #423 from rafhakobiann-web/fix/web-search-precision
+- ✨ Merge pull request #423 from rafhakobiann-web/fix/web-search-precision
+
 ## 🟣 December 31, 2026 — Updates page refreshes after each major change
 - 🗞️ The changelog page is now named “Updates” in the menu and on the page.
 - ⚙️ A GitHub Actions job adds a new entry automatically after each major change is merged.
