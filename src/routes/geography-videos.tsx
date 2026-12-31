@@ -35,6 +35,8 @@ function GeoVideosPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(true);
+  const [liked, setLiked] = useState<Record<string, boolean>>({});
+  const [showComments, setShowComments] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
@@ -80,7 +82,7 @@ function GeoVideosPage() {
             const isActive = idx === activeIndex;
             return (
               <section key={lesson.id} className="relative flex h-full w-full snap-start snap-always items-center justify-center bg-black">
-                <div className="relative aspect-[9/16] h-full max-h-full w-auto">
+                <div className="relative aspect-[9/16] h-full max-h-full w-auto bg-black">
                   <video
                     ref={(el) => { videoRefs.current[lesson.id] = el; }}
                     src={videoUrl}
@@ -89,7 +91,7 @@ function GeoVideosPage() {
                     loop
                     playsInline
                     autoPlay={isActive}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                     onClick={(e) => { const v = e.currentTarget; if (v.paused) v.play(); else v.pause(); }}
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
@@ -101,9 +103,9 @@ function GeoVideosPage() {
                   </div>
                   <div className="absolute bottom-20 right-4 flex flex-col items-center gap-5">
                     <button type="button" onClick={() => setMuted((m) => !m)} className="grid size-11 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70" aria-label={muted ? "Unmute" : "Mute"}><Volume2 className="size-5" /></button>
-                    <button type="button" className="grid size-11 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70" aria-label="Like"><Heart className="size-5" /></button>
-                    <button type="button" className="grid size-11 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70" aria-label="Comment"><MessageCircle className="size-5" /></button>
-                    <button type="button" className="grid size-11 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70" aria-label="Share"><Share2 className="size-5" /></button>
+                    <button type="button" onClick={() => setLiked((l) => ({ ...l, [lesson.id]: !l[lesson.id] }))} className="grid size-11 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70" aria-label="Like"><Heart className={`size-5 ${liked[lesson.id] ? "fill-red-500 text-red-500" : ""}`} /></button>
+                    <button type="button" onClick={() => setShowComments(showComments === lesson.id ? null : lesson.id)} className="grid size-11 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70" aria-label="Comment"><MessageCircle className="size-5" /></button>
+                    <button type="button" onClick={() => { navigator.clipboard?.writeText(window.location.href).catch(() => {}); }} className="grid size-11 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70" aria-label="Share"><Share2 className="size-5" /></button>
                   </div>
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
                     <button type="button" onClick={() => goTo(idx - 1)} disabled={idx === 0} className="grid size-9 place-items-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70 disabled:opacity-30" aria-label="Previous"><ChevronUp className="size-5" /></button>
