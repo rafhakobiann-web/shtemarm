@@ -7,8 +7,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f9fbf5",
-  "theme_color": "#0b766b",
+  "background_color": "#141e42",
+  "theme_color": "#141e42",
   "icons": [
     {
       "src": "/shtemarm-logo.svg",
