@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -14,6 +15,36 @@ import lessons_algebra  # noqa: E402
 import lessons_advanced  # noqa: E402
 
 LANGUAGES = ("hy", "en", "ru")
+
+# Mathematical symbols and lone Latin letters in the Armenian scripts must be read
+# as Armenian words, otherwise the Armenian neural voice spells or skips them.
+_ARMENIAN_PHRASES = (
+    ("π/2", "պի բաժանած երկուսի"),
+    ("π/6", "պի բաժանած վեցի"),
+    ("π/4", "պի բաժանած չորսի"),
+    ("|x|", "իքսի մոդուլ"),
+    ("π", "պի"),
+    ("±", "պլյուս մինուս"),
+    ("√", "արմատ"),
+    ("%", "տոկոս"),
+)
+_ARMENIAN_LETTERS = {
+    "x": "իքս", "y": "իգրեկ", "z": "զետ",
+    "a": "ա", "b": "բե", "c": "ցե", "d": "դե",
+    "f": "էֆ", "p": "պե",
+    "n": "էն", "k": "կա", "q": "քյու", "m": "էմ", "r": "էր", "h": "հաշ",
+    "P": "պե", "S": "էս", "V": "վե", "A": "ա", "C": "ցե", "T": "տե",
+}
+
+
+def armenian_spoken(text: str) -> str:
+    for symbol, spoken in _ARMENIAN_PHRASES:
+        text = text.replace(symbol, spoken)
+    return re.sub(
+        r"(?<![A-Za-z])([A-Za-z])(?![A-Za-z])",
+        lambda match: _ARMENIAN_LETTERS.get(match.group(1), match.group(1)),
+        text,
+    )
 
 
 def _build() -> list[dict]:
@@ -50,7 +81,8 @@ def narration(lesson: dict, language: str) -> str:
     parts = [lesson["title"][language], lesson["intro"][language]]
     parts.extend(step["say"][language] for step in lesson["steps"])
     parts.append(lesson["summary"][language])
-    return " ".join(part.strip() for part in parts if part.strip())
+    text = " ".join(part.strip() for part in parts if part.strip())
+    return armenian_spoken(text) if language == "hy" else text
 
 
 def catalog_manifest() -> list[dict]:
