@@ -19,12 +19,15 @@ function rollCounters(now = new Date()) {
   if (state.month !== month) { state.month = month; state.monthly = 0; }
 }
 
-export function webSearchStatus() {
+export type WebStatusReason = "ok" | "no-key" | "limit";
+
+export function webSearchStatus(): { enabled: boolean; reason: WebStatusReason } {
   rollCounters();
-  const enabled = Boolean(process.env["TAVILY_API_KEY"]);
-  const remainingToday = Math.max(0, dailyLimit() - state.today);
-  const remainingMonth = Math.max(0, monthlyLimit() - state.monthly);
-  return { enabled: enabled && remainingToday > 0 && remainingMonth > 0, remainingToday };
+  if (!process.env["TAVILY_API_KEY"]) return { enabled: false, reason: "no-key" };
+  const remainingToday = dailyLimit() - state.today;
+  const remainingMonth = monthlyLimit() - state.monthly;
+  if (remainingToday <= 0 || remainingMonth <= 0) return { enabled: false, reason: "limit" };
+  return { enabled: true, reason: "ok" };
 }
 
 export async function searchWeb(query: string): Promise<WebSearchOutcome> {
