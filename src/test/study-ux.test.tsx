@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildAssessment, printablePrompt, printableAnswer, ASSESSMENT_SOURCES } from "@/lib/assessment-builder";
+import { buildAssessment, printablePrompt, printableAnswer, ASSESSMENT_SOURCES, mathEntries } from "@/lib/assessment-builder";
+import type { MathBookIndex } from "@/lib/math-bank";
 import { normalizeBiologyFirstBook, normalizeBiologySecondBook, type Book } from "@/lib/books";
 import { historyBookEntries } from "@/lib/history";
 import { TRUE_FALSE_ITEMS, MATCH_PAIRS } from "@/components/AdditionalMiniGames";
@@ -36,6 +37,31 @@ describe("Thematic and summative assessment generator",()=>{
     expect(()=>buildAssessment(entries,{subject:"biology",kind:"summative",sections:[],count:0})).toThrow();
     expect(()=>buildAssessment(entries,{subject:"biology",kind:"thematic",sections:[],count:61})).toThrow();
     expect(ASSESSMENT_SOURCES.map(x=>x.key)).toContain("russian");
+    expect(ASSESSMENT_SOURCES.map(x=>x.key)).toContain("math");
+  });
+  it("prints math tasks for every answer type from the math book bank",()=>{
+    const index: MathBookIndex = { books: { "matem-1": { title: "Մաթեմատիկա · Մաս 1", sections: [
+      { chapter: 1, section: 1, title: "ԹՎԱԲԱՆԱԿԱՆ ԱՌԱՋԱԴՐԱՆՔՆԵՐ", pages: [6, 7], tasks: [
+        { task: 1, segments: [], sub_count: 2, answer_type: "choice", answers: ["2", "3"],
+          questions: [{ prompt: "Գտնել գումարը՝ 1 + 1", options: ["1", "2", "3", "4"] }, { prompt: "Գտնել տարբերությունը՝ 3 − 1", options: ["1", "2", "3", "4"] }] },
+        { task: 2, segments: [], sub_count: 2, answer_type: "tf", answers: ["T", "F"],
+          questions: [{ prompt: "2-ը զույգ է։", options: [] }, { prompt: "3-ը զույգ է։", options: [] }] },
+        { task: 3, segments: [], sub_count: 1, answer_type: "open", answers: ["7"],
+          questions: [{ prompt: "Գտնել 3 + 4-ը։", options: [] }] },
+      ] },
+    ] } } };
+    const entries = mathEntries(index);
+    expect(entries).toHaveLength(5);
+    expect(new Set(entries.map(e=>e.unit.id)).size).toBe(5);
+    expect(entries.every(e=>e.section.includes("Մաթեմատիկա · Մաս 1"))).toBe(true);
+    const paper = buildAssessment(entries, { subject: "math", kind: "summative", sections: [], count: 5, random: () => 0 });
+    expect(paper.units).toHaveLength(5);
+    const choice = paper.units.find(u=>u.label === "1.1");
+    expect(choice && printablePrompt(choice)).toContain("1) 1");
+    expect(choice && printableAnswer(choice)).toContain("2");
+    const open = paper.units.find(u=>u.label === "3.1");
+    expect(open && printablePrompt(open)).toContain("3 + 4");
+    expect(open && printableAnswer(open)).toContain("7");
   });
   it("never rewrites the original answer keys when formatting Biology material",()=>{
     const first=normalizeBiologyFirstBook(book);

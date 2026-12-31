@@ -1,9 +1,12 @@
 import type { Unit, Book } from "@/lib/books";
 import { historyBookEntries, type HistoryEntry } from "@/lib/history";
+import type { MathBookIndex } from "@/lib/math-bank";
+import { isOpenTask } from "@/lib/math-progress";
 
 export const ASSESSMENT_SOURCES = [
   { key: "english", label: "Անգլերեն", books: [1,2,3] },
-  { key: "armenian", label: "Հայոց լեզու և գրականություն", books: [41] },
+  { key: "math", label: "Մաթեմատիկա", books: [] },
+  { key: "armenian", label: "Հայոց լեզու և գրականություն", books: [41,42,43,44] },
   { key: "history", label: "Հայոց պատմություն", books: [21,22,23] },
   { key: "biology", label: "Կենսաբանություն", books: [31,32] },
   { key: "physics", label: "Ֆիզիկա", books: [61, 62, 63, 64] },
@@ -24,6 +27,56 @@ export type Assessment = {
  */
 export function assessmentEntries(book: Book, id: number): HistoryEntry[] {
   return historyBookEntries(book,id);
+}
+
+const MATH_BOOK_NAMES: Record<string, string> = {
+  "matem-1": "Մաթեմատիկա · Մաս 1",
+  "matem-2": "Մաթեմատիկա · Մաս 2",
+};
+
+/** Math banks store tasks as a prompt + answer key instead of Unit objects.
+ * Turn every answerable sub-question into one assessment entry so the math
+ * subject prints and prints its answer key like every other subject.
+ * Tasks without transcribed text are skipped instead of printing blank items.
+ */
+export function mathEntries(index: MathBookIndex): HistoryEntry[] {
+  const entries: HistoryEntry[] = [];
+  for (const [bookId, book] of Object.entries(index.books)) {
+    const bookName = MATH_BOOK_NAMES[bookId] ?? book.title ?? bookId;
+    for (const section of book.sections) {
+      const sectionName = `${bookName} · ${section.title || `Բաժին ${section.section}`}`;
+      for (const task of section.tasks) {
+        const open = isOpenTask(task);
+        const count = task.answers ? task.answers.length : task.sub_count;
+        for (let i = 0; i < count; i++) {
+          const answer = task.answers?.[i];
+          const question = task.questions?.[i];
+          const stem = question?.prompt?.trim();
+          if (answer === undefined || !stem) continue;
+          const id = `math-${bookId}:${section.chapter}:${section.section}:${task.task}:${i + 1}`;
+          const label = `${task.task}.${i + 1}`;
+          let unit: Unit;
+          if (answer === "T" || answer === "F") {
+            unit = { id, label, kind: "mc", passage: "", questions: [{
+              n: String(i + 1), stem, options: { "1": "Ճիշտ է", "2": "Սխալ է" },
+              answer: answer === "T" ? "1" : "2",
+            }] };
+          } else if (open) {
+            unit = { id, label, kind: "num", passage: "", questions: [{
+              n: String(i + 1), stem, answer,
+            }] };
+          } else if (question?.options?.length) {
+            const options = Object.fromEntries(question.options.map((option, optionIndex) => [String(optionIndex + 1), option]));
+            unit = { id, label, kind: "mc", passage: "", questions: [{
+              n: String(i + 1), stem, options, answer,
+            }] };
+          } else continue;
+          entries.push({ source: `math-${bookId}`, section: sectionName, unit });
+        }
+      }
+    }
+  }
+  return entries;
 }
 export function buildAssessment(
   entries: readonly HistoryEntry[],
