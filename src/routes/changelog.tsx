@@ -6,16 +6,70 @@ export const Route = createFileRoute("/changelog")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { property: "og:title", content: "Shtemarm · Changelog" },
-      { property: "og:description", content: "Shtemarm updates, fixes, and learning-platform progress." },
-      { title: "Shtemarm · Changelog" },
-      { name: "description", content: "Shtemarm updates, fixes, and learning-platform progress." },
+      { property: "og:title", content: "Shtemarm · Updates" },
+      { property: "og:description", content: "Shtemarm updates: new features, fixes, and learning-platform progress." },
+      { title: "Shtemarm · Updates" },
+      { name: "description", content: "Shtemarm updates: new features, fixes, and learning-platform progress." },
     ],
   }),
   component: ChangelogPage,
 });
 
 const updates = [
+  {
+    date: "December 31, 2026",
+    label: "Updates page",
+    title: "Updates page refreshes after each major change",
+    titleHy: "«Թարմացումներ» էջը թարմանում է յուրաքանչյուր կարևոր փոփոխությունից հետո",
+    titleRu: "Страница «Обновления» обновляется после каждого важного изменения",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "🗞️", en: "The changelog page is now named “Updates” in the menu and on the page.", hy: "Փոփոխությունների էջը հիմա կոչվում է «Թարմացումներ»՝ և՛ մենյուում, և՛ էջում։", ru: "Страница изменений теперь называется «Обновления» и в меню, и на самой странице." },
+      { emoji: "⚙️", en: "A GitHub Actions job adds a new entry automatically after each major change is merged.", hy: "GitHub Actions-ի աշխատանքը ինքնաշխատ ավելացնում է նոր գրառում յուրաքանչյուր կարևոր փոփոխության միավորումից հետո։", ru: "Задание GitHub Actions автоматически добавляет новую запись после каждого важного изменения." },
+    ],
+  },
+  {
+    date: "December 31, 2026",
+    label: "Math video lessons",
+    title: "Clearer math video lessons with examples",
+    titleHy: "Ավելի հստակ մաթեմատիկայի տեսադասեր՝ օրինակներով",
+    titleRu: "Более понятные видеоуроки по математике с примерами",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "🎬", en: "Every math video lesson now has a worked example step.", hy: "Մաթեմատիկայի յուրաքանչյուր տեսադաս հիմա ունի լուծված օրինակի քայլ։", ru: "В каждом видеоуроке по математике теперь есть шаг с разобранным примером." },
+      { emoji: "🗣️", en: "Armenian narration uses its own neural voice, reads math symbols as Armenian words, and speaks slower.", hy: "Հայերեն ձայնը հնչում է իր neural ձայնով, մաթեմատիկական նշանները կարդում է հայերեն բառերով և ավելի դանդաղ։", ru: "Армянская озвучка использует свой нейроголос, читает математические знаки армянскими словами и говорит медленнее." },
+      { emoji: "📝", en: "Captions are larger and wrap into lines. Example steps are highlighted.", hy: "Ենթագրերն ավելի խոշոր են և բաժանվում են տողերի։ Օրինակի քայլերն առանձնացված են գույնով։", ru: "Субтитры стали крупнее и разбиваются на строки. Шаги с примерами выделены цветом." },
+    ],
+  },
+  {
+    date: "December 31, 2026",
+    label: "Math solutions and 3D drawings",
+    title: "Better math solutions and 3D drawings",
+    titleHy: "Ավելի լավ մաթեմատիկայի լուծումներ և 3D գծագրեր",
+    titleRu: "Лучшие решения по математике и 3D-чертежи",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "🧠", en: "Math explanations now answer the exact question, show each step, and check the result.", hy: "Մաթեմատիկայի բացատրությունները հիմա պատասխանում են հենց տրված հարցին, ցույց են տալիս ամեն քայլը և ստուգում արդյունքը։", ru: "Объяснения по математике теперь отвечают на конкретный вопрос, показывают каждый шаг и проверяют результат." },
+      { emoji: "🧊", en: "New 3D drawings: cube, rectangular prism, pyramid and sphere. Drag a cube, prism or pyramid to rotate it.", hy: "Նոր 3D գծագրեր՝ խորանարդ, ուղղանկյունանիստ պրիզմա, բուրգ և գունդ։ Խորանարդը, պրիզման կամ բուրգը կարելի է պտտել քաշելով։", ru: "Новые 3D-чертежи: куб, прямоугольная призма, пирамида и сфера. Куб, призму или пирамиду можно вращать перетаскиванием." },
+      { emoji: "✍️", en: "Offline solutions now also solve simple quadratic equations.", hy: "Օֆլայն լուծումները հիմա լուծում են նաև պարզ քառակուսային հավասարումներ։", ru: "Офлайн-решения теперь решают и простые квадратные уравнения." },
+    ],
+  },
+  {
+    date: "December 31, 2026",
+    label: "Test builder",
+    title: "Printable tests for every subject",
+    titleHy: "Տպագիր թեստեր բոլոր առարկաների համար",
+    titleRu: "Печатные тесты по всем предметам",
+    icon: Wrench,
+    tone: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    items: [
+      { emoji: "🖨️", en: "The test builder now includes mathematics and all Armenian books.", hy: "Թեստերի կազմիչը հիմա ներառում է մաթեմատիկան և հայոց լեզվի բոլոր գրքերը։", ru: "Конструктор тестов теперь включает математику и все книги по армянскому языку." },
+      { emoji: "➗", en: "Math questions print with formulas and a link to solve them online.", hy: "Մաթեմատիկայի հարցերը տպվում են բանաձևերով և առցանց լուծելու հղումով։", ru: "Задания по математике печатаются с формулами и ссылкой на онлайн-решение." },
+    ],
+  },
   {
     date: "December 30, 2026",
     label: "Simpler menus, search and settings",
@@ -308,7 +362,7 @@ function ChangelogPage() {
           <span className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-primary">
             <Clock3 className="size-3.5" />{en ? "Project updates" : ru ? "Обновления проекта" : "Նախագծի թարմացումներ"}
           </span>
-          <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{en ? "What's new" : ru ? "Что нового" : "Ի՞նչն է նոր"}</h1>
+          <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{en ? "Updates" : ru ? "Обновления" : "Թարմացումներ"}</h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {en ? "A simple record of new features, fixes and work still underway. Each update explains what changed and how it helps students." : ru ? "Простая история новых возможностей, исправлений и незавершённой работы. В каждом обновлении объясняется, что изменилось и чем это полезно ученикам." : "Նոր հնարավորությունների, շտկումների և դեռ շարունակվող աշխատանքների պարզ պատմություն։ Յուրաքանչյուր թարմացում բացատրում է՝ ինչ է փոխվել և ինչ օգուտ ունի սովորողի համար։"}
           </p>
@@ -349,7 +403,7 @@ function ChangelogPage() {
         {updates.map((update, index) => {
           const Icon = update.icon;
           return (
-            <article key={update.date} className="relative grid gap-4 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6">
+            <article key={update.date + "-" + index} className="relative grid gap-4 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6">
               <div className="pt-2 sm:text-right">
                 <p className="text-sm font-black">{update.date}</p>
                 <p className="mt-1 text-xs font-semibold text-muted-foreground">{en ? update.label : ru ? ("titleRu" in update ? update.titleRu : update.title) : index === 0 ? "Վերջին թարմացում" : update.titleHy}</p>
@@ -359,14 +413,14 @@ function ChangelogPage() {
                   <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${update.tone}`}><Icon className="size-5" /></span>
                   <div className="min-w-0">
                     <h2 className="text-lg font-black sm:text-xl">{en ? update.title : ru ? ("titleRu" in update ? update.titleRu : update.title) : update.titleHy}</h2>
-                    <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">{en ? "Update log" : ru ? "История изменений" : "Փոփոխությունների մատյան"}</p>
+                    <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">{en ? "Project updates" : ru ? "Обновления проекта" : "Նախագծի թարմացումներ"}</p>
                   </div>
                 </div>
                 <ul className="mt-5 space-y-3">
                   {update.items.map((item) => (
                     <li key={item.en} className="flex gap-3 text-sm leading-relaxed sm:text-[15px]">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden="true" />
-                      <span>{en ? item.en : ru ? ("ru" in item ? item.ru : item.en) : item.hy}</span>
+                      <span>{en ? item.en : ru ? ("ru" in item ? item.ru : item.en) : (item.hy || item.en)}</span>
                     </li>
                   ))}
                 </ul>
