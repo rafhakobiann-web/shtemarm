@@ -44,7 +44,7 @@ h1, h2, h3 { letter-spacing: -0.025em; }
 .sht-landing { position: relative; }
 .sht-landing::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;

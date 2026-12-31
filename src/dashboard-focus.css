@@ -69,7 +69,7 @@ html.user-high-contrast .dashboard-library-filters button {
 /* Landing V3 visual language shared by the signed-in dashboard.
    Scoped so existing themes, other routes and contrast settings remain intact. */
 .dashboard-focus {
-  --dash-line: color-mix(in srgb, var(--primary) 22%, var(--border));
+  --dash-line: color-mix(in srgb, var(--primary) 10%, var(--border));
   --dash-tint: color-mix(in srgb, var(--primary) 8%, var(--card));
   --dash-glass: color-mix(in srgb, var(--card) 91%, var(--primary) 9%);
   --dash-ease: cubic-bezier(.2,.82,.22,1);
@@ -111,12 +111,12 @@ html.user-high-contrast .dashboard-library-filters button {
 }
 .dashboard-focus .academy-bento p { overflow-wrap: anywhere; }
 .dashboard-focus .academy-bento:focus-within {
-  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  border-color: color-mix(in srgb, var(--primary) 20%, var(--border));
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .dashboard-focus .academy-bento { transition: border-color .22s ease, box-shadow .22s ease, transform .22s var(--dash-ease); }
   .dashboard-focus .academy-bento:hover {
-    border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+    border-color: color-mix(in srgb, var(--primary) 18%, var(--border));
     box-shadow: 0 17px 38px -28px color-mix(in srgb, var(--primary) 65%, transparent);
   }
 }
