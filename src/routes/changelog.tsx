@@ -18,6 +18,18 @@ export const Route = createFileRoute("/changelog")({
 const updates = [
   {
     date: "December 31, 2026",
+    label: "Merge pull request #424 from rafhakobiann-web/fix/mobile-nav-pointer-capture",
+    title: "Merge pull request #424 from rafhakobiann-web/fix/mobile-nav-pointer-capture",
+    titleHy: "Merge pull request #424 from rafhakobiann-web/fix/mobile-nav-pointer-capture",
+    titleRu: "Merge pull request #424 from rafhakobiann-web/fix/mobile-nav-pointer-capture",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "✨", en: "Merge pull request #424 from rafhakobiann-web/fix/mobile-nav-pointer-capture", hy: "Merge pull request #424 from rafhakobiann-web/fix/mobile-nav-pointer-capture", ru: "Merge pull request #424 from rafhakobiann-web/fix/mobile-nav-pointer-capture" },
+    ],
+  },
+  {
+    date: "December 31, 2026",
     label: "Merge pull request #432 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
     title: "Merge pull request #432 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
     titleHy: "Merge pull request #432 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
