@@ -1,5 +1,8 @@
 # 🗞️ Shtemarm — Updates
 
+## 🟣 December 31, 2026 — Merge pull request #438 from rafhakobiann-web/fix/math-videos-layout
+- ✨ Merge pull request #438 from rafhakobiann-web/fix/math-videos-layout
+
 ## 🟣 December 31, 2026 — Merge pull request #437 from rafhakobiann-web/fix/snow-over-text
 - ✨ Merge pull request #437 from rafhakobiann-web/fix/snow-over-text
 
