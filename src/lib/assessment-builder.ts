@@ -11,7 +11,7 @@ export const ASSESSMENT_SOURCES = [
   { key: "biology", label: "Կենսաբանություն", books: [31,32] },
   { key: "physics", label: "Ֆիզիկա", books: [61, 62, 63, 64] },
   { key: "chemistry", label: "Քիմիա", books: [52] },
-  { key: "geography", label: "Աշխարհագրություն", books: [53] },
+  { key: "geography", label: "Աշխարհագրություն", books: [53, 71, 72, 73] },
   { key: "russian", label: "Ռուսաց լեզու", books: [54, 55, 56, 57] },
 ] as const;
 export type AssessmentSubject = (typeof ASSESSMENT_SOURCES)[number]["key"];
