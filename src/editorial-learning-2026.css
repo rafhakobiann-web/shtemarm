@@ -504,3 +504,18 @@
   .sht-study-workspace .study-unit { border-radius: .8rem; }
   .sht-study-workspace .sht-study-title h1 { font-size: 1.75rem; }
 }
+
+/* Book sections open as one calm list, like the subject hubs. */
+.sht-book-workspace .sht-book-section-list > .sht-book-section-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.sht-book-workspace .sht-book-section-list > .sht-book-section-card:hover,
+.sht-book-workspace .sht-book-section-list > .sht-book-section-card:focus-within {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 4%, var(--card));
+}
+.sht-book-workspace .sht-book-actions {
+  background: var(--card);
+}

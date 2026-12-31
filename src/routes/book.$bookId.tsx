@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Gamepad2, BookText, ClipboardCheck, Trophy, Loader2, RefreshCw, MessageCircle } from "@/components/icons";
+import { ArrowLeft, BookOpen, Gamepad2, BookText, ClipboardCheck, Trophy, Loader2, RefreshCw, MessageCircle } from "@/components/icons";
 import { ALL_BOOKS, KIND_HY, secNum, secTitle, sectionAnswerIds, invalidateBookCache } from "@/lib/books";
 import { useBook } from "@/lib/useBook";
 import { LoadError } from "@/components/LoadError";
+import { ExamHero } from "@/components/ExamDesign";
 import { BookCover } from "@/components/BookCover";
 import { useProgress } from "@/lib/progress";
 import { matchesWorkbookProgressFilter, sectionProgressStatus, type WorkbookProgressFilter } from "@/lib/workbook-progress-filter";
@@ -50,6 +51,7 @@ function BookPage() {
   // A completed answer updates progress frequently, but source questions do not.
   // Cache the full section response-key lists until the book itself changes.
   const sectionIds = useMemo(() => book?.sections.map(sectionAnswerIds) ?? [], [book]);
+  const totalQuestions = sectionIds.reduce((sum, ids) => sum + ids.length, 0);
   const cleanQuery = sectionQuery.trim().toLocaleLowerCase();
   const searchedSections = useMemo(() => (book?.sections ?? [])
     .map((section, index) => ({ section, index }))
@@ -74,16 +76,12 @@ function BookPage() {
       <Link to="/explore" className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> {tx("Բոլոր գրքերը")}
       </Link>
-      <div className="sht-book-hero rounded-3xl border bg-card p-5 sm:p-7">
-        <div className="space-y-4">
-          <div className="flex items-start gap-4">
-            <BookCover src={meta.cover} title={displayTitle} size="lg" />
-            <div className="min-w-0 flex-1 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary">{tx("Ուսուցման շտեմարան · Shtemarm")}</p>
-              <h1 className="sht-book-title-display">{displayTitle}</h1>
-              <p className="text-sm leading-relaxed text-muted-foreground">{displaySubtitle}</p>
-            </div>
-          </div>
+      <ExamHero subject={tx("Ուսուցման շտեմարան")} title={displayTitle} description={displaySubtitle}
+        sources={tx("Ուսումնական հարցաշար")} available={totalQuestions || undefined} icon={<BookOpen className="size-5" />} />
+      <div className="sht-book-actions rounded-2xl border bg-card p-4 sm:p-5">
+        <div className="flex gap-4">
+          <BookCover src={meta.cover} title={displayTitle} />
+          <div className="min-w-0 flex-1 space-y-4">
           {sourceReviewPending && (
             <div role="note" className="space-y-2 rounded-xl border border-amber-500/25 bg-amber-500/5 px-4 py-3 text-sm leading-relaxed">
               <p>{tx("Այս գրքի առաջադրանքների ամբողջական համեմատությունը բնօրինակի հետ դեռ ընթացքի մեջ է։ Հնարավոր են բացթողումներ կամ թվայնացման սխալներ։")}</p>
@@ -161,6 +159,7 @@ function BookPage() {
               <Link to="/physics/scan-practice"><ClipboardCheck className="size-5"/>{tx("125 բնօրինակ հարց՝ PDF-ով լուծում")}</Link>
             </Button>}
           </div>
+          </div>
         </div>
       </div>
 
@@ -194,32 +193,34 @@ function BookPage() {
           <Button variant="outline" onClick={reload} disabled={isFetching}>{tx("Կրկին բեռնել")}</Button>
         </div>
       ) : (
-        <div className="sht-book-section-grid grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="sht-book-section-list divide-y overflow-hidden rounded-2xl border bg-card">
           {matchingSections.map(({ section: s, index: sectionIndex }) => {
             const ids = sectionIds[sectionIndex] ?? [];
             const status = sectionStatuses[sectionIndex] ?? sectionProgressStatus(ids, p.answers);
             const done = status.answered;
             const right = status.correct;
             return (
-              <div key={s.n} className="sht-book-section-card shadow-card flex flex-col gap-3 rounded-2xl border bg-card p-5">
-                <div className="flex items-start gap-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary font-display text-lg font-black text-primary-foreground">{secNum(s.n)}</span>
-                  <div className="min-w-0">
-                    <h2 className="text-base font-bold">{secTitle(s)}</h2>
-                    <p className="text-sm leading-snug text-muted-foreground">{s.instr_hy || KIND_HY[s.units[0]?.kind ?? "mc"]}</p>
+              <div key={s.n} className="sht-book-section-card group flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
+                <div className="min-w-0 flex-1 space-y-2">
+                  <div className="flex items-start gap-3">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary font-display text-lg font-black text-primary-foreground">{secNum(s.n)}</span>
+                    <div className="min-w-0">
+                      <h2 className="text-base font-bold">{secTitle(s)}</h2>
+                      <p className="text-sm leading-snug text-muted-foreground">{s.instr_hy || KIND_HY[s.units[0]?.kind ?? "mc"]}</p>
+                    </div>
                   </div>
+                  <div role="progressbar" aria-label={lang === "en" ? "Correct answers" : lang === "ru" ? "Правильные ответы" : "Ճիշտ պատասխաններ"} aria-valuemin={0} aria-valuemax={ids.length} aria-valuenow={right} className="h-1.5 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full bg-success" style={{ width: `${(right / Math.max(1, ids.length)) * 100}%` }} />
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {tx("{done}/{total} արված · {right} ճիշտ", { done, total: ids.length, right })}
+                  </p>
+                  {id >= 1 && id <= 3 && <Link to="/english-grammar" search={{book:id,section:s.n,topic:undefined}}
+                    className="inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-primary/25 bg-primary/5 px-3 text-sm font-semibold text-primary hover:bg-primary/10">
+                    <BookText className="size-4" />{lang==="en"?"Rules & study tips":lang==="ru"?"Правила и советы":"Կանոններ և ուսուցման հուշումներ"}
+                  </Link>}
                 </div>
-                <div role="progressbar" aria-label={lang === "en" ? "Correct answers" : lang === "ru" ? "Правильные ответы" : "Ճիշտ պատասխաններ"} aria-valuemin={0} aria-valuemax={ids.length} aria-valuenow={right} className="h-1.5 overflow-hidden rounded-full bg-muted">
-                  <div className="h-full bg-success" style={{ width: `${(right / Math.max(1, ids.length)) * 100}%` }} />
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {tx("{done}/{total} արված · {right} ճիշտ", { done, total: ids.length, right })}
-                </p>
-                {id >= 1 && id <= 3 && <Link to="/english-grammar" search={{book:id,section:s.n,topic:undefined}}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-primary/25 bg-primary/5 px-3 text-sm font-semibold text-primary hover:bg-primary/10">
-                  <BookText className="size-4" />{lang==="en"?"Rules & study tips":lang==="ru"?"Правила и советы":"Կանոններ և ուսուցման հուշումներ"}
-                </Link>}
-                <div className="sht-book-section-actions mt-auto grid grid-cols-3 gap-2">
+                <div className="sht-book-section-actions grid shrink-0 grid-cols-3 gap-2 sm:w-[20rem]">
                   <Button variant="game" className="px-2 text-xs sm:text-sm" asChild>
                     <Link to="/study/$bookId/$sectionId" params={{ bookId, sectionId: String(s.n) }} search={{ mode: "game" }}>
                       <Gamepad2 /> {tx("Խաղալ")}

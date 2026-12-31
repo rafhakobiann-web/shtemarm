@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { learningStorage } from "@/lib/guest-mode";
-import { Loader2, Send, Bot, User, ThumbsDown, RotateCcw, BookOpen } from "@/components/icons";
+import { Loader2, Send, Bot, User, ThumbsDown, RotateCcw, BookOpen, Search } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { chatReply } from "@/lib/chat.functions";
+import { chatReply, chatWebStatus } from "@/lib/chat.functions";
 import { cn } from "@/lib/utils";
 import { useLang, useTx } from "@/lib/lang";
 import { studyLabels, STUDY_MODE_DEFAULT, type StudyMode } from "@/lib/ai-study-modes";
 import { useProgress } from "@/lib/progress";
 import { clearTutorMemory, readTutorMemory, writeTutorMemory } from "@/lib/tutor-memory";
+import { useKatex, RichText } from "@/components/MathText";
 
 export const Route = createFileRoute("/chat")({
   staticData: { sitemap: false },
@@ -23,9 +24,7 @@ export const Route = createFileRoute("/chat")({
   component: ChatPage,
 });
 
-type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offline?: boolean; needsReview?: boolean };
-
-import { useKatex, RichText } from "@/components/MathText";
+type Msg = { role: "user" | "assistant"; content: string; failed?: boolean; offline?: boolean; needsReview?: boolean; truncated?: boolean; sources?: { title: string; url: string }[]; webNote?: string };
 
 
 const MODE_KEY = "shtemarm:tutor-mode:v1";
@@ -67,6 +66,22 @@ function ChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<Record<number, "bad" | "clear">>({});
+  const [copied, setCopied] = useState<number | null>(null);
+  // Web search is opt-in per question; the server reports whether it is configured and within its free allowance.
+  const [web, setWeb] = useState(false);
+  const [webEnabled, setWebEnabled] = useState(false);
+  const [webReason, setWebReason] = useState<"ok" | "no-key" | "limit" | "error">("error");
+  useEffect(() => {
+    chatWebStatus()
+      .then((status) => { setWebEnabled(status.enabled); setWebReason(status.reason); })
+      .catch(() => { setWebEnabled(false); setWebReason("error"); });
+  }, []);
+  const webOffHint = {
+    "no-key": lang === "hy" ? "Վեբ որոնումը միացված չէ (բանալին չի գտնվել սերվերում)" : lang === "ru" ? "Поиск выключен: ключ не найден на сервере" : "Web search is off: the key was not found on the server",
+    limit: lang === "hy" ? "Այս ամսվա կամ այս օրվա որոնման սահմանը լրացել է" : lang === "ru" ? "Лимит поиска на сегодня или на месяц исчерпан" : "Today's or this month's search limit is used up",
+    error: lang === "hy" ? "Վեբ որոնման կարգավիճակը չի ստացվել" : lang === "ru" ? "Не удалось получить статус поиска" : "Could not check web search status",
+    ok: "",
+  }[webReason];
   const endRef = useRef<HTMLDivElement>(null);
   // Opaque HMAC-signed context supplied by the server. No prior assistant
   // messages or browser-claimed roles are sent as trusted conversation history.
@@ -74,11 +89,11 @@ function ChatPage() {
   const katex = useKatex();
 
   // The conversation lives only in this page's memory: nothing is stored in the browser or the database.
-  const send = async (text: string) => {
+  const send = async (text: string, base?: Msg[]) => {
     const content = text.trim();
     if (!content || loading) return;
     // Keep error messages visible but never send them back as fake assistant context.
-    const next: Msg[] = [...messages.filter(m => !m.failed), { role: "user", content: content.slice(0, 2000) }];
+    const next: Msg[] = [...(base ?? messages).filter(m => !m.failed), { role: "user", content: content.slice(0, 2000) }];
     setMessages(next);
     setInput("");
     setLoading(true);
@@ -88,10 +103,17 @@ function ChatPage() {
         mode, locale:lang,
         ...(personalize ? { studySummary } : {}),
         ...(remember && focusTopic ? { focusTopic } : {}),
+        ...(web && webEnabled ? { web: true } : {}),
       } });
       if (!res.error && "contextToken" in res && typeof res.contextToken === "string")
         contextTokenRef.current = res.contextToken;
-      setMessages((m) => [...m, { role: "assistant", content: res.error ? tx(res.text) : res.text, failed: !!res.error, offline: !!res.offline }]);
+      const extra = res as { truncated?: boolean; sources?: { title: string; url: string }[]; webUnavailable?: string };
+      // If the search could not run, the answer still comes without it; say so and stop offering search for now.
+      const webNote = web && webEnabled && extra.webUnavailable
+        ? (lang === "hy" ? "Վեբ որոնումն այս պահին հասանելի չէ․ պատասխանը տրված է առանց դրա։" : lang === "ru" ? "Поиск в интернете сейчас недоступен; ответ дан без него." : "Web search is unavailable right now; this answer was given without it.")
+        : undefined;
+      if (extra.webUnavailable) setWebEnabled(false);
+      setMessages((m) => [...m, { role: "assistant", content: res.error ? tx(res.text) : res.text, failed: !!res.error, offline: !!res.offline, truncated: !res.error && !!extra.truncated, sources: res.error ? undefined : extra.sources, webNote }]);
     } catch {
       setMessages((m) => [...m, { role: "assistant", content: tx("Չհաջողվեց պատասխանել։ Փորձեք կրկին։"), failed: true }]);
     } finally {
@@ -101,6 +123,24 @@ function ChatPage() {
         endRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       }, 50);
     }
+  };
+
+  // Starts a fresh conversation; the signed context token belongs to the old one.
+  const newChat = () => {
+    if (loading) return;
+    setMessages([]);
+    setFeedback({});
+    setCopied(null);
+    contextTokenRef.current = undefined;
+  };
+  // Re-asks the question that produced a failed reply, without duplicating it.
+  const retry = (index: number) => {
+    const question = messages[index - 1];
+    if (!question || question.role !== "user" || loading) return;
+    void send(question.content, messages.slice(0, index - 1));
+  };
+  const copyAnswer = (index: number, text: string) => {
+    void navigator.clipboard?.writeText(text).then(() => setCopied(index)).catch(() => undefined);
   };
 
   const greeting = lang === "hy" ? "Ինչո՞վ կարող եմ օգնել այսօր?" : lang === "ru" ? "Чем я могу помочь сегодня?" : "What can I help with today?";
@@ -129,8 +169,18 @@ function ChatPage() {
         aria-label={tx("Հաղորդագրություն")}
         className="max-h-48 w-full resize-none border-0 bg-transparent px-3 py-2 text-[0.95rem] outline-none focus-visible:ring-0"
       />
-      <div className="flex items-center justify-between px-2 pb-1">
-        <span className="hidden text-[11px] text-muted-foreground sm:inline">{tx("Enter՝ ուղարկել · Shift + Enter՝ նոր տող")}</span>
+      <div className="flex items-center justify-between gap-2 px-2 pb-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <button type="button" aria-pressed={web && webEnabled} disabled={!webEnabled || loading}
+            onClick={() => setWeb((on) => !on)}
+            title={webEnabled ? undefined : webOffHint}
+            className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary",
+              web && webEnabled ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted")}>
+            <Search className="size-3.5" aria-hidden="true" />
+            {lang === "hy" ? "Համացանց" : lang === "ru" ? "Интернет" : "Web"}
+          </button>
+          <span className="hidden text-[11px] text-muted-foreground sm:inline">{tx("Enter՝ ուղարկել · Shift + Enter՝ նոր տող")}</span>
+        </div>
         <Button type="submit" disabled={loading || !input.trim()} aria-label={tx("Ուղարկել")} className="ml-auto size-10 rounded-full p-0">
           <Send className="size-4" />
         </Button>
@@ -233,6 +283,14 @@ function ChatPage() {
         </div>
       ) : (
         <div className="flex flex-1 flex-col gap-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-muted-foreground">{labels[mode]}</p>
+            <button type="button" onClick={newChat} disabled={loading}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
+              <RotateCcw className="size-4" aria-hidden="true" />{tx("Նոր զրույց")}
+            </button>
+          </div>
+          <div role="log" aria-live="polite" className="flex flex-col gap-5">
           {messages.map((m, i) => (
             <div key={i} className={cn("flex gap-2", m.role === "user" && "justify-end")}>
               {m.role === "assistant" && (
@@ -244,6 +302,30 @@ function ChatPage() {
                     <span className="mb-1 block text-xs font-semibold text-muted-foreground" role="status">{tx("Տեղային պատասխան (առանց AI-ի)")}</span>
                   )}
                   <RichText text={m.content} katex={katex} />
+                  {m.role === "assistant" && m.sources && m.sources.length > 0 && (
+                    <ol className="mt-3 space-y-1 border-t border-border pt-2 text-xs" aria-label={lang === "hy" ? "Աղբյուրներ" : lang === "ru" ? "Источники" : "Sources"}>
+                      {m.sources.map((source, n) => (
+                        <li key={source.url} className="truncate">
+                          <a href={source.url} target="_blank" rel="noopener noreferrer nofollow" className="text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary">
+                            [{n + 1}] {source.title || source.url}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {m.webNote && <p role="status" className="mt-2 text-xs text-muted-foreground">{m.webNote}</p>}
+                  {m.role === "assistant" && m.truncated && !m.failed && (
+                    <button type="button" onClick={() => void send(lang === "hy" ? "Շարունակիր նախորդ պատասխանդ հենց այնտեղից, որտեղ կտրվեց, առանց կրկնելու։" : lang === "ru" ? "Продолжи предыдущий ответ ровно с того места, где он оборвался, ничего не повторяя." : "Continue your previous answer exactly where it stopped, without repeating anything.")} disabled={loading}
+                      className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-xs font-semibold hover:bg-muted disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
+                      {tx("Շարունակել")}
+                    </button>
+                  )}
+                  {m.role === "assistant" && m.failed && (
+                    <button type="button" onClick={() => retry(i)} disabled={loading}
+                      className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-xs font-semibold hover:bg-muted disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary">
+                      <RotateCcw className="size-3.5" aria-hidden="true" />{tx("Փորձել կրկին")}
+                    </button>
+                  )}
                 </div>
                 {m.role === "assistant" && !m.failed && !m.offline && (
                   <div className="flex flex-wrap items-center gap-1 px-1" aria-label={lang === "hy" ? "Պատասխանի գործողություններ" : lang === "ru" ? "Действия с ответом" : "Answer actions"}>
@@ -269,6 +351,10 @@ function ChatPage() {
                       <BookOpen className="size-3.5" />
                       {lang === "hy" ? "Այլ օրինակ" : lang === "ru" ? "Другой пример" : "Another example"}
                     </button>
+                    <button type="button" onClick={() => copyAnswer(i, m.content)}
+                      className="inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
+                      {copied === i ? tx("Պատճենված է") : tx("Պատճենել")}
+                    </button>
                     {feedback[i] === "bad" && <span role="status" className="text-xs text-muted-foreground">{lang === "hy" ? "Նշված է որպես սխալ (միայն այս զրույցում)" : lang === "ru" ? "Отмечено в этом чате" : "Marked in this chat"}</span>}
                   </div>
                 )}
@@ -281,6 +367,7 @@ function ChatPage() {
               <Loader2 className="size-4 animate-spin" /> {tx("Պատասխանը պատրաստվում է…")}
             </div>
           )}
+          </div>
           <div ref={endRef} />
         </div>
       )}
