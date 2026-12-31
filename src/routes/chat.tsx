@@ -70,9 +70,18 @@ function ChatPage() {
   // Web search is opt-in per question; the server reports whether it is configured and within its free allowance.
   const [web, setWeb] = useState(false);
   const [webEnabled, setWebEnabled] = useState(false);
+  const [webReason, setWebReason] = useState<"ok" | "no-key" | "limit" | "error">("error");
   useEffect(() => {
-    chatWebStatus().then((status) => setWebEnabled(status.enabled)).catch(() => setWebEnabled(false));
+    chatWebStatus()
+      .then((status) => { setWebEnabled(status.enabled); setWebReason(status.reason); })
+      .catch(() => { setWebEnabled(false); setWebReason("error"); });
   }, []);
+  const webOffHint = {
+    "no-key": lang === "hy" ? "Վեբ որոնումը միացված չէ (բանալին չի գտնվել սերվերում)" : lang === "ru" ? "Поиск выключен: ключ не найден на сервере" : "Web search is off: the key was not found on the server",
+    limit: lang === "hy" ? "Այս ամսվա կամ այս օրվա որոնման սահմանը լրացել է" : lang === "ru" ? "Лимит поиска на сегодня или на месяц исчерпан" : "Today's or this month's search limit is used up",
+    error: lang === "hy" ? "Վեբ որոնման կարգավիճակը չի ստացվել" : lang === "ru" ? "Не удалось получить статус поиска" : "Could not check web search status",
+    ok: "",
+  }[webReason];
   const endRef = useRef<HTMLDivElement>(null);
   // Opaque HMAC-signed context supplied by the server. No prior assistant
   // messages or browser-claimed roles are sent as trusted conversation history.
@@ -164,7 +173,7 @@ function ChatPage() {
         <div className="flex min-w-0 items-center gap-2">
           <button type="button" aria-pressed={web && webEnabled} disabled={!webEnabled || loading}
             onClick={() => setWeb((on) => !on)}
-            title={webEnabled ? undefined : (lang === "hy" ? "Վեբ որոնումը հասանելի չէ" : lang === "ru" ? "Поиск недоступен" : "Web search unavailable")}
+            title={webEnabled ? undefined : webOffHint}
             className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary",
               web && webEnabled ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted")}>
             <Search className="size-3.5" aria-hidden="true" />
