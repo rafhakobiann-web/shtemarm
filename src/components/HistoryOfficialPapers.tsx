@@ -13,7 +13,7 @@ export function HistoryOfficialPapers({ subject = "history" }: { subject?: "hist
   });
   const papers = catalog.data?.papers ?? [];
   return (
-    <section className="space-y-3 rounded-3xl border bg-card p-5" aria-label="Պաշտոնական քննական նյութեր">
+    <section className="space-y-3 rounded-3xl border bg-card p-5" aria-label={tx("Պաշտոնական քննական նյութեր")}>
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-black">{tx(subject === "history" ? "Հայոց պատմություն · Քննությունների արխիվ" : "Կենսաբանություն · Քննությունների արխիվ")}</h2>
         <Button size="icon" variant="ghost" onClick={() => void catalog.refetch()} aria-label={tx("Թարմացնել աղբյուրները")}>

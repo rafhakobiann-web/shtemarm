@@ -31,7 +31,7 @@ import { useState } from "react";
 import { activateProgressAccount, pullAndMerge } from "@/lib/progress";
 import { TranslationProvider } from "@/components/EnglishText";
 import { THEME_INIT_SCRIPT, initAppearance } from "@/lib/theme";
-import { useLang } from "@/lib/lang";
+import { useLang, useTx } from "@/lib/lang";
 
 function NotFoundComponent() {
   const lang = useLang();
@@ -168,6 +168,7 @@ const PUBLIC_PATHS = new Set(["/", "/auth", "/about", "/privacy", "/terms", "/do
 // answer trial (see src/lib/guest-trial.ts). Every other page still needs sign-in.
 const GUEST_TRIAL_PATH = /^\/(dashboard|book\/\d+|study\/\d+\/\d+)$/;
 function AuthBoundary({children}:{children:ReactNode}) {
+  const tx = useTx();
   const guest = useGuestMode();
   const location=useLocation();
   const navigate=useNavigate();
@@ -225,14 +226,15 @@ function AuthBoundary({children}:{children:ReactNode}) {
   // the auth service is loading or unavailable. Never render protected content first.
   if(isPublic||isGuestLearning||(isGuestTrial&&(status==="signed-out"||status==="unavailable")))return <Fragment key={userId || "signed-out"}>{children}</Fragment>;
   if(status==="loading"||status==="unavailable")return <div role="status" className="mx-auto max-w-lg rounded-2xl border bg-card p-6 text-sm text-muted-foreground">
-    {status==="loading"?"Ստուգվում է մուտքը…":"Մուտքի ծառայությունը ժամանակավորապես անհասանելի է։ Փորձիր կրկին ավելի ուշ։"}
+    {tx(status==="loading"?"Ստուգվում է մուտքը…":"Մուտքի ծառայությունը ժամանակավորապես անհասանելի է։ Փորձիր կրկին ավելի ուշ։")}
   </div>;
-  if(status!=="signed-in"||!userId)return <div role="status" className="p-6 text-sm text-muted-foreground">Անցում մուտքի էջ…</div>;
-  if(!readOnboarding(userId)&&pathname!=="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">Անցում ծանոթացման էջ…</div>;
-  if(readOnboarding(userId)&&pathname==="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">Բացվում է Dashboard-ը…</div>;
+  if(status!=="signed-in"||!userId)return <div role="status" className="p-6 text-sm text-muted-foreground">{tx("Անցում մուտքի էջ…")}</div>;
+  if(!readOnboarding(userId)&&pathname!=="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">{tx("Անցում ծանոթացման էջ…")}</div>;
+  if(readOnboarding(userId)&&pathname==="/onboarding")return <div role="status" className="p-6 text-sm text-muted-foreground">{tx("Բացվում է Dashboard-ը…")}</div>;
   return <Fragment key={userId}>{children}</Fragment>;
 }
 function ActiveApp() {
+  const tx = useTx();
   const { queryClient } = Route.useRouteContext();
   const location=useLocation();
   const publicView=location.pathname==="/";
@@ -260,7 +262,7 @@ function ActiveApp() {
     <QueryClientProvider client={queryClient}>
       <GlobalSnow />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">{tx("Անցնել բովանդակությանը")}</a>
       {!publicView && <AppHeader />}
       <main id="main-content" data-study-focus={practiceView ? "true" : undefined} tabIndex={-1} className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10">
         <GuestModeNotice />

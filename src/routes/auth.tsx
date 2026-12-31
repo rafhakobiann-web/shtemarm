@@ -93,16 +93,16 @@ function AuthPage() {
       const { data } = supabase.auth.onAuthStateChange((event, session) => {
         if (!active) return;
         authEventSeen = true;
-        setUser(session?.user?.email ?? (session?.user ? "Հաշիվ" : null));
+        setUser(session?.user?.email ?? (session?.user ? tx("Հաշիվ") : null));
         if (event === "PASSWORD_RECOVERY") {
           setMode("recovery");
-          setNotice("Սահմանիր նոր գաղտնաբառը՝ վերականգնումն ավարտելու համար։");
+          setNotice(tx("Սահմանիր նոր գաղտնաբառը՝ վերականգնումն ավարտելու համար։"));
           setProblem("");
         }
       });
       void supabase.auth.getUser().then(({ data: result, error }) => {
         if (active && !authEventSeen && !error) {
-          setUser(result.user?.email ?? (result.user ? "Հաշիվ" : null));
+          setUser(result.user?.email ?? (result.user ? tx("Հաշիվ") : null));
         }
       }).catch(() => {
         if (active && !authEventSeen) setUser(null);
@@ -127,7 +127,7 @@ function AuthPage() {
   const showError = (error: unknown) => {
     const message = authFeedback(error);
     setProblem(message);
-    toast.error(message);
+    toast.error(tx(message));
   };
 
   const saveGuestProgress = async () => {
@@ -336,7 +336,7 @@ function AuthPage() {
           ))}
         </div>
       )}
-      {problem && <p role="alert" className="text-sm text-destructive">{problem}</p>}
+      {problem && <p role="alert" className="text-sm text-destructive">{tx(problem)}</p>}
       {notice && <p role="status" className="text-sm text-primary">{notice}</p>}
       <Button type="button" variant="outline" className="w-full" disabled={busy} onClick={() => { void signOut(); }}>
         {busy ? tx("Կատարվում է…") : tx("Դուրս գալ")}
@@ -556,7 +556,7 @@ function AuthPage() {
               </div>
             )}
 
-            {problem && <p role="alert" className="sht-auth-feedback sht-auth-error">{problem}</p>}
+            {problem && <p role="alert" className="sht-auth-feedback sht-auth-error">{tx(problem)}</p>}
             {notice && <p role="status" className="sht-auth-feedback sht-auth-success">{notice}</p>}
 
             <Button type="submit" className="sht-auth-submit min-h-12 w-full" disabled={busy}>

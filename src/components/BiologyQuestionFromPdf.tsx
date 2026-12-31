@@ -5,6 +5,7 @@ import {
 } from "@/lib/biology-pdf-text";
 import type { BiologyOriginalChapter } from "@/lib/biology-source";
 import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
+import { useTx } from "@/lib/lang";
 
 type Props = {
   file: Blob | null;
@@ -24,6 +25,7 @@ type Props = {
 export function BiologyQuestionFromPdf({
   file, chapter, question, volume, selected, disabled, onChoose, onTextReady,
 }: Props) {
+  const tx = useTx();
   const [pdf, setPdf] = useState<Awaited<ReturnType<typeof openLocalBiologyDocument>> | null>(null);
   const [questionData, setQuestionData] = useState<PdfQuestionExtract | null>(null);
   const [loading, setLoading] = useState(false);
@@ -69,21 +71,21 @@ export function BiologyQuestionFromPdf({
   }, [pdf, chapter, question, onTextReady]);
 
   return (
-    <section aria-label="Բնօրինակ հարցի տեքստը" className="space-y-4 rounded-3xl border bg-card p-4 sm:p-6">
+    <section aria-label={tx("Բնօրինակ հարցի տեքստը")} className="space-y-4 rounded-3xl border bg-card p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-black">Հարց {question}</h2>
-        <span className="text-xs text-muted-foreground">Մաս {volume} · բաժին {chapter.id}</span>
+        <h2 className="text-lg font-black">{tx("Հարց {n}", { n: question })}</h2>
+        <span className="text-xs text-muted-foreground">{tx("Մաս {part} · բաժին {section}", { part: volume, section: chapter.id })}</span>
       </div>
 
       {!file && (
         <p role="status" className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-          Հաստատիր այս մասի PDF-ը մեկ անգամ։ Այն կպահպանվի քո սարքում, և հարցերի տեքստը կբացվի սովորական վարժանքի ձևով։
+          {tx("Հաստատիր այս մասի PDF-ը մեկ անգամ։ Այն կպահպանվի քո սարքում, և հարցերի տեքստը կբացվի սովորական վարժանքի ձևով։")}
         </p>
       )}
       {file && loading && (
-        <p role="status" className="text-sm text-muted-foreground">Բեռնվում է հարցի տեքստը…</p>
+        <p role="status" className="text-sm text-muted-foreground">{tx("Բեռնվում է հարցի տեքստը…")}</p>
       )}
-      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      {error && <p role="alert" className="text-sm text-destructive">{tx(error)}</p>}
 
       {file && questionData?.text && !loading && (
         <div className="space-y-4">
@@ -91,7 +93,7 @@ export function BiologyQuestionFromPdf({
             {questionData.hasFourChoices ? questionData.stem : questionData.text}
           </p>
           {questionData.hasFourChoices && (
-            <div role="group" aria-label="Պատասխանների տարբերակներ" className="grid gap-2">
+            <div role="group" aria-label={tx("Պատասխանների տարբերակներ")} className="grid gap-2">
               {questionData.options.map((option, i) => {
                 const answer = String(i + 1);
                 return (
@@ -123,17 +125,16 @@ export function BiologyQuestionFromPdf({
       }} />}
       {file && !loading && questionData && !questionData.text && !error && (
         <p role="status" className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-          Այս հարցի բնօրինակ տեքստը դեռ հնարավոր չէ վստահելիորեն արտածել։ Այն չի ցուցադրվի որպես կռահված հարց և չի գնահատվի։
+          {tx("Այս հարցի բնօրինակ տեքստը դեռ հնարավոր չէ վստահելիորեն արտածել։ Այն չի ցուցադրվի որպես կռահված հարց և չի գնահատվի։")}
         </p>
       )}
       {file && !loading && questionData?.text && !questionData.hasFourChoices && (
         <p className="text-sm text-muted-foreground">
-          Այս առաջադրանքի տեսակը դեռ ավտոմատ չի գնահատվում։ Ցուցադրվում է միայն կարդացվող տեքստը։
+          {tx("Այս առաջադրանքի տեսակը դեռ ավտոմատ չի գնահատվում։ Ցուցադրվում է միայն կարդացվող տեքստը։")}
         </p>
       )}
       <p className="text-xs text-muted-foreground">
-        Աղբյուր՝ {volume}-րդ մաս, բաժին {chapter.id}, տպագիր էջ {questionData?.page ?? "—"}։
-        Անորոշ տեքստը և պատասխանները չեն լրացվում ինքնաբերաբար։
+        {tx("Աղբյուր՝ {part}-րդ մաս, բաժին {section}, տպագիր էջ {page}։ Անորոշ տեքստը և պատասխանները չեն լրացվում ինքնաբերաբար։", { part: volume, section: chapter.id, page: questionData?.page ?? "—" })}
       </p>
     </section>
   );

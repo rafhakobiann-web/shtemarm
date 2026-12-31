@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, FileUp, RefreshCcw, ShieldCheck } from "@/components/icons";
 import { BiologyQuestionFromPdf } from "@/components/BiologyQuestionFromPdf";
 import { recordAnswer } from "@/lib/progress";
+import { useTx } from "@/lib/lang";
 import {
   answerForBiologyChoice, biologyAutoGradedCount, biologyIndexedCount,
   deleteLocalBiologyPdf, loadBiologyOriginalIndex,
@@ -17,6 +18,7 @@ import {
  */
 export function BiologyOriginalPractice({ initialVolume = 3 }: { initialVolume?: BiologyVolume }) {
   const navigate = useNavigate();
+  const tx = useTx();
   const [volume, setVolume] = useState<BiologyVolume>(initialVolume);
   const [index, setIndex] = useState<BiologyOriginalIndex | null>(null);
   const [chapterId, setChapterId] = useState(1);
@@ -118,66 +120,64 @@ export function BiologyOriginalPractice({ initialVolume = 3 }: { initialVolume?:
   return (
     <div className="mx-auto max-w-4xl space-y-5 pb-16">
       <Link to="/" search={{ subject: "biology" }} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-muted-foreground hover:text-primary">
-        <ArrowLeft className="size-4" /> Կենսաբանության շտեմարաններ
+        <ArrowLeft className="size-4" /> {tx("Կենսաբանության շտեմարաններ")}
       </Link>
       <header className="space-y-2 rounded-3xl border bg-card p-5 sm:p-7">
         <p className="inline-flex items-center gap-2 text-xs font-bold text-primary">
-          <BookOpen className="size-4" /> Բնօրինակ շտեմարանների տեքստային վարժանք
+          <BookOpen className="size-4" /> {tx("Բնօրինակ շտեմարանների տեքստային վարժանք")}
         </p>
-        <h1 className="text-balance text-2xl font-black sm:text-3xl">Կենսաբանություն · Մաս {volume === 3 ? "III" : "IV"}</h1>
+        <h1 className="text-balance text-2xl font-black sm:text-3xl">{tx("Կենսաբանություն · Մաս {n}", { n: volume === 3 ? "III" : "IV" })}</h1>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Հարց, չորս տեքստային տարբերակ, ստուգում և հաջորդ հարց։ Ոչ գրքի կազմ, ոչ էլ հարցի նկար։
-          Միայն վստահելիորեն ընթերցվող հարցերն են ավտոմատ գնահատվում։
+          {tx("Հարց, չորս տեքստային տարբերակ, ստուգում և հաջորդ հարց։ Ոչ գրքի կազմ, ոչ էլ հարցի նկար։ Միայն վստահելիորեն ընթերցվող հարցերն են ավտոմատ գնահատվում։")}
         </p>
       </header>
 
-      <nav aria-label="Ընտրել կենսաբանության շտեմարանի մասը" className="grid grid-cols-2 gap-2">
+      <nav aria-label={tx("Ընտրել կենսաբանության շտեմարանի մասը")} className="grid grid-cols-2 gap-2">
         {([3, 4] as const).map(id => (
           <button type="button" key={id} aria-pressed={volume === id}
             onClick={() => switchVolume(id)}
             className={`min-h-12 rounded-xl border-2 px-4 py-3 text-sm font-black transition-colors ${volume === id ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/40"}`}>
-            Մաս {id === 3 ? "III" : "IV"}
+            {tx("Մաս {n}", { n: id === 3 ? "III" : "IV" })}
           </button>
         ))}
       </nav>
 
-      {loading ? <p role="status" className="rounded-xl border bg-card p-4">Բեռնվում է շտեմարանը…</p> :
+      {loading ? <p role="status" className="rounded-xl border bg-card p-4">{tx("Բեռնվում է շտեմարանը…")}</p> :
       index && stats ? (
         <>
           <p className="text-xs text-muted-foreground">
-            {stats.questions.toLocaleString("hy-AM")} համարակալված առաջադրանք · {stats.autoGraded.toLocaleString("hy-AM")} 1–4 պատասխանների բանալի։
-            Բոլոր հարցերի տեքստերն առանձին ձեռքով դեռ չեն ստուգվել։
+            {tx("{n} համարակալված առաջադրանք · {m} 1–4 պատասխանների բանալի։ Բոլոր հարցերի տեքստերն առանձին ձեռքով դեռ չեն ստուգվել։", { n: stats.questions.toLocaleString("hy-AM"), m: stats.autoGraded.toLocaleString("hy-AM") })}
           </p>
 
           <section className="space-y-3 rounded-2xl border bg-card p-4 sm:p-5">
             <h2 className="inline-flex items-center gap-2 text-base font-black">
-              <FileUp className="size-5 text-primary" /> Հարցերի տեքստի աղբյուր
+              <FileUp className="size-5 text-primary" /> {tx("Հարցերի տեքստի աղբյուր")}
             </h2>
             <p className="text-sm text-muted-foreground">
-              {stored ? "PDF-ն արդեն պահված է քո սարքում․ ամեն հարցի համար կրկին ընտրելու կարիք չկա։" :
-                `Առաջին անգամ ընտրիր ${index.sourceName} (2018 թ.)։ Տեքստը կկարդացվի միայն քո սարքում՝ առանց նկարների ցուցադրման։`}
+              {stored ? tx("PDF-ն արդեն պահված է քո սարքում․ ամեն հարցի համար կրկին ընտրելու կարիք չկա։") :
+                tx("Առաջին անգամ ընտրիր {name} (2018 թ.)։ Տեքստը կկարդացվի միայն քո սարքում՝ առանց նկարների ցուցադրման։", { name: index.sourceName })}
             </p>
             {!stored && <input type="file" accept=".pdf,application/pdf" disabled={busy}
-              aria-label="Ընտրել կենսաբանության բնօրինակ PDF-ը"
+              aria-label={tx("Ընտրել կենսաբանության բնօրինակ PDF-ը")}
               onChange={e => { void importFile(e); }}
               className="block w-full min-w-0 rounded-xl border p-3 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-3 file:py-2 file:font-bold file:text-primary-foreground" />}
             {localFile && (
               <div className="flex flex-wrap items-center gap-3">
                 <span role="status" className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-                  <ShieldCheck className="size-5" /> Աղբյուրը հաստատված է {stored ? "· պահպանված է սարքում" : ""}
+                  <ShieldCheck className="size-5" /> {tx("Աղբյուրը հաստատված է")} {stored ? tx("· պահպանված է սարքում") : ""}
                 </span>
                 <button type="button" onClick={() => { void removeFile(); }}
-                  className="min-h-10 rounded-xl border px-3 text-sm font-medium">Հեռացնել PDF-ը</button>
+                  className="min-h-10 rounded-xl border px-3 text-sm font-medium">{tx("Հեռացնել PDF-ը")}</button>
               </div>
             )}
-            {message && <p role="status" className="text-sm text-muted-foreground">{message}</p>}
+            {message && <p role="status" className="text-sm text-muted-foreground">{tx(message)}</p>}
           </section>
 
           {chapter && (
             <>
               <div className="grid gap-3 rounded-2xl border bg-card p-4 sm:grid-cols-[minmax(0,1fr)_10rem]">
                 <label className="space-y-1 text-sm font-bold">
-                  <span className="block">Բաժին</span>
+                  <span className="block">{tx("Բաժին")}</span>
                   <select value={chapterId}
                     onChange={e => { setChapterId(Number(e.target.value)); setQuestion(1); setCanGrade(false); }}
                     className="h-12 w-full min-w-0 rounded-xl border bg-background px-3">
@@ -185,7 +185,7 @@ export function BiologyOriginalPractice({ initialVolume = 3 }: { initialVolume?:
                   </select>
                 </label>
                 <label className="space-y-1 text-sm font-bold">
-                  <span className="block">Հարց՝ 1–{chapter.questionCount}</span>
+                  <span className="block">{tx("Հարց՝ 1–{n}", { n: chapter.questionCount })}</span>
                   <input type="number" min={1} max={chapter.questionCount} value={question}
                     onChange={e => { if (e.target.value) jump(Number(e.target.value)); }}
                     className="h-12 w-full rounded-xl border bg-background px-3" />
@@ -193,8 +193,8 @@ export function BiologyOriginalPractice({ initialVolume = 3 }: { initialVolume?:
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span>Հարց {question}/{chapter.questionCount}</span>
-                <span>Այս բաժնում ստուգված՝ {completedInChapter}</span>
+                <span>{tx("Հարց {n}/{total}", { n: question, total: chapter.questionCount })}</span>
+                <span>{tx("Այս բաժնում ստուգված՝ {n}", { n: completedInChapter })}</span>
               </div>
 
               <BiologyQuestionFromPdf key={`${volume}:${chapter.id}`}
@@ -213,29 +213,29 @@ export function BiologyOriginalPractice({ initialVolume = 3 }: { initialVolume?:
                   {revealed && canGrade && (
                     <p role="status" className="flex flex-wrap items-center gap-2 text-sm font-bold">
                       <CheckCircle2 className="size-5 text-primary" />
-                      {selected === answer ? "Ճիշտ է։" : `Ճիշտ տարբերակը՝ ${answer}։`}
+                      {selected === answer ? tx("Ճիշտ է։") : tx("Ճիշտ տարբերակը՝ {answer}։", { answer })}
                     </p>
                   )}
                   {!canGrade && (
                     <p className="text-xs text-muted-foreground">
-                      Ստուգելու համար անհրաժեշտ են բնօրինակից ճիշտ ընթերցված հարցն ու բոլոր չորս տարբերակները։
+                      {tx("Ստուգելու համար անհրաժեշտ են բնօրինակից ճիշտ ընթերցված հարցն ու բոլոր չորս տարբերակները։")}
                     </p>
                   )}
                 </section>
               ) : (
                 <p role="status" className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-                  Այս առաջադրանքի պատասխանի տեսակը դեռ չի գնահատվում ավտոմատ։ Կարելի է շարունակել հաջորդ հարցով։
+                  {tx("Այս առաջադրանքի պատասխանի տեսակը դեռ չի գնահատվում ավտոմատ։ Կարելի է շարունակել հաջորդ հարցով։")}
                 </p>
               )}
 
-              <nav aria-label="Հարցերի հերթականություն" className="grid grid-cols-2 gap-3">
+              <nav aria-label={tx("Հարցերի հերթականություն")} className="grid grid-cols-2 gap-3">
                 <button type="button" disabled={question === 1} onClick={() => jump(question - 1)}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border bg-card px-4 text-sm font-bold disabled:opacity-40">
-                  <ArrowLeft className="size-4" /> Նախորդը
+                  <ArrowLeft className="size-4" /> {tx("Նախորդը")}
                 </button>
                 <button type="button" disabled={question >= chapter.questionCount} onClick={() => jump(question + 1)}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border bg-card px-4 text-sm font-bold disabled:opacity-40">
-                  Հաջորդ հարցը <ArrowRight className="size-4" />
+                  {tx("Հաջորդ հարցը")} <ArrowRight className="size-4" />
                 </button>
               </nav>
             </>
@@ -243,7 +243,7 @@ export function BiologyOriginalPractice({ initialVolume = 3 }: { initialVolume?:
         </>
       ) : (
         <p role="alert" className="rounded-xl border bg-card p-4">
-          Շտեմարանի ցանկը չբեռնվեց։ <button type="button" className="inline-flex items-center gap-1 text-primary underline" onClick={() => window.location.reload()}><RefreshCcw className="size-4"/>Կրկին փորձել</button>
+          {tx("Շտեմարանի ցանկը չբեռնվեց։")} <button type="button" className="inline-flex items-center gap-1 text-primary underline" onClick={() => window.location.reload()}><RefreshCcw className="size-4"/>{tx("Կրկին փորձել")}</button>
         </p>
       )}
     </div>

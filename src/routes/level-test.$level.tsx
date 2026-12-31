@@ -36,7 +36,7 @@ function LevelTestPage() {
   const { level: levelParam } = Route.useParams();
   const levelId = levelParam.toLowerCase();
   const placement = levelId === "placement";
-  const level = getLevel(levelId) ?? (placement ? { id: "placement", title: "A1–C1", subtitle: "Placement assessment", description: "Գտիր անգլերենի մոտավոր մակարդակդ" } : undefined);
+  const level = getLevel(levelId) ?? (placement ? { id: "placement", title: "A1–C1", subtitle: tx("Տեղաբաշխման գնահատում"), description: "Գտիր անգլերենի մոտավոր մակարդակդ" } : undefined);
   // Count is part of the exam blueprint, not a student-controlled setting.
   const fixedCount = placement ? PLACEMENT_TEST_LENGTH : LEVEL_TEST_LENGTH;
   const [attempt, setAttempt] = useState(0);
@@ -72,7 +72,7 @@ function LevelTestPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <Link to="/mistakes" className="inline-flex rounded-xl border px-3 py-2 text-sm font-semibold text-primary">Սխալների տետր · English Grammar</Link>
+      <Link to="/mistakes" className="inline-flex rounded-xl border px-3 py-2 text-sm font-semibold text-primary">{tx("Սխալների տետր · English Grammar")}</Link>
       <Link to="/english-grammar" search={{book:1,section:2,topic:undefined}}
         className="inline-flex min-h-10 items-center rounded-xl border border-primary/25 bg-primary/5 px-3 text-sm font-semibold text-primary">
         {lang==="en"?"English grammar handbook":lang==="ru"?"Справочник английской грамматики":"Անգլերենի քերականության ձեռնարկ"}
@@ -81,7 +81,7 @@ function LevelTestPage() {
       <section className="bg-hero rounded-3xl p-6 text-white sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wider opacity-80">{placement ? "English placement assessment" : "English level practice"}</p>
+            <p className="text-xs font-bold uppercase tracking-wider opacity-80">{placement ? tx("Անգլերենի տեղաբաշխման գնահատում") : tx("Անգլերենի մակարդակի վարժանք")}</p>
             <h1 className="text-3xl font-black sm:text-4xl">{placement ? tx("Գտիր անգլերենի մակարդակդ") : tx("Մակարդակ {level}", { level: level.title })}</h1>
             <p className="text-sm opacity-90">{placement ? tx("Խառը հարցեր՝ A1-ից մինչև C1") : `${level.subtitle} · ${tx(level.description)}`}</p>
           </div>
@@ -131,7 +131,7 @@ function LevelTestPage() {
           </div>
           <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(correct / questions.length) * 100}%` }} /></div>
           {placement && <p className="mt-3 rounded-xl bg-primary/10 p-3 text-sm font-semibold">
-            {tx("Մոտավոր CEFR մակարդակ")}՝ {placementLevel(questions, answers)}
+            {tx("Մոտավոր CEFR մակարդակ")}՝ {tx(placementLevel(questions, answers))}
           </p>}
           <p className="mt-3 text-sm text-muted-foreground">{tx("Սա ուսումնական գնահատում է՝ հիմնված միայն ընտրովի և ընթերցանության հարցերի վրա․ ոչ Cambridge English-ի կամ IELTS-ի պաշտոնական գնահատում և ոչ հավաստագիր։")}</p>
           <Button className="mt-4" onClick={resetTest}><RotateCcw className="size-4" /> {tx("Կրկնել թեստը")}</Button>
@@ -153,7 +153,7 @@ function LevelTestPage() {
               <div className="flex items-start gap-3">
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-sm font-bold text-primary">{index + 1}</span>
                 <div className="min-w-0 flex-1 space-y-2">
-                  <span className="inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">{tx(skillLabel(question.skill))}</span>
+                  <span className="inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">{skillLabel(question.skill, lang)}</span>
                   {question.passage && <p className="whitespace-pre-line rounded-xl bg-muted/60 p-3 text-sm leading-relaxed"><EnglishText text={question.passage} /></p>}
                   {question.passage && <PassageTranslation text={question.passage} />}
                   <h2 className="text-base font-semibold leading-relaxed"><EnglishText text={question.prompt} /></h2>
@@ -188,7 +188,7 @@ function LevelTestPage() {
               <QuestionAiTutorAction context={{
                 subject: "Անգլերեն",
                 book: placement ? "A1–C1 մակարդակի ընդհանուր թեստ" : `${level.title} մակարդակի թեստ`,
-                section: skillLabel(question.skill),
+                section: skillLabel(question.skill, lang),
                 questionNumber: String(index + 1),
                 unitId: question.id,
                 question: question.prompt,
@@ -206,7 +206,7 @@ function LevelTestPage() {
           <Button size="lg" onClick={() => { questions.forEach(question => { const chosen = answers[question.id]; if (chosen !== undefined && chosen !== question.answerIndex) recordMistake({ id: question.id, subject: "English", section: levelId.toUpperCase(), prompt: question.prompt, options: [...question.options], chosen, correct: question.answerIndex, explanation: question.explanation }); }); setSubmitted(true); }}>{tx("Ստուգել պատասխանները")} <CheckCircle2 className="size-4" /></Button>
         </section>
       ) : (
-        <div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/">Վերադառնալ գլխավոր էջ</Link></Button><Button onClick={resetTest}><RotateCcw className="size-4" /> {tx("Նորից անցնել")}</Button></div>
+        <div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/">{tx("Վերադառնալ գլխավոր էջ")}</Link></Button><Button onClick={resetTest}><RotateCcw className="size-4" /> {tx("Նորից անցնել")}</Button></div>
       )}
       </>}
     </div>
@@ -228,12 +228,15 @@ function placementLevel(questions: LevelQuestion[], answers: Record<string, numb
   return estimate;
 }
 
-function skillLabel(skill: string) {
-  const labels: Record<string, string> = {
-    grammar: "Grammar · Քերականություն",
-    vocabulary: "Vocabulary · Բառապաշար",
-    reading: "Reading · Ընթերցանություն",
-    "use-of-english": "Use of English · Լեզվի կիրառում",
+function skillLabel(skill: string, lang: "hy" | "en" | "ru") {
+  const labels: Record<string, [string, string]> = {
+    grammar: ["Grammar", "Քերականություն"],
+    vocabulary: ["Vocabulary", "Բառապաշար"],
+    reading: ["Reading", "Ընթերցանություն"],
+    "use-of-english": ["Use of English", "Լեզվի կիրառում"],
   };
-  return labels[skill] ?? skill;
+  const label = labels[skill];
+  if (!label) return skill;
+  const [english, armenian] = label;
+  return lang === "hy" ? `${english} · ${armenian}` : english;
 }

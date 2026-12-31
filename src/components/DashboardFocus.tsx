@@ -149,7 +149,7 @@ export function DashboardFocus({ name, progress, subjects, showGreeting = true }
       <section className="academy-bento space-y-3 p-4 sm:p-5" aria-label={lang === "hy" ? "Օրվա ուսումնական նպատակ" : lang === "ru" ? "Учебная цель на день" : "Daily study goal"}>
         <h2 className="font-black">{lang === "hy" ? "Օրվա ուսումնական նպատակ" : lang === "ru" ? "Цель на день" : "Daily study goal"}</h2>
         <p className="text-sm tabular-nums">{goalToday.completed}/{goalToday.total} · {goalToday.percent}%</p>
-        <div role="progressbar" aria-label="Daily study goal progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={goalToday.percent} className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{width:`${goalToday.percent}%`}} /></div>
+        <div role="progressbar" aria-label={lang==="en"?"Daily study goal progress":lang==="ru"?"Прогресс дневной цели":"Օրական նպատակի առաջընթաց"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={goalToday.percent} className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{width:`${goalToday.percent}%`}} /></div>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-xs font-semibold">{lang === "hy" ? "Օրական հարցեր" : lang === "ru" ? "Вопросов в день" : "Questions per day"}
             <select className="mt-1 block min-h-11 w-full rounded-lg border bg-background px-3" value={dailyGoal.answers} onChange={e=>changeGoal("answers",Number(e.target.value))}>{[0,5,10,15,20,30,50,100].map(n=><option key={n} value={n}>{n}</option>)}</select>
@@ -231,7 +231,7 @@ export function DashboardFocus({ name, progress, subjects, showGreeting = true }
       <section className="academy-bento space-y-2 p-4 sm:p-5" aria-label={lang === "hy" ? "Մակարդակների առաջընթաց" : lang === "ru" ? "Прогресс уровней" : "Level progress"}>
         <h2 className="font-black">{lang === "hy" ? "Իմ մակարդակը" : lang === "ru" ? "Мой уровень" : "My level"} · {combinedLevel.level}</h2>
         <p className="text-sm text-muted-foreground">{combinedLevel.xp} XP · {combinedLevel.answered} {lang === "hy" ? "պատասխանված հարց" : lang === "ru" ? "ответов" : "answered questions"}</p>
-        <div role="progressbar" aria-label="XP to next level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={combinedLevel.xpProgress} className="h-2 overflow-hidden rounded-full bg-muted">
+        <div role="progressbar" aria-label={lang==="en"?"XP to next level":lang==="ru"?"Опыт до следующего уровня":"Փորձ մինչև հաջորդ մակարդակ"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={combinedLevel.xpProgress} className="h-2 overflow-hidden rounded-full bg-muted">
           <div className="h-full rounded-full bg-primary" style={{ width: `${combinedLevel.xpProgress}%` }} />
         </div>
         <p className="text-xs text-muted-foreground">{lang === "hy" ? "XP-ն ցույց է տալիս ակտիվությունը։ Առարկայական յուրացումը դեռ առանձին գնահատման կարիք ունի։" : lang === "ru" ? "XP отражает активность. Освоение предметов требует отдельной проверки." : "XP measures activity. Subject mastery requires separate assessment."}</p>

@@ -15,11 +15,12 @@ type NativeTask = { stem: NativeMathBlock[]; questions: NativeMathBlock[][] };
 type NativeSection = { format: number; tasks: Record<string, NativeTask> };
 
 export function NativeMathText({ block }: { block: NativeMathBlock }) {
+  const tx = useTx();
   const scaledWidth = Math.min(760, block.width*1.4);
   return <div className="max-w-full overflow-x-auto py-1" tabIndex={0}>
     <svg viewBox={`0 0 ${block.width} ${block.height}`} width={scaledWidth} height={block.height*scaledWidth/block.width}
       style={{ minWidth: Math.min(420, scaledWidth), maxWidth: "100%", height: "auto", display: "block" }}
-      className="select-text" role="group" aria-label="Առաջադրանքի տեքստը">
+      className="select-text" role="group" aria-label={tx("Առաջադրանքի տեքստը")}>
       {block.paths.map(([d,w,fill,stroke],i) => <path key={`p${i}`} d={d} stroke={stroke ? "currentColor" : "none"} fill={fill ? "currentColor" : "none"} strokeWidth={w} />)}
       {block.runs.map(([text,x,y,size,flags,width],i) => <text key={`t${i}`} x={Array.isArray(x) ? x[0] : x} y={y}
         fontSize={size} fill="currentColor" fontStyle={flags & 1 ? "italic" : "normal"} fontWeight={flags & 2 ? 700 : 400}
