@@ -1,5 +1,8 @@
 # 🗞️ Shtemarm — Updates
 
+## 🟣 December 31, 2026 — Merge pull request #439 from rafhakobiann-web/feat/settings-search-most-used
+- ✨ Merge pull request #439 from rafhakobiann-web/feat/settings-search-most-used
+
 ## 🟣 December 31, 2026 — Merge pull request #438 from rafhakobiann-web/fix/math-videos-layout
 - ✨ Merge pull request #438 from rafhakobiann-web/fix/math-videos-layout
 
