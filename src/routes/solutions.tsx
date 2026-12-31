@@ -24,6 +24,8 @@ export const Route = createFileRoute("/solutions")({
   head: () => ({ meta: [
     { title: "Լուծումների գրադարան · Shtemarm" },
     { name: "description", content: "Մաթեմատիկայի լուծված օրինակներ՝ քայլերով և գծագրերով, անգլերենի կանոններ՝ նախքան վարժությունները։" },
+    { property: "og:title", content: "Լուծումների գրադարան · Shtemarm" },
+    { property: "og:description", content: "Մաթեմատիկայի լուծված օրինակներ՝ քայլերով և գծագրերով, անգլերենի կանոններ՝ նախքան վարժությունները։" },
   ] }),
   component: SolutionsPage,
 });

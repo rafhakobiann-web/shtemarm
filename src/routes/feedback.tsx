@@ -16,6 +16,7 @@ export const Route = createFileRoute("/feedback")({
       { title: "Գրել մշակողին · Shtemarm" },
       { name: "description", content: "Ուղարկեք ձեր առաջարկը, սխալը կամ հարցը։" },
       { property: "og:title", content: "Գրել մշակողին · Shtemarm" },
+      { property: "og:description", content: "Ուղարկեք ձեր առաջարկը, սխալը կամ հարցը։" },
     ],
   }),
   component: FeedbackPage,
@@ -145,7 +146,7 @@ function FeedbackPage() {
       <section className="shadow-card glass space-y-3 rounded-3xl p-5 sm:p-6">
         <h2 className="font-bold">{tx("Ձեր հաղորդագրությունները և պատասխանները")}</h2>
         {loadFailed && clientId && <Button variant="outline" onClick={() => void loadMine(clientId)}>{tx("Կրկին փորձել")}</Button>}
-        {mine === null && <p className="text-sm text-muted-foreground">{tx("Բեռնվում է…")}</p>}
+        {mine === null && <div role="status" aria-live="polite" className="space-y-2" aria-label={tx("Բեռնվում է…")}><div className="h-16 animate-pulse rounded-2xl bg-muted" /><div className="h-16 animate-pulse rounded-2xl bg-muted" /></div>}
         {mine !== null && mine.length === 0 && <p className="text-sm text-muted-foreground">{tx("Այս հաշվով ուղարկված հաղորդագրություններ դեռ չկան։ Մուտք գործելուց հետո կտեսնես հենց այդ հաշվով ուղարկված նոր հաղորդագրություններն ու պատասխանները։ Հյուրերի նախկին հաղորդագրությունները պահպանված են, բայց գաղտնիության պատճառով այստեղ չեն ցուցադրվում։")}</p>}
         {mine?.map((m) => (
           <div key={m.id} className="space-y-2 rounded-2xl border bg-card p-4">

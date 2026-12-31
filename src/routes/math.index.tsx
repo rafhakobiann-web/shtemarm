@@ -318,7 +318,7 @@ function TaskCrop({ book, segments, task }: { book: string; segments: Segment[];
             <div className="relative w-full overflow-hidden rounded-xl border bg-white" style={{ aspectRatio: `${PAGE_W} / ${h}` }}>
               <img
                 src={src}
-                alt=""
+                alt="Math question sheet"
                 decoding="async"
                 onError={() => setFailed(true)}
                 className="block w-full max-w-none"

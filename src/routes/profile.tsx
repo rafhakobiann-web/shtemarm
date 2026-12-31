@@ -13,6 +13,9 @@ export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
       { title: "My Profile | Shtemarm" },
+      { name: "description", content: "Your Shtemarm account, progress, and achievements." },
+      { property: "og:title", content: "My Profile | Shtemarm" },
+      { property: "og:description", content: "Your Shtemarm account, progress, and achievements." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

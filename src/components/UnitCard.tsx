@@ -12,6 +12,7 @@ import { useLang, useTx } from "@/lib/lang";
 import { RichExplanation } from "@/components/RichExplanation";
 import { getOfflineEnglishExplanation } from "@/lib/englishSectionOneMultilingual";
 import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
+import { ReportQuestionError } from "@/components/ReportQuestionError";
 import type { QuestionTutorContext } from "@/lib/question-ai-tutor";
 
 export type UnitAnswer = {
@@ -425,6 +426,7 @@ export const UnitCard = memo(function UnitCard(props: {
           task: u.label,
           unitId: u.id,
         }} />
+        <ReportQuestionError unitId={u.id} questionNumber={q.n} questionText={q.stem} />
         {show && chosen !== q.answer && <p role="status" className="mt-3 rounded-xl bg-muted px-3 py-3 text-sm font-semibold">
           {words.wrong} {q.answer}) {q.options[q.answer]}
         </p>}
@@ -495,6 +497,7 @@ export const UnitCard = memo(function UnitCard(props: {
           task: u.label,
           unitId: u.id,
         }} />
+        <ReportQuestionError unitId={u.id} questionNumber={q.n} questionText={q.stem} />
         {show && q.explanation && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
           <span className="font-black">{tx("Բացատրություն")}․ </span>{q.explanation}
         </div>}
@@ -684,6 +687,7 @@ export const UnitCard = memo(function UnitCard(props: {
         task: u.label,
         unitId: u.id,
       }} />}
+      {u.kind !== "mc" && u.kind !== "num" && <ReportQuestionError unitId={u.id} questionNumber={u.label} questionText={props.instruction} />}
       {u.kind !== "mc" && u.kind !== "num" && show && (
         <div role="status" className={cn("rounded-xl p-4", res.got ? "bg-success/10" : "bg-destructive/10")}>
           <p className="font-bold">{res.got ? tx("Ճիշտ է") : tx("Սխալ է")}</p>

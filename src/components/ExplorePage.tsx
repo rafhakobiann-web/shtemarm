@@ -430,7 +430,7 @@ export function ExplorePage() {
             </button>
           )}
         </div>
-        <p id="explore-search-shortcuts" className="mt-2 text-xs text-muted-foreground">
+        <p id="explore-search-shortcuts" className="mt-2 hidden text-xs text-muted-foreground sm:block">
           {lang === "hy"
             ? "Արագ որոնում՝ Ctrl + K · Մաքրել՝ Esc"
             : lang === "ru"
@@ -473,7 +473,7 @@ export function ExplorePage() {
           (filter === "exams" && !includeExams) ||
           (filter === "tools" && !hasMatchingTools) ||
           (filter === "all" && !includeSubjects && !includeExams && !includeTools)) && (
-          <div role="status" className="rounded-2xl border bg-card p-5">
+          <div role="status" className="rounded-2xl border bg-card p-6 text-center">
             <p className="text-sm text-muted-foreground">{t.noResults}</p>
             <button
               type="button"
@@ -481,7 +481,7 @@ export function ExplorePage() {
                 setQuery("");
                 setFilter("all");
               }}
-              className="mt-3 min-h-11 rounded-xl border px-4 text-sm font-bold text-primary"
+              className="mt-4 min-h-11 rounded-xl border px-4 text-sm font-bold text-primary"
             >
               {t.clearFilters}
             </button>

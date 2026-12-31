@@ -90,7 +90,7 @@ function Crop({ bookId, segments }: { bookId: string; segments: Segment[] }) {
           <div key={i} className="relative w-full overflow-hidden rounded-xl border bg-white" style={{ aspectRatio: `${PAGE_W} / ${h}` }}>
             <img
               src={`/math/books/${bookId}/p-${String(s.page).padStart(3, "0")}.jpg`}
-              alt=""
+              alt="Math question sheet"
               className="block w-full max-w-none"
               style={{ marginTop: `-${(s.y0 / PAGE_W) * 100}%` }}
             />

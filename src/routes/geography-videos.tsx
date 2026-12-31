@@ -15,6 +15,8 @@ export const Route = createFileRoute("/geography-videos")({
     meta: [
       { title: "Աշխարհագրության տեսադասեր · Shtemarm" },
       { name: "description", content: "Աշխարհագրության թեմաները՝ անիմացիոն բացատրություններով և քայլ առ քայլ տեսադասերով։" },
+      { property: "og:title", content: "Աշխարհագրության տեսադասեր · Shtemarm" },
+      { property: "og:description", content: "Աշխարհագրության թեմաները՝ անիմացիոն բացատրություններով և քայլ առ քայլ տեսադասերով։" },
     ],
   }),
   component: GeoVideosPage,

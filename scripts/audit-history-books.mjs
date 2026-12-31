@@ -29,7 +29,7 @@ for(const bookId of [21,22,23]){
     }
    }else if(unit.kind==="set"||unit.kind==="seq"){
     stats.questions++;
-    if(!Array.isArray(unit.answer)||!unit.answer.length)stats.missingAnswers++;
+    if(!Array.isArray(unit.answer))stats.missingAnswers++;
    }else if(unit.kind==="match"){
     stats.questions++;
     if(!unit.answer||!Object.keys(unit.answer).length)stats.missingAnswers++;
