@@ -1,4 +1,22 @@
-# 🗞️ Shtemarm — Changelog
+# 🗞️ Shtemarm — Updates
+
+## 🟣 December 31, 2026 — Updates page refreshes after each major change
+- 🗞️ The changelog page is now named “Updates” in the menu and on the page.
+- ⚙️ A GitHub Actions job adds a new entry automatically after each major change is merged.
+
+## 🟣 December 31, 2026 — Clearer math video lessons with examples
+- 🎬 Every math video lesson now has a worked example step.
+- 🗣️ Armenian narration uses its own neural voice, reads math symbols as Armenian words, and speaks slower.
+- 📝 Captions are larger and wrap into lines. Example steps are highlighted.
+
+## 🟣 December 31, 2026 — Better math solutions and 3D drawings
+- 🧠 Math explanations now answer the exact question, show each step, and check the result.
+- 🧊 New 3D drawings: cube, rectangular prism, pyramid and sphere. Drag a cube, prism or pyramid to rotate it.
+- ✍️ Offline solutions now also solve simple quadratic equations.
+
+## 🟣 December 31, 2026 — Printable tests for every subject
+- 🖨️ The test builder now includes mathematics and all Armenian books.
+- ➗ Math questions print with formulas and a link to solve them online.
 
 ## 🟣 December 30, 2026 — Simpler menus, search and settings
 - 🧭 The bottom menu now has five clear sections: Home, Subjects, Tests, AI teacher and Tools. Settings are at the top.

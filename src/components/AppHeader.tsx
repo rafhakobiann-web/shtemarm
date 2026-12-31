@@ -30,7 +30,7 @@ const COPY = {
     nav:"Main navigation", home:"Home", explore:"Explore", exams:"Exams", tools:"Tools",
     profile:"My Profile", more:"More",menu:"Navigation",account:"Account",
     dark:"Dark mode",language:"Language",browse:"Find what you need",
-    resources:"Other links", ai:"AI teacher",videos:"Math video lessons",download:"Download app",updates:"What's new",
+    resources:"Other links", ai:"AI teacher",videos:"Math video lessons",download:"Download app",updates:"Updates",
     support:"Support",feedback:"Contact us",landing:"About Shtemarm",
     examHint:"Exams and practice by subject", newLabel:"New",
   },

@@ -1,0 +1,49 @@
+name: Update Updates page
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "CHANGELOG.md"
+      - "scripts/update-changelog.mjs"
+      - "scripts/changelog-state.json"
+      - ".github/workflows/update-changelog.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: updates-page-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Add new entries to the Updates page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Add entries for major changes since the last run
+        run: node scripts/update-changelog.mjs
+      - name: Commit and push when the page changed
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain src/routes/changelog.tsx CHANGELOG.md scripts/changelog-state.json)" ]; then
+            echo "Updates page is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/routes/changelog.tsx CHANGELOG.md scripts/changelog-state.json
+          git commit -m "chore(updates): add new updates to the Updates page"
+          git push
