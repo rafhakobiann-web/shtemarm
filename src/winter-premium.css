@@ -107,11 +107,11 @@ html:not(.user-high-contrast) .sht-landing.sht-v3 {
   color: var(--atlas-ink);
 }
 html.dark:not(.user-high-contrast) .sht-landing.sht-v3 {
-  --atlas-paper: #101d2c;
-  --atlas-ink: #eaf2fa;
-  --atlas-acid: #a9c9e4;
-  --atlas-rust: #9bc4e5;
-  --atlas-muted: #bdcede;
+  --atlas-paper: var(--background);
+  --atlas-ink: var(--foreground);
+  --atlas-acid: color-mix(in srgb, var(--primary) 18%, var(--card));
+  --atlas-rust: var(--primary);
+  --atlas-muted: var(--muted-foreground);
 }
 html:not(.user-high-contrast) .sht-landing.sht-v3 :is(.sht-feature, .sht-subject-card, .sht-step, .sht-faq-item) {
   border-color: var(--border);
@@ -123,8 +123,8 @@ html:not(.user-high-contrast) .sht-landing.sht-v3 .sht-feature:nth-child(2) {
   color: #173b5d;
 }
 html.dark:not(.user-high-contrast) .sht-landing.sht-v3 .sht-feature:nth-child(2) {
-  background: #29445f;
-  color: #edf6ff;
+  background: color-mix(in srgb, var(--primary) 14%, var(--card));
+  color: var(--foreground);
 }
 @media (prefers-reduced-motion: reduce) {
   html:not(.user-high-contrast) *, html:not(.user-high-contrast) *::before, html:not(.user-high-contrast) *::after {
