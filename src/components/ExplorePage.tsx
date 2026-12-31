@@ -255,11 +255,11 @@ function SubjectLink({ item, lang, label }: { item: SubjectEntry; lang: Language
   return (
     <div className="explore-subject-card flex min-w-0 flex-col gap-3 rounded-[1.15rem] border bg-card p-4">
       {item.kind === "dashboard" ? (
-        <Link to="/dashboard" search={{ subject: item.id }} className={titleClass}>
+        <Link to="/dashboard" search={{subject:item.id}} className={titleClass}>
           {titleContent}
         </Link>
       ) : (
-        <Link to="/subject/$subject" params={{ subject: item.id }} className={titleClass}>
+        <Link to="/subject/$subject" params={{subject:item.id}} className={titleClass}>
           {titleContent}
         </Link>
       )}
