@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, BookOpen, Atom } from "@/components/icons";
+import { ArrowRight, BookOpen, Atom, Clapperboard } from "@/components/icons";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";
 import { GtcGuidePanel } from "@/components/GtcGuidePanel";
 import { HistorySession } from "@/components/HistorySession";
@@ -70,35 +70,40 @@ function StarterSubjectPage() {
     onExit={() => setActive(null)} recordResult={(score, total) =>
       update(p => ({ ...p, exams: [...p.exams,
         { book: bookId, score, total, date: new Date().toISOString() }].slice(-50) }))}/>;
-  if (s === "russian") return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12">
-      <ExamHero subject={guide.name} title={tx("{name} · Գրքեր", { name: guide.name })}
-        description={tx("Ընտրեք ռուսաց լեզվի գիրքը, բացեք բաժինները և սովորեք առաջադրանքները։")}
-        sources={tx("ԳԹԿ-ի շտեմարան · Մաս I–III")} icon={<Atom className="size-5" />} />
-      <ul role="list" aria-label={tx("Ռուսաց լեզվի գրքեր")} className="divide-y overflow-hidden rounded-2xl border bg-card">
-        {([55, 56, 57] as const).map(id => (
-          <li key={id}>
-            <Link to="/book/$bookId" params={{ bookId: String(id) }}
-              className="sht-follow flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-primary">
-              <span className="flex min-w-0 items-center gap-3">
-                <BookOpen className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className="block text-base font-semibold">{tx("Ռուսաց լեզու · Գիրք")} {id === 55 ? "I" : id === 56 ? "II" : "III"}</span>
-                  <span className="block text-sm text-muted-foreground">{tx("Բացել գիրքը և նրա բաժինները")}</span>
-                </span>
-              </span>
-              <span className="flex shrink-0 items-center gap-2 text-sm tabular-nums text-muted-foreground">
-                {id === 55 ? "2 465" : id === 56 ? "2 623" : "1 402"}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  const geoBooks = s === "geography" ? ([71, 72, 73] as const) : null;
+  const ruBooks = s === "russian" ? ([55, 56, 57] as const) : null;
+  const bookList = geoBooks || ruBooks;
+  const bookName = geoBooks ? "Աշխարհագրություն" : ruBooks ? "Ռուսաց լեզու" : "";
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-12">
+      {bookList && (
+        <div className="space-y-4">
+          <ul role="list" aria-label={tx("{name} գրքեր", { name: bookName })} className="divide-y overflow-hidden rounded-2xl border bg-card">
+            {bookList.map(id => (
+              <li key={id}>
+                <Link to="/book/$bookId" params={{ bookId: String(id) }}
+                  className="sht-follow flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-primary">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <BookOpen className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-base font-semibold">{tx("{name} · Շտեմարան", { name: bookName })} {id === bookList[0] ? "I" : id === bookList[1] ? "II" : "III"}</span>
+                      <span className="block text-sm text-muted-foreground">{tx("Բացել գիրքը և նրա բաժինները")}</span>
+                    </span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2 text-sm tabular-nums text-muted-foreground">
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {s === "geography" && (
+            <Link to="/geography-videos" className="inline-flex min-h-11 items-center gap-2 rounded-xl border bg-card px-4 py-2 text-sm font-bold text-primary hover:bg-muted">
+              <Clapperboard className="size-4" />{tx("Աշխարհագրության տեսադասեր")}
+            </Link>
+          )}
+        </div>
+      )}
       <ExamHero subject={guide.name} title={tx("{name} · Քննությունների պատրաստություն", { name: guide.name })}
         description={tx("ԳԹԿ-ի պաշտոնական կառուցվածքը և Shtemarm-ի հեղինակային ուսումնական հարցերը։ Պաշտոնական ամբողջական շտեմարանն առայժմ ներմուծված չէ։")}
         sources={tx("Ուսումնական հարցաշար")} available={entries.length || undefined}

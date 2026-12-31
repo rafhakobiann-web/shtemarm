@@ -26,6 +26,7 @@ import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as FlashcardsRouteImport } from './routes/flashcards'
 import { Route as FormulasRouteImport } from './routes/formulas'
+import { Route as GeographyVideosRouteImport } from './routes/geography-videos'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as HistoryBookRouteImport } from './routes/history-book'
 import { Route as LearnRouteImport } from './routes/learn'
@@ -61,6 +62,7 @@ import { Route as LevelTestLevelRouteImport } from './routes/level-test.$level'
 import { Route as MathIndexRouteImport } from './routes/math.index'
 import { Route as MathBooksRouteImport } from './routes/math.books'
 import { Route as MathPlayRouteImport } from './routes/math.play'
+import { Route as MathPlaygroundRouteImport } from './routes/math.playground'
 import { Route as PhysicsBooksRouteImport } from './routes/physics.books'
 import { Route as PhysicsOriginalRouteImport } from './routes/physics.original'
 import { Route as PhysicsScanPracticeRouteImport } from './routes/physics.scan-practice'
@@ -152,6 +154,11 @@ const FlashcardsRoute = FlashcardsRouteImport.update({
 const FormulasRoute = FormulasRouteImport.update({
   id: '/formulas',
   path: '/formulas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeographyVideosRoute = GeographyVideosRouteImport.update({
+  id: '/geography-videos',
+  path: '/geography-videos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryRoute = HistoryRouteImport.update({
@@ -330,6 +337,11 @@ const MathPlayRoute = MathPlayRouteImport.update({
   path: '/math/play',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MathPlaygroundRoute = MathPlaygroundRouteImport.update({
+  id: '/math/playground',
+  path: '/math/playground',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhysicsBooksRoute = PhysicsBooksRouteImport.update({
   id: '/physics/books',
   path: '/physics/books',
@@ -384,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof FeedbackRoute
   '/flashcards': typeof FlashcardsRoute
   '/formulas': typeof FormulasRoute
+  '/geography-videos': typeof GeographyVideosRoute
   '/history': typeof HistoryRoute
   '/history-book': typeof HistoryBookRoute
   '/learn': typeof LearnRoute
@@ -418,6 +431,7 @@ export interface FileRoutesByFullPath {
   '/level-test/$level': typeof LevelTestLevelRoute
   '/math/books': typeof MathBooksRoute
   '/math/play': typeof MathPlayRoute
+  '/math/playground': typeof MathPlaygroundRoute
   '/physics/books': typeof PhysicsBooksRoute
   '/physics/original': typeof PhysicsOriginalRoute
   '/physics/scan-practice': typeof PhysicsScanPracticeRoute
@@ -445,6 +459,7 @@ export interface FileRoutesByTo {
   '/feedback': typeof FeedbackRoute
   '/flashcards': typeof FlashcardsRoute
   '/formulas': typeof FormulasRoute
+  '/geography-videos': typeof GeographyVideosRoute
   '/history': typeof HistoryRoute
   '/history-book': typeof HistoryBookRoute
   '/learn': typeof LearnRoute
@@ -479,6 +494,7 @@ export interface FileRoutesByTo {
   '/level-test/$level': typeof LevelTestLevelRoute
   '/math/books': typeof MathBooksRoute
   '/math/play': typeof MathPlayRoute
+  '/math/playground': typeof MathPlaygroundRoute
   '/physics/books': typeof PhysicsBooksRoute
   '/physics/original': typeof PhysicsOriginalRoute
   '/physics/scan-practice': typeof PhysicsScanPracticeRoute
@@ -507,6 +523,7 @@ export interface FileRoutesById {
   '/feedback': typeof FeedbackRoute
   '/flashcards': typeof FlashcardsRoute
   '/formulas': typeof FormulasRoute
+  '/geography-videos': typeof GeographyVideosRoute
   '/history': typeof HistoryRoute
   '/history-book': typeof HistoryBookRoute
   '/learn': typeof LearnRoute
@@ -541,6 +558,7 @@ export interface FileRoutesById {
   '/level-test/$level': typeof LevelTestLevelRoute
   '/math/books': typeof MathBooksRoute
   '/math/play': typeof MathPlayRoute
+  '/math/playground': typeof MathPlaygroundRoute
   '/physics/books': typeof PhysicsBooksRoute
   '/physics/original': typeof PhysicsOriginalRoute
   '/physics/scan-practice': typeof PhysicsScanPracticeRoute
@@ -570,6 +588,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/flashcards'
     | '/formulas'
+    | '/geography-videos'
     | '/history'
     | '/history-book'
     | '/learn'
@@ -604,6 +623,7 @@ export interface FileRouteTypes {
     | '/level-test/$level'
     | '/math/books'
     | '/math/play'
+    | '/math/playground'
     | '/physics/books'
     | '/physics/original'
     | '/physics/scan-practice'
@@ -631,6 +651,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/flashcards'
     | '/formulas'
+    | '/geography-videos'
     | '/history'
     | '/history-book'
     | '/learn'
@@ -665,6 +686,7 @@ export interface FileRouteTypes {
     | '/level-test/$level'
     | '/math/books'
     | '/math/play'
+    | '/math/playground'
     | '/physics/books'
     | '/physics/original'
     | '/physics/scan-practice'
@@ -692,6 +714,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/flashcards'
     | '/formulas'
+    | '/geography-videos'
     | '/history'
     | '/history-book'
     | '/learn'
@@ -726,6 +749,7 @@ export interface FileRouteTypes {
     | '/level-test/$level'
     | '/math/books'
     | '/math/play'
+    | '/math/playground'
     | '/physics/books'
     | '/physics/original'
     | '/physics/scan-practice'
@@ -754,6 +778,7 @@ export interface RootRouteChildren {
   FeedbackRoute: typeof FeedbackRoute
   FlashcardsRoute: typeof FlashcardsRoute
   FormulasRoute: typeof FormulasRoute
+  GeographyVideosRoute: typeof GeographyVideosRoute
   HistoryRoute: typeof HistoryRoute
   HistoryBookRoute: typeof HistoryBookRoute
   LearnRoute: typeof LearnRoute
@@ -788,6 +813,7 @@ export interface RootRouteChildren {
   LevelTestLevelRoute: typeof LevelTestLevelRoute
   MathBooksRoute: typeof MathBooksRoute
   MathPlayRoute: typeof MathPlayRoute
+  MathPlaygroundRoute: typeof MathPlaygroundRoute
   PhysicsBooksRoute: typeof PhysicsBooksRoute
   PhysicsOriginalRoute: typeof PhysicsOriginalRoute
   PhysicsScanPracticeRoute: typeof PhysicsScanPracticeRoute
@@ -917,6 +943,13 @@ declare module '@tanstack/react-router' {
       path: '/formulas'
       fullPath: '/formulas'
       preLoaderRoute: typeof FormulasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geography-videos': {
+      id: '/geography-videos'
+      path: '/geography-videos'
+      fullPath: '/geography-videos'
+      preLoaderRoute: typeof GeographyVideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history': {
@@ -1164,6 +1197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MathPlayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/math/playground': {
+      id: '/math/playground'
+      path: '/math/playground'
+      fullPath: '/math/playground'
+      preLoaderRoute: typeof MathPlaygroundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/physics/books': {
       id: '/physics/books'
       path: '/physics/books'
@@ -1234,6 +1274,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedbackRoute: FeedbackRoute,
   FlashcardsRoute: FlashcardsRoute,
   FormulasRoute: FormulasRoute,
+  GeographyVideosRoute: GeographyVideosRoute,
   HistoryRoute: HistoryRoute,
   HistoryBookRoute: HistoryBookRoute,
   LearnRoute: LearnRoute,
@@ -1269,6 +1310,7 @@ const rootRouteChildren: RootRouteChildren = {
   LevelTestLevelRoute: LevelTestLevelRoute,
   MathBooksRoute: MathBooksRoute,
   MathPlayRoute: MathPlayRoute,
+  MathPlaygroundRoute: MathPlaygroundRoute,
   PhysicsBooksRoute: PhysicsBooksRoute,
   PhysicsOriginalRoute: PhysicsOriginalRoute,
   PhysicsScanPracticeRoute: PhysicsScanPracticeRoute,

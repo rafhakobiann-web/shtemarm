@@ -1,0 +1,92 @@
+[
+  {
+    "id": "geo-countries-capitals",
+    "area": "geography",
+    "level": "basic",
+    "tags": ["geography"],
+    "topic": { "hy": "Հիմնական", "en": "Basic", "ru": "Базовый" },
+    "title": { "hy": "Երկրներ և մայրաքաղաքներ", "en": "Countries and capitals", "ru": "Страны и столицы" },
+    "description": { "hy": "Աշխարհի հիմնական երկրների և նրանց մայրաքաղաքների մասին տեսադաս։", "en": "A video lesson about the main countries of the world and their capitals.", "ru": "Видеоурок о основных странах мира и их столицах." }
+  },
+  {
+    "id": "geo-climate-zones",
+    "area": "geography",
+    "level": "intermediate",
+    "tags": ["geography", "climate"],
+    "topic": { "hy": "Կլիմա", "en": "Climate", "ru": "Климат" },
+    "title": { "hy": "Կլիմայական գոտիներ", "en": "Climate zones", "ru": "Климатические пояса" },
+    "description": { "hy": "Աշխարհի կլիմայական գոտիների և նրանց առանձնահատկությունների մասին։", "en": "About the world's climate zones and their characteristics.", "ru": "О климатических поясах мира и их особенностях." }
+  },
+  {
+    "id": "geo-population",
+    "area": "geography",
+    "level": "advanced",
+    "tags": ["geography", "population"],
+    "topic": { "hy": "Բնակչություն", "en": "Population", "ru": "Население" },
+    "title": { "hy": "Բնակչության բաշխում", "en": "Population distribution", "ru": "Распределение населения" },
+    "description": { "hy": "Աշխարհի բնակչության բաշխման և խտության մասին։", "en": "About the distribution and density of the world's population.", "ru": "О распределении и плотности населения мира." }
+  },
+  {
+    "id": "geo-relief",
+    "area": "geography",
+    "level": "basic",
+    "tags": ["geography"],
+    "topic": { "hy": "Ռելիեֆ", "en": "Relief", "ru": "Рельеф" },
+    "title": { "hy": "Երկրի ռելիեֆը", "en": "Earth's relief", "ru": "Рельеф Земли" },
+    "description": { "hy": "Լեռների, հովիտների և այլ ռելիեֆային ձևերի մասին։", "en": "About mountains, valleys and other relief forms.", "ru": "О горах, долинах и других формах рельефа." }
+  },
+  {
+    "id": "geo-resources",
+    "area": "geography",
+    "level": "intermediate",
+    "tags": ["geography", "resources"],
+    "topic": { "hy": "Ռեսուրսներ", "en": "Resources", "ru": "Ресурсы" },
+    "title": { "hy": "Բնական ռեսուրսներ", "en": "Natural resources", "ru": "Природные ресурсы" },
+    "description": { "hy": "Բնական ռեսուրսների տեսակների և նրանց նշանակության մասին։", "en": "About types of natural resources and their importance.", "ru": "О видах природных ресурсов и их значении." }
+  },
+  {
+    "id": "geo-economy",
+    "area": "geography",
+    "level": "advanced",
+    "tags": ["geography", "economy"],
+    "topic": { "hy": "Տնտեսություն", "en": "Economy", "ru": "Экономика" },
+    "title": { "hy": "Համաշխարհային տնտեսություն", "en": "World economy", "ru": "Мировая экономика" },
+    "description": { "hy": "Համաշխարհային տնտեսության կառուցվածքի և զարգացման մասին։", "en": "About the structure and development of the world economy.", "ru": "О структуре и развитии мировой экономики." }
+  },
+  {
+    "id": "geo-continents",
+    "area": "geography",
+    "level": "basic",
+    "tags": ["geography"],
+    "topic": { "hy": "Մայրցամաքներ", "en": "Continents", "ru": "Континенты" },
+    "title": { "hy": "Յոթ մայրցամաքներ", "en": "Seven continents", "ru": "Семь континентов" },
+    "description": { "hy": "Աշխարհի յոթ մայրցամաքների և նրանց առանձնահատկությունների մասին։", "en": "About the seven continents of the world and their features.", "ru": "О семи континентах мира и их особенностях." }
+  },
+  {
+    "id": "geo-heritage",
+    "area": "geography",
+    "level": "intermediate",
+    "tags": ["geography", "culture"],
+    "topic": { "hy": "Մշակույթ", "en": "Culture", "ru": "Культура" },
+    "title": { "hy": "Համաշխարհային ժառանգություն", "en": "World heritage", "ru": "Всемирное наследие" },
+    "description": { "hy": "Համաշխարհային ժառանգության վայրերի և նրանց կարևորության մասին։", "en": "About world heritage sites and their importance.", "ru": "Об объектах всемирного наследия и их значении." }
+  },
+  {
+    "id": "geo-environment",
+    "area": "geography",
+    "level": "advanced",
+    "tags": ["geography", "environment"],
+    "topic": { "hy": "Շրջակա միջավայր", "en": "Environment", "ru": "Окружающая среда" },
+    "title": { "hy": "Բնապահպանական խնդիրներ", "en": "Environmental issues", "ru": "Экологические проблемы" },
+    "description": { "hy": "Շրջակա միջավայրի աղտոտման և պաշտպանության մասին։", "en": "About environmental pollution and protection.", "ru": "О загрязнении окружающей среды и её защите." }
+  },
+  {
+    "id": "geo-review",
+    "area": "geography",
+    "level": "basic",
+    "tags": ["geography"],
+    "topic": { "hy": "Ամփոփում", "en": "Review", "ru": "Обзор" },
+    "title": { "hy": "Աշխարհագրության ամփոփում", "en": "Geography review", "ru": "Обзор географии" },
+    "description": { "hy": "Աշխարհագրության հիմնական գաղափարների ամփոփում։", "en": "Summary of key geography concepts.", "ru": "Сводка ключевых понятий географии." }
+  }
+]

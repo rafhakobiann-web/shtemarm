@@ -23,7 +23,7 @@ export const MOBILE_TAB_TARGETS = [
 ] as const;
 
 /** Routes where a test or exercise is in progress; leaving them asks for confirmation. */
-export const STUDY_FOCUS_PATTERN = /^\/(?:study|test|exam|level-test|history|biology|physics)(?:[/.]|$)/;
+export const STUDY_FOCUS_PATTERN = /^\/(?:study|test|exam|level-test|history|biology|physics|chemistry|geography|russian)(?:[/.]|$)/;
 
 export function isStudyFocusPath(pathname: string): boolean {
   return STUDY_FOCUS_PATTERN.test(pathname) || pathname === "/math/play";

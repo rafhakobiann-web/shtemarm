@@ -1,7 +1,7 @@
 import {
   BookOpen, Brain, Calculator, CalendarCheck, ClipboardCheck, FileText,
   FlaskConical, Gamepad2, GraduationCap, Languages, Layers, LibraryBig,
-  RotateCcw, Search, Settings, Sparkles, Trophy, Video, Wrench,
+  RotateCcw, Search, Settings, Sparkles, Target, Trophy, Video, Wrench,
 } from "@/components/icons";
 import type { ComponentType } from "react";
 
@@ -14,7 +14,7 @@ type StudyToolRoute =
   | "/achievements" | "/study-preferences" | "/study-library" | "/solutions"
   | "/formulas" | "/math-handbook" | "/math-review"
   | "/english-grammar" | "/english-tests" | "/math-videos" | "/chat"
-  | "/assessment-builder" | "/calc" | "/search" | "/learn" | "/math/play";
+  | "/assessment-builder" | "/calc" | "/search" | "/learn" | "/math/play" | "/math/playground";
 
 type StudyToolItem = {
   to: StudyToolRoute;
@@ -56,6 +56,7 @@ export const STUDY_TOOL_GROUPS: readonly StudyToolGroup[] = [
       { to: "/math-videos", title: copy("Մաթեմատիկայի տեսադասեր", "Math video lessons", "Видеоуроки по математике"), description: copy("Դիտիր թեմատիկ բացատրություններ", "Watch topic-based explanations", "Смотри тематические объяснения"), Icon: Video },
       { to: "/math-review", title: copy("Մաթեմատիկայի կրկնություն", "Math revision", "Повторение математики"), description: copy("Կրկնիր հիմնական թեմաները", "Review core mathematics topics", "Повторяй основные темы математики"), Icon: ClipboardCheck },
       { to: "/math/play", title: copy("Մաթեմատիկական վարժանք", "Math practice", "Практика по математике"), description: copy("Վարժվիր մաթեմատիկական առաջադրանքներով", "Practise with mathematics questions", "Решай математические задания"), Icon: Wrench },
+      { to: "/math/playground", title: copy("Մաթեմատիկայի խաղահրապարակ", "Math playground", "Игровая площадка математики"), description: copy("Մաթեմատիկայի բոլոր գործիքները մեկ տեղում", "All math tools in one place", "Все инструменты математики в одном месте"), Icon: Target },
       { to: "/learn", title: copy("Սովորել", "Learn", "Обучение"), description: copy("Շարունակիր ուսումնական նյութերի ուսումնասիրությունը", "Continue exploring learning material", "Продолжай изучать учебные материалы"), Icon: BookOpen },
       { to: "/study-library", title: copy("Ուսումնական գրադարան", "Study library", "Учебная библиотека"), description: copy("Բացիր պահպանված ուսումնական նյութերը", "Open saved learning resources", "Открывай сохранённые учебные материалы"), Icon: LibraryBig },
     ],

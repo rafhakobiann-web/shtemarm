@@ -151,7 +151,7 @@ export function subjectForBookId(bookId: number | string): string {
   if (id >= 41 && id <= 44) return "armenian";
   if (id === 51 || (id >= 61 && id <= 64)) return "physics";
   if (id === 52) return "chemistry";
-  if (id === 53) return "geography";
+  if (id === 53 || (id >= 71 && id <= 73)) return "geography";
   if (id === 54 || id === 55 || id === 56 || id === 57) return "russian";
   return "book-" + String(bookId);
 }
