@@ -69,7 +69,7 @@ function MathVideosPage() {
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} className="h-10 w-44 rounded-full bg-black/50 pl-10 pr-4 text-sm text-white placeholder:text-white/70 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/40" />
         </div>
       </div>
-      <div className="absolute left-4 top-16 z-20 flex gap-2">
+      <div className="absolute left-4 right-4 top-16 z-20 flex flex-wrap gap-2">
         {(["all", "equations", "functions", "geometry"] as Filter[]).map((f) => (
           <button key={f} onClick={() => setFilter(f)} className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur ${filter === f ? "bg-primary text-primary-foreground" : "bg-black/50 text-white hover:bg-black/70"}`}>{f === "all" ? t.all : f === "equations" ? t.equations : f === "functions" ? t.functions : t.geometry}</button>
         ))}
@@ -84,7 +84,7 @@ function MathVideosPage() {
             const isActive = idx === activeIndex;
             return (
               <section key={lesson.id} className="relative flex h-full w-full snap-start snap-always items-center justify-center bg-black">
-                <div className="relative aspect-[9/16] h-full max-h-full w-auto bg-black">
+                <div className="relative aspect-[9/16] h-full max-h-full w-auto max-w-full bg-black">
                   <video
                     ref={(el) => { videoRefs.current[lesson.id] = el; }}
                     src={videoUrl}
@@ -97,7 +97,7 @@ function MathVideosPage() {
                     onClick={(e) => { const v = e.currentTarget; if (v.paused) v.play(); else v.pause(); }}
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
-                  <div className="absolute left-4 top-4 rounded-full bg-black/50 px-3 py-1 text-xs font-bold backdrop-blur">{lesson.topic[lang]}</div>
+                  <div className="absolute left-4 top-36 rounded-full bg-black/50 px-3 py-1 text-xs font-bold backdrop-blur">{lesson.topic[lang]}</div>
                   <div className="absolute bottom-20 left-4 right-20 space-y-2">
                     <h3 className="text-xl font-black drop-shadow">{lesson.title[lang]}</h3>
                     <p className="text-sm leading-relaxed text-white/90 drop-shadow">{lesson.description[lang]}</p>

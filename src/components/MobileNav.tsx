@@ -196,6 +196,8 @@ export function MobileNav() {
     if (!link) return;
     suppressClickRef.current = false;
     dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, moved: false };
+    // Keep receiving pointer events if a finger or mouse leaves the dock mid-drag.
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* detached during navigation */ }
     trackRef.current?.setAttribute("data-dragging", "true");
     followFinger(event.clientX);
   };
@@ -225,6 +227,11 @@ export function MobileNav() {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     dragRef.current = null;
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    } catch { /* the browser may already have released capture */ }
     if (!drag.moved) {
       resetIndicator();
       // A plain tap uses the link's own click and route change.
@@ -251,8 +258,13 @@ export function MobileNav() {
     }
   };
 
-  const onTrackPointerCancel = () => {
+  const onTrackPointerCancel = (event: ReactPointerEvent<HTMLDivElement>) => {
     dragRef.current = null;
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    } catch { /* the browser may already have released capture */ }
     resetIndicator();
   };
 
