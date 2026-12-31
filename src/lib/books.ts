@@ -85,6 +85,13 @@ export const HISTORY_BOOKS = [
   { id: 23, title: "Հայոց պատմություն", sub: "Գիրք երրորդ", cover: "/covers/history-3.svg" },
 ] as const;
 
+/** Geography question books (ids 71-73) map to public/data/geography-book{1..3}.json. */
+export const GEOGRAPHY_BOOKS = [
+  { id: 71, title: "Աշխարհագրություն", sub: "Շտեմարան 1", cover: "/covers/geography-practice.svg" },
+  { id: 72, title: "Աշխարհագրություն", sub: "Շտեմարան 2", cover: "/covers/geography-practice.svg" },
+  { id: 73, title: "Աշխարհագրություն", sub: "Շտեմարան 3", cover: "/covers/geography-practice.svg" },
+] as const;
+
 /** Biology books. Ids 31–34 map to public/data/bio-book{1..4}.json. Only unlocked books are playable. */
 export const BIO_BOOKS = [
   { id: 31, title: "Կենսաբանություն", sub: "Մաս առաջին", cover: "/covers/bio-1.svg", locked: false },
@@ -140,6 +147,7 @@ export const STARTER_SUBJECT_BOOKS = [
 export const ALL_BOOKS: ReadonlyArray<{ id: number; title: string; sub: string; cover: string }> = [
   ...BOOKS,
   ...HISTORY_BOOKS,
+  ...GEOGRAPHY_BOOKS,
   ...BIO_BOOKS.filter((b) => !b.locked),
   ...ARMENIAN_BOOKS,
   ...PHYSICS_BOOKS,
@@ -182,7 +190,7 @@ export function loadBook(id: number): Promise<Book> {
     // Keep the request identity: an older failed request must not evict a
     // successful newer request started by the user's manual refresh.
     let request: Promise<Book>;
-    request = (id === 41 ? loadArmenianOriginalBook() : fetchBookResponse(id === 55 ? "/data/russian-book1.json" : id >= 55 && id <= 57 ? `/data/russian-book${id - 54}.json` : id === 63 || id === 64 ? `/data/physics-original-book${id - 62}.json` : id === 61 || id === 62 ? `/data/physics-book${id - 60}.json` : id >= 51 && id <= 54 ? `/data/original-${({51:"physics",52:"chemistry",53:"geography",54:"russian"} as Record<number,string>)[id]}.json` : id >= 41 && id <= 44 ? `/data/armenian-book${id - 40}.json` : id > 30 && id < 40 ? `/data/bio-book${id - 30}.json` : id > 20 && id < 30 ? `/data/history-book${id - 20}.json` : `/data/book${id}.json`, async (r) => {
+    request = (id === 41 ? loadArmenianOriginalBook() : fetchBookResponse(id === 55 ? "/data/russian-book1.json" : id >= 55 && id <= 57 ? `/data/russian-book${id - 54}.json` : id === 63 || id === 64 ? `/data/physics-original-book${id - 62}.json` : id === 61 || id === 62 ? `/data/physics-book${id - 60}.json` : id >= 51 && id <= 54 ? `/data/original-${({51:"physics",52:"chemistry",53:"geography",54:"russian"} as Record<number,string>)[id]}.json` : id >= 71 && id <= 73 ? `/data/geography-book${id - 70}.json` : id >= 41 && id <= 44 ? `/data/armenian-book${id - 40}.json` : id > 30 && id < 40 ? `/data/bio-book${id - 30}.json` : id > 20 && id < 30 ? `/data/history-book${id - 20}.json` : `/data/book${id}.json`, async (r) => {
           if (!r.ok) throw new Error(`Book ${id} HTTP ${r.status}`);
           const type = r.headers.get("content-type") ?? "";
           // Some hosting platforms return a successful HTML fallback for

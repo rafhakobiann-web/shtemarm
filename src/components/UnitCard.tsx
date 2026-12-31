@@ -134,7 +134,7 @@ const Passage = memo(function Passage({ text, kind }: { text: string; kind: Unit
 });
 
 /* ---------- explanation ---------- */
-function Explain(props: { instruction: string; passage: string; question: string; correct: string; chosen: string | null }) {
+function Explain(props: { instruction: string; passage: string; question: string; correct: string; chosen: string | null; options?: Record<string, string> | null }) {
   const tx = useTx();
   const lang = useLang();
   const fn = useServerFn(explainAnswer);
@@ -155,6 +155,21 @@ function Explain(props: { instruction: string; passage: string; question: string
     </div>
     {text && mode && <p role="status" className="mb-2 text-xs font-semibold text-muted-foreground">{label}</p>}
     {text && <RichExplanation text={text} error={failed} source={mode === "offline" ? "offline" : mode === "cached" ? "cached" : "ai"}/>}
+    {text && !failed && mode !== "offline" && <Button variant="ghost" type="button" disabled={loading} onClick={async () => {
+      setLoading(true);
+      try {
+        const r = await fn({ data: { ...props, locale: lang, teachingStyle, stillConfused: true, options: props.options ?? null, passage: props.passage.slice(0, 5800) } });
+        setText(r.error ? tx(r.text) : r.text);
+        setFailed(r.error);
+        setMode(r.offline ? "offline" : r.cached ? "cached" : "live");
+      } catch {
+        setText(tx("Չհաջողվեց ստանալ բացատրությունը։"));
+        setMode(null);
+        setFailed(true);
+      } finally {
+        setLoading(false);
+      }
+    }} className="mt-2 h-auto min-h-8 text-xs">{tx("Դեռ չհասկա")}</Button>}
     {(!text || failed) && <Button
       variant="secondary"
       type="button"
@@ -162,7 +177,7 @@ function Explain(props: { instruction: string; passage: string; question: string
       onClick={async () => {
         setLoading(true);
         try {
-          const r = await fn({ data: { ...props, locale: lang, teachingStyle, passage: props.passage.slice(0, 5800) } });
+          const r = await fn({ data: { ...props, locale: lang, teachingStyle, options: props.options ?? null, passage: props.passage.slice(0, 5800) } });
           setText(r.error ? tx(r.text) : r.text);
           setFailed(r.error);
           setMode(r.offline ? "offline" : r.cached ? "cached" : "live");
@@ -429,6 +444,7 @@ export const UnitCard = memo(function UnitCard(props: {
             question={`${q.stem}\n${Object.entries(q.options).map(([k, v]) => `${k}) ${v}`).join("\n")}`}
             correct={`${q.answer}) ${q.options[q.answer]}`}
             chosen={chosen ? `${chosen}) ${q.options[chosen]}` : null}
+            options={q.options}
           />
         )}
       </section>
