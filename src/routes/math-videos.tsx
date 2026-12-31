@@ -67,9 +67,9 @@ function MathVideosPage() {
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} className="h-10 w-44 rounded-full bg-black/50 pl-10 pr-4 text-sm text-white placeholder:text-white/60 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/40" />
         </div>
       </div>
-      <div className="absolute left-4 top-16 z-20 flex gap-2">
+      <div className="absolute left-4 right-4 top-16 z-20 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {(["all", "equations", "functions", "geometry"] as Filter[]).map((f) => (
-          <button key={f} onClick={() => setFilter(f)} className={`rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur ${filter === f ? "bg-white text-black" : "bg-black/50 text-white hover:bg-black/70"}`}>{f === "all" ? t.all : f === "equations" ? t.equations : f === "functions" ? t.functions : t.geometry}</button>
+          <button key={f} onClick={() => setFilter(f)} className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur ${filter === f ? "bg-white text-black" : "bg-black/50 text-white hover:bg-black/70"}`}>{f === "all" ? t.all : f === "equations" ? t.equations : f === "functions" ? t.functions : t.geometry}</button>
         ))}
       </div>
       {lessons.length === 0 ? (
