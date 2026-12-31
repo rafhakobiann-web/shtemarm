@@ -7,8 +7,10 @@ import { PrintThemeControl } from "@/components/PrintThemeControl";
 import { HistorySession } from "@/components/HistorySession";
 import { loadBook } from "@/lib/books";
 import { historyBookEntries, type HistoryEntry } from "@/lib/history";
+import { loadMathBookIndex } from "@/lib/math-bank";
+import { MathContent } from "@/components/MathText";
 import {
-  ASSESSMENT_SOURCES, buildAssessment, printablePrompt, printableAnswer,
+  ASSESSMENT_SOURCES, buildAssessment, mathEntries, printablePrompt, printableAnswer,
   type Assessment, type AssessmentSubject, type AssessmentKind,
 } from "@/lib/assessment-builder";
 import { useTx } from "@/lib/lang";
@@ -26,7 +28,8 @@ export const Route = createFileRoute("/assessment-builder")({
 const control="h-12 w-full rounded-xl border bg-background px-3 text-sm";
 const maxCount=60;
 
-async function fetchEntries(books: readonly number[]) {
+async function fetchEntries(subject: AssessmentSubject, books: readonly number[]) {
+  if (subject === "math") return mathEntries(await loadMathBookIndex());
   const results=await Promise.all(books.map(async id => historyBookEntries(await loadBook(id),id)));
   return results.flat();
 }
@@ -43,8 +46,8 @@ function AssessmentBuilder() {
   const [error,setError]=useState("");
   const source=ASSESSMENT_SOURCES.find(s=>s.key===subject)!;
   const query=useQuery<HistoryEntry[]>({
-    queryKey:["assessment-bank-v2",subject],
-    queryFn:()=>fetchEntries(source.books),
+    queryKey:["assessment-bank-v3",subject],
+    queryFn:()=>fetchEntries(subject, source.books),
     staleTime:Infinity,
   });
   const items=query.data??[];
@@ -135,7 +138,9 @@ function AssessmentBuilder() {
       <div className="no-print flex flex-wrap items-center gap-2">
         <PrintThemeControl />
         <Button type="button" variant="outline" onClick={()=>setMode("setup")}><ArrowLeft className="mr-2 size-4"/>{tx("Փոխել կարգավորումները")}</Button>
-        <Button type="button" onClick={()=>setMode("test")}>{tx("Լուծել առցանց")}</Button>
+        {subject === "math"
+          ? <Link to="/math" className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground">{tx("Լուծել մաթեմատիկայի կազմիչում")}</Link>
+          : <Button type="button" onClick={()=>setMode("test")}>{tx("Լուծել առցանց")}</Button>}
         <Button type="button" variant="secondary" onClick={()=>window.print()}><Printer className="mr-2 size-4"/>{tx("Ներբեռնել PDF / Տպել")}</Button>
         <Button type="button" variant="outline" onClick={()=>setShowKey(s=>!s)}>{tx(showKey?"Թաքցնել պատասխանները":"Ցուցադրել պատասխանների բանալին")}</Button>
         <Button type="button" variant="outline" onClick={generate}><RefreshCw className="mr-2 size-4"/>{tx("Նոր տարբերակ")}</Button>
@@ -149,7 +154,9 @@ function AssessmentBuilder() {
         <ol className="space-y-6">
           {generated.units.map((u,i)=><li key={u.id} className="break-inside-avoid space-y-2 border-b border-border/50 pb-4 text-sm leading-relaxed">
             <p className="font-bold">{i+1}. {u.label}</p>
-            <p className="whitespace-pre-wrap">{printablePrompt(u)}</p>
+            {subject === "math"
+              ? <div className="whitespace-pre-wrap"><MathContent text={printablePrompt(u)} /></div>
+              : <p className="whitespace-pre-wrap">{printablePrompt(u)}</p>}
             <p className="mt-2 text-muted-foreground">{tx("Պատասխան")}՝ ____________________________________</p>
           </li>)}
         </ol>
