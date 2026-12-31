@@ -18,6 +18,18 @@ export const Route = createFileRoute("/changelog")({
 const updates = [
   {
     date: "December 31, 2026",
+    label: "Merge pull request #437 from rafhakobiann-web/fix/snow-over-text",
+    title: "Merge pull request #437 from rafhakobiann-web/fix/snow-over-text",
+    titleHy: "Merge pull request #437 from rafhakobiann-web/fix/snow-over-text",
+    titleRu: "Merge pull request #437 from rafhakobiann-web/fix/snow-over-text",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "✨", en: "Merge pull request #437 from rafhakobiann-web/fix/snow-over-text", hy: "Merge pull request #437 from rafhakobiann-web/fix/snow-over-text", ru: "Merge pull request #437 from rafhakobiann-web/fix/snow-over-text" },
+    ],
+  },
+  {
+    date: "December 31, 2026",
     label: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips",
     title: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips",
     titleHy: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips",
