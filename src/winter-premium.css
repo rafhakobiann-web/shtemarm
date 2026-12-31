@@ -265,8 +265,8 @@ html:not(.user-high-contrast) :is(input, textarea, select, [role="combobox"]):fo
 
 
 
-/* Quiet background snowfall drawn on one canvas: never competing with text, never blocking clicks. */
-.global-snow { position: fixed; inset: 0; z-index: 9000; display: block; pointer-events: none; contain: strict; opacity: .85; }
+/* Quiet background snowfall drawn on one canvas: it sits behind page content so it never falls over text, and never blocks clicks. */
+.global-snow { position: fixed; inset: 0; z-index: -1; display: block; pointer-events: none; contain: strict; opacity: .85; }
 
 
 /* Snow play is a separate control: the falling flakes remain pointer-transparent. */
