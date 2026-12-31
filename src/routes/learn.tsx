@@ -4,7 +4,12 @@ import { useLang } from "@/lib/lang";
 
 export const Route = createFileRoute("/learn")({
   staticData: { sitemap: false },
-  head: () => ({ meta: [{ title: "Ուսումնական կենտրոն · Shtemarm" }] }),
+  head: () => ({ meta: [
+    { title: "Ուսումնական կենտրոն · Shtemarm" },
+    { name: "description", content: "Ընտրիր ուսուցման ձևը՝ շտեմարան, թեստ, կրկնություն կամ AI ուսուցիչ։" },
+    { property: "og:title", content: "Ուսումնական կենտրոն · Shtemarm" },
+    { property: "og:description", content: "Ընտրիր ուսուցման ձևը՝ շտեմարան, թեստ, կրկնություն կամ AI ուսուցիչ։" },
+  ] }),
   component: LearningHub,
 });
 

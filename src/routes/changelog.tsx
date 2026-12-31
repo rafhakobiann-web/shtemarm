@@ -18,30 +18,6 @@ export const Route = createFileRoute("/changelog")({
 const updates = [
   {
     date: "December 31, 2026",
-    label: "Merge pull request #426 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    title: "Merge pull request #426 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    titleHy: "Merge pull request #426 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    titleRu: "Merge pull request #426 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    icon: Sparkles,
-    tone: "bg-primary/10 text-primary",
-    items: [
-      { emoji: "✨", en: "Merge pull request #426 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c", hy: "Merge pull request #426 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c", ru: "Merge pull request #426 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c" },
-    ],
-  },
-  {
-    date: "December 31, 2026",
-    label: "Merge pull request #425 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    title: "Merge pull request #425 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    titleHy: "Merge pull request #425 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    titleRu: "Merge pull request #425 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
-    icon: Sparkles,
-    tone: "bg-primary/10 text-primary",
-    items: [
-      { emoji: "✨", en: "Merge pull request #425 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c", hy: "Merge pull request #425 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c", ru: "Merge pull request #425 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c" },
-    ],
-  },
-  {
-    date: "December 31, 2026",
     label: "Dark mode",
     title: "Improved dark mode across the whole site",
     titleHy: "Բարելավված մութ ռեժիմ ամբողջ կայքում",

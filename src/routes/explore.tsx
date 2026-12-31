@@ -14,6 +14,8 @@ export const Route = createFileRoute("/explore")({
         content:
           "Find Shtemarm question books, practice exams and learning tools in one searchable place.",
       },
+      { property: "og:title", content: "Explore subjects, exams and study tools | Shtemarm" },
+      { property: "og:description", content: "Find Shtemarm question books, practice exams and learning tools in one searchable place." },
     ],
   }),
   component: ExplorePage,
@@ -30,7 +32,7 @@ function ExploreError({ error, reset }: ErrorComponentProps) {
       role="alert"
       className="mx-auto max-w-xl space-y-4 rounded-2xl border bg-card p-6 text-foreground"
     >
-      <h1 className="text-xl font-bold">{tx("Չհաջողվեց բացել առարկաներն ու թեստերը")}</h1>
+      <h2 className="text-xl font-bold">{tx("Չհաջողվեց բացել առարկաներն ու թեստերը")}</h2>
       <p className="text-sm text-muted-foreground">
         {tx("Փորձիր կրկին։ Եթե խնդիրը շարունակվի, վերադարձիր վահանակ և հաղորդիր խնդրի մասին։")}
       </p>

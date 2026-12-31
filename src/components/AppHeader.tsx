@@ -124,23 +124,30 @@ export function AppHeader() {
                 <SheetDescription className="text-sm">{t.browse}</SheetDescription>
               </SheetHeader>
 
-              <nav aria-label={t.nav} className="grid gap-1">
+              <div className="space-y-1">
+                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{lang === "hy" ? "Հիմնական" : lang === "ru" ? "Основное" : "Core"}</p>
+                <nav aria-label={t.nav} className="grid gap-1">
                 <Link to="/dashboard" onClick={close} className={menuClass}><House className="size-5 text-primary"/>{t.home}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/explore" onClick={close} className={menuClass}><Compass className="size-5 text-primary"/>{t.explore}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/explore" hash="exams" onClick={close} className={menuClass}><GraduationCap className="size-5 text-primary"/>{t.exams}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/study-tools" onClick={close} className={menuClass}><Wrench className="size-5 text-primary"/>{t.tools}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
                 <Link to="/chat" onClick={close} className={menuClass}><Bot className="size-5 text-primary"/>{t.ai}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>
-                {email && <Link to="/profile" onClick={close} className={menuClass}><UserRound className="size-5 text-primary"/>{t.profile}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>}
               </nav>
+              </div>
 
               <div className="space-y-1 border-t border-border pt-4">
-                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.resources}</p>
+                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{lang === "hy" ? "Ուսումնական գործիքներ" : lang === "ru" ? "Учебные инструменты" : "Study tools"}</p>
                 <Link to="/math-videos" onClick={() => { markFeatureSeen(); close(); }} className={menuClass}>
                   <Clapperboard className="size-4"/><span className="min-w-0 flex-1">{t.videos}</span>
                   {!featureSeen && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-extrabold text-primary">{t.newLabel}</span>}
                 </Link>
                 <Link to="/download" onClick={close} className={menuClass}><Download className="size-4"/>{t.download}</Link>
                 <Link to="/changelog" onClick={close} className={menuClass}><History className="size-4"/>{t.updates}</Link>
+              </div>
+
+              <div className="space-y-1 border-t border-border pt-4">
+                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{lang === "hy" ? "Հաշիվ և տեղեկություն" : lang === "ru" ? "Аккаунт и информация" : "Account & info"}</p>
+                {email && <Link to="/profile" onClick={close} className={menuClass}><UserRound className="size-5 text-primary"/>{t.profile}<ArrowRight className="ml-auto size-4 text-muted-foreground"/></Link>}
                 <Link to="/feedback" onClick={close} className={menuClass}><MessageCircle className="size-4"/>{t.feedback}</Link>
                 <Link to="/support" onClick={close} className={menuClass}><HeartHandshake className="size-4"/>{t.support}</Link>
                 <Link to="/" onClick={close} className={menuClass}><BookOpen className="size-4"/>{t.landing}</Link>
@@ -165,7 +172,7 @@ export function AppHeader() {
                 </div>
                 <Link to="/auth" onClick={close} className={menuClass}>
                   <UserRound className="size-4"/>
-                  <span className="min-w-0 flex-1 truncate">{email??t.account}</span>
+                  <span className="min-w-0 flex-1 truncate">{t.account}</span>
                   <ArrowRight className="size-4 text-muted-foreground"/>
                 </Link>
               </div>

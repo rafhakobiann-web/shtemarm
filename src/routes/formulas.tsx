@@ -22,6 +22,8 @@ export const Route = createFileRoute("/formulas")({
   head: () => ({ meta: [
     { title: "Բանաձևեր · Shtemarm" },
     { name: "description", content: "Մաթեմատիկայի, ֆիզիկայի, քիմիայի և կենսաբանության բանաձևերը մեկ էջում։" },
+    { property: "og:title", content: "Բանաձևեր · Shtemarm" },
+    { property: "og:description", content: "Մաթեմատիկայի, ֆիզիկայի, քիմիայի և կենսաբանության բանաձևերը մեկ էջում։" },
   ] }),
   component: FormulasPage,
 });

@@ -13,7 +13,6 @@ import {
 } from "@tanstack/react-router";
 import { Fragment, useEffect, type ReactNode } from "react";
 import "../site-styles.css";
-import { ChristmasTree } from "@/components/ChristmasTree";
 import { GlobalSnow } from "@/components/GlobalSnow";
 import { GuestModeNotice } from "@/components/GuestAccess";
 import { isGuestLearningPath, setLearningUserId, useGuestMode } from "@/lib/guest-mode";
@@ -268,7 +267,6 @@ function ActiveApp() {
         <GuestModeNotice />
         <TranslationProvider><AuthBoundary><Outlet /></AuthBoundary></TranslationProvider>
       </main>
-      <ChristmasTree />
       {!publicView && <MobileNav />}
       <StudyTutorDrawer showLauncher={false} />
       <Toaster />

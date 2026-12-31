@@ -16,6 +16,7 @@ export const Route = createFileRoute("/calc")({
       { title: "Հաշվիչ · Shtemarm" },
       { name: "description", content: "Լուծեք խնդիրը տեքստով կամ նկարով՝ քայլ առ քայլ։" },
       { property: "og:title", content: "Հաշվիչ · Shtemarm" },
+      { property: "og:description", content: "Լուծեք խնդիրը տեքստով կամ նկարով՝ քայլ առ քայլ։" },
     ],
   }),
   component: CalcPage,

@@ -8,7 +8,7 @@ import { upsertStudyItem } from "@/lib/studyLibrary";
 
 export const Route = createFileRoute("/search")({
   staticData: { sitemap:false },
-  head:()=>({meta:[{title:"Search · Shtemarm"}]}),
+  head:()=>({meta:[{title:"Search · Shtemarm"},{name:"description",content:"Search Shtemarm books, sections and questions."},{property:"og:title",content:"Search · Shtemarm"},{property:"og:description",content:"Search Shtemarm books, sections and questions."}]}),
   component:SmartSearchPage,
 });
 const HISTORY_KEY="shtemarm:search-history:v1";

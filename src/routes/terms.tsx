@@ -8,6 +8,8 @@ export const Route = createFileRoute("/terms")({
     meta: [
       { title: "Shtemarm · Terms" },
       { name: "description", content: "Terms for using the Shtemarm study website." },
+      { property: "og:title", content: "Shtemarm · Terms" },
+      { property: "og:description", content: "Terms for using the Shtemarm study website." },
     ],
   }),
   component: TermsPage,

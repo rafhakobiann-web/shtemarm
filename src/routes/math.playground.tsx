@@ -70,7 +70,7 @@ function sectionItems(index: Index, bookId: string, chapter: number, section: nu
 function useIndex() { return useMathBookIndex(); }
 
 function Crop({ bookId, segments }: { bookId: string; segments: Segment[] }) {
-  return <div className="space-y-2">{segments.map((s, i) => { const h = s.y1 - s.y0; if (h <= 0) return null; return <div key={i} className="relative w-full overflow-hidden rounded-xl border bg-white" style={{ aspectRatio: `${PAGE_W} / ${h}` }}><img src={`/math/books/${bookId}/p-${String(s.page).padStart(3, "0")}.jpg`} alt="" className="block w-full max-w-none" style={{ marginTop: `-${(s.y0 / PAGE_W) * 100}%` }} /></div>; })}</div>;
+  return <div className="space-y-2">{segments.map((s, i) => { const h = s.y1 - s.y0; if (h <= 0) return null; return <div key={i} className="relative w-full overflow-hidden rounded-xl border bg-white" style={{ aspectRatio: `${PAGE_W} / ${h}` }}><img src={`/math/books/${bookId}/p-${String(s.page).padStart(3, "0")}.jpg`} alt="Math question sheet" loading="lazy" decoding="async" className="block w-full max-w-none" style={{ marginTop: `-${(s.y0 / PAGE_W) * 100}%` }} /></div>; })}</div>;
 }
 
 function AnswerBlock({ item, value, locked, onAnswer, editableUntilLocked = false }: { item: Item; value?: string; locked: boolean; onAnswer: (v: string) => void; editableUntilLocked?: boolean }) {

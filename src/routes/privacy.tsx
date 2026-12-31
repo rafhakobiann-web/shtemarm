@@ -8,6 +8,8 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { title: "Shtemarm · Privacy" },
       { name: "description", content: "How Shtemarm handles account, study and feedback data." },
+      { property: "og:title", content: "Shtemarm · Privacy" },
+      { property: "og:description", content: "How Shtemarm handles account, study and feedback data." },
     ],
   }),
   component: PrivacyPage,

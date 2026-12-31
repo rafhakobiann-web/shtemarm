@@ -15,6 +15,8 @@ export const Route = createFileRoute("/math-videos")({
     meta: [
       { title: "Մաթեմատիկայի տեսադասեր · Shtemarm" },
       { name: "description", content: "Մաթեմատիկայի թեմաները՝ անիմացիոն բացատրություններով և քայլ առ քայլ տեսադասերով։" },
+      { property: "og:title", content: "Մաթեմատիկայի տեսադասեր · Shtemarm" },
+      { property: "og:description", content: "Մաթեմատիկայի թեմաները՝ անիմացիոն բացատրություններով և քայլ առ քայլ տեսադասերով։" },
     ],
   }),
   component: MathVideosPage,
@@ -64,12 +66,12 @@ function MathVideosPage() {
       <div className="absolute right-4 top-4 z-20 flex items-center gap-2">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/70" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} className="h-10 w-44 rounded-full bg-black/50 pl-10 pr-4 text-sm text-white placeholder:text-white/60 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/40" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} className="h-10 w-44 rounded-full bg-black/50 pl-10 pr-4 text-sm text-white placeholder:text-white/70 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/40" />
         </div>
       </div>
       <div className="absolute left-4 top-16 z-20 flex gap-2">
         {(["all", "equations", "functions", "geometry"] as Filter[]).map((f) => (
-          <button key={f} onClick={() => setFilter(f)} className={`rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur ${filter === f ? "bg-white text-black" : "bg-black/50 text-white hover:bg-black/70"}`}>{f === "all" ? t.all : f === "equations" ? t.equations : f === "functions" ? t.functions : t.geometry}</button>
+          <button key={f} onClick={() => setFilter(f)} className={`rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur ${filter === f ? "bg-primary text-primary-foreground" : "bg-black/50 text-white hover:bg-black/70"}`}>{f === "all" ? t.all : f === "equations" ? t.equations : f === "functions" ? t.functions : t.geometry}</button>
         ))}
       </div>
       {lessons.length === 0 ? (
@@ -117,7 +119,7 @@ function MathVideosPage() {
           })}
         </div>
       )}
-      <div className="pointer-events-none absolute bottom-4 right-4 z-20 text-xs text-white/60">{activeIndex + 1} / {lessons.length}</div>
+      <div className="pointer-events-none absolute bottom-4 right-4 z-20 text-xs text-white/70">{activeIndex + 1} / {lessons.length}</div>
     </main>
   );
 }
