@@ -1,5 +1,8 @@
 # 🗞️ Shtemarm — Updates
 
+## 🟣 December 31, 2026 — Improved dark mode across the whole site
+- 🌙 Dark mode now looks consistent on every page of the site.
+
 ## 🟣 December 31, 2026 — Updates page refreshes after each major change
 - 🗞️ The changelog page is now named “Updates” in the menu and on the page.
 - ⚙️ A GitHub Actions job adds a new entry automatically after each major change is merged.

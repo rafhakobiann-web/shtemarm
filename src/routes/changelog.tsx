@@ -18,6 +18,18 @@ export const Route = createFileRoute("/changelog")({
 const updates = [
   {
     date: "December 31, 2026",
+    label: "Dark mode",
+    title: "Improved dark mode across the whole site",
+    titleHy: "Բարելավված մութ ռեժիմ ամբողջ կայքում",
+    titleRu: "Улучшен тёмный режим на всём сайте",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "🌙", en: "Dark mode now looks consistent on every page of the site.", hy: "Մութ ռեժիմն այժմ միատեսակ է երևում կայքի բոլոր էջերում։", ru: "Тёмный режим теперь выглядит одинаково на всех страницах сайта." },
+    ],
+  },
+  {
+    date: "December 31, 2026",
     label: "Updates page",
     title: "Updates page refreshes after each major change",
     titleHy: "«Թարմացումներ» էջը թարմանում է յուրաքանչյուր կարևոր փոփոխությունից հետո",
