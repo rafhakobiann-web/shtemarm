@@ -301,7 +301,7 @@ export function LandingShowcase({ lang }: { lang: Lang }) {
               <span><BookMarked size={17} />{w.flashcards}</span>
               <strong key={card}>{currentCard.front}</strong>
               <p>{currentCard.back}</p>
-              <div className="ref-flashcard-nav"><button type="button" onClick={previousCard} aria-label="Previous flashcard"><ChevronLeft size={20} /></button><span>{card + 1} / 3</span><button type="button" onClick={nextCard} aria-label="Next flashcard"><ChevronRight size={20} /></button></div>
+              <div className="ref-flashcard-nav"><button type="button" onClick={previousCard} aria-label={lang==="en"?"Previous flashcard":lang==="ru"?"Предыдущая карточка":"Նախորդ քարտը"}><ChevronLeft size={20} /></button><span>{card + 1} / 3</span><button type="button" onClick={nextCard} aria-label={lang==="en"?"Next flashcard":lang==="ru"?"Следующая карточка":"Հաջորդ քարտը"}><ChevronRight size={20} /></button></div>
             </div>
             <span className="ref-flashcard-tip">{w.preview}</span>
           </div>

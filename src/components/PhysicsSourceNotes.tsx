@@ -87,7 +87,7 @@ export function PhysicsSourceNotes({volume,page,onJump}:{
         <input type="number" min={1} max={9999} value={question}
           onChange={e=>setQuestion(e.target.value)}
           className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-          placeholder="օր. 125"/>
+          placeholder={tx("օր. 125")}/>
       </label>
       <label className="space-y-1">
         <span className="text-xs font-bold">{tx("Քո պատասխանը")}</span>

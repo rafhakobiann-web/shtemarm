@@ -99,7 +99,7 @@ function MathVideosPage() {
             </Link>
           </div>
           <div className="rounded-2xl border bg-background p-4">
-            <svg viewBox="0 0 300 190" role="img" aria-label="Parabola graph with two x-axis intersections" className="w-full">
+            <svg viewBox="0 0 300 190" role="img" aria-label={lang==="en"?"Parabola graph with two x-axis intersections":lang==="ru"?"График параболы с двумя точками пересечения оси x":"Պարաբոլի գրաֆիկ՝ x-ի առանցքի երկու հատման կետով"} className="w-full">
               <path d="M20 95H280 M150 12V178" stroke="currentColor" opacity=".35" strokeWidth="1.5" />
               <path d="M54 22 Q150 210 246 22" fill="none" stroke="hsl(var(--primary))" strokeWidth="3.5" strokeLinecap="round" />
               <circle cx="87" cy="95" r="5" fill="hsl(var(--primary))" /><circle cx="213" cy="95" r="5" fill="hsl(var(--primary))" />

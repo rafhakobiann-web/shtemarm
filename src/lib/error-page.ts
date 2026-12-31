@@ -1,9 +1,9 @@
 export function renderErrorPage(): string {
   return `<!doctype html>
-<html lang="en">
+<html lang="hy">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title data-i18n="title">Էջը չհաջողվեց բեռնել</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
       body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
@@ -18,13 +18,36 @@ export function renderErrorPage(): string {
   </head>
   <body>
     <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      <h1 data-i18n="title">Էջը չհաջողվեց բեռնել</h1>
+      <p data-i18n="message">Տեղի է ունեցել սխալ։ Փորձիր կրկին կամ վերադարձիր գլխավոր էջ։</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button class="primary" onclick="location.reload()" data-i18n="retry">Կրկին փորձել</button>
+        <a class="secondary" href="/" data-i18n="home">Գլխավոր էջ</a>
       </div>
     </div>
+    <script>
+      (function () {
+        var text = {
+          hy: { title: "Էջը չհաջողվեց բեռնել", message: "Տեղի է ունեցել սխալ։ Փորձիր կրկին կամ վերադարձիր գլխավոր էջ։", retry: "Կրկին փորձել", home: "Գլխավոր էջ" },
+          en: { title: "This page didn't load", message: "Something went wrong on our end. You can try refreshing or head back home.", retry: "Try again", home: "Go home" },
+          ru: { title: "Не удалось загрузить страницу", message: "Произошла ошибка. Попробуйте снова или вернитесь на главную.", retry: "Повторить", home: "На главную" }
+        };
+        var lang = "hy";
+        try {
+          var saved = localStorage.getItem("shtemarm-lang");
+          if (saved === "hy" || saved === "en" || saved === "ru") lang = saved;
+          else if ((navigator.language || "").slice(0, 2) === "ru") lang = "ru";
+          else if ((navigator.language || "").slice(0, 2) === "en") lang = "en";
+        } catch (e) {}
+        document.documentElement.lang = lang;
+        var t = text[lang];
+        document.title = t.title;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+      })();
+    </script>
   </body>
 </html>`;
 }

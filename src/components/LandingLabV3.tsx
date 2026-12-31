@@ -345,7 +345,7 @@ export function LandingExperiences({ lang, entryTo = "/auth" }: { lang: Lang; en
       </div>
       <div className="sl-journey-visual" role="tabpanel" aria-live="polite"><div className="sl-journey-rings" aria-hidden="true"><i /><i /><i /></div>
         <div className="sl-journey-detail" key={step}><span className="sl-journey-icon"><ActiveIcon size={25} /></span><small>0{step + 1} / 03</small><h3>{steps[step].title}</h3><p>{steps[step].body}</p></div>
-        <div className="sl-journey-controls"><button type="button" aria-label="Previous" onClick={() => setStep(v => (v + 2) % 3)}><ChevronLeft size={19} /></button><span>{step + 1} / 3</span><button type="button" aria-label="Next" onClick={() => setStep(v => (v + 1) % 3)}><ChevronRight size={19} /></button></div>
+        <div className="sl-journey-controls"><button type="button" aria-label={lang==="en"?"Previous":lang==="ru"?"Предыдущее":"Նախորդը"} onClick={() => setStep(v => (v + 2) % 3)}><ChevronLeft size={19} /></button><span>{step + 1} / 3</span><button type="button" aria-label={lang==="en"?"Next":lang==="ru"?"Следующее":"Հաջորդը"} onClick={() => setStep(v => (v + 1) % 3)}><ChevronRight size={19} /></button></div>
       </div>
     </section>
     <section className="sl-app-panel" aria-labelledby="sl-app-title"><span className="sl-app-icon"><Download size={27} /></span>

@@ -1,3 +1,5 @@
+import { useTx } from "@/lib/lang";
+
 // Source graph anchor points and extrema, transcribed from the six book diagrams.
 // Curves interpolate the source anchors; they do not assert an analytic formula.
 type Point = [number, number];
@@ -15,6 +17,7 @@ export const MATH_SOURCE_PLOTS: Record<string, Plot> = {
 };
 
 export function MathSourceDiagram({ id, x, y, width, height }: { id: string; x: number; y: number; width: number; height: number }) {
+  const tx = useTx();
   const p = MATH_SOURCE_PLOTS[id];
   if (!p) return null;
   const [xmin,xmax,ymin,ymax] = p.range;
@@ -28,7 +31,7 @@ export function MathSourceDiagram({ id, x, y, width, height }: { id: string; x: 
     const h = (a-prev[0])/3;
     path += `C${X(prev[0]+h)},${Y(prev[1]+h*p.slopes[i-1]!)},${X(a-h)},${Y(b-h*p.slopes[i]!)},${X(a)},${Y(b)}`;
   });
-  return <svg x={x} y={y} width={width} height={height} viewBox="0 0 420 300" aria-label="Գրքի գրաֆիկը" role="img">
+  return <svg x={x} y={y} width={width} height={height} viewBox="0 0 420 300" aria-label={tx("Գրքի գրաֆիկը")} role="img">
     <g fill="none" stroke="currentColor" strokeWidth="1.1">
       <path d={`M8,${Y(0)}H412M${X(0)},292V8`} />
       <path d={`M406,${Y(0)-2}L412,${Y(0)}L406,${Y(0)+2}ZM${X(0)-2},14L${X(0)},8L${X(0)+2},14Z`} fill="currentColor" />
