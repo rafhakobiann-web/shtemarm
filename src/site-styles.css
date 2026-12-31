@@ -22,6 +22,7 @@
 @import "./glow-up-2026.css";
 @import "./premium-look-2026.css";
 @import "./exam-print.css";
+@import "./shtemarm-identity.css";
 
 /* Editorial dashboard index — replace the subject-card wall with a calm, readable index. */
 :root:not(.user-high-contrast) .sht-home-2026 .sht-home-subject-grid {
