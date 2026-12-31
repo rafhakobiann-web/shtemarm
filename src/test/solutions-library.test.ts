@@ -17,7 +17,7 @@ describe("solutions library and diagrams",()=>{
     expect(explore).toContain('to:"/solutions"');
   });
   it("renders known worked-example diagrams, not arbitrary guessed source diagrams",()=>{
-    const expected=["linear-function","quadratic-function","geometry-pythagoras","geometry-area","geometry-circles","stereometry-prism","stereometry-pyramid","vectors"];
+    const expected=["linear-function","quadratic-function","geometry-pythagoras","geometry-area","geometry-circles","stereometry-prism","stereometry-pyramid","stereometry-sphere","vectors"];
     for(const id of expected){
       expect(MATH_HANDBOOK_TOPICS.some(topic=>topic.id===id),id).toBe(true);
       const diagram=diagramForWorkedExample(id);
@@ -34,6 +34,12 @@ describe("solutions library and diagrams",()=>{
     expect(readDiagram('{"type":"solid","shape":"cone","radius":3,"height":0}')).toBeNull();
     expect(readDiagram('{"type":"right-triangle","legA":"<svg>","legB":"6"}')).toBeNull();
     expect(readDiagram('{"type":"solid","shape":"cone","radius":3,"height":4}')).toMatchObject({type:"solid"});
+    expect(readDiagram('{"type":"solid","shape":"sphere","radius":3}')).toMatchObject({type:"solid",shape:"sphere"});
+    expect(readDiagram('{"type":"solid","shape":"cube","edge":4}')).toMatchObject({type:"solid",shape:"cube"});
+    expect(readDiagram('{"type":"solid","shape":"prism","width":4,"depth":3,"height":5}')).toMatchObject({type:"solid",shape:"prism"});
+    expect(readDiagram('{"type":"solid","shape":"pyramid","base":4,"height":6}')).toMatchObject({type:"solid",shape:"pyramid"});
+    expect(readDiagram('{"type":"solid","shape":"cube","edge":0}')).toBeNull();
+    expect(readDiagram('{"type":"solid","shape":"prism","width":4,"height":5}')).toBeNull();
   });
   it("offers source-numbered question lookup and on-demand explanations without grading attempts",()=>{
     const source=read("src/components/MathSourceSolutions.tsx");

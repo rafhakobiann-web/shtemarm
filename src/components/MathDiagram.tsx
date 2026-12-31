@@ -1,6 +1,13 @@
-import { useId } from "react";
+import { useId, useRef, useState } from "react";
 import { useTx } from "@/lib/lang";
 
+type Vec3 = [number, number, number];
+export type SolidSpec =
+  | { type: "solid"; shape: "cylinder" | "cone"; radius: number; height: number; title?: string }
+  | { type: "solid"; shape: "sphere"; radius: number; title?: string }
+  | { type: "solid"; shape: "cube"; edge: number; title?: string }
+  | { type: "solid"; shape: "prism"; width: number; depth: number; height: number; title?: string }
+  | { type: "solid"; shape: "pyramid"; base: number; height: number; title?: string };
 export type DiagramSpec =
   | { type: "function"; shape: "linear" | "quadratic" | "sine"; a: number; b: number; c: number; xmin?: number; xmax?: number; title?: string }
   | { type: "triangle"; labels?: [string, string, string]; sides?: [string, string, string]; title?: string }
@@ -8,7 +15,7 @@ export type DiagramSpec =
   | { type: "right-triangle"; legA: string; legB: string; hypotenuse?: string; title?: string }
   | { type: "triangle-height"; base: string; height: string; title?: string }
   | { type: "vectors"; ax: number; ay: number; bx: number; by: number; title?: string }
-  | { type: "solid"; shape: "cylinder" | "cone"; radius: number; height: number; title?: string };
+  | SolidSpec;
 const bounded = (v: unknown, low: number, high: number) => typeof v === "number" && Number.isFinite(v) && v >= low && v <= high;
 const short = (v: unknown) => typeof v === "string" && v.length <= 50 && !/[<>]/.test(v);
 export function readDiagram(source: string): DiagramSpec | null {
@@ -25,7 +32,9 @@ export function readDiagram(source: string): DiagramSpec | null {
       if (!bounded(xmin, -30, 30) || !bounded(xmax, -30, 30) || Number(xmax) - Number(xmin) < 2) return null;
       return { type: "function", shape: x.shape as "linear" | "quadratic" | "sine",
         a: x.a as number, b: x.b as number, c: x.c as number,
-        xmin: xmin as number, xmax: xmax as number, title: x.title as string | undefined };
+        xmin: x.xmin === undefined ? undefined : x.xmin as number,
+        xmax: x.xmax === undefined ? undefined : x.xmax as number,
+        title: x.title as string | undefined };
     }
     if (x.type === "triangle") {
       if (x.labels !== undefined && (!Array.isArray(x.labels) || x.labels.length !== 3 || !x.labels.every(short))) return null;
@@ -42,9 +51,20 @@ export function readDiagram(source: string): DiagramSpec | null {
       return {type:"triangle-height",base:x.base as string,height:x.height as string,title:x.title as string | undefined};
     if (x.type === "vectors" && [x.ax,x.ay,x.bx,x.by].every(n=>bounded(n,-12,12)))
       return { type:"vectors",ax:x.ax as number,ay:x.ay as number,bx:x.bx as number,by:x.by as number,title:x.title as string | undefined };
-    if (x.type === "solid" && (x.shape === "cylinder" || x.shape === "cone") &&
-        bounded(x.radius,0.1,20) && bounded(x.height,0.1,30))
-      return { type:"solid",shape:x.shape,radius:x.radius as number,height:x.height as number,title:x.title as string | undefined };
+    if (x.type === "solid") {
+      const title = x.title as string | undefined;
+      if ((x.shape === "cylinder" || x.shape === "cone") && bounded(x.radius,0.1,20) && bounded(x.height,0.1,30))
+        return { type:"solid", shape:x.shape, radius:x.radius as number, height:x.height as number, title };
+      if (x.shape === "sphere" && bounded(x.radius,0.1,20))
+        return { type:"solid", shape:"sphere", radius:x.radius as number, title };
+      if (x.shape === "cube" && bounded(x.edge,0.1,20))
+        return { type:"solid", shape:"cube", edge:x.edge as number, title };
+      if (x.shape === "prism" && bounded(x.width,0.1,20) && bounded(x.depth,0.1,20) && bounded(x.height,0.1,30))
+        return { type:"solid", shape:"prism", width:x.width as number, depth:x.depth as number, height:x.height as number, title };
+      if (x.shape === "pyramid" && bounded(x.base,0.1,20) && bounded(x.height,0.1,30))
+        return { type:"solid", shape:"pyramid", base:x.base as number, height:x.height as number, title };
+      return null;
+    }
     return null;
   } catch { return null; }
 }
@@ -65,7 +85,7 @@ function FunctionDiagram({ spec }: { spec: Extract<DiagramSpec,{type:"function"}
   const axisX = Math.max(38,Math.min(482,px(0))), axisY = Math.max(34,Math.min(292,py(0)));
   const pts = samples.map(([x,y]) => px(x).toFixed(2)+","+py(y).toFixed(2)).join(" ");
   return <svg className="block w-full" viewBox="0 0 520 325" role="img" aria-label={spec.title || "Ֆունկցիայի գրաֆիկ"}>
-    {Array.from({length:9},(_,i)=><line key={"v"+i} x1={38+i*55.5} x2={38+i*55.5} y1="34" y2="292" stroke="currentColor" strokeOpacity=".075"/>)}
+    {Array.from({length:9},(_,i)=><line key={"v"+i} x1={38+i*55.5} x2={38+i*55.5} y1="34" y2="292" stroke="currentColor" strokeOpacity=".075"/>) }
     {Array.from({length:7},(_,i)=><line key={"h"+i} x1="38" x2="482" y1={34+i*43} y2={34+i*43} stroke="currentColor" strokeOpacity=".075"/>)}
     <g stroke="currentColor" strokeOpacity=".45" strokeWidth="1.3"><path d={"M38 "+axisY+" H482 M"+axisX+" 34V292"}/></g>
     <polyline points={pts} fill="none" stroke="var(--primary)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -133,8 +153,128 @@ function VectorDiagram({spec}:{spec:Extract<DiagramSpec,{type:"vectors"}>}) {
     </g>
   </svg>;
 }
-function SolidDiagram({spec}:{spec:Extract<DiagramSpec,{type:"solid"}>}) {
-  const cylinder=spec.shape==="cylinder";
+
+type MeshSpec = Extract<SolidSpec, { shape: "cube" | "prism" | "pyramid" }>;
+const sub3 = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross3 = (a: Vec3, b: Vec3): Vec3 => [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
+const dot3 = (a: Vec3, b: Vec3) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+/** Rotate around Y (yaw) then X (pitch). Positive z points to the viewer. */
+function rotate3([x, y, z]: Vec3, yaw: number, pitch: number): Vec3 {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const rx = x*cy + z*sy, rz = -x*sy + z*cy;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  return [rx, y*cp - rz*sp, y*sp + rz*cp];
+}
+function solidMesh(spec: MeshSpec): { vertices: Vec3[]; faces: number[][] } {
+  if (spec.shape === "pyramid") {
+    const h = spec.base / 2, y = spec.height / 2;
+    return {
+      vertices: [[-h, -y, h], [h, -y, h], [h, -y, -h], [-h, -y, -h], [0, y, 0]],
+      faces: [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]],
+    };
+  }
+  const hx = spec.shape === "cube" ? spec.edge / 2 : spec.width / 2;
+  const hy = spec.shape === "cube" ? spec.edge / 2 : spec.height / 2;
+  const hz = spec.shape === "cube" ? spec.edge / 2 : spec.depth / 2;
+  return {
+    vertices: [
+      [-hx, -hy, hz], [hx, -hy, hz], [hx, hy, hz], [-hx, hy, hz],
+      [-hx, -hy, -hz], [hx, -hy, -hz], [hx, hy, -hz], [-hx, hy, -hz],
+    ],
+    faces: [[0, 1, 2, 3], [4, 5, 6, 7], [0, 3, 7, 4], [1, 5, 6, 2], [3, 2, 6, 7], [0, 4, 5, 1]],
+  };
+}
+
+/** Convex polyhedra drawn in 3D projection. Hidden edges are dashed; drag or arrow keys rotate the solid. */
+function Polyhedron3D({ spec }: { spec: MeshSpec }) {
+  const tx = useTx();
+  const [yaw, setYaw] = useState(0.62);
+  const [pitch, setPitch] = useState(0.38);
+  const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
+  const { vertices, faces } = solidMesh(spec);
+  const radius = Math.sqrt(Math.max(...vertices.map(v => dot3(v, v))));
+  const scale = 108 / radius;
+  const rotated = vertices.map(v => rotate3(v, yaw, pitch));
+  const project = (v: Vec3) => [260 + v[0] * scale, 160 - v[1] * scale] as const;
+  const faceNormals = faces.map(face => {
+    const a = rotated[face[0]!]!, b = rotated[face[1]!]!, c = rotated[face[2]!]!;
+    let n = cross3(sub3(b, a), sub3(c, a));
+    let cen: Vec3 = [0, 0, 0];
+    for (const index of face) {
+      const p = rotated[index]!;
+      cen = [cen[0] + p[0], cen[1] + p[1], cen[2] + p[2]];
+    }
+    if (dot3(n, cen) < 0) n = [-n[0], -n[1], -n[2]];
+    const length = Math.hypot(n[0], n[1], n[2]) || 1;
+    return [n[0] / length, n[1] / length, n[2] / length] as Vec3;
+  });
+  const visibleFaces = faceNormals.map(n => n[2] > 0.001);
+  const edgeMap = new Map<string, { a: number; b: number; faces: number[] }>();
+  faces.forEach((face, fi) => face.forEach((vi, i) => {
+    const vj = face[(i + 1) % face.length]!;
+    const key = vi < vj ? `${vi}-${vj}` : `${vj}-${vi}`;
+    const entry = edgeMap.get(key) ?? { a: Math.min(vi, vj), b: Math.max(vi, vj), faces: [] };
+    entry.faces.push(fi);
+    edgeMap.set(key, entry);
+  }));
+  const edges = [...edgeMap.values()];
+  const shownFaces = faces
+    .map((face, fi) => ({ face, fi, depth: face.reduce((sum, index) => sum + rotated[index]![2], 0) / face.length }))
+    .filter(item => visibleFaces[item.fi])
+    .sort((a, b) => a.depth - b.depth);
+  const line = (edge: { a: number; b: number }) => {
+    const p = project(rotated[edge.a]!), q = project(rotated[edge.b]!);
+    return `M${p[0].toFixed(2)} ${p[1].toFixed(2)}L${q[0].toFixed(2)} ${q[1].toFixed(2)}`;
+  };
+  const rotate = (dyaw: number, dpitch: number) => {
+    setYaw(v => v + dyaw);
+    setPitch(v => Math.max(-1.25, Math.min(1.25, v + dpitch)));
+  };
+  return <svg viewBox="0 0 520 320" className="block w-full cursor-grab touch-none select-none active:cursor-grabbing"
+    role="img" tabIndex={0} aria-label={spec.title || tx("3D գծագիր")}
+    onDoubleClick={() => { setYaw(0.62); setPitch(0.38); }}
+    onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, yaw, pitch }; }}
+    onPointerMove={e => {
+      const start = drag.current;
+      if (!start) return;
+      setYaw(start.yaw + (e.clientX - start.x) * 0.012);
+      setPitch(Math.max(-1.25, Math.min(1.25, start.pitch + (e.clientY - start.y) * 0.012)));
+    }}
+    onPointerUp={() => { drag.current = null; }}
+    onPointerCancel={() => { drag.current = null; }}
+    onKeyDown={e => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); rotate(-0.15, 0); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); rotate(0.15, 0); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); rotate(0, -0.1); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); rotate(0, 0.1); }
+    }}>
+    <g fill="none" stroke="currentColor" strokeOpacity=".38" strokeWidth="1.5" strokeDasharray="5 5">
+      {edges.filter(edge => !edge.faces.some(fi => visibleFaces[fi])).map((edge, i) => <path key={"h" + i} d={line(edge)}/>)}
+    </g>
+    <g fill="var(--primary)" fillOpacity=".10" stroke="none">
+      {shownFaces.map(item => <path key={"f" + item.fi}
+        d={"M" + item.face.map(index => { const p = project(rotated[index]!); return `${p[0].toFixed(2)} ${p[1].toFixed(2)}`; }).join("L") + "Z"}/>)}
+    </g>
+    <g fill="none" stroke="var(--primary)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      {edges.filter(edge => edge.faces.some(fi => visibleFaces[fi])).map((edge, i) => <path key={"e" + i} d={line(edge)}/>)}
+    </g>
+  </svg>;
+}
+
+/** Curved solids stay schematic: a cylinder, a cone or a sphere with labelled radius and height. */
+function CurvedSolidDiagram({ spec }: { spec: Extract<SolidSpec, { shape: "cylinder" | "cone" | "sphere" }> }) {
+  if (spec.shape === "sphere") return <svg viewBox="0 0 520 315" className="block w-full" role="img"
+    aria-label={spec.title || "Գնդի սխեմատիկ գծագիր"}>
+    <circle cx="260" cy="158" r="118" fill="var(--primary)" fillOpacity=".05" stroke="var(--primary)" strokeWidth="2.8"/>
+    <ellipse cx="260" cy="158" rx="118" ry="38" fill="none" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.6" strokeDasharray="5 5"/>
+    <path d="M260 158H378" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5 4"/>
+    <circle cx="260" cy="158" r="4" fill="var(--primary)"/>
+    <g fontSize="17" fontWeight="600" fill="currentColor">
+      <text x="250" y="180" textAnchor="end">O</text>
+      <text x="318" y="146" textAnchor="middle">r = {spec.radius}</text>
+    </g>
+  </svg>;
+  const cylinder = spec.shape === "cylinder";
   return <svg viewBox="0 0 520 315" className="block w-full" role="img" aria-label={spec.title || "Մարմնի ծավալի սխեմատիկ գծագիր"}>
     {cylinder
       ? <g stroke="var(--primary)" strokeWidth="2.8" fill="var(--primary)" fillOpacity=".05">
@@ -157,13 +297,19 @@ function SolidDiagram({spec}:{spec:Extract<DiagramSpec,{type:"solid"}>}) {
     </g>
   </svg>;
 }
+function SolidDiagram({ spec }: { spec: SolidSpec }) {
+  if (spec.shape === "cube" || spec.shape === "prism" || spec.shape === "pyramid")
+    return <Polyhedron3D spec={spec}/>;
+  return <CurvedSolidDiagram spec={spec}/>;
+}
 /** Educational SVG with safe numeric data, no executable or AI-generated markup. */
 export function MathDiagram({ spec }: { spec: DiagramSpec }) {
   const tx = useTx();
   const id=useId();
+  const rotatable = spec.type === "solid" && (spec.shape === "cube" || spec.shape === "prism" || spec.shape === "pyramid");
   return <figure aria-describedby={id} className="my-4 overflow-hidden rounded-3xl border border-primary/15 bg-card p-3 shadow-sm sm:p-5">
     <div className="mb-3 flex items-center justify-between gap-3 text-xs font-bold text-primary">
-      <span>{tx("Գծագիր")}</span><span className="rounded-full bg-primary/10 px-3 py-1">{spec.type === "function" ? tx("Գրաֆիկ") : spec.type === "vectors" ? tx("Վեկտորներ") : tx("Երկրաչափություն")}</span>
+      <span>{tx("Գծագիր")}</span><span className="rounded-full bg-primary/10 px-3 py-1">{spec.type === "function" ? tx("Գրաֆիկ") : spec.type === "vectors" ? tx("Վեկտորներ") : spec.type === "solid" ? tx("Տարածաչափություն") : tx("Երկրաչափություն")}</span>
     </div>
     {spec.type === "function" ? <FunctionDiagram spec={spec}/>
       : spec.type === "right-triangle" ? <RightTriangleDiagram spec={spec}/>
@@ -173,6 +319,7 @@ export function MathDiagram({ spec }: { spec: DiagramSpec }) {
       : <GeometryDiagram spec={spec}/>}
     <figcaption id={id} className="mt-2 text-xs leading-relaxed text-muted-foreground">
       {spec.title || (spec.type === "function" ? tx("Ֆունկցիայի գրաֆիկ՝ ըստ նշված գործակիցների") : tx("Սխեմատիկ պատկեր․ չափերը մասշտաբով չեն"))}
+      {rotatable && <span className="mt-1 block font-semibold text-primary/80">{tx("Քաշիր՝ պտտելու համար")}</span>}
     </figcaption>
   </figure>;
 }

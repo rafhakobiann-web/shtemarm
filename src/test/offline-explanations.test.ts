@@ -23,8 +23,18 @@ describe("offline explanations",()=>{
   expect(r).toContain("verified step-by-step solution is not available");
   expect(r).not.toContain("x=6");
  });
- it("does not mistake prose or quadratic equations for simple linear equations",()=>{
+ it("does not treat prose around a quadratic equation as a standalone equation",()=>{
   const r=reliableMathFallback({kind:"open",question:"Find the roots of x²-5x+6=0",correct:"2;3",chosen:null,options:[]},"en");
   expect(r).toContain("not available");
+ });
+ it("solves exact verified quadratic equations and rejects a conflicting key",()=>{
+  const r=reliableMathFallback({kind:"open",question:"x²-5x+6=0",correct:"2;3",chosen:null,options:[]},"en");
+  expect(r).toContain("Given");
+  expect(r).toContain("D=b^2-4ac");
+  expect(r).toContain("x_1=3");
+  expect(r).toContain("x_2=2");
+  const wrong=reliableMathFallback({kind:"open",question:"x²-5x+6=0",correct:"2;4",chosen:null,options:[]},"en");
+  expect(wrong).toContain("not available");
+  expect(wrong).not.toContain("x_2=3");
  });
 });
