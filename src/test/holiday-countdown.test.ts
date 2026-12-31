@@ -8,13 +8,13 @@ describe("holiday countdown target", () => {
   it("counts down to New Year before 1 January", () => {
     const target = holidayTarget(yerevan("2026-12-30T23:30:00+04:00"));
     expect(target).toMatchObject({ kind: "newYear", year: 2027 });
-    expect(target.at).toBe(yerevan("2027-01-01T00:00:00+04:00"));
+    expect(target!.at).toBe(yerevan("2027-01-01T00:00:00+04:00"));
   });
 
   it("switches to Armenian Christmas (6 January) after New Year", () => {
     const target = holidayTarget(yerevan("2027-01-03T10:00:00+04:00"));
     expect(target).toMatchObject({ kind: "christmas", year: 2027 });
-    expect(target.at).toBe(yerevan("2027-01-06T00:00:00+04:00"));
+    expect(target!.at).toBe(yerevan("2027-01-06T00:00:00+04:00"));
   });
 
   it("shows nothing from 6 January until December", () => {
