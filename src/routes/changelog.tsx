@@ -18,6 +18,18 @@ export const Route = createFileRoute("/changelog")({
 const updates = [
   {
     date: "December 31, 2026",
+    label: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips",
+    title: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips",
+    titleHy: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips",
+    titleRu: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips",
+    icon: Sparkles,
+    tone: "bg-primary/10 text-primary",
+    items: [
+      { emoji: "✨", en: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips", hy: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips", ru: "Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips" },
+    ],
+  },
+  {
+    date: "December 31, 2026",
     label: "Merge pull request #435 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
     title: "Merge pull request #435 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",
     titleHy: "Merge pull request #435 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c",

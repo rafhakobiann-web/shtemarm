@@ -1,5 +1,8 @@
 # 🗞️ Shtemarm — Updates
 
+## 🟣 December 31, 2026 — Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips
+- ✨ Merge pull request #436 from rafhakobiann-web/fix/math-videos-filter-chips
+
 ## 🟣 December 31, 2026 — Merge pull request #435 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c
 - ✨ Merge pull request #435 from rafhakobiann-web/freebuff/9497113debe547328d8a0c8c
 
