@@ -18,14 +18,14 @@ export const Route = createFileRoute("/changelog")({
 const updates = [
   {
     date: "December 31, 2026",
-    label: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
-    title: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
-    titleHy: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
-    titleRu: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision",
+    label: "Dark mode",
+    title: "Improved dark mode across the whole site",
+    titleHy: "Բարելավված մութ ռեժիմ ամբողջ կայքում",
+    titleRu: "Улучшен тёмный режим на всём сайте",
     icon: Sparkles,
     tone: "bg-primary/10 text-primary",
     items: [
-      { emoji: "✨", en: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision", hy: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision", ru: "Merge pull request #423 from rafhakobiann-web/fix/web-search-precision" },
+      { emoji: "🌙", en: "Dark mode now looks consistent on every page of the site.", hy: "Մութ ռեժիմն այժմ միատեսակ է երևում կայքի բոլոր էջերում։", ru: "Тёмный режим теперь выглядит одинаково на всех страницах сайта." },
     ],
   },
   {
