@@ -25,6 +25,8 @@ describe("Responsive Shtemarm layout and navigation regressions", () => {
     expect(dock).toContain("sht-quiet-mobile-nav");
     expect(dock).not.toContain("mobile-liquid-dock");
     expect(dock).toContain("studyFocus");
+    expect(dock).toContain("setPointerCapture(event.pointerId)");
+    expect(dock).toContain("releasePointerCapture(event.pointerId)");
   });
 
   it("keeps appearance and accessibility controls without a glass option", () => {
