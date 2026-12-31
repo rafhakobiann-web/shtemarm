@@ -176,7 +176,7 @@ export function HistorySession({
         </section>
       )}
       {(!finished || review) && (
-        <>
+        <div className="no-print space-y-5">
           <nav
             aria-label={tx("Առաջադրանքներ")}
             className="flex gap-2 overflow-x-auto overscroll-x-contain rounded-2xl border bg-card p-3 pb-3 shadow-sm [scrollbar-width:thin]"
@@ -217,6 +217,7 @@ export function HistorySession({
             tutorContext={tutorContext}
             value={answers[unit.id]}
             onChange={changeAnswer}
+            showTutor={!finished}
             revealed={revealAnswer}
             header={header}
           />
@@ -244,7 +245,7 @@ export function HistorySession({
               {tx("Հաջորդը")}
             </Button>
           </div>
-        </>
+        </div>
       )}
       <section className="sht-exam-print-sheet hidden print:block" aria-label={tx("Տպվող քննություն")}>
         <header className="mb-8 border-b-2 border-black pb-5 text-center">
@@ -265,6 +266,7 @@ export function HistorySession({
                 instruction={tx(KIND_HY[printUnit.kind])}
                 value={undefined}
                 onChange={() => undefined}
+                showTutor={false}
                 revealed={() => false}
               />
               <p className="sht-exam-print-answer">

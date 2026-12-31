@@ -288,6 +288,8 @@ export const UnitCard = memo(function UnitCard(props: {
   onCheck?: (key: string) => void;
   header?: React.ReactNode;
   tutorContext?: QuestionTutorContext;
+  /** Hide the AI tutor actions, e.g. on the printed exam sheet. */
+  showTutor?: boolean;
 }) {
   const { unit: u, value: a, onChange, revealed } = props;
   const tx = useTx();
@@ -414,7 +416,7 @@ export const UnitCard = memo(function UnitCard(props: {
             {tx("Ստուգել →")}
           </button>
         )}
-        <QuestionAiTutorAction context={{
+        {props.showTutor !== false && <QuestionAiTutorAction context={{
           ...props.tutorContext,
           question: q.stem,
           options: optionEntries.map(([key, value]) => `${key}) ${value}`),
@@ -425,7 +427,7 @@ export const UnitCard = memo(function UnitCard(props: {
           questionNumber: q.n,
           task: u.label,
           unitId: u.id,
-        }} />
+        }} />}
         <ReportQuestionError unitId={u.id} questionNumber={q.n} questionText={q.stem} />
         {show && chosen !== q.answer && <p role="status" className="mt-3 rounded-xl bg-muted px-3 py-3 text-sm font-semibold">
           {words.wrong} {q.answer}) {q.options[q.answer]}
@@ -488,7 +490,7 @@ export const UnitCard = memo(function UnitCard(props: {
             {tx("Ստուգել →")}
           </button>
         )}
-        <QuestionAiTutorAction context={{
+        {props.showTutor !== false && <QuestionAiTutorAction context={{
           ...props.tutorContext,
           question: q.stem,
           passage: u.passage,
@@ -496,7 +498,7 @@ export const UnitCard = memo(function UnitCard(props: {
           questionNumber: q.n,
           task: u.label,
           unitId: u.id,
-        }} />
+        }} />}
         <ReportQuestionError unitId={u.id} questionNumber={q.n} questionText={q.stem} />
         {show && q.explanation && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
           <span className="font-black">{tx("Բացատրություն")}․ </span>{q.explanation}
@@ -679,7 +681,7 @@ export const UnitCard = memo(function UnitCard(props: {
           {tx("Ստուգել →")}
         </button>
       )}
-      {u.kind !== "mc" && u.kind !== "num" && <QuestionAiTutorAction context={{
+      {props.showTutor !== false && u.kind !== "mc" && u.kind !== "num" && <QuestionAiTutorAction context={{
         ...props.tutorContext,
         question: props.instruction,
         passage: u.passage,
