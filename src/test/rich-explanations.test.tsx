@@ -26,6 +26,9 @@ describe("Math explanations + LaTeX renderer", () => {
       '{"type":"function","shape":"quadratic","a":1,"b":0,"c":-4}',
       '{"type":"triangle","labels":["A","B","C"]}',
       '{"type":"circle","radius":"r"}',
+      '{"type":"solid","shape":"cube","edge":4}',
+      '{"type":"solid","shape":"pyramid","base":4,"height":6}',
+      '{"type":"solid","shape":"sphere","radius":3}',
     ]) {
       const spec=readDiagram(input);
       expect(spec).not.toBeNull();

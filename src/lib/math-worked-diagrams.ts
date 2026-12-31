@@ -30,7 +30,7 @@ const WORKED_EXAMPLE_DIAGRAMS: Readonly<Record<string, DiagramSpec>> = {
     title: "Եռանկյուն ABC՝ կողմերը a, b, c" },
   "geometry-cosine-law": { type: "triangle", labels: ["A", "B", "C"], sides: ["a", "b", "c"],
     title: "Եռանկյուն ABC՝ կողմերը a, b, c" },
-  "stereometry-sphere": { type: "circle", radius: "R", title: "Գունդ՝ S = 4πR²" },
+  "stereometry-sphere": { type: "solid", shape: "sphere", radius: 3, title: "Գունդ․ r = 3, V = 36π, S = 36π" },
 };
 export function diagramForWorkedExample(topicId: string): DiagramSpec | null {
   return WORKED_EXAMPLE_DIAGRAMS[topicId] ?? null;
