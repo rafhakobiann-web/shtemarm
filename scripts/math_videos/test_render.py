@@ -24,13 +24,16 @@ class AzureNarrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "narration.mp3"
             with patch.object(render.urllib.request, "urlopen", return_value=response) as urlopen:
-                selected = render.synthesize_narration("Բարև & ողջույն", "hy", destination)
+                selected = render.synthesize_narration("Բարև & ողջույն։ Երկրորդ նախադասություն։", "hy", destination)
 
-            self.assertEqual(selected, "en-US-AvaMultilingualNeural")
+            self.assertEqual(selected, "hy-AM-AnahitNeural")
             self.assertEqual(destination.stat().st_size, 2048)
             request = urlopen.call_args.args[0]
             self.assertIn(b'xml:lang="hy-AM"', request.data)
+            self.assertIn(b'name="hy-AM-AnahitNeural"', request.data)
+            self.assertIn(b'<prosody rate="-8%">', request.data)
             self.assertIn("Բարև &amp; ողջույն".encode("utf-8"), request.data)
+            self.assertIn(render.SENTENCE_BREAK.encode("utf-8"), request.data)
             self.assertEqual(request.get_header("Ocp-apim-subscription-key"), "test-key")
             self.assertEqual(request.get_header("X-microsoft-outputformat"), render.AZURE_OUTPUT_FORMAT)
 

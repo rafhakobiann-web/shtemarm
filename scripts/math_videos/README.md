@@ -6,9 +6,10 @@ This folder contains original Manim scenes and the complete 30-lesson math curri
 
 The 30 lessons follow `docs/MATH_VIDEO_LIBRARY_ROADMAP.md`. Each lesson has:
 
-- a localized title, topic, intro, three animated steps, and a summary;
+- a localized title, topic, intro, animated steps with a worked example, and a summary;
 - Manim LaTeX formulas, plus a graph on selected lessons;
-- localized narration generated with Azure Speech.
+- localized narration generated with Azure Speech using a dedicated neural voice per language (`hy-AM-AnahitNeural` for Armenian), a slower rate, and short pauses between sentences;
+- Armenian narration writes every math symbol and Latin variable as an Armenian word (for example `x` becomes «իքս», `π` becomes «պի»), so the voice reads it clearly.
 
 Lesson definitions live in `lessons_core.py` (lessons 1–10), `lessons_algebra.py` (lessons 11–20), and `lessons_advanced.py` (lessons 21–30). `lessons.py` collects them, builds the narration text, and exports the website catalogue manifest. `scenes.py` contains the shared `MathLessonScene`, which renders any lesson from the manifest.
 

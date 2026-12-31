@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -14,14 +15,16 @@ from xml.sax.saxutils import escape
 
 from lessons import LANGUAGES, LESSONS, LESSONS_BY_ID, lesson_filename, narration
 
-# Azure's multilingual neural voice supports Armenian (hy-AM), English, and Russian.
-# The <lang> SSML element selects the actual language for each narration.
+# Dedicated neural voices per language. The multilingual voice mispronounces some
+# Armenian mathematical words, so Armenian uses its own hy-AM voice.
 TTS_VOICE = {
-    "hy": "hy-AM",
-    "en": "en-US",
-    "ru": "ru-RU",
+    "hy": ("hy-AM", "hy-AM-AnahitNeural"),
+    "en": ("en-US", "en-US-JennyNeural"),
+    "ru": ("ru-RU", "ru-RU-SvetlanaNeural"),
 }
-AZURE_MULTILINGUAL_VOICE = "en-US-AvaMultilingualNeural"
+# Slightly slower speech with short pauses between sentences keeps every word clear.
+SPEECH_RATE = "-8%"
+SENTENCE_BREAK = '<break time="320ms"/>'
 AZURE_OUTPUT_FORMAT = "audio-24khz-160kbitrate-mono-mp3"
 
 
@@ -38,6 +41,19 @@ def probe_duration(path: Path) -> float:
     return float(result.stdout.strip())
 
 
+def build_ssml(text: str, language: str) -> str:
+    locale, voice = TTS_VOICE[language]
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?։])\s+", text.strip()) if part.strip()]
+    body = SENTENCE_BREAK.join(escape(part) for part in sentences) or escape(text)
+    return (
+        '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
+        f'xml:lang="{locale}">'
+        f'<voice name="{voice}">'
+        f'<prosody rate="{SPEECH_RATE}">{body}</prosody>'
+        '</voice></speak>'
+    )
+
+
 def synthesize_narration(text: str, language: str, destination: Path) -> str:
     """Synthesize localized narration with Azure Speech and bounded retries."""
     key = os.environ.get("AZURE_SPEECH_KEY", "").strip()
@@ -50,14 +66,8 @@ def synthesize_narration(text: str, language: str, destination: Path) -> str:
     if language not in TTS_VOICE:
         raise RenderError(f"Unsupported narration language: {language}")
 
-    locale = TTS_VOICE[language]
-    ssml = (
-        '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
-        'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="en-US">'
-        f'<voice name="{AZURE_MULTILINGUAL_VOICE}">'
-        f'<lang xml:lang="{locale}">{escape(text)}</lang>'
-        '</voice></speak>'
-    )
+    locale, voice = TTS_VOICE[language]
+    ssml = build_ssml(text, language)
     endpoint = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
     request = urllib.request.Request(
         endpoint,
@@ -83,10 +93,10 @@ def synthesize_narration(text: str, language: str, destination: Path) -> str:
             destination.write_bytes(audio)
             print(
                 f"Generated {language} narration with Azure Speech "
-                f"({AZURE_MULTILINGUAL_VOICE}, attempt {attempt})",
+                f"({voice} {locale}, attempt {attempt})",
                 flush=True,
             )
-            return AZURE_MULTILINGUAL_VOICE
+            return voice
         except urllib.error.HTTPError as error:
             detail = error.read().decode("utf-8", errors="replace")[:1000]
             failures.append(f"HTTP {error.code}: {detail}")
