@@ -6,7 +6,7 @@
  */
 html .sht-landing.sht-v3 {
   --sl-accent:var(--sht-ui-accent,var(--primary));
-  --sl-line:color-mix(in srgb,var(--primary) 15%,var(--border));
+  --sl-line:color-mix(in srgb,var(--primary) 4%,var(--border));
   --sl-tint:color-mix(in srgb,var(--primary) 8%,var(--card));
   --sl-tint-strong:color-mix(in srgb,var(--primary) 16%,var(--card));
   --sl-muted:var(--muted-foreground);

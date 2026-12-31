@@ -1097,7 +1097,7 @@ html.user-reduced-motion .mobile-liquid-icon { transition: none !important; }
 .sht-landing {
   --sht-mint: color-mix(in srgb, var(--primary) 12%, var(--card));
   --sht-soft: color-mix(in srgb, var(--primary) 5%, var(--background));
-  --sht-outline: color-mix(in srgb, var(--primary) 15%, var(--border));
+  --sht-outline: color-mix(in srgb, var(--primary) 4%, var(--border));
   display: grid;
   gap: clamp(4.5rem, 9vw, 8rem);
   min-width: 0;
