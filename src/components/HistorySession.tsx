@@ -47,6 +47,7 @@ export function HistorySession({
   const saved = useRef(false);
   const strictMode = strict === true;
   const { tabSwitches, warning: tabWarning, dismissWarning, markPrinting } = useTabSwitchGuard(strictMode && !finished);
+  const formOpen = strictMode && !finished && showForm;
   const score = units.reduce((s, u) => s + scoreUnit(u, answers[u.id]).got, 0);
   const total = units.reduce((s, u) => s + scoreUnit(u, undefined).total, 0);
   const summary = useMemo(() => summarizeExamAnswers(units, answers), [units, answers]);
@@ -226,7 +227,7 @@ export function HistorySession({
           </div>
         </section>
       )}
-      {(!finished || review) && !showForm && (
+      {(!finished || review) && !formOpen && (
         <div className="no-print space-y-5">
           <nav
             aria-label={tx("Առաջադրանքներ")}
@@ -299,7 +300,7 @@ export function HistorySession({
           </div>
         </div>
       )}
-      {strictMode && !finished && showForm && (
+      {formOpen && (
         <div className="no-print space-y-4">
           <ExamAnswerForm
             subject={printSubject}
@@ -355,7 +356,7 @@ export function HistorySession({
               </p>
               <div className="flex flex-wrap gap-2">
                 {firstIncompleteIndex >= 0 && (
-                  <Button variant="outline" onClick={() => { setIndex(firstIncompleteIndex); setConfirm(false); }}>
+                  <Button variant="outline" onClick={() => { setIndex(firstIncompleteIndex); setConfirm(false); setShowForm(false); }}>
                     {tx("Անցնել չպատասխանվածին")}
                   </Button>
                 )}

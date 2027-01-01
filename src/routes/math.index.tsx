@@ -521,6 +521,7 @@ function MathPage() {
 
   function begin(items: Item[]) {
     setExamError(null);
+    setShowForm(false);
     setExam(orderRandom ? shuffle(items) : items);
     setAnswers({});
     setChecked({});
@@ -572,6 +573,7 @@ function MathPage() {
   const numbers = new Map((exam ?? []).map((it, i) => [it.id, i + 1]));
   const displaySeconds = minutes ? Math.max(0, minutes * 60 - seconds) : seconds;
   const mathSubject = "ՄԱԹԵՄԱՏԻԿԱ";
+  const formOpen = strict && showForm && !submitted;
   const answerRows: AnswerSheetRow[] = exam
     ? exam.map((item, i) => {
         const raw = answers[item.id] ?? "";
@@ -897,10 +899,10 @@ function MathPage() {
                 <Button
                   type="button"
                   size="sm"
-                  variant={showForm ? "default" : "outline"}
+                  variant={formOpen ? "default" : "outline"}
                   onClick={() => setShowForm((open) => !open)}
                 >
-                  {tx(showForm ? "Վերադառնալ հարցերին" : "Անցնել ձևաթղթին")}
+                  {tx(formOpen ? "Վերադառնալ հարցերին" : "Անցնել ձևաթղթին")}
                 </Button>
               )}
               {submitted && <><PrintThemeControl /><Button type="button" variant="outline" size="sm" onClick={() => { markPrinting(true); window.print(); }}>
@@ -913,7 +915,7 @@ function MathPage() {
               {!submitted ? (
                 <Button onClick={() => setConfirmFinish(true)}>{tx("Ավարտել")}</Button>
               ) : (
-                <Button variant="outline" onClick={() => setExam(null)}>
+                <Button variant="outline" onClick={() => { setShowForm(false); setExam(null); }}>
                   <RefreshCw className="mr-1 size-4" /> {tx("Նոր թեստ")}
                 </Button>
               )}
@@ -942,13 +944,12 @@ function MathPage() {
             </div>
           )}
 
-          {strict && showForm && !submitted ? (
+          {formOpen ? (
             <div className="space-y-4">
               <AnswerFormPaper
                 subject={mathSubject}
                 choiceGroups={mathChoiceGroups}
                 texts={mathTexts}
-                disabled={submitted}
                 footerNote="Պատասխանները նշե՛ք այս ձևաթղթում։"
               />
               <Button variant="outline" className="w-full" onClick={() => setShowForm(false)}>

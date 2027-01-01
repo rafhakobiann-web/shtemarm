@@ -54,34 +54,19 @@ function chunk<T>(items: readonly T[], size: number): T[][] {
 /** Official-style answer sheet paper. It is used only in strict no-help exams. */
 export function AnswerFormPaper({
   subject,
-  testNumber = 1,
   choiceGroups = [],
   texts = [],
   numberGroups = [],
-  disabled = false,
-  footerNote,
+  footerNote = "Պատասխանները նշե՛ք այս ձևաթղթում։",
 }: {
   subject: string;
-  testNumber?: number;
   choiceGroups?: FormChoiceGroup[];
   texts?: FormTextQuestion[];
   numberGroups?: FormNumberGroup[];
-  disabled?: boolean;
   footerNote?: string;
 }) {
   const [name, setName] = useState("");
-  const answeredChoice = choiceGroups.reduce(
-    (sum, group) => sum + group.questions.filter((question) => question.selected).length,
-    0,
-  );
-  const answeredText = texts.filter((question) => question.value.trim()).length;
-  const answeredNumbers = numberGroups.reduce(
-    (sum, group) => sum + group.items.filter((item) => item.selected.length > 0 || item.noneSelected).length,
-    0,
-  );
-  const answered = answeredChoice + answeredText + answeredNumbers;
-  const total =
-    choiceGroups.reduce((sum, group) => sum + group.questions.length, 0) + texts.length + numberGroups.reduce((sum, group) => sum + group.items.length, 0);
+  const [idNumber, setIdNumber] = useState("");
 
   return (
     <section className="sht-form-paper" aria-label="Պատասխանների ձևաթուղթ">
@@ -94,11 +79,7 @@ export function AnswerFormPaper({
         <div className="sht-form-head-right">
           <div className="sht-form-test-row">
             <span>Թեստ №</span>
-            <span className="sht-form-box">{testNumber}</span>
-          </div>
-          <div className="sht-form-variant" aria-label="Տարբերակ">
-            <span className="sht-form-box is-active">1</span>
-            <span className="sht-form-box">2</span>
+            <span className="sht-form-box">1</span>
           </div>
         </div>
       </header>
@@ -110,16 +91,21 @@ export function AnswerFormPaper({
             type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            aria-label="Անուն, ազգանուն, հայրանուն"
             autoComplete="off"
           />
         </label>
-        <div>
-          <p className="sht-form-id-label">Դիմորդի անձնական համարի 7 նիշ</p>
-          <div className="sht-form-id-boxes" aria-hidden="true">
-            {Array.from({ length: 7 }, (_, index) => <span key={index} />)}
-          </div>
-        </div>
+        <label className="sht-form-id-field">
+          <span>Դիմորդի անձնական համարի 7 նիշ</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={7}
+            value={idNumber}
+            onChange={(event) => setIdNumber(event.target.value.replace(/\D/g, "").slice(0, 7))}
+            autoComplete="off"
+          />
+        </label>
       </div>
 
       <div className="sht-form-rule">
@@ -167,7 +153,6 @@ export function AnswerFormPaper({
                               <button
                                 key={question.id}
                                 type="button"
-                                disabled={disabled}
                                 aria-label={`Հարց ${question.number}, տարբերակ ${option.label}`}
                                 aria-pressed={selected}
                                 onClick={() => question.onSelect(option.value)}
@@ -200,7 +185,6 @@ export function AnswerFormPaper({
                   className="sht-form-short-input"
                   value={question.value}
                   onChange={(event) => question.onChange(event.target.value)}
-                  disabled={disabled}
                   inputMode={question.inputMode ?? "text"}
                   aria-label={`Պատասխան ${question.number}`}
                   autoComplete="off"
@@ -228,7 +212,6 @@ export function AnswerFormPaper({
                       <button
                         key={number}
                         type="button"
-                        disabled={disabled}
                         aria-label={`${item.label} · ${number}`}
                         aria-pressed={selected}
                         onClick={() => item.onToggle(number)}
@@ -241,7 +224,6 @@ export function AnswerFormPaper({
                   {item.allowNone && item.onNone && (
                     <button
                       type="button"
-                      disabled={disabled}
                       aria-pressed={item.noneSelected === true}
                       onClick={item.onNone}
                       className={cn("sht-form-none", item.noneSelected && "is-selected")}
@@ -256,10 +238,7 @@ export function AnswerFormPaper({
         </section>
       ))}
 
-      <footer className="sht-form-foot">
-        <span>{footerNote ?? "Պատասխանները նշե՛ք այս ձևաթղթում։"}</span>
-        <span>Նշված՝ {answered} / {total}</span>
-      </footer>
+      <footer className="sht-form-foot">{footerNote}</footer>
     </section>
   );
 }
@@ -273,13 +252,11 @@ export function ExamAnswerForm({
   units,
   answers,
   onChange,
-  disabled = false,
 }: {
   subject: string;
   units: readonly Unit[];
   answers: Readonly<Record<string, UnitAnswer>>;
   onChange: (unitId: string, value: UnitAnswer) => void;
-  disabled?: boolean;
 }) {
   const choiceQuestions: FormChoiceQuestion[] = [];
   const texts: FormTextQuestion[] = [];
@@ -391,19 +368,14 @@ export function ExamAnswerForm({
     }
   }
 
-  const choiceGroups: FormChoiceGroup[] = chunk(choiceQuestions, 19).map((questions, index) => ({
-    id: `history-choice-${index}`,
-    title: "Ընտրովի պատասխանով առաջադրանքներ",
-    questions,
-  }));
-
   return (
     <AnswerFormPaper
       subject={subject}
-      choiceGroups={choiceGroups}
+      choiceGroups={choiceQuestions.length > 0
+        ? [{ id: "history-choice", title: "Ընտրովի պատասխանով առաջադրանքներ", questions: choiceQuestions }]
+        : []}
       texts={texts}
       numberGroups={numberGroups}
-      disabled={disabled}
       footerNote="Պատասխանները նշե՛ք այս ձևաթղթում։ Թեստ-գրքույկը չի ստուգվում։"
     />
   );
