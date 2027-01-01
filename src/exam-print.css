@@ -369,3 +369,350 @@
   html[data-print-theme="dark"] .assessment-paper .answer-key {
     border-color: #475569 !important;
   }
+
+/* Armenian unified-exam paper and answer form.
+   Used on screen (results) and in print (booklet + filled answer form). */
+.sht-unified-header {
+  text-align: center;
+  color: #111827;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #111827;
+}
+.sht-unified-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.sht-unified-subject {
+  margin-top: 0.35rem;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+.sht-unified-test {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.sht-unified-fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin-top: 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.sht-unified-box {
+  display: inline-block;
+  width: 5rem;
+  height: 1.05rem;
+  margin-left: 0.25rem;
+  border: 1px solid #111827;
+  vertical-align: middle;
+}
+.sht-unified-instructions {
+  color: #111827;
+  margin: 0 0 1.25rem;
+}
+.sht-unified-instructions h2 {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+.sht-unified-instructions p {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  text-align: justify;
+}
+.sht-answer-sheet {
+  margin-top: 1rem;
+  padding: 1rem;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+}
+.sht-answer-sheet-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+.sht-answer-sheet-heading h2 {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+.sht-answer-sheet-result {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.sht-answer-sheet-help,
+.sht-answer-sheet-progress,
+.sht-answer-sheet-foot {
+  font-size: 0.75rem;
+  color: #475569;
+}
+.sht-answer-sheet-progress {
+  margin-top: 0.25rem;
+}
+.sht-answer-sheet-foot {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed #94a3b8;
+}
+.sht-answer-sheet-columns,
+.sht-answer-sheet-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1fr) 3.25rem;
+  gap: 0.35rem;
+  align-items: center;
+}
+.sht-answer-sheet-columns.is-blank,
+.sht-answer-sheet-row.is-blank-row {
+  grid-template-columns: 2rem minmax(0, 1fr);
+}
+.sht-answer-sheet-columns {
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #475569;
+  border-bottom: 1px solid #cbd5e1;
+}
+.sht-answer-sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.3rem;
+  max-height: 28rem;
+  margin-top: 0.4rem;
+  overflow-y: auto;
+}
+.sht-answer-sheet-row {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.35rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.sht-answer-sheet-row.is-correct { border-color: #16a34a; }
+.sht-answer-sheet-row.is-wrong { border-color: #dc2626; }
+.sht-answer-sheet-row.is-empty { opacity: 0.72; }
+.sht-answer-sheet-n {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  border: 1px solid #111827;
+  border-radius: 999px;
+  background: #ffffff;
+}
+.sht-answer-sheet-chosen,
+.sht-answer-sheet-correct {
+  overflow-wrap: anywhere;
+}
+.sht-answer-sheet-blank {
+  display: block;
+  height: 1.15rem;
+  border-bottom: 1px solid #94a3b8;
+}
+.sht-answer-sheet-mark {
+  text-align: center;
+  font-weight: 900;
+}
+.sht-answer-sheet-row.is-correct .sht-answer-sheet-mark { color: #15803d; }
+.sht-answer-sheet-row.is-wrong .sht-answer-sheet-mark { color: #b91c1c; }
+
+@media print {
+  .sht-exam-print-sheet .sht-unified-header {
+    margin: 0 0 4mm !important;
+    padding: 0 0 3mm !important;
+    border-bottom: 1.5pt solid #111827 !important;
+  }
+  .sht-exam-print-sheet .sht-unified-kicker {
+    font-size: 10pt !important;
+    letter-spacing: 0.05em !important;
+  }
+  .sht-exam-print-sheet .sht-unified-subject {
+    margin-top: 1mm !important;
+    font-size: 17pt !important;
+    line-height: 1.1 !important;
+  }
+  .sht-exam-print-sheet .sht-unified-test {
+    margin-top: 1mm !important;
+    font-size: 10pt !important;
+  }
+  .sht-exam-print-sheet .sht-unified-fields {
+    margin-top: 3mm !important;
+    font-size: 9pt !important;
+  }
+  .sht-exam-print-sheet .sht-unified-box {
+    width: 22mm !important;
+    height: 5mm !important;
+  }
+  .sht-exam-print-sheet .sht-unified-instructions {
+    margin: 0 0 4mm !important;
+  }
+  .sht-exam-print-sheet .sht-unified-instructions h2 {
+    margin-bottom: 1mm !important;
+    font-size: 10pt !important;
+  }
+  .sht-exam-print-sheet .sht-unified-instructions p {
+    font-size: 8pt !important;
+    line-height: 1.35 !important;
+  }
+  .sht-exam-print-sheet .sht-exam-print-count {
+    margin: 0 0 2mm !important;
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+  }
+  .sht-exam-print-sheet .sht-exam-print-answer-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-heading h2 {
+    font-size: 14pt !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-result {
+    font-size: 10pt !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-help,
+  .sht-exam-print-sheet .sht-answer-sheet-progress,
+  .sht-exam-print-sheet .sht-answer-sheet-foot {
+    font-size: 8pt !important;
+  }
+  /* One full-width row per question keeps the column headings aligned with
+     every row and prevents long matching answers from overflowing. */
+  .sht-exam-print-sheet .sht-answer-sheet-grid,
+  .sht-exam-print-sheet .sht-answer-sheet-grid.is-blank {
+    grid-template-columns: 1fr !important;
+    gap: 0.6mm !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin-top: 1mm !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-columns,
+  .sht-exam-print-sheet .sht-answer-sheet-row {
+    grid-template-columns: 8mm minmax(0, 1fr) minmax(0, 1fr) 11mm !important;
+    gap: 0.8mm !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-columns.is-blank,
+  .sht-exam-print-sheet .sht-answer-sheet-row.is-blank-row {
+    grid-template-columns: 8mm minmax(0, 1fr) !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-columns {
+    padding: 0.5mm 1mm !important;
+    font-size: 6.5pt !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-row {
+    padding: 0.5mm 1mm !important;
+    font-size: 7.5pt !important;
+    border-radius: 0.5mm !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-n {
+    width: 4.5mm !important;
+    height: 4.5mm !important;
+    font-size: 6.5pt !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-blank {
+    height: 4mm !important;
+  }
+  .sht-exam-print-sheet .sht-answer-sheet-foot {
+    margin-top: 2mm !important;
+    padding-top: 1.5mm !important;
+  }
+  /* The on-screen question number is a filled primary-colour badge. On paper
+     keep the number readable instead of dark text on a dark fill. */
+  .sht-exam-print-sheet .question-card > div:first-child > span:first-child {
+    border: 1px solid #111827 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: #111827 !important;
+  }
+}
+
+/* Screen results sheet in the site's dark theme. The paper keeps its own
+   high-contrast palette instead of inheriting the app's dark surface. */
+.dark .sht-unified-header {
+  color: #e5e7eb;
+  border-bottom-color: #94a3b8;
+}
+.dark .sht-unified-box { border-color: #94a3b8; }
+.dark .sht-unified-instructions { color: #e5e7eb; }
+.dark .sht-answer-sheet {
+  color: #e5e7eb;
+  background: #0f172a;
+  border-color: #475569;
+}
+.dark .sht-answer-sheet-heading h2,
+.dark .sht-answer-sheet-result,
+.dark .sht-answer-sheet-chosen,
+.dark .sht-answer-sheet-correct,
+.dark .sht-answer-sheet-mark,
+.dark .sht-answer-sheet-n {
+  color: #e5e7eb;
+}
+.dark .sht-answer-sheet-help,
+.dark .sht-answer-sheet-progress,
+.dark .sht-answer-sheet-foot,
+.dark .sht-answer-sheet-columns {
+  color: #cbd5e1;
+}
+.dark .sht-answer-sheet-row { border-color: #475569; }
+.dark .sht-answer-sheet-n {
+  background: transparent;
+  border-color: #94a3b8;
+}
+.dark .sht-answer-sheet-columns { border-bottom-color: #64748b; }
+.dark .sht-answer-sheet-foot { border-top-color: #64748b; }
+
+@media print {
+  html[data-print-theme="dark"] .sht-exam-print-sheet .sht-answer-sheet-n {
+    background: transparent !important;
+    border-color: #94a3b8 !important;
+    color: #e5e7eb !important;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet .answer-option > span[aria-hidden="true"] {
+    background: transparent !important;
+    border: 1px solid #94a3b8 !important;
+    color: #e5e7eb !important;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet .sht-answer-sheet-row {
+    border-color: #475569 !important;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet .sht-answer-sheet-columns {
+    border-bottom-color: #64748b !important;
+  }
+  html[data-print-theme="dark"] .sht-exam-print-sheet .sht-answer-sheet-foot {
+    border-top-color: #64748b !important;
+  }
+}
+
+@media print {
+  /* Keep a task label with the first part of its task instead of leaving an
+     orphan label at the bottom of a page. */
+  .sht-exam-print-sheet .sht-exam-print-label {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .sht-exam-print-sheet .sht-exam-print-question > .study-unit {
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+  }
+}

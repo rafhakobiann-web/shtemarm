@@ -1453,3 +1453,9 @@ html[data-study-motion="reduced"] *,html[data-study-motion="reduced"] *::before,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* No-help exam mode removes site navigation while the exam is running. */
+html[data-strict-exam="true"] .site-header,
+html[data-strict-exam="true"] .site-mobile-nav {
+  display: none !important;
+}

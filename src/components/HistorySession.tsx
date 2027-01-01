@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Printer } from "@/components/icons";
 import { PrintThemeControl } from "@/components/PrintThemeControl";
+import { AnswerSheet, UnifiedExamHeader, UnifiedExamInstructions, buildAnswerRows, unifiedSubjectLabel } from "@/components/UnifiedExamSheet";
 import { UnitCard, scoreUnit, isAnswered, type UnitAnswer } from "@/components/UnitCard";
 import { KIND_HY, questionAnswerKey, type Unit } from "@/lib/books";
 import { summarizeExamAnswers } from "@/lib/exam-results";
@@ -9,6 +10,7 @@ import { useHistoryProgress } from "@/lib/history-progress";
 import { useTx } from "@/lib/lang";
 import { recordUnitMistakes } from "@/lib/unitMistakes";
 import { playFeedbackSound } from "@/lib/feedback-sound";
+import { useTabSwitchGuard } from "@/lib/strict-exam";
 
 export function HistorySession({
   units,
@@ -18,6 +20,7 @@ export function HistorySession({
   onExit,
   recordResult,
   subjectId,
+  strict = false,
 }: {
   units: Unit[];
   title: string;
@@ -26,6 +29,8 @@ export function HistorySession({
   onExit: () => void;
   recordResult?: (correct: number, total: number) => void;
   subjectId?: string;
+  /** No-help exam: no AI/explanation/translation and tab switching is tracked. */
+  strict?: boolean;
 }) {
   const tx = useTx();
   const { addExam } = useHistoryProgress();
@@ -38,9 +43,13 @@ export function HistorySession({
   const [deadline] = useState(() => (minutes ? Date.now() + minutes * 60000 : null));
   const [remaining, setRemaining] = useState(minutes * 60);
   const saved = useRef(false);
+  const strictMode = strict === true;
+  const { tabSwitches, warning: tabWarning, dismissWarning, markPrinting } = useTabSwitchGuard(strictMode && !finished);
   const score = units.reduce((s, u) => s + scoreUnit(u, answers[u.id]).got, 0);
   const total = units.reduce((s, u) => s + scoreUnit(u, undefined).total, 0);
   const summary = useMemo(() => summarizeExamAnswers(units, answers), [units, answers]);
+  const answerRows = useMemo(() => buildAnswerRows(units, answers), [units, answers]);
+  const printSubject = unifiedSubjectLabel(subjectId, title);
   const firstIncompleteIndex = units.findIndex((u) => {
     if (u.kind === "mc" || u.kind === "num") {
       return u.questions.some((_, questionIndex) =>
@@ -107,12 +116,19 @@ export function HistorySession({
   return (
     <div className="sht-history-session mx-auto max-w-4xl space-y-5 pb-12">
       <div className="space-y-3 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-7">
-        <p className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-          {tx(practice ? "Ուսուցում" : "Քննություն")}
+        <p className={strictMode
+          ? "inline-flex rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-bold text-destructive"
+          : "inline-flex rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary"}>
+          {tx(strictMode ? "Քննություն · առանց օգնության" : practice ? "Ուսուցում" : "Քննություն")}
         </p>
         <h1 className="text-2xl font-black leading-tight sm:text-3xl">{title}</h1>
         <div className="flex flex-wrap justify-between gap-2 text-sm">
           <span>{tx("Պատասխանած՝ {n} / {total}", { n: summary.answered, total: summary.total })}</span>
+          {strictMode && (
+            <span className="font-bold text-destructive">
+              {tx("Ներդիրների փոխում՝ {n}", { n: tabSwitches })}
+            </span>
+          )}
           {deadline && (
             <span
               role="timer"
@@ -131,11 +147,26 @@ export function HistorySession({
         />
         <div className="no-print flex flex-wrap items-center justify-end gap-2">
           <PrintThemeControl />
-          <Button type="button" variant="outline" onClick={() => window.print()}>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => { markPrinting(true); window.print(); }}
+          >
             <Printer className="mr-2 size-4" />{tx("Ներբեռնել PDF / Տպել")}
           </Button>
         </div>
       </div>
+      {strictMode && tabWarning && !finished && (
+        <div role="alert" className="no-print rounded-2xl border-2 border-destructive/60 bg-destructive/10 p-4 text-sm">
+          <p className="font-black text-destructive">{tx("Առանց օգնության ռեժիմ")}</p>
+          <p className="mt-1">
+            {tx("Դուք լքել եք քննության ներդիրը։ Ներդիրների փոխումը թույլատրված չէ։ Փորձեր՝ {n}։", { n: tabSwitches })}
+          </p>
+          <Button type="button" variant="outline" size="sm" className="mt-3" onClick={dismissWarning}>
+            {tx("Շարունակել")}
+          </Button>
+        </div>
+      )}
       {finished && (
         <section role="status" className="space-y-4 rounded-3xl border bg-secondary p-6">
           <h2 className="text-2xl font-black">
@@ -165,6 +196,14 @@ export function HistorySession({
           <p className="text-sm text-muted-foreground">
             {tx("Պատասխանված՝ {n} / {total}", { n: summary.answered, total: summary.total })}
           </p>
+          {strictMode && (
+            <p className="text-sm font-semibold text-destructive">
+              {tx("Առանց օգնության ռեժիմ · ներդիրների փոխում՝ {n}", { n: tabSwitches })}
+            </p>
+          )}
+          <div className="no-print">
+            <AnswerSheet subject={printSubject} rows={answerRows} score={score} total={total} finished />
+          </div>
           <div className="no-print flex flex-wrap gap-2">
             <Button onClick={() => setReview(!review)}>
               {tx(review ? "Թաքցնել պատասխանները" : "Վերանայել պատասխանները")}
@@ -176,7 +215,7 @@ export function HistorySession({
         </section>
       )}
       {(!finished || review) && (
-        <>
+        <div className="no-print space-y-5">
           <nav
             aria-label={tx("Առաջադրանքներ")}
             className="flex gap-2 overflow-x-auto overscroll-x-contain rounded-2xl border bg-card p-3 pb-3 shadow-sm [scrollbar-width:thin]"
@@ -217,6 +256,8 @@ export function HistorySession({
             tutorContext={tutorContext}
             value={answers[unit.id]}
             onChange={changeAnswer}
+            showTutor={!strictMode && !finished}
+            allowHelp={!strictMode}
             revealed={revealAnswer}
             header={header}
           />
@@ -224,7 +265,7 @@ export function HistorySession({
             <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>
               {tx("Նախորդը")}
             </Button>
-            {practice && !finished && (
+            {practice && !strictMode && !finished && (
               <Button
                 disabled={!answers[unit.id] || checked[unit.id]}
                 onClick={() => {
@@ -244,18 +285,12 @@ export function HistorySession({
               {tx("Հաջորդը")}
             </Button>
           </div>
-        </>
+        </div>
       )}
       <section className="sht-exam-print-sheet hidden print:block" aria-label={tx("Տպվող քննություն")}>
-        <header className="mb-8 border-b-2 border-black pb-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest">Shtemarm</p>
-          <h1 className="mt-2 text-2xl font-bold">{title}</h1>
-          <p className="mt-2 text-sm">{units.length} {tx("առաջադրանք")}</p>
-          <p className="mt-5 text-left text-sm">
-            {tx("Անուն, ազգանուն")}: ________________________________
-            <span className="ml-6">{tx("Ամսաթիվ")}: ______________</span>
-          </p>
-        </header>
+        <UnifiedExamHeader subject={printSubject} />
+        <UnifiedExamInstructions />
+        <p className="sht-exam-print-count">{units.length} {tx("առաջադրանք")}</p>
         <ol className="sht-exam-print-list">
           {printUnits.map(({ unit: printUnit, index: i }) => (
             <li key={printUnit.id} className="sht-exam-print-question">
@@ -265,6 +300,8 @@ export function HistorySession({
                 instruction={tx(KIND_HY[printUnit.kind])}
                 value={undefined}
                 onChange={() => undefined}
+                showTutor={false}
+                allowHelp={false}
                 revealed={() => false}
               />
               <p className="sht-exam-print-answer">
@@ -273,6 +310,14 @@ export function HistorySession({
             </li>
           ))}
         </ol>
+        <AnswerSheet
+          subject={printSubject}
+          rows={answerRows}
+          score={score}
+          total={total}
+          finished={finished}
+          className="sht-exam-print-answer-sheet"
+        />
       </section>
       {!finished && (
         <div className="no-print rounded-2xl border bg-card p-4 space-y-3">

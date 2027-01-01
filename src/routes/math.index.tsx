@@ -9,6 +9,7 @@ import { ArrowLeft, Loader2, Timer, RefreshCw, Trophy, ListChecks, Printer } fro
 import { useMathProgress, isRight, isOpenTask } from "@/lib/math-progress";
 import { Button } from "@/components/ui/button";
 import { PrintThemeControl } from "@/components/PrintThemeControl";
+import { AnswerSheet, UnifiedExamHeader, UnifiedExamInstructions, type AnswerSheetRow } from "@/components/UnifiedExamSheet";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";
 import { Slider } from "@/components/ui/slider";
 import { z } from "zod";
@@ -17,6 +18,7 @@ import { MathTools } from "@/components/MathTools";
 import { cn } from "@/lib/utils";
 import { useTx } from "@/lib/lang";
 import { QuestionAiTutorAction } from "@/components/QuestionAiTutorAction";
+import { useTabSwitchGuard } from "@/lib/strict-exam";
 
 export const Route = createFileRoute("/math/")({
   staticData: { sitemap: true },
@@ -345,6 +347,7 @@ function AnswerRow({
   submitted,
   onPick,
   onCheck,
+  allowHelp = true,
 }: {
   item: Item;
   n: number;
@@ -352,6 +355,7 @@ function AnswerRow({
   submitted: boolean;
   onPick: (v: string) => void;
   onCheck?: (() => void) | undefined;
+  allowHelp?: boolean;
 }) {
   const tx = useTx();
   const answered = value !== undefined && value !== "";
@@ -415,7 +419,7 @@ function AnswerRow({
           {ok ? tx("Ճիշտ է ✓") : tx("Ճիշտ պատասխանը՝ {answer}", { answer: answerLabel(item, tx) })}
         </p>
       )}
-      <QuestionAiTutorAction context={{
+      {allowHelp && <QuestionAiTutorAction context={{
         subject: "Մաթեմատիկա",
         book: BOOK_NAMES[item.book] ?? item.book,
         section: sectionTitle(item.book, item.chapter, item.section),
@@ -427,8 +431,8 @@ function AnswerRow({
         options: item.options?.map((option, index) => `${index + 1}) ${option}`),
         imageUrls: item.segments.map(segment => `/math/books/${item.book}/p-${String(segment.page).padStart(3, "0")}.jpg`),
         imageDescriptions: item.segments.map(segment => `Մաթեմատիկայի բնօրինակ գրքի էջ ${segment.page}`),
-      }} />
-      {submitted && (
+      }} />}
+      {allowHelp && submitted && (
         <MathExplain
           item={item.id}
           bookId={item.book}
@@ -461,6 +465,7 @@ function MathPage() {
   const [orderRandom, setOrderRandom] = useState(false);
   const [kinds, setKinds] = useState<Kind[]>(["choice", "tf", "open"]);
   const [practice, setPractice] = useState(false);
+  const [strict, setStrict] = useState(false);
 
   // Running test
   const [exam, setExam] = useState<Item[] | null>(null);
@@ -473,6 +478,7 @@ function MathPage() {
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const recorded = useRef(false);
+  const { tabSwitches, warning: tabWarning, dismissWarning, markPrinting } = useTabSwitchGuard(strict && !!exam && !submitted);
 
   useEffect(() => {
     if (!timerOn || startedAt === null) return;
@@ -562,16 +568,32 @@ function MathPage() {
   const answeredCount = exam ? exam.filter((x) => answers[x.id] !== undefined && answers[x.id] !== "").length : 0;
   const numbers = new Map((exam ?? []).map((it, i) => [it.id, i + 1]));
   const displaySeconds = minutes ? Math.max(0, minutes * 60 - seconds) : seconds;
+  const mathSubject = "ՄԱԹԵՄԱՏԻԿԱ";
+  const answerRows: AnswerSheetRow[] = exam
+    ? exam.map((item, i) => {
+        const raw = answers[item.id] ?? "";
+        const chosen =
+          item.kind === "tf" ? (raw === "T" ? "Ճիշտ է" : raw === "F" ? "Սխալ է" : raw) : raw;
+        const correct =
+          item.kind === "tf" ? (item.answer === "T" ? "Ճիշտ է" : "Սխալ է") : item.answer;
+        const status: AnswerSheetRow["status"] =
+          raw === "" ? "empty" : isRight(item.answer, raw) ? "correct" : "wrong";
+        return {
+          n: i + 1,
+          printed: String(item.task),
+          chosen: chosen || "—",
+          correct,
+          status,
+        };
+      })
+    : [];
 
   return (
     <div className="sht-reference-tests mx-auto max-w-2xl space-y-4 px-3 pb-24 pt-4 lg:max-w-3xl">
       {exam && <section className="sht-exam-print-sheet hidden print:block" aria-label={tx("Տպվող քննություն")}>
-        <header className="mb-8 border-b-2 border-black pb-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest">Shtemarm</p>
-          <h1 className="mt-2 text-2xl font-bold">{tx("Մաթեմատիկա · Փորձնական քննություն")}</h1>
-          <p className="mt-2 text-sm">{exam.length} {tx("հարց")}</p>
-          <p className="mt-5 text-left text-sm">{tx("Անուն, ազգանուն")}: ________________________________　{tx("Ամսաթիվ")}: ______________</p>
-        </header>
+        <UnifiedExamHeader subject={mathSubject} />
+        <UnifiedExamInstructions />
+        <p className="sht-exam-print-count">{exam.length} {tx("հարց")}</p>
         <ol className="space-y-7">
           {exam.map((item, i) => (
             <li key={item.id} className="sht-exam-print-question break-inside-avoid border-b pb-5">
@@ -585,6 +607,14 @@ function MathPage() {
             </li>
           ))}
         </ol>
+        <AnswerSheet
+          subject={mathSubject}
+          rows={answerRows}
+          score={correct}
+          total={exam.length}
+          finished={submitted}
+          className="sht-exam-print-answer-sheet"
+        />
       </section>}
       {exam && <h1 className="sr-only">{tx("Մաթեմատիկա · Քննություն")}</h1>}
       <div className="flex flex-wrap items-center gap-3">
@@ -762,11 +792,15 @@ function MathPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-2">
                 <span className="text-sm font-bold">{tx("Ռեժիմ")}</span>
-                <select value={practice ? "practice" : "exam"}
-                  onChange={(e) => setPractice(e.target.value === "practice")}
+                <select value={strict ? "strict" : practice ? "practice" : "exam"}
+                  onChange={(e) => {
+                    setPractice(e.target.value === "practice");
+                    setStrict(e.target.value === "strict");
+                  }}
                   className="h-12 w-full rounded-xl border bg-background px-3 text-sm">
                   <option value="exam">{tx("Քննություն · ստուգել վերջում")}</option>
                   <option value="practice">{tx("Ուսուցում · ստուգել յուրաքանչյուր հարցը")}</option>
+                  <option value="strict">{tx("Քննություն · առանց օգնության")}</option>
                 </select>
               </label>
               <label className="space-y-2">
@@ -802,13 +836,14 @@ function MathPage() {
         <>
           <div className="sticky top-2 z-10 flex items-center justify-between gap-3 rounded-2xl border bg-background/95 p-4 shadow-md backdrop-blur">
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold">{tx("Թեստ · Մաթեմատիկա")}</p>
+              <p className="truncate text-sm font-bold">{tx(strict ? "Թեստ · Մաթեմատիկա · առանց օգնության" : "Թեստ · Մաթեմատիկա")}</p>
               <p className="text-xs text-muted-foreground">
                 {submitted ? tx("Արդյունք՝ {c} / {t}", { c: correct, t: exam.length }) : tx("{n} / {t} հարց պատասխանված", { n: answeredCount, t: exam.length })}
+                {strict && !submitted && <> · {tx("Ներդիրների փոխում՝ {n}", { n: tabSwitches })}</>}
               </p>
             </div>
             <div className="flex items-center gap-3">
-              {submitted && <><PrintThemeControl /><Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+              {submitted && <><PrintThemeControl /><Button type="button" variant="outline" size="sm" onClick={() => { markPrinting(true); window.print(); }}>
                 <Printer className="mr-1 size-4" />{tx("Ներբեռնել PDF / Տպել")}
               </Button></>}
               <span className="flex items-center gap-1 font-mono text-sm">
@@ -825,6 +860,18 @@ function MathPage() {
             </div>
           </div>
 
+          {strict && tabWarning && !submitted && (
+            <div role="alert" className="rounded-2xl border-2 border-destructive/60 bg-destructive/10 p-4 text-sm">
+              <p className="font-black text-destructive">{tx("Առանց օգնության ռեժիմ")}</p>
+              <p className="mt-1">
+                {tx("Դուք լքել եք քննության ներդիրը։ Ներդիրների փոփոխումը թույլատրված չէ։ Փորձեր՝ {n}։", { n: tabSwitches })}
+              </p>
+              <Button type="button" variant="outline" size="sm" className="mt-3" onClick={dismissWarning}>
+                {tx("Շարունակել")}
+              </Button>
+            </div>
+          )}
+
           {confirmFinish && !submitted && (
             <div role="alertdialog" aria-modal="false" className="space-y-3 rounded-2xl border border-primary/40 bg-card p-4 shadow-sm">
               <p className="font-semibold">{tx("Ավարտե՞լ թեստը։ Չպատասխանած հարցերը կստանան 0 միավոր։")}</p>
@@ -835,7 +882,7 @@ function MathPage() {
             </div>
           )}
 
-          <MathTools />
+          {!strict && <MathTools />}
 
           {groupItems(exam).map((g) => (
             <section key={g.key} className="space-y-3 rounded-3xl border bg-card p-4 shadow-sm">
@@ -852,6 +899,7 @@ function MathPage() {
                     n={numbers.get(it.id) ?? 0}
                     value={answers[it.id]}
                     submitted={submitted || (practice && !!checked[it.id])}
+                    allowHelp={!strict}
                     onPick={(v) => { if (!submitted && !checked[it.id]) setAnswers((a) => ({ ...a, [it.id]: v })); }}
                     onCheck={practice && !submitted ? () => setChecked((a) => ({ ...a, [it.id]: true })) : undefined}
                     />
@@ -868,6 +916,20 @@ function MathPage() {
             <p role="status" className="rounded-2xl bg-muted/60 p-4 text-center text-sm font-semibold">
               {tx("Արդյունք՝ {c} / {t}", { c: correct, t: exam.length })} · {Math.round((correct / exam.length) * 100)}%
             </p>
+          )}
+          {submitted && strict && (
+            <p className="rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-center text-sm font-semibold text-destructive">
+              {tx("Առանց օգնության ռեժիմ · ներդիրների փոխում՝ {n}", { n: tabSwitches })}
+            </p>
+          )}
+          {submitted && (
+            <AnswerSheet
+              subject={mathSubject}
+              rows={answerRows}
+              score={correct}
+              total={exam.length}
+              finished
+            />
           )}
         </>
       )}

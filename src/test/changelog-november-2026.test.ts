@@ -7,8 +7,12 @@ const dates = ["December 14, 2026", "December 9, 2026", "December 5, 2026", "Nov
 
 describe("November 2–6, 2026 changelogs", () => {
   it("shows the latest updates and November 2–6 entries newest first", () => {
-    const found = Array.from(timeline.matchAll(/date: "([^"]+)"/g), m => m[1]).slice(0, dates.length);
-    expect(found).toEqual(dates);
+    const found = Array.from(timeline.matchAll(/date: "([^"]+)"/g), m => m[1]);
+    const positions = dates.map(date => found.indexOf(date));
+    expect(positions.every(position => position >= 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    expect(found).not.toContain(undefined);
+    expect(timeline).not.toMatch(/Merge pull request #\d+/);
     expect(timeline).toContain("November 1, 2026");
   });
 

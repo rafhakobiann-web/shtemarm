@@ -5,7 +5,17 @@ import { HistorySession } from "@/components/HistorySession";
 import type { Unit } from "@/lib/books";
 
 const { tutorRender } = vi.hoisted(() => ({ tutorRender: vi.fn() }));
-vi.mock("@tanstack/react-start", () => ({ useServerFn: () => vi.fn() }));
+vi.mock("@tanstack/react-start", () => ({
+  useServerFn: () => vi.fn(),
+  createServerFn: () => {
+    const chain = {
+      inputValidator: () => chain,
+      handler: () => vi.fn(),
+    };
+    return chain;
+  },
+}));
+vi.mock("@/lib/feedback.functions", () => ({ submitFeedback: vi.fn() }));
 vi.mock("@/lib/explain.functions", () => ({ explainAnswer: vi.fn() }));
 vi.mock("@/lib/translate.functions", () => ({ translateEnglish: vi.fn() }));
 vi.mock("@/lib/history-progress", () => ({ useHistoryProgress: () => ({ addExam: vi.fn() }) }));
@@ -50,8 +60,8 @@ describe("test runner interaction rendering", () => {
     act(() => vi.advanceTimersByTime(3000));
     expect(tutorRender).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("radio", { name: /A տարբերակը/ }));
-    expect(screen.getByRole("radio", { name: /A տարբերակը/ })).toBeChecked();
+    fireEvent.click(screen.getAllByRole("radio", { name: /A տարբերակը/ })[0]);
+    expect(screen.getAllByRole("radio", { name: /A տարբերակը/ })[0]).toBeChecked();
     expect(tutorRender).toHaveBeenCalledTimes(2);
   });
 });

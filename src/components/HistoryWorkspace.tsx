@@ -20,7 +20,7 @@ import { useTx } from "@/lib/lang";
 
 const KINDS: Unit["kind"][] = ["mc", "set", "seq", "match", "num"];
 const field = "h-12 w-full rounded-xl border bg-background px-3 text-sm";
-type Session = { units: Unit[]; title: string; minutes: number; practice: boolean };
+type Session = { units: Unit[]; title: string; minutes: number; practice: boolean; strict: boolean };
 
 export function HistoryWorkspace({ initialTest }: { initialTest?: number | undefined }) {
   const tx = useTx();
@@ -47,6 +47,7 @@ export function HistoryWorkspace({ initialTest }: { initialTest?: number | undef
   const [minutes, setMinutes] = useState(180);
   const [random, setRandom] = useState(!initialTest);
   const [practice, setPractice] = useState(false);
+  const [strict, setStrict] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState("");
   const entries = useMemo<HistoryEntry[]>(
@@ -94,6 +95,7 @@ export function HistoryWorkspace({ initialTest }: { initialTest?: number | undef
         title: tx("Հայոց պատմություն"),
         minutes,
         practice,
+        strict,
       });
       setError("");
       window.scrollTo(0, 0);
@@ -257,11 +259,15 @@ export function HistoryWorkspace({ initialTest }: { initialTest?: number | undef
               <span className="text-sm font-bold">{tx("Ռեժիմ")}</span>
               <select
                 className={field}
-                value={practice ? "practice" : "exam"}
-                onChange={(e) => setPractice(e.target.value === "practice")}
+                value={strict ? "strict" : practice ? "practice" : "exam"}
+                onChange={(e) => {
+                  setPractice(e.target.value === "practice");
+                  setStrict(e.target.value === "strict");
+                }}
               >
                 <option value="exam">{tx("Քննություն · ստուգել վերջում")}</option>
                 <option value="practice">{tx("Ուսուցում · ստուգել յուրաքանչյուր հարցը")}</option>
+                <option value="strict">{tx("Քննություն · առանց օգնության")}</option>
               </select>
             </label>
             <label className="space-y-2">
@@ -317,6 +323,7 @@ export function HistoryWorkspace({ initialTest }: { initialTest?: number | undef
                   setCount(70);
                   setRandom(false);
                   setPractice(false);
+                  setStrict(false);
                   document
                     .getElementById("history-builder")
                     ?.scrollIntoView({ behavior: "smooth" });

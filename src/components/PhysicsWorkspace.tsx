@@ -16,7 +16,7 @@ import { PHYSICS_SOURCE_BOOKS } from "@/lib/books";
 
 type Mode="model"|"custom";
 type Kind="choice"|"short"|"claims";
-type Active={units:Unit[];bookId:number;practice:boolean;minutes:number};
+type Active={units:Unit[];bookId:number;practice:boolean;strict:boolean;minutes:number};
 const field="h-12 w-full rounded-xl border bg-background px-3 text-sm";
 
 export function PhysicsWorkspace(){
@@ -32,6 +32,7 @@ export function PhysicsWorkspace(){
   const [count,setCount]=useState(20);
   const [minutes,setMinutes]=useState(180);
   const [practice,setPractice]=useState(false);
+  const [strict,setStrict]=useState(false);
   const [random,setRandom]=useState(true);
   const [active,setActive]=useState<Active|null>(null);
   const [error,setError]=useState("");
@@ -55,10 +56,10 @@ export function PhysicsWorkspace(){
     try{
       if(mode==="model"){
         const result=makePhysicsModel(query.data,source,random);
-        setActive({units:result.units,bookId:result.bookId,minutes,practice});
+        setActive({units:result.units,bookId:result.bookId,minutes,practice,strict});
       }else{
         setActive({units:selectHistoryUnits(pool,count,random),
-          bookId:source==="all"?60:Number(source),minutes,practice});
+          bookId:source==="all"?60:Number(source),minutes,practice,strict});
       }
       setError("");
       window.scrollTo({top:0,behavior:"instant"});
@@ -66,6 +67,7 @@ export function PhysicsWorkspace(){
   };
   if(active)return <HistorySession subjectId="physics" units={active.units}
     title={tx("Ֆիզիկա · ուսումնական քննություն")} practice={active.practice}
+    strict={active.strict}
     minutes={active.minutes}
     onExit={()=>setActive(null)}
     recordResult={(score,total)=>update(p=>({
@@ -226,10 +228,11 @@ export function PhysicsWorkspace(){
           </label>
           <label className="space-y-2">
             <span className="text-sm font-bold">{tx("Ռեժիմ")}</span>
-            <select className={field} value={practice?"practice":"exam"}
-              onChange={e=>setPractice(e.target.value==="practice")}>
+            <select className={field} value={strict?"strict":practice?"practice":"exam"}
+              onChange={e=>{setPractice(e.target.value==="practice");setStrict(e.target.value==="strict");}}>
               <option value="exam">{tx("Թեստ · ստուգել վերջում")}</option>
               <option value="practice">{tx("Ուսուցում · ստուգել յուրաքանչյուր հարցը")}</option>
+              <option value="strict">{tx("Քննություն · առանց օգնության")}</option>
             </select>
           </label>
           <label className="space-y-2">

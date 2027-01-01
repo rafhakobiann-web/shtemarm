@@ -217,13 +217,16 @@ function escapeHtml(value: string) {
 export const EnglishText = memo(function EnglishText({
   text,
   context = text,
+  interactive = true,
 }: {
   text: string;
   context?: string;
+  /** Set to false in no-help exams to remove word lookup and translation. */
+  interactive?: boolean;
 }) {
   const tx = useTx();
   const open = useContext(TranslationContext);
-  if (!open) return <span>{text}</span>;
+  if (!interactive || !open) return <span>{text}</span>;
   // One delegated handler replaces hundreds of React button components in long
   // passages. Words remain keyboard-accessible buttons and every value is escaped.
   const html = englishTokens(text)

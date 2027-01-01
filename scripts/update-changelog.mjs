@@ -9,6 +9,24 @@ const STATE = "scripts/changelog-state.json";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const SKIP = /^(chore\(updates\)|Update Updates|Update changelog|Revert)/i;
 const MINOR = /^(chore|docs|test|style|ci|build|format|merge branch)\b/i;
+const MERGE_PR = /^Merge pull request #\d+ from [^/]+\/(.+)$/;
+const MERGE_BRANCH = /^Merge branch\b/i;
+const AUTO_BRANCH = /^(?:freebuff\/[0-9a-f]{8,}|[0-9a-f]{8,})$/i;
+
+/** Turn a PR branch name (feat/settings-search) into a readable title. */
+function readableMergeTitle(subject) {
+  const match = subject.match(MERGE_PR);
+  if (!match) return null;
+  const branch = match[1];
+  if (AUTO_BRANCH.test(branch)) return null;
+  const words = branch
+    .replace(/^(?:feat|fix|chore|refactor|docs|style|test|perf|ci|build)\//i, "")
+    .replace(/[-_/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!words) return null;
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
 
 function git(args) {
   return execFileSync("git", args, { encoding: "utf8" }).trim();
@@ -77,9 +95,22 @@ const commits = raw
   .filter(Boolean)
   .map((block) => {
     const [sha, date, subject, body] = block.split("\x1f");
-    return { sha, date, subject, body: body ?? "" };
+    const isMerge = MERGE_PR.test(subject) || MERGE_BRANCH.test(subject);
+    return {
+      sha,
+      date,
+      subject: readableMergeTitle(subject) ?? subject,
+      body: body ?? "",
+      skip: isMerge && !readableMergeTitle(subject),
+    };
   });
-const major = commits.filter((commit) => !SKIP.test(commit.subject) && !MINOR.test(commit.subject) && commit.subject.length > 8);
+const major = commits.filter((commit) =>
+  !commit.skip &&
+  !SKIP.test(commit.subject) &&
+  !MINOR.test(commit.subject) &&
+  !MERGE_BRANCH.test(commit.subject) &&
+  commit.subject.length > 8
+);
 if (major.length === 0) {
   writeState(head);
   console.log(`Updates: ${commits.length} non-major commit(s), nothing to add.`);
