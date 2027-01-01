@@ -893,6 +893,17 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
 }
+.sht-form-scroll::-webkit-scrollbar {
+  height: 0.35rem;
+}
+.sht-form-scroll::-webkit-scrollbar-track {
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+.sht-form-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
 .sht-form-mc {
   --form-cols: 19;
   display: grid;
