@@ -10,6 +10,7 @@ import { useMathProgress, isRight, isOpenTask } from "@/lib/math-progress";
 import { Button } from "@/components/ui/button";
 import { PrintThemeControl } from "@/components/PrintThemeControl";
 import { AnswerSheet, UnifiedExamHeader, UnifiedExamInstructions, type AnswerSheetRow } from "@/components/UnifiedExamSheet";
+import { AnswerFormPaper, type FormChoiceGroup, type FormTextQuestion } from "@/components/ExamAnswerForm";
 import { ExamHero, ExamBuilderTitle } from "@/components/ExamDesign";
 import { Slider } from "@/components/ui/slider";
 import { z } from "zod";
@@ -466,6 +467,7 @@ function MathPage() {
   const [kinds, setKinds] = useState<Kind[]>(["choice", "tf", "open"]);
   const [practice, setPractice] = useState(false);
   const [strict, setStrict] = useState(false);
+  const [showForm, setShowForm] = useState(false);
 
   // Running test
   const [exam, setExam] = useState<Item[] | null>(null);
@@ -559,6 +561,7 @@ function MathPage() {
     recorded.current = true;
     setSubmitted(true);
     setConfirmFinish(false);
+    setShowForm(false);
     setTimerOn(false);
     addExam(exam.filter(correctOf).length, exam.length);
   }
@@ -587,6 +590,53 @@ function MathPage() {
         };
       })
     : [];
+  const mathChoiceGroups: FormChoiceGroup[] = [];
+  const mathTexts: FormTextQuestion[] = [];
+  if (exam) {
+    const choiceItems = exam.filter((item) => item.kind === "choice");
+    if (choiceItems.length) {
+      mathChoiceGroups.push({
+        id: "math-choice",
+        title: tx("Ընտրովի պատասխանով առաջադրանքներ"),
+        questions: choiceItems.map((item) => ({
+          id: item.id,
+          number: String(numbers.get(item.id) ?? 0),
+          selected: answers[item.id] ?? "",
+          options: [1, 2, 3, 4].map((value) => ({ value: String(value), label: String(value) })),
+          onSelect: (value) => {
+            if (!submitted) setAnswers((current) => ({ ...current, [item.id]: value }));
+          },
+        })),
+      });
+    }
+    const tfItems = exam.filter((item) => item.kind === "tf");
+    if (tfItems.length) {
+      mathChoiceGroups.push({
+        id: "math-tf",
+        title: tx("Ճիշտ/սխալ առաջադրանքներ"),
+        questions: tfItems.map((item) => ({
+          id: item.id,
+          number: String(numbers.get(item.id) ?? 0),
+          selected: answers[item.id] ?? "",
+          options: [{ value: "T", label: "Ճ" }, { value: "F", label: "Ս" }],
+          onSelect: (value) => {
+            if (!submitted) setAnswers((current) => ({ ...current, [item.id]: value }));
+          },
+        })),
+      });
+    }
+    for (const item of exam.filter((entry) => entry.kind === "open")) {
+      mathTexts.push({
+        id: item.id,
+        number: String(numbers.get(item.id) ?? 0),
+        value: answers[item.id] ?? "",
+        inputMode: "decimal",
+        onChange: (value) => {
+          if (!submitted) setAnswers((current) => ({ ...current, [item.id]: value }));
+        },
+      });
+    }
+  }
 
   return (
     <div className="sht-reference-tests mx-auto max-w-2xl space-y-4 px-3 pb-24 pt-4 lg:max-w-3xl">
@@ -842,7 +892,17 @@ function MathPage() {
                 {strict && !submitted && <> · {tx("Ներդիրների փոխում՝ {n}", { n: tabSwitches })}</>}
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              {strict && !submitted && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={showForm ? "default" : "outline"}
+                  onClick={() => setShowForm((open) => !open)}
+                >
+                  {tx(showForm ? "Վերադառնալ հարցերին" : "Անցնել ձևաթղթին")}
+                </Button>
+              )}
               {submitted && <><PrintThemeControl /><Button type="button" variant="outline" size="sm" onClick={() => { markPrinting(true); window.print(); }}>
                 <Printer className="mr-1 size-4" />{tx("Ներբեռնել PDF / Տպել")}
               </Button></>}
@@ -882,9 +942,23 @@ function MathPage() {
             </div>
           )}
 
-          {!strict && <MathTools />}
-
-          {groupItems(exam).map((g) => (
+          {strict && showForm && !submitted ? (
+            <div className="space-y-4">
+              <AnswerFormPaper
+                subject={mathSubject}
+                choiceGroups={mathChoiceGroups}
+                texts={mathTexts}
+                disabled={submitted}
+                footerNote="Պատասխանները նշե՛ք այս ձևաթղթում։"
+              />
+              <Button variant="outline" className="w-full" onClick={() => setShowForm(false)}>
+                {tx("Վերադառնալ հարցերին")}
+              </Button>
+            </div>
+          ) : (
+            <>
+              {!strict && <MathTools />}
+              {groupItems(exam).map((g) => (
             <section key={g.key} className="space-y-3 rounded-3xl border bg-card p-4 shadow-sm">
               <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 {tx("{book} · Գլուխ {c} · Բաժին {s} · Առաջադրանք {t}", { book: tx(BOOK_NAMES[g.first.book]), c: g.first.chapter, s: g.first.section, t: g.first.task })}
@@ -907,7 +981,9 @@ function MathPage() {
                 ))}
               </div>
             </section>
-          ))}
+              ))}
+            </>
+          )}
 
           {!submitted && (
             <Button className="w-full" onClick={() => setConfirmFinish(true)}>{tx("Ավարտել և տեսնել արդյունքը")}</Button>
