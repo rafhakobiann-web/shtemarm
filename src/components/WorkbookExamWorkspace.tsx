@@ -16,7 +16,7 @@ import {
 } from "@/lib/workbook-exams";
 import { useTx } from "@/lib/lang";
 
-type Active = { units: Unit[]; title: string; minutes: number; practice: boolean; bookId: number };
+type Active = { units: Unit[]; title: string; minutes: number; practice: boolean; strict: boolean; bookId: number };
 const kindOrder: Unit["kind"][] = ["mc", "set", "seq", "match", "num"];
 const field = "h-12 w-full min-w-0 rounded-xl border bg-background px-3 text-sm";
 
@@ -57,6 +57,7 @@ export function WorkbookExamWorkspace({
   const [minutes, setMinutes] = useState(180);
   const [random, setRandom] = useState(true);
   const [practice, setPractice] = useState(false);
+  const [strict, setStrict] = useState(false);
   const [active, setActive] = useState<Active | null>(null);
   const [error, setError] = useState("");
 
@@ -117,7 +118,7 @@ export function WorkbookExamWorkspace({
     if (!canStart || !books.data) return;
     try {
       const result = makeWorkbookExam(books.data, subject, source, mode, pool, count, random);
-      setActive({ units: result.units, title: name, bookId: result.bookId, minutes, practice });
+      setActive({ units: result.units, title: name, bookId: result.bookId, minutes, practice, strict });
       setError("");
       window.scrollTo(0, 0);
     } catch (cause) {
@@ -132,6 +133,7 @@ export function WorkbookExamWorkspace({
         title={active.title}
         minutes={active.minutes}
         practice={active.practice}
+        strict={active.strict}
         onExit={() => {
           setActive(null);
           window.scrollTo(0, 0);
@@ -380,11 +382,15 @@ export function WorkbookExamWorkspace({
             <span className="text-sm font-bold">{tx("Ռեժիմ")}</span>
             <select
               className={field}
-              value={practice ? "practice" : "exam"}
-              onChange={(e) => setPractice(e.target.value === "practice")}
+              value={strict ? "strict" : practice ? "practice" : "exam"}
+              onChange={(e) => {
+                setPractice(e.target.value === "practice");
+                setStrict(e.target.value === "strict");
+              }}
             >
               <option value="exam">{tx("Քննություն · ստուգել վերջում")}</option>
               <option value="practice">{tx("Ուսուցում · ստուգել յուրաքանչյուր հարցը")}</option>
+              <option value="strict">{tx("Քննություն · առանց օգնության")}</option>
             </select>
           </label>
           {mode === "custom" && !validCustom && !books.isPending && (

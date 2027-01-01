@@ -58,6 +58,7 @@ function StarterSubjectPage() {
   const [count, setCount] = useState(10);
   const [minutes, setMinutes] = useState(0);
   const [practice, setPractice] = useState(false);
+  const [strict, setStrict] = useState(false);
   const [random, setRandom] = useState(true);
   const [active, setActive] = useState<Unit[] | null>(null);
   const [error, setError] = useState("");
@@ -66,7 +67,7 @@ function StarterSubjectPage() {
   const pool = entries.filter(e => !sections.length || sections.includes(e.section));
   const valid = Number.isInteger(count) && count > 0 && count <= pool.length
     && Number.isInteger(minutes) && minutes >= 0 && minutes <= 300;
-  if (active) return <HistorySession subjectId={s} units={active} title={guide.name} practice={practice} minutes={minutes}
+  if (active) return <HistorySession subjectId={s} units={active} title={guide.name} practice={practice} strict={strict} minutes={minutes}
     onExit={() => setActive(null)} recordResult={(score, total) =>
       update(p => ({ ...p, exams: [...p.exams,
         { book: bookId, score, total, date: new Date().toISOString() }].slice(-50) }))}/>;
@@ -140,10 +141,11 @@ function StarterSubjectPage() {
               <input className={field} type="number" min={0} max={300} value={minutes}
                 onChange={e => setMinutes(Number(e.target.value))} /></label>
             <label className="space-y-2"><span className="text-sm font-bold">{tx("Ռեժիմ")}</span>
-              <select className={field} value={practice ? "practice" : "exam"}
-                onChange={e => setPractice(e.target.value === "practice")}>
+              <select className={field} value={strict ? "strict" : practice ? "practice" : "exam"}
+                onChange={e => { setPractice(e.target.value === "practice"); setStrict(e.target.value === "strict"); }}>
                 <option value="exam">{tx("Թեստ · ստուգել վերջում")}</option>
-                <option value="practice">{tx("Ուսուցում · ստուգել յուրաքանչյուր հարցը")}</option></select></label>
+                <option value="practice">{tx("Ուսուցում · ստուգել յուրաքանչյուր հարցը")}</option>
+                <option value="strict">{tx("Քննություն · առանց օգնության")}</option></select></label>
             <label className="space-y-2"><span className="text-sm font-bold">{tx("Հերթականություն")}</span>
               <select className={field} value={random ? "random" : "ordered"}
                 onChange={e => setRandom(e.target.value === "random")}>

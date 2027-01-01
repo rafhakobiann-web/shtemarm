@@ -24,7 +24,7 @@ export type UnitAnswer = {
 };
 
 /* ---------- passage ---------- */
-function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
+function PassageContent({ text, kind, allowHelp = true }: { text: string; kind: Unit["kind"]; allowHelp?: boolean }) {
   if (!text.trim()) return null;
   const lines = text.split("\n");
   if (/^\s*Line number/i.test(lines[0] ?? "")) {
@@ -45,7 +45,7 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
             {p.map((r, j) => (
               <span key={j}>
                 {r.n && <span className="mr-1 select-none whitespace-nowrap font-mono text-[0.75rem] font-semibold text-primary/80">{r.n}.</span>}
-                <EnglishText text={r.t} context={text} />{" "}
+                <EnglishText text={r.t} context={text} interactive={allowHelp} />{" "}
               </span>
             ))}
           </p>
@@ -58,7 +58,7 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
     if (!cols) {
       return (
         <div className="overflow-x-auto rounded-xl bg-muted/60 p-4 sm:p-6">
-          <pre className="min-w-max font-mono text-[13px] leading-relaxed sm:text-sm"><EnglishText text={text} /></pre>
+          <pre className="min-w-max font-mono text-[13px] leading-relaxed sm:text-sm"><EnglishText text={text} interactive={allowHelp} /></pre>
         </div>
       );
     }
@@ -69,7 +69,7 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
             {items.map((it, i) => (
               <li key={i} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 text-[0.95rem] leading-snug">
                 <span className={cn("font-display text-sm font-bold", ci === 0 ? "text-primary" : "text-accent-foreground")}>{it.mark}</span>
-                <span><EnglishText text={it.text} context={text} /></span>
+                <span><EnglishText text={it.text} context={text} interactive={allowHelp} /></span>
               </li>
             ))}
           </ul>
@@ -89,14 +89,14 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
     }
     return (
       <>
-      {heading.length > 0 && <p className="whitespace-pre-line font-medium leading-relaxed"><EnglishText text={heading.join("\n")} context={text} /></p>}
+      {heading.length > 0 && <p className="whitespace-pre-line font-medium leading-relaxed"><EnglishText text={heading.join("\n")} context={text} interactive={allowHelp} /></p>}
       <ol className="space-y-3">
         {items.map((it, i) => {
           const m = it.match(/^(\d+)\s*\.\s*([\s\S]*)$/);
           return (
             <li key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 rounded-lg bg-muted/50 p-3">
               <span className="font-display text-sm font-bold text-primary">{m?.[1]}</span>
-              <span className="passage whitespace-pre-line text-[0.98rem]"><EnglishText text={(m ? m[2] : it) ?? ""} context={text} /></span>
+              <span className="passage whitespace-pre-line text-[0.98rem]"><EnglishText text={(m ? m[2] : it) ?? ""} context={text} interactive={allowHelp} /></span>
             </li>
           );
         })}
@@ -124,14 +124,14 @@ function PassageContent({ text, kind }: { text: string; kind: Unit["kind"] }) {
   return (
     <div className="passage space-y-3 rounded-xl bg-muted/60 p-4 sm:p-6">
       {paras.map((p, i) => (
-        <p key={i}><EnglishText text={p} /></p>
+        <p key={i}><EnglishText text={p} interactive={allowHelp} /></p>
       ))}
     </div>
   );
 }
 
-const Passage = memo(function Passage({ text, kind }: { text: string; kind: Unit["kind"] }) {
-  return <div><PassageContent text={text} kind={kind} /><PassageTranslation key={text} text={text} /></div>;
+const Passage = memo(function Passage({ text, kind, allowHelp = true }: { text: string; kind: Unit["kind"]; allowHelp?: boolean }) {
+  return <div><PassageContent text={text} kind={kind} allowHelp={allowHelp} />{allowHelp && <PassageTranslation key={text} text={text} />}</div>;
 });
 
 /* ---------- explanation ---------- */
@@ -290,8 +290,11 @@ export const UnitCard = memo(function UnitCard(props: {
   tutorContext?: QuestionTutorContext;
   /** Hide the AI tutor actions, e.g. on the printed exam sheet. */
   showTutor?: boolean;
+  /** Hide all learning help: AI explanations, peeking, translation and grammar links. */
+  allowHelp?: boolean;
 }) {
   const { unit: u, value: a, onChange, revealed } = props;
+  const allowHelp = props.allowHelp !== false;
   const tx = useTx();
   const language = useLang();
   const cardId = useId();
@@ -339,7 +342,7 @@ export const UnitCard = memo(function UnitCard(props: {
           <span className="grid h-7 min-w-7 shrink-0 place-items-center rounded-full bg-primary px-1.5 font-display text-xs font-bold text-primary-foreground">
             {q.n}
           </span>
-          <h3 id={questionId(index)} aria-label={q.stem || tx("Ընտրեք ճիշտ տարբերակը ({n})", { n: q.n })} className="min-w-0 whitespace-pre-line pt-0.5 font-medium leading-relaxed"><EnglishText text={q.stem || tx("Ընտրեք ճիշտ տարբերակը ({n})", { n: q.n })} /></h3>
+          <h3 id={questionId(index)} aria-label={q.stem || tx("Ընտրեք ճիշտ տարբերակը ({n})", { n: q.n })} className="min-w-0 whitespace-pre-line pt-0.5 font-medium leading-relaxed"><EnglishText text={q.stem || tx("Ընտրեք ճիշտ տարբերակը ({n})", { n: q.n })} interactive={allowHelp} /></h3>
         </div>
         {q.diagram && <figure className="mb-4 rounded-xl border bg-white p-3"><img src={q.diagram.src} alt={q.diagram.alt} width={350} height={250} loading="lazy" className="mx-auto h-auto w-full max-w-sm" /></figure>}
         <div role="group" aria-labelledby={questionId(index)} className="study-answer-grid grid gap-2">
@@ -395,12 +398,12 @@ export const UnitCard = memo(function UnitCard(props: {
             );
           })}
         </div>
-        {englishSource && <Link to="/english-grammar"
+        {allowHelp && englishSource && <Link to="/english-grammar"
           search={{book:Number(englishSource[1]),section:Number(englishSource[2]),topic:undefined}}
           className="mt-3 inline-flex min-h-11 items-center rounded-lg border px-3 py-2 text-sm font-semibold text-primary hover:bg-muted">
           {language==="en"?"Study this section's rules":language==="ru"?"Правила этого раздела":"Նախ սովորել այս բաժնի կանոնները"}
         </Link>}
-        {!show && <PeekExplanation
+        {allowHelp && !show && <PeekExplanation
           instruction={props.instructionEn ?? props.instruction}
           passage={u.passage}
           question={`${q.stem}\n${Object.entries(q.options).map(([k,v]) => `${k}) ${v}`).join("\n")}`}
@@ -416,7 +419,7 @@ export const UnitCard = memo(function UnitCard(props: {
             {tx("Ստուգել →")}
           </button>
         )}
-        {props.showTutor !== false && <QuestionAiTutorAction context={{
+        {allowHelp && props.showTutor !== false && <QuestionAiTutorAction context={{
           ...props.tutorContext,
           question: q.stem,
           options: optionEntries.map(([key, value]) => `${key}) ${value}`),
@@ -432,7 +435,7 @@ export const UnitCard = memo(function UnitCard(props: {
         {show && chosen !== q.answer && <p role="status" className="mt-3 rounded-xl bg-muted px-3 py-3 text-sm font-semibold">
           {words.wrong} {q.answer}) {q.options[q.answer]}
         </p>}
-        {show && (q.explanation || getOfflineEnglishExplanation(u.id, q.n, language)) && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
+        {allowHelp && show && (q.explanation || getOfflineEnglishExplanation(u.id, q.n, language)) && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
           <span className="font-black">{tx("Բացատրություն")}․ </span>{q.explanation || getOfflineEnglishExplanation(u.id, q.n, language)}
         </div>}
 
@@ -441,7 +444,7 @@ export const UnitCard = memo(function UnitCard(props: {
             <Sparkles className="size-4" /> {words.correct}
           </div>
         )}
-        {show && !getOfflineEnglishExplanation(u.id, q.n, language) && (
+        {allowHelp && show && !getOfflineEnglishExplanation(u.id, q.n, language) && (
           <Explain
             instruction={props.instructionEn ?? props.instruction}
             passage={u.passage}
@@ -466,7 +469,7 @@ export const UnitCard = memo(function UnitCard(props: {
           <span className="grid h-7 min-w-7 shrink-0 place-items-center rounded-full bg-primary px-1.5 font-display text-xs font-bold text-primary-foreground">
             {q.n}
           </span>
-          <h3 id={questionId(index)} aria-label={q.stem || tx("Ընտրեք ճիշտ տարբերակը ({n})", { n: q.n })} className="min-w-0 whitespace-pre-line pt-0.5 font-medium leading-relaxed"><EnglishText text={q.stem} /></h3>
+          <h3 id={questionId(index)} aria-label={q.stem || tx("Ընտրեք ճիշտ տարբերակը ({n})", { n: q.n })} className="min-w-0 whitespace-pre-line pt-0.5 font-medium leading-relaxed"><EnglishText text={q.stem} interactive={allowHelp} /></h3>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <input
@@ -490,7 +493,7 @@ export const UnitCard = memo(function UnitCard(props: {
             {tx("Ստուգել →")}
           </button>
         )}
-        {props.showTutor !== false && <QuestionAiTutorAction context={{
+        {allowHelp && props.showTutor !== false && <QuestionAiTutorAction context={{
           ...props.tutorContext,
           question: q.stem,
           passage: u.passage,
@@ -500,7 +503,7 @@ export const UnitCard = memo(function UnitCard(props: {
           unitId: u.id,
         }} />}
         <ReportQuestionError unitId={u.id} questionNumber={q.n} questionText={q.stem} />
-        {show && q.explanation && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
+        {allowHelp && show && q.explanation && <div role="note" className="mt-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-sm leading-relaxed">
           <span className="font-black">{tx("Բացատրություն")}․ </span>{q.explanation}
         </div>}
         {show && ok && (
@@ -508,7 +511,7 @@ export const UnitCard = memo(function UnitCard(props: {
             <Sparkles className="size-4" /> {words.correct}
           </div>
         )}
-        {show && (
+        {allowHelp && show && (
           <Explain
             instruction={props.instructionEn ?? props.instruction}
             passage={u.passage}
@@ -580,7 +583,7 @@ export const UnitCard = memo(function UnitCard(props: {
       </div>}
       <div className="sht-unit-instruction space-y-1">
         <p className="text-sm font-semibold text-primary">{props.instruction}</p>
-        {props.instructionEn && <p className="text-xs italic text-muted-foreground"><EnglishText text={props.instructionEn} /></p>}
+        {props.instructionEn && <p className="text-xs italic text-muted-foreground"><EnglishText text={props.instructionEn} interactive={allowHelp} /></p>}
       </div>
       {(() => {
         const split = !!u.passage.trim() && (u.kind === "mc" || u.kind === "num" || u.kind === "seq");
@@ -607,7 +610,7 @@ export const UnitCard = memo(function UnitCard(props: {
         if (!split)
           return (
             <>
-              <Passage text={u.passage} kind={u.kind} />
+              <Passage text={u.passage} kind={u.kind} allowHelp={allowHelp} />
               {qs}
             </>
           );
@@ -621,7 +624,7 @@ export const UnitCard = memo(function UnitCard(props: {
                 <a href={`#${cardId}-answers`} className="study-context-link">{words.questions} ↓</a>
               </div>
               <div id={`${cardId}-text`} hidden={!passageOpen} role="region" aria-label={`${words.passage} · ${u.label}`} tabIndex={0} className="study-passage-body">
-                <Passage text={u.passage} kind={u.kind} />
+                <Passage text={u.passage} kind={u.kind} allowHelp={allowHelp} />
               </div>
             </section>
             {qs}
@@ -681,7 +684,7 @@ export const UnitCard = memo(function UnitCard(props: {
           {tx("Ստուգել →")}
         </button>
       )}
-      {props.showTutor !== false && u.kind !== "mc" && u.kind !== "num" && <QuestionAiTutorAction context={{
+      {allowHelp && props.showTutor !== false && u.kind !== "mc" && u.kind !== "num" && <QuestionAiTutorAction context={{
         ...props.tutorContext,
         question: props.instruction,
         passage: u.passage,
@@ -697,13 +700,13 @@ export const UnitCard = memo(function UnitCard(props: {
             {tx("Ճիշտ պատասխանը՝")} <b>{correctText}</b>
             {!res.got && chosenText && <> · {tx("Ձեր պատասխանը՝")} {chosenText}</>}
           </p>
-          <Explain
+          {allowHelp && <Explain
             instruction={props.instructionEn ?? props.instruction}
             passage={u.passage}
             question="(see text)"
             correct={correctText}
             chosen={chosenText || null}
-          />
+          />}
         </div>
       )}
     </article>

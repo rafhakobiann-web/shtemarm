@@ -14,7 +14,7 @@ import { useTx } from "@/lib/lang";
 
 const KINDS: Unit["kind"][] = ["mc", "set", "seq", "match", "num"];
 const fieldClass = "h-12 w-full rounded-xl border bg-background px-3 text-sm";
-type Attempt = { units: Unit[]; title: string; minutes: number; practice: boolean };
+type Attempt = { units: Unit[]; title: string; minutes: number; practice: boolean; strict: boolean };
 
 async function loadBiologyEntries(source: string): Promise<HistoryEntry[]> {
   // Only download the selected book on mobile. The all-books option loads both.
@@ -41,6 +41,7 @@ export function BiologyWorkspace({ initialBook, initialSection }: { initialBook?
   const [minutes, setMinutes] = useState(180);
   const [random, setRandom] = useState(true);
   const [practice, setPractice] = useState(false);
+  const [strict, setStrict] = useState(false);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [error, setError] = useState("");
   const entries = useMemo(
@@ -198,10 +199,14 @@ export function BiologyWorkspace({ initialBook, initialSection }: { initialBook?
             </label>
             <label className="space-y-2">
               <span className="text-sm font-bold">{tx("Ռեժիմ")}</span>
-              <select className={fieldClass} value={practice ? "practice" : "exam"}
-                onChange={(e) => setPractice(e.target.value === "practice")}>
+              <select className={fieldClass} value={strict ? "strict" : practice ? "practice" : "exam"}
+                onChange={(e) => {
+                  setPractice(e.target.value === "practice");
+                  setStrict(e.target.value === "strict");
+                }}>
                 <option value="exam">{tx("Քննություն · ստուգել վերջում")}</option>
                 <option value="practice">{tx("Ուսուցում · ստուգել յուրաքանչյուր հարցը")}</option>
+                <option value="strict">{tx("Քննություն · առանց օգնության")}</option>
               </select>
             </label>
             <label className="space-y-2">
@@ -221,7 +226,7 @@ export function BiologyWorkspace({ initialBook, initialSection }: { initialBook?
             onClick={() => {
               if (!valid) return;
               try {
-                setAttempt({ units: selectHistoryUnits(available, count, random), title: tx("Կենսաբանություն"), minutes, practice });
+                setAttempt({ units: selectHistoryUnits(available, count, random), title: tx("Կենսաբանություն"), minutes, practice, strict });
                 setError("");
                 window.scrollTo(0, 0);
               } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
