@@ -716,3 +716,299 @@
     page-break-before: avoid !important;
   }
 }
+
+/* Interactive official-style answer sheet used only in strict no-help exams. */
+.sht-form-paper {
+  --sht-form-ink: #111827;
+  box-sizing: border-box;
+  padding: 1.1rem;
+  color: var(--sht-form-ink);
+  background: #ffffff;
+  border: 2px solid #111827;
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 0.14);
+  font-family: "Noto Sans Armenian", "Noto Sans", system-ui, sans-serif;
+}
+.sht-form-paper * { box-sizing: border-box; }
+.sht-form-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #111827;
+}
+.sht-form-kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.sht-form-head h2 {
+  margin: 0;
+  font-family: "Noto Serif Armenian", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #111827;
+}
+.sht-form-subject {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.sht-form-head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.sht-form-test-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.sht-form-box {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  color: #111827;
+  background: #ffffff;
+  border: 1.5px solid #111827;
+  font-weight: 900;
+}
+.sht-form-personal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.25rem;
+  align-items: end;
+  margin-top: 0.85rem;
+}
+.sht-form-name-field,
+.sht-form-id-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.sht-form-name-field input,
+.sht-form-id-field input {
+  width: 100%;
+  padding: 0.25rem 0.1rem;
+  color: #111827;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid #111827;
+  border-radius: 0;
+  outline: none;
+  font: 700 0.9rem/1.3 "Noto Sans Armenian", system-ui, sans-serif;
+}
+.sht-form-id-field input {
+  width: 9.5rem;
+  max-width: 100%;
+  letter-spacing: 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.sht-form-name-field input:focus-visible,
+.sht-form-id-field input:focus-visible {
+  border-bottom-color: #1d4ed8;
+  box-shadow: 0 1px 0 #1d4ed8;
+}
+.sht-form-rule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+  align-items: flex-start;
+  margin-top: 0.9rem;
+  padding: 0.6rem;
+  background: #f8fafc;
+  border: 1.5px solid #111827;
+}
+.sht-form-rule-title {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.45rem;
+  color: #ffffff;
+  background: #111827;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+.sht-form-rule ul {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 0.15rem;
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+.sht-form-sample {
+  align-self: center;
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.sht-form-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1.5px dashed #64748b;
+  break-inside: avoid;
+}
+.sht-form-section h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-align: center;
+  color: #111827;
+}
+.sht-form-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.sht-form-group-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.2rem;
+  font-size: 0.68rem;
+  border: 1px solid #111827;
+}
+.sht-form-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.sht-form-mc {
+  --form-cols: 19;
+  display: grid;
+  gap: 0.25rem;
+  min-width: calc(1.6rem + var(--form-cols) * 1.9rem);
+}
+.sht-form-mc-head,
+.sht-form-mc-row {
+  display: grid;
+  grid-template-columns: 1.35rem repeat(var(--form-cols), minmax(1.7rem, 1fr));
+  gap: 0.2rem;
+  align-items: center;
+  justify-items: center;
+}
+.sht-form-mc-head { font-size: 0.62rem; font-weight: 800; }
+.sht-form-mc-label { font-size: 0.68rem; font-weight: 900; }
+.sht-form-bubble {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: #ffffff;
+  background: #ffffff;
+  border: 1.5px solid #111827;
+  border-radius: 0.12rem;
+  font: 900 0.82rem/1 "Noto Sans Armenian", system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.sht-form-bubble:hover:not(:disabled):not(.is-selected) { border-color: #1d4ed8; background: #eff6ff; }
+.sht-form-bubble.is-selected,
+.sht-form-bubble.is-selected:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.sht-form-bubble.is-empty { border-style: dashed; border-color: #cbd5e1; background: transparent; }
+.sht-form-bubble:disabled { opacity: 0.65; cursor: default; }
+.sht-form-bubble:focus-visible,
+.sht-form-short-input:focus-visible,
+.sht-form-none:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 1px;
+}
+.sht-form-short-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem 0.7rem;
+}
+.sht-form-short {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.sht-form-short-n {
+  flex: 0 0 auto;
+  min-width: 1.45rem;
+  padding: 0.12rem 0.2rem;
+  text-align: center;
+  font-size: 0.66rem;
+  border: 1px solid #111827;
+}
+.sht-form-short-input {
+  width: 100%;
+  min-width: 0;
+  height: 1.85rem;
+  padding: 0.15rem 0.35rem;
+  color: #111827;
+  background: #ffffff;
+  border: 1.5px solid #111827;
+  border-radius: 0.12rem;
+  font: 700 0.82rem/1.2 "Noto Sans Armenian", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+.sht-form-number-list { display: grid; gap: 0.4rem; }
+.sht-form-number-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+.sht-form-number-label {
+  min-width: 2.75rem;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+.sht-form-number-bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+}
+.sht-form-none {
+  min-height: 1.5rem;
+  padding: 0.2rem 0.45rem;
+  color: #111827;
+  background: #ffffff;
+  border: 1.5px solid #111827;
+  border-radius: 0.2rem;
+  font: 800 0.66rem/1.1 "Noto Sans Armenian", system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sht-form-none.is-selected { color: #ffffff; background: #1d4ed8; border-color: #1d4ed8; }
+.sht-form-foot {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  color: #334155;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .sht-form-paper { padding: 0.75rem; }
+  .sht-form-head h2 { font-size: 1.25rem; }
+  .sht-form-personal { grid-template-columns: minmax(0, 1fr); }
+  .sht-form-head-right { align-items: flex-start; }
+}

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Printer } from "@/components/icons";
 import { PrintThemeControl } from "@/components/PrintThemeControl";
 import { AnswerSheet, UnifiedExamHeader, UnifiedExamInstructions, buildAnswerRows, unifiedSubjectLabel } from "@/components/UnifiedExamSheet";
+import { ExamAnswerForm } from "@/components/ExamAnswerForm";
 import { UnitCard, scoreUnit, isAnswered, type UnitAnswer } from "@/components/UnitCard";
 import { KIND_HY, questionAnswerKey, type Unit } from "@/lib/books";
 import { summarizeExamAnswers } from "@/lib/exam-results";
@@ -40,11 +41,13 @@ export function HistorySession({
   const [finished, setFinished] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [review, setReview] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [deadline] = useState(() => (minutes ? Date.now() + minutes * 60000 : null));
   const [remaining, setRemaining] = useState(minutes * 60);
   const saved = useRef(false);
   const strictMode = strict === true;
   const { tabSwitches, warning: tabWarning, dismissWarning, markPrinting } = useTabSwitchGuard(strictMode && !finished);
+  const formOpen = strictMode && !finished && showForm;
   const score = units.reduce((s, u) => s + scoreUnit(u, answers[u.id]).got, 0);
   const total = units.reduce((s, u) => s + scoreUnit(u, undefined).total, 0);
   const summary = useMemo(() => summarizeExamAnswers(units, answers), [units, answers]);
@@ -63,6 +66,7 @@ export function HistorySession({
     saved.current = true;
     setFinished(true);
     setConfirm(false);
+    setShowForm(false);
     playFeedbackSound("complete");
     recordUnitMistakes(subjectId ?? title, units, answers);
     if (recordResult) recordResult(score, total);
@@ -146,6 +150,15 @@ export function HistorySession({
           aria-label={tx("Առաջընթաց")}
         />
         <div className="no-print flex flex-wrap items-center justify-end gap-2">
+          {strictMode && !finished && (
+            <Button
+              type="button"
+              variant={showForm ? "default" : "outline"}
+              onClick={() => setShowForm((open) => !open)}
+            >
+              {tx(showForm ? "Վերադառնալ հարցերին" : "Անցնել ձևաթղթին")}
+            </Button>
+          )}
           <PrintThemeControl />
           <Button
             type="button"
@@ -214,7 +227,7 @@ export function HistorySession({
           </div>
         </section>
       )}
-      {(!finished || review) && (
+      {(!finished || review) && !formOpen && (
         <div className="no-print space-y-5">
           <nav
             aria-label={tx("Առաջադրանքներ")}
@@ -287,6 +300,21 @@ export function HistorySession({
           </div>
         </div>
       )}
+      {formOpen && (
+        <div className="no-print space-y-4">
+          <ExamAnswerForm
+            subject={printSubject}
+            units={units}
+            answers={answers}
+            onChange={(unitId, value) => {
+              if (!finished && !checked[unitId]) setAnswers((current) => ({ ...current, [unitId]: value }));
+            }}
+          />
+          <Button type="button" variant="outline" className="w-full" onClick={() => setShowForm(false)}>
+            {tx("Վերադառնալ հարցերին")}
+          </Button>
+        </div>
+      )}
       <section className="sht-exam-print-sheet hidden print:block" aria-label={tx("Տպվող քննություն")}>
         <UnifiedExamHeader subject={printSubject} />
         <UnifiedExamInstructions />
@@ -328,7 +356,7 @@ export function HistorySession({
               </p>
               <div className="flex flex-wrap gap-2">
                 {firstIncompleteIndex >= 0 && (
-                  <Button variant="outline" onClick={() => { setIndex(firstIncompleteIndex); setConfirm(false); }}>
+                  <Button variant="outline" onClick={() => { setIndex(firstIncompleteIndex); setConfirm(false); setShowForm(false); }}>
                     {tx("Անցնել չպատասխանվածին")}
                   </Button>
                 )}
